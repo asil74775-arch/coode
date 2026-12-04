@@ -76,14 +76,22 @@ class SettingsPanel(QWidget):
         row_gk.addWidget(self._groq_key_input)
         gc_lay.addLayout(row_gk)
 
-        row_gm = QHBoxLayout()
-        lbl_gm = QLabel("Model:")
-        lbl_gm.setFixedWidth(80)
-        self._groq_model_input = QLineEdit(mem.get_pref("groq_model") or GROQ_MODEL)
-        self._groq_model_input.setPlaceholderText("llama-3.3-70b-versatile")
-        row_gm.addWidget(lbl_gm)
-        row_gm.addWidget(self._groq_model_input)
-        gc_lay.addLayout(row_gm)
+        # Modeller: iki sekmenin modeli aynı yerden, aynı Groq listesinden seçilir
+        self._groq_model_input = self._model_combo(mem.get_pref("groq_model") or GROQ_MODEL)
+        self._pb_model_input   = self._model_combo(mem.get_pref("pb_model") or "", "Model seç ya da yaz")
+        for label, combo in (("Sohbet modeli:", self._groq_model_input),
+                             ("Projebot modeli:", self._pb_model_input)):
+            row = QHBoxLayout()
+            lbl = QLabel(label)
+            lbl.setFixedWidth(110)
+            row.addWidget(lbl)
+            row.addWidget(combo, stretch=1)
+            gc_lay.addLayout(row)
+        models_hint = QLabel("Sohbet modeli, yerel Qwen 9B kurulu değilken kullanılır. "
+                             "Projebot modeli Projebot sekmesinde kullanılır.")
+        models_hint.setWordWrap(True)
+        models_hint.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
+        gc_lay.addWidget(models_hint)
 
         groq_btn_row = QHBoxLayout()
         btn_save_groq = QPushButton("Kaydet")
@@ -91,8 +99,11 @@ class SettingsPanel(QWidget):
         btn_save_groq.clicked.connect(self._save_groq)
         btn_test_groq = QPushButton("Test Et")
         btn_test_groq.clicked.connect(self._test_groq)
+        btn_list = QPushButton("Modelleri yenile")
+        btn_list.clicked.connect(self._refresh_models)
         groq_btn_row.addWidget(btn_save_groq)
         groq_btn_row.addWidget(btn_test_groq)
+        groq_btn_row.addWidget(btn_list)
         groq_btn_row.addStretch()
         gc_lay.addLayout(groq_btn_row)
 
@@ -143,17 +154,16 @@ class SettingsPanel(QWidget):
         lay.addWidget(model_card)
 
         # ── Projebot sekmesi ──────────────────────────────────────────────────
-        lay.addWidget(self._section("Projebot"))
+        lay.addWidget(self._section("Projebot · başka sağlayıcı (isteğe bağlı)"))
         pb_card = self._card()
         pb_lay  = QVBoxLayout(pb_card)
-        pb_info = QLabel("Projebot sekmesinin modeli. Adres boşsa Groq ve Groq anahtarın kullanılır. "
-                         "Ollama için adres: http://localhost:11434/v1")
+        pb_info = QLabel("Projebot modelini yukarıdan seçersin. Groq dışında bir yer kullanacaksan adresi buraya yaz; "
+                         "boşsa Groq ve Groq anahtarın kullanılır. Yerel Ollama için: http://localhost:11434/v1")
         pb_info.setWordWrap(True)
         pb_info.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
         pb_lay.addWidget(pb_info)
         self._pb_inputs = {}
-        for key, label, ph, secret in (("pb_model", "Model:", "örn. qwen/qwen3.8-27b", False),
-                                       ("pb_url", "API adresi:", "Boş = Groq", False),
+        for key, label, ph, secret in (("pb_url", "API adresi:", "Boş = Groq", False),
                                        ("pb_key", "API anahtarı:", "Boş = Groq anahtarın", True)):
             row = QHBoxLayout()
             lbl = QLabel(label)
@@ -314,7 +324,46 @@ class SettingsPanel(QWidget):
                          "Kurulana kadar Sohbet sekmesi Groq'u kullanır.")
 
     def _pb_values(self) -> dict:
-        return {k: w.text().strip() for k, w in self._pb_inputs.items()}
+        v = {k: w.text().strip() for k, w in self._pb_inputs.items()}
+        v["pb_model"] = self._pb_model_input.currentText().strip()
+        return v
+
+    def _model_combo(self, current: str, placeholder: str = "") -> QComboBox:
+        cb = QComboBox()
+        cb.setEditable(True)
+        cb.setInsertPolicy(QComboBox.NoInsert)
+        if placeholder:
+            cb.lineEdit().setPlaceholderText(placeholder)
+        cached = mem.get_pref("groq_models_cache", []) or []
+        for m in cached:
+            cb.addItem(m)
+        cb.setCurrentText(current)
+        return cb
+
+    def _refresh_models(self):
+        """Groq'taki sohbet modellerini iki listeye de doldurur."""
+        import requests
+        key = self._groq_key_input.text().strip() or mem.get_pref("groq_api_key") or ""
+        if not key:
+            self._status(self._groq_status, False, "Önce Groq anahtarını gir.")
+            return
+        try:
+            r = requests.get("https://api.groq.com/openai/v1/models",
+                             headers={"Authorization": f"Bearer {key}"}, timeout=10)
+            r.raise_for_status()
+            skip = ("whisper", "guard", "tts", "embed", "distil")
+            ids = sorted(m["id"] for m in r.json().get("data", [])
+                         if not any(x in m["id"].lower() for x in skip))
+        except Exception as e:
+            self._status(self._groq_status, False, f"Model listesi alınamadı: {str(e)[:60]}")
+            return
+        mem.set_pref("groq_models_cache", ids)
+        for cb in (self._groq_model_input, self._pb_model_input):
+            cur = cb.currentText()
+            cb.clear()
+            cb.addItems(ids)
+            cb.setCurrentText(cur)
+        self._status(self._groq_status, True, f"{len(ids)} model listelendi.")
 
     def _save_pb(self):
         v = self._pb_values()
@@ -345,26 +394,27 @@ class SettingsPanel(QWidget):
         key = mem.get_pref("groq_api_key") or GROQ_API_KEY or ""
         if not self._groq_key_input.hasFocus():
             self._groq_key_input.setText(key)
-            self._groq_model_input.setText(mem.get_pref("groq_model") or _GM)
+            self._groq_model_input.setCurrentText(mem.get_pref("groq_model") or _GM)
         if key:
             self._groq_status.setStyleSheet(f"color:{th.get('success')}; font-size:11px;")
             self._groq_status.setText(f"Kayitli anahtar: {key[:6]}...{key[-4:]}")
 
     def _save_groq(self):
         key   = self._groq_key_input.text().strip()
-        model = self._groq_model_input.text().strip() or GROQ_MODEL
+        model = self._groq_model_input.currentText().strip() or GROQ_MODEL
         if not key:
             self._groq_status.setStyleSheet(f"color:{th.get('error')}; font-size:11px;")
             self._groq_status.setText("Anahtar bos — mevcut anahtar korunuyor.")
             return
         mem.set_pref("groq_api_key", key)
         mem.set_pref("groq_model",   model)
+        mem.set_pref("pb_model",     self._pb_model_input.currentText().strip())
         self._groq_status.setStyleSheet(f"color:{th.get('success')}; font-size:11px;")
         self._groq_status.setText(f"Kaydedildi: {key[:6]}...{key[-4:]}")
 
     def _test_groq(self):
         key   = self._groq_key_input.text().strip()
-        model = self._groq_model_input.text().strip() or GROQ_MODEL
+        model = self._groq_model_input.currentText().strip() or GROQ_MODEL
         if not key:
             self._groq_status.setText("API key bos!")
             return

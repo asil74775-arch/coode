@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QVBoxLayout, QLabel, QLineEdit,
     QPushButton, QListWidget, QListWidgetItem,
     QTabWidget, QTextEdit, QSplitter, QFrame,
-    QScrollArea, QMenu, QInputDialog, QMessageBox,
+    QScrollArea, QMenu, QInputDialog, QMessageBox, QSizePolicy,
 )
 
 import theme as th
@@ -76,7 +76,12 @@ class LeftPanel(QWidget):
         logo_row.addLayout(title_col)
         logo_row.addStretch()
         lay.addLayout(logo_row)
-        lay.addSpacing(20)
+        lay.addSpacing(14)
+        # Sohbet | Projebot geçişi (ChatTabsContainer buraya yerleştirir)
+        self._mode_slot = QVBoxLayout()
+        self._mode_slot.setContentsMargins(0, 0, 0, 0)
+        lay.addLayout(self._mode_slot)
+        lay.addSpacing(16)
 
         # ── Navigasyon butonları ──────────────────────────────────────────────
         def _nav_btn(label, icon_txt, slot):
@@ -118,6 +123,32 @@ class LeftPanel(QWidget):
         new_btn.clicked.connect(main_win._new_session)
         lay.addWidget(new_btn)
         lay.addSpacing(16)
+
+        # ── Projeler (yalnızca Projebot sekmesinde) ───────────────────────────
+        self._proj_lbl = QLabel("PROJELER")
+        self._proj_lbl.setStyleSheet(
+            f"color:{th.get('text_muted')}; font-size:9px; font-weight:700; "
+            f"letter-spacing:1.5px; background:transparent;"
+        )
+        lay.addWidget(self._proj_lbl)
+        lay.addSpacing(4)
+        self._proj_list = QListWidget()
+        self._proj_list.setMaximumHeight(170)
+        self._proj_list.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._proj_list.setStyleSheet(
+            f"QListWidget{{background:transparent; border:none; outline:none;}}"
+            f"QListWidget::item{{color:{th.get('text')}; padding:8px 10px; border-radius:14px; margin:1px 0;"
+            f"background:{th.get('surface2')};}}"
+            f"QListWidget::item:hover{{background:{th.get('surface3')};}}"
+            f"QListWidget::item:selected{{background:{th.get('accent_glow')}; color:{th.get('accent')};}}"
+        )
+        self._proj_list.itemClicked.connect(self._open_project)
+        self._proj_list.setContextMenuPolicy(Qt.CustomContextMenu)
+        self._proj_list.customContextMenuRequested.connect(self._project_ctx_menu)
+        lay.addWidget(self._proj_list)
+        self._proj_gap = QWidget()
+        self._proj_gap.setFixedHeight(12)
+        lay.addWidget(self._proj_gap)
 
         # ── Oturum listesi ────────────────────────────────────────────────────
         sec_lbl = QLabel("SOHBETLER")
@@ -203,6 +234,9 @@ class LeftPanel(QWidget):
 
         self.refresh_sessions()
 
+    def add_mode_switch(self, w: QWidget):
+        self._mode_slot.addWidget(w)
+
     def _apply_style(self):
         # Seçicili stil: sadece panelin kendisine uygulanır, çocuklara çerçeve basmaz
         self.setStyleSheet(
@@ -226,8 +260,8 @@ class LeftPanel(QWidget):
         self._session_list.clear()
         cont = getattr(self._main, "_chat_container", None)
         mode = getattr(cont, "mode", "sohbet")
-        self._sec_lbl.setText("PROJELER" if mode == "projebot" else "SOHBETLER")
-        self._new_btn.setText("+  Yeni Proje" if mode == "projebot" else "+  Yeni Sohbet")
+        self._new_btn.setText("+  Yeni Sohbet")
+        self._refresh_projects(mode == "projebot")
         for s in mem.list_sessions():
             if (s["session"].startswith("pb")) != (mode == "projebot"):
                 continue
@@ -238,6 +272,89 @@ class LeftPanel(QWidget):
             item.setToolTip(name)
             item.setData(Qt.UserRole, s["session"])
             self._session_list.addItem(item)
+
+    def _refresh_projects(self, visible: bool):
+        for w in (self._proj_lbl, self._proj_list, self._proj_gap):
+            w.setVisible(visible)
+        if not visible:
+            return
+        self._proj_list.clear()
+        items = mem.list_projects()
+        if not items:
+            it = QListWidgetItem("Henüz proje yok. Bota \"projelere ekle\" de.")
+            it.setFlags(Qt.NoItemFlags)
+            self._proj_list.addItem(it)
+        for d in items:
+            name = d.get("ad", "Proje")
+            it = QListWidgetItem(name[:24] + ("…" if len(name) > 24 else ""))
+            it.setToolTip(f"{name}\n{d.get('yarisma', '')}\n{d.get('ozet', '')}".strip())
+            it.setData(Qt.UserRole, name)
+            self._proj_list.addItem(it)
+        h = min(170, max(44, self._proj_list.count() * 38 + 6))
+        self._proj_list.setFixedHeight(h)
+
+    def _project(self, name: str) -> dict:
+        return next((d for d in mem.list_projects() if d.get("ad") == name), {})
+
+    def _open_project(self, item):
+        name = item.data(Qt.UserRole)
+        if not name:
+            return
+        d = self._project(name)
+        from PySide6.QtWidgets import QDialog, QTextBrowser, QDialogButtonBox
+        import projects as pr
+        dlg = QDialog(self)
+        dlg.setWindowTitle(name)
+        dlg.resize(560, 520)
+        v = QVBoxLayout(dlg)
+        view = QTextBrowser()
+        view.setOpenExternalLinks(True)
+        view.setMarkdown(pr.as_markdown(d))
+        view.setStyleSheet(f"QTextBrowser{{background:{th.get('surface')}; border:1px solid {th.get('border')}; "
+                           f"border-radius:16px; padding:12px; font-size:13px;}}")
+        v.addWidget(view)
+        row = QHBoxLayout()
+        b_cont = QPushButton("Sohbette devam et")
+        b_cont.setObjectName("primary")
+        b_copy = QPushButton("Kopyala")
+        b_del  = QPushButton("Sil")
+        b_del.setObjectName("danger")
+        b_close = QPushButton("Kapat")
+        for b in (b_cont, b_copy, b_del):
+            row.addWidget(b)
+        row.addStretch()
+        row.addWidget(b_close)
+        v.addLayout(row)
+        b_close.clicked.connect(dlg.accept)
+        b_copy.clicked.connect(lambda: QApplication.clipboard().setText(pr.as_markdown(d)))
+        def _cont():
+            dlg.accept()
+            cont = self._main._chat_container
+            cont.set_mode("projebot")
+            panel = cont.current_panel()
+            panel._input.setText(f"\"{name}\" projemle devam edelim.")
+            panel._input.setFocus()
+        b_cont.clicked.connect(_cont)
+        def _del():
+            mem.delete_project(name)
+            dlg.accept()
+            self.refresh_sessions()
+        b_del.clicked.connect(_del)
+        dlg.exec()
+
+    def _project_ctx_menu(self, pos):
+        item = self._proj_list.itemAt(pos)
+        if not item or not item.data(Qt.UserRole):
+            return
+        m = QMenu(self)
+        a_open = m.addAction("Aç")
+        a_del = m.addAction("Sil")
+        act = m.exec(self._proj_list.mapToGlobal(pos))
+        if act == a_open:
+            self._open_project(item)
+        elif act == a_del:
+            mem.delete_project(item.data(Qt.UserRole))
+            self.refresh_sessions()
 
     def _on_session_click(self, item):
         self._main._load_session(item.data(Qt.UserRole))
@@ -453,11 +570,20 @@ class ChatPanel(QWidget):
 
     def _on_token(self, tok):
         self._stream_buf += tok
-        self._chat_view.update_streaming_bubble(self._stream_buf)
+        shown = self._stream_buf
+        if self._mode == "projebot" and "```proje" in shown:
+            shown = shown.split("```proje", 1)[0] + "\n\n*Projelere ekleniyor…*"
+        self._chat_view.update_streaming_bubble(shown)
 
     def _on_done(self, full):
         from widgets import clean_ai_text
         full = clean_ai_text(full)
+        if self._mode == "projebot":
+            import projects as pr
+            clean, found = pr.extract(full)
+            if found:
+                names = pr.save_all(found, self._session)
+                full = clean + "\n\n**Projelere eklendi:** " + ", ".join(names)
         shown = full
         if getattr(self, "_agent_steps", None):
             used = ", ".join(sorted(set(x.split("(")[0] for x in self._agent_steps)))
@@ -661,7 +787,7 @@ class ChatTabsContainer(QWidget):
         if self.mode not in ("sohbet", "projebot"):
             self.mode = "sohbet"
         self._last = {"sohbet": None, "projebot": None}
-        lay.addWidget(self._build_header())
+        self._build_header()            # MainWindow sol panele yerleştirir
         lay.addWidget(self._chat_tabs, stretch=1)
 
         # İlk sohbet
@@ -675,9 +801,9 @@ class ChatTabsContainer(QWidget):
         hdr = QWidget()
         hdr.setObjectName("chat_header")
         self._header = hdr
-        h = QHBoxLayout(hdr)
-        h.setContentsMargins(20, 14, 20, 4)
-        h.setSpacing(10)
+        h = QVBoxLayout(hdr)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.setSpacing(6)
         group = QFrame()
         group.setObjectName("tab_group")
         g = QHBoxLayout(group)
@@ -689,23 +815,27 @@ class ChatTabsContainer(QWidget):
             b.setObjectName("tab")
             b.setCheckable(True)
             b.setCursor(Qt.PointingHandCursor)
-            b.setMinimumWidth(104)
+            b.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
             b.clicked.connect(lambda _=False, k=key: self.set_mode(k))
             g.addWidget(b)
             self._tab_btns[key] = b
         h.addWidget(group)
-        h.addStretch()
+        st = QHBoxLayout()
+        st.setContentsMargins(8, 0, 0, 0)
+        st.setSpacing(6)
         self._status_dot = QLabel("●")
         self._status_lbl = QLabel("")
-        h.addWidget(self._status_dot)
-        h.addWidget(self._status_lbl)
+        self._status_lbl.setMinimumWidth(1)
+        st.addWidget(self._status_dot)
+        st.addWidget(self._status_lbl, stretch=1)
+        h.addLayout(st)
         self._style_header()
         return hdr
 
     def _style_header(self):
         self._header.setStyleSheet(
             f"QFrame#tab_group{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:20px;}}"
-            f"QPushButton#tab{{background:transparent; border:none; border-radius:16px; padding:7px 18px; "
+            f"QPushButton#tab{{background:transparent; border:none; border-radius:15px; padding:6px 8px; "
             f"color:{th.get('text_dim')}; font-size:13px; font-weight:500; min-height:18px;}}"
             f"QPushButton#tab:hover{{color:{th.get('text')}; background:{th.get('surface3')};}}"
             f"QPushButton#tab:checked{{color:{th.get('accent')}; background:{th.get('accent_glow')}; "
@@ -726,10 +856,11 @@ class ChatTabsContainer(QWidget):
             text = ""
         ok = not text.startswith(("Model", "Hiç"))
         local = text.startswith("Yerel")
-        self._status_lbl.setText(text)
+        fm = self._status_lbl.fontMetrics()
+        self._status_lbl.setText(fm.elidedText(text, Qt.ElideRight, 180))
+        self._status_lbl.setToolTip(text)
         self._status_dot.setStyleSheet(
             f"background:transparent; font-size:9px; color:{th.get('accent') if ok else th.get('warning')};")
-        self._status_lbl.setToolTip("Yerel model ekran kartında çalışıyor" if local else "")
 
     def set_mode(self, mode: str):
         mode = "projebot" if mode == "projebot" else "sohbet"
@@ -739,6 +870,7 @@ class ChatTabsContainer(QWidget):
             return
         self.mode = mode
         mem.set_pref("chat_mode", mode)
+        self._main._stack.setCurrentIndex(0)
         panel = self._last.get(mode)
         if panel is not None and self._chat_tabs.indexOf(panel) >= 0:
             self._chat_tabs.setCurrentWidget(panel)
@@ -831,6 +963,8 @@ class MainWindow(QMainWindow):
 
         self._chat_container = ChatTabsContainer(user_name, self)
         self._stack.addWidget(self._chat_container)   # idx 0
+        self.left.add_mode_switch(self._chat_container._header)
+        self.left.refresh_sessions()
 
         self._artifact = ArtifactPanel()
         self._stack.addWidget(self._artifact)          # idx 1

@@ -373,6 +373,11 @@ def build_projebot_messages(history: list[dict], user_msg: str) -> list[dict]:
     user_name = (mem.get_pref("user_name") or "Ahmet Selim").strip(" ,.;:")
     prompt = PROJEBOT_PROMPT.replace("{user_name}", user_name)
     prompt += f"\n\nŞu an: {datetime.now().strftime('%d.%m.%Y %H:%M')}."
+    import projects as _pr
+    prompt += _pr.PROMPT_RULE
+    names = [p.get("ad", "") for p in mem.list_projects()[:30]]
+    if names:
+        prompt += "\nKayıtlı projeler: " + ", ".join(n for n in names if n)
     return [{"role": "system", "content": prompt}, *history[-20:], {"role": "user", "content": user_msg}]
 
 

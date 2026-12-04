@@ -135,6 +135,24 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .topbar{position:absolute;z-index:10;top:calc(var(--safe-t) + 10px);left:calc(var(--safe-l) + 12px);right:calc(var(--safe-r) + 12px);
   max-width:820px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--r-pill)}
 .brand{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding-left:4px}
+.brand{text-align:left;border-radius:var(--r-pill);padding:4px 10px 4px 4px;flex:0 1 auto;margin-right:auto}
+.dtabs{display:flex;margin:0 4px 6px}
+.dtabs button{flex:1}
+.model-line{display:flex;align-items:center;gap:8px;margin:2px 14px 4px;font:12px var(--mono);color:var(--text-muted);min-width:0}
+.model-line span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.model-line .dot{width:6px;height:6px;box-shadow:0 0 6px var(--accent)}
+.model-line.warn .dot{background:var(--warning);box-shadow:0 0 6px var(--warning)}
+.pblock{display:flex;flex-direction:column;max-height:38%;min-height:0}
+.plist{display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding:0 4px 4px}
+.pitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:10px 14px;border-radius:18px;text-align:left;
+  background:color-mix(in srgb,var(--accent) 9%,rgb(var(--glass-tint)/var(--glass-a-thin)));box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--glass-edge-low)}
+.pitem b{font-weight:500;font-size:14.5px;color:var(--text);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitem span{font-size:12px;color:var(--text-muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plist .empty-list{padding:4px 10px;font-size:13px}
+.added{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:36px;padding:0 14px 0 12px;border-radius:var(--r-pill);font-size:13.5px;font-weight:500;
+  color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 18%,rgb(var(--glass-tint)/.55));box-shadow:inset 0 1px 0 var(--glass-edge)}
+.pmeta{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.psheet .md{font-size:15.5px}
 .brand .tabs{flex:none;margin:0 auto 0 4px}
 .tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:36px;padding:0 15px;font-size:14px}
 .tabs button svg{width:16px;height:16px}
@@ -363,7 +381,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
     <button class="icon-btn press" id="menuBtn" aria-label="Menü">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg>
     </button>
-    <div class="brand"><span class="logo" data-logo="30"></span><div class="seg tabs glass-thin" id="tabSeg" aria-label="Sekmeler"><button data-v="sohbet"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>Sohbet</button><button data-v="projebot"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Projebot</button></div></div>
+    <button class="brand press" id="brandBtn" aria-label="Menüyü aç"><span class="logo" data-logo="30"></span><span class="name" id="brandName">Coode</span><span class="badge" id="tabBadge" hidden>Projebot</span></button>
     <button class="icon-btn press" id="voiceBtn" aria-label="Sesli cevap">
       <svg class="i" viewBox="0 0 24 24"><path d="M11 5 6.5 9H4v6h2.5l4.5 4V5Z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.5 6.2a8.3 8.3 0 0 1 0 11.6"/></svg>
     </button>
@@ -390,8 +408,14 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 <div class="scrim" id="scrim"></div>
 <nav class="drawer glass-thick" id="drawer" aria-label="Sohbetler">
   <div class="dhead"><span class="logo" data-logo="40"></span><div><div class="t">Coode</div><div class="v" id="verTag">v3.8.1 · mobil</div></div></div>
+  <div class="seg tabs dtabs glass-thin" id="tabSeg" aria-label="Sekmeler"><button data-v="sohbet"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>Sohbet</button><button data-v="projebot"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Projebot</button></div>
+  <div class="model-line" id="modelLine"><i class="dot"></i><span></span></div>
   <div class="nav">
     <button class="menu-item new" id="newBtn2"><span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">Yeni sohbet</span></button>
+  </div>
+  <div class="pblock" id="projBlock" hidden>
+    <div class="sec">Projeler</div>
+    <div class="plist" id="plist"></div>
   </div>
   <div class="sec" id="secTitle">Sohbetler</div>
   <div class="slist" id="slist"></div>
@@ -439,22 +463,23 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
       <p class="sub">Coode'un beyni. Anahtarın yalnızca bu cihazda durur.</p>
       <label for="sKey">API anahtarı</label>
       <div class="field"><input class="inp mono" id="sKey" type="password" placeholder="gsk_…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <label for="sModel">Model</label>
-      <div class="field"><input class="inp mono" id="sModel" placeholder="Otomatik: Groq'un en iyi Qwen 3.8 modeli" autocapitalize="off" spellcheck="false"></div>
+      <label for="sModel">Sohbet modeli</label>
+      <div class="field"><input class="inp mono" id="sModel" list="groqModels" placeholder="Otomatik: Groq'un en iyi Qwen 3.8 modeli" autocapitalize="off" spellcheck="false"></div>
       <div class="model-now" id="modelNow"></div>
+      <label for="pbModel">Projebot modeli</label>
+      <div class="field"><input class="inp mono" id="pbModel" list="groqModels" placeholder="Model seç ya da yaz" autocapitalize="off" spellcheck="false"></div>
+      <datalist id="groqModels"></datalist>
       <div class="row"><button class="btn btn-drop press grow" id="sSave">Kaydet</button><button class="btn btn-glass press" id="sTest">Test et</button></div>
       <div class="status" id="sStatus"></div>
     </div>
     <div class="card glass" id="pbCard">
-      <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>Projebot</h3>
-      <p class="sub">Projebot sekmesinin modeli. Adres boşsa Groq kullanılır.</p>
-      <label for="pbModel">Model</label>
-      <div class="field"><input class="inp mono" id="pbModel" placeholder="örn. qwen/qwen3.8-27b" autocapitalize="off" spellcheck="false"></div>
+      <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>Projebot · başka sağlayıcı</h3>
+      <p class="sub">Modeli yukarıdan seçersin. Groq dışında bir yer kullanacaksan adresi buraya yaz; boşsa Groq kullanılır.</p>
       <label for="pbUrl">API adresi (isteğe bağlı)</label>
       <div class="field"><input class="inp mono" id="pbUrl" placeholder="Boş = Groq · https://…/v1" autocapitalize="off" spellcheck="false" inputmode="url"></div>
       <label for="pbKey">API anahtarı (isteğe bağlı)</label>
       <div class="field"><input class="inp mono" id="pbKey" type="password" placeholder="Boş = Groq anahtarın" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <div class="row"><button class="btn btn-glass press grow" id="pbSave">Projebot'u kaydet</button><button class="btn btn-glass press" id="pbTest">Test et</button></div>
+      <div class="row"><button class="btn btn-glass press grow" id="pbSave">Adresi kaydet</button><button class="btn btn-glass press" id="pbTest">Test et</button></div>
       <div class="status" id="pbStatus"></div>
     </div>
     <div class="card glass">
@@ -489,6 +514,21 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
   </div>
 </section>
 
+<!-- Proje -->
+<section class="sheet psheet" id="projSheet">
+  <div class="wrap">
+    <div class="shead glass-thick">
+      <button class="icon-btn press" id="projClose" aria-label="Geri"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2 id="projTitle">Proje</h2>
+    </div>
+    <div class="card glass-thick">
+      <div class="pmeta" id="projMeta"></div>
+      <div class="md" id="projBody"></div>
+      <div class="row"><button class="btn btn-drop press grow" id="projCont">Sohbette devam et</button><button class="btn btn-glass press" id="projCopy">Kopyala</button><button class="btn btn-glass btn-danger press" id="projDel">Sil</button></div>
+    </div>
+  </div>
+</section>
+
 <div class="toast glass-thick" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -510,6 +550,8 @@ const S = {
   autoModel: store.get("autoModel", null),
   tab:    store.get("tab", "sohbet"),
   pb:     store.get("pb", { model: "", url: "", key: "" }),
+  projects: store.get("projects", []),
+  groqModels: store.get("groqModels", []),
   theme:  store.get("theme", "dark"),
   agent:  store.get("agent", true),
   voice:  store.get("voice", false),
@@ -518,7 +560,7 @@ const S = {
   cur:    store.get("cur", null),
 };
 const save = () => {
-  store.set("name", S.name); store.set("key", S.key); store.set("model", S.model); store.set("autoModel", S.autoModel); store.set("tab", S.tab); store.set("pb", S.pb);
+  store.set("name", S.name); store.set("key", S.key); store.set("model", S.model); store.set("autoModel", S.autoModel); store.set("tab", S.tab); store.set("pb", S.pb); store.set("projects", S.projects); store.set("groqModels", S.groqModels);
   store.set("theme", S.theme); store.set("agent", S.agent); store.set("voice", S.voice); store.set("memory", S.memory);
   store.set("sessions", S.sessions.slice(0, 60)); store.set("cur", S.cur);
 };
@@ -647,8 +689,56 @@ Görevin Deneyap, TEKNOFEST, TÜBİTAK 4006, TÜBİTAK 2204 ve benzeri yarışma
 - Her zaman Türkçe cevap ver. Net ve somut ol; bilmediğin şartname ayrıntısını uydurma, kontrol edilmesini söyle.
 - Fikirler özgün, uygulanabilir ve öğrencinin seviyesine uygun olsun; malzeme, maliyet ve takvim öner.
 - Form metinlerinde başlıkları (Amaç, Yöntem, Özgün değer, Yaygın etki, İş planı) kullan.
-- Şu an: ${now}.`;
+- Şu an: ${now}.
+
+## Projeler listesi
+Kullanıcının "Projeler" adında kayıtlı proje listesi var. Kullanıcı bir projeyi projelere eklemeni ya da kaydetmeni isterse cevabının SONUNA tam olarak şu biçimde bir blok yaz (her proje için ayrı blok):
+\`\`\`proje
+{"ad": "kısa proje adı", "yarisma": "Deneyap / TEKNOFEST / TÜBİTAK 2204 ...", "ozet": "1-2 cümlelik özet", "detay": "amaç, yöntem, malzemeler, takvim (Markdown)"}
+\`\`\`
+JSON geçerli olsun. Kullanıcı eklemeni istemedikçe bu bloğu yazma. Bloğun dışında kısaca "Projelere ekledim" de.${S.projects.length ? "\nKayıtlı projeler: " + S.projects.map((p) => p.ad).join(", ") : ""}`;
 }
+/* ── Projeler: Projebot'un kaydettikleri ─────────────────────────────── */
+const PROJ_RE = /```proje\s*\n([\s\S]*?)```/g;
+const hideProj = (t) => { const i = String(t).indexOf("```proje"); return i < 0 ? t : t.slice(0, i) + "\n\n*Projelere ekleniyor…*"; };
+function extractProjects(text) {
+  const found = [];
+  const clean = String(text || "").replace(PROJ_RE, (all, body) => {
+    try {
+      const d = JSON.parse(body.trim());
+      if (!d || typeof d !== "object" || !String(d.ad || "").trim()) return all;
+      found.push({ ad: String(d.ad).trim(), yarisma: String(d.yarisma || "").trim(), ozet: String(d.ozet || "").trim(), detay: String(d.detay || "").trim() });
+      return "";
+    } catch { return all; }
+  }).trim();
+  return { clean, found };
+}
+function saveProjects(list, sid) {
+  for (const d of list) {
+    const p = { ...d, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sid, ts: Date.now() };
+    const i = S.projects.findIndex((x) => x.ad.toLocaleLowerCase("tr") === d.ad.toLocaleLowerCase("tr"));
+    if (i >= 0) S.projects.splice(i, 1);
+    S.projects.unshift(p);
+  }
+  S.projects = S.projects.slice(0, 100); save();
+}
+function renderProjects() {
+  const show = S.tab === "projebot";
+  $("projBlock").hidden = !show; if (!show) return;
+  const el = $("plist");
+  if (!S.projects.length) { el.innerHTML = `<div class="empty-list">Henüz proje yok. Bota "projelere ekle" de.</div>`; return; }
+  el.innerHTML = S.projects.map((p) => `<button class="pitem press" data-id="${esc(p.id)}"><b>${esc(p.ad)}</b><span>${esc(p.yarisma || p.ozet || "")}</span></button>`).join("");
+}
+let openProj = null;
+function showProject(id) {
+  const p = S.projects.find((x) => x.id === id); if (!p) return;
+  openProj = p; closeDrawer();
+  $("projTitle").textContent = p.ad;
+  $("projMeta").innerHTML = (p.yarisma ? `<span class="badge"><i class="dot"></i>${esc(p.yarisma)}</span>` : "") + `<span class="badge">${new Date(p.ts).toLocaleDateString("tr-TR")}</span>`;
+  $("projBody").innerHTML = md([p.ozet, p.detay].filter(Boolean).join("\n\n") || "Ayrıntı yok.");
+  $("projSheet").classList.add("show"); $("projSheet").scrollTop = 0;
+}
+const projMarkdown = (p) => [`# ${p.ad}`, p.yarisma && `Yarışma: ${p.yarisma}`, p.ozet, p.detay].filter(Boolean).join("\n\n");
 
 /* ── CodeAgent araçları ──────────────────────────────────────────────── */
 const fn = (name, description, properties, required) => ({ type: "function", function: { name, description, parameters: { type: "object", properties, required } } });
@@ -839,7 +929,7 @@ async function streamText(resp, onTok) {
 /* ── Oturumlar ───────────────────────────────────────────────────────── */
 const curSession = () => S.sessions.find((s) => s.id === S.cur && tabOf(s) === S.tab);
 function newSession() {
-  const s = { id: Date.now().toString(36), title: S.tab === "projebot" ? "Yeni proje" : "Yeni sohbet", messages: [], ts: Date.now(), tab: S.tab };
+  const s = { id: Date.now().toString(36), title: "Yeni sohbet", messages: [], ts: Date.now(), tab: S.tab };
   S.sessions.unshift(s); S.cur = s.id; save(); render(); renderList();
   return s;
 }
@@ -849,14 +939,16 @@ function switchTab(t, quiet) {
   if (!curSession()) S.cur = S.sessions.find((x) => tabOf(x) === S.tab)?.id || null;
   if (!curSession()) { newSession(); } else { save(); render(); renderList(); }
   paintSeg($("tabSeg"), S.tab);
+  $("brandName").textContent = S.tab === "projebot" ? "Projebot" : "Coode";
+  renderProjects(); paintModelLine();
   $("input").placeholder = S.tab === "projebot" ? "Projebot'a proje fikrini anlat…" : "Coode'a bir şey sor…";
   if (!quiet) render._anim = false;
 }
 function renderList() {
   const el = $("slist"); el.innerHTML = "";
   const list = S.sessions.filter((s) => tabOf(s) === S.tab && (s.messages.length || s.id === S.cur));
-  $("secTitle").textContent = S.tab === "projebot" ? "Projeler" : "Sohbetler";
-  if (!list.length) { el.innerHTML = `<div class="empty-list">${S.tab === "projebot" ? "Henüz proje yok." : "Henüz sohbet yok."}</div>`; return; }
+  $("secTitle").textContent = "Sohbetler";
+  if (!list.length) { el.innerHTML = `<div class="empty-list">Henüz sohbet yok.</div>`; return; }
   for (const s of list) {
     const row = document.createElement("div"); row.className = "sitem";
     if (s.id === S.cur) row.setAttribute("aria-current", "true");
@@ -911,7 +1003,7 @@ function render() {
       inner.innerHTML = `<div class="empty rise"><span class="hero-logo logo">${logoSVG(76)}</span><h1>Projebot</h1><p>Yarışma projelerin için ayrı bir yardımcı.</p>
         <div class="pb-empty glass"><h3>Model ekle</h3><p>Projebot'un kullanacağı modeli Ayarlar'dan gir. Groq modeli olabilir ya da kendi API adresin.</p>
         <button class="btn btn-glass press" id="pbAdd">Model ekle</button></div></div>`;
-      $("pbAdd").onclick = () => { openSettings(); setTimeout(() => $("pbCard").scrollIntoView({ behavior: "smooth", block: "start" }), 80); $("pbModel").focus({ preventScroll: true }); };
+      $("pbAdd").onclick = () => { openSettings(); setTimeout(() => $("pbModel").scrollIntoView({ behavior: "smooth", block: "center" }), 80); $("pbModel").focus({ preventScroll: true }); };
       return;
     }
     inner.innerHTML = `<div class="empty rise"><span class="hero-logo logo">${logoSVG(76)}</span><h1>Projebot</h1><p>Hangi yarışmaya hazırlanıyoruz?</p>
@@ -1066,9 +1158,13 @@ async function send() {
     }
     if (!S.agent || tab === "projebot" || !ai.content) {
       const r = await groq({ model: ep.model, messages: msgs, stream: true, max_tokens: 2048, temperature: 0.7 }, abortCtl.signal, ep);
-      ai.content = await streamText(r, (full) => { ai.content = full; paint(); });
+      ai.content = await streamText(r, (full) => { ai.content = tab === "projebot" ? hideProj(full) : full; paint(); });
     }
     ai.content = cleanAI(ai.content) || "(boş cevap)";
+    if (tab === "projebot") {
+      const { clean, found } = extractProjects(ai.content);
+      if (found.length) { saveProjects(found, s.id); ai.content = (clean || "Projelere ekledim.") + `\n\n**Projelere eklendi:** ${found.map((p) => p.ad).join(", ")}`; renderProjects(); toast("Projelere eklendi"); }
+    }
   } catch (e) {
     if (e.name === "AbortError") ai.content = ai.content || "(durduruldu)";
     else {
@@ -1124,9 +1220,16 @@ $("micBtn").onclick = () => {
 };
 
 /* ── Çekmece ─────────────────────────────────────────────────────────── */
-function openDrawer() { renderList(); const n = (S.name || "").trim(); $("uname").textContent = n || "Kullanıcı"; $("avatar").textContent = (n[0] || "C").toLocaleUpperCase("tr"); $("drawer").classList.add("show"); $("scrim").classList.add("show"); }
+function openDrawer() { renderList(); renderProjects(); paintModelLine(); const n = (S.name || "").trim(); $("uname").textContent = n || "Kullanıcı"; $("avatar").textContent = (n[0] || "C").toLocaleUpperCase("tr"); $("drawer").classList.add("show"); $("scrim").classList.add("show"); }
+function paintModelLine() {
+  const el = $("modelLine"), sp = el.querySelector("span");
+  let t;
+  if (S.tab === "projebot") t = S.pb.model ? `${S.pb.url ? S.pb.url.replace(/^https?:\/\//, "").split("/")[0] : "Groq"} · ${S.pb.model}` : "Model eklenmedi";
+  else t = "Groq · " + (S.model || S.autoModel?.id || DEFAULT_MODEL);
+  sp.textContent = t; el.classList.toggle("warn", t === "Model eklenmedi");
+}
 function closeDrawer() { $("drawer").classList.remove("show"); $("scrim").classList.remove("show"); }
-$("menuBtn").onclick = openDrawer; $("scrim").onclick = closeDrawer;
+$("menuBtn").onclick = openDrawer; $("brandBtn").onclick = openDrawer; $("scrim").onclick = closeDrawer;
 const startNew = () => { const s = curSession(); if (!s || s.messages.length) newSession(); closeDrawer(); input.focus(); };
 $("newBtn").onclick = startNew; $("newBtn2").onclick = startNew;
 let tx = null;
@@ -1172,7 +1275,7 @@ function openSettings() {
   $("sKey").value = S.key; $("sModel").value = S.model; $("sName").value = S.name;
   $("pbModel").value = S.pb.model || ""; $("pbUrl").value = S.pb.url || ""; $("pbKey").value = ""; $("pbStatus").textContent = "";
   $("pbKey").placeholder = S.pb.key ? `Kayıtlı: ${S.pb.key.slice(0, 4)}…${S.pb.key.slice(-4)}` : "Boş = Groq anahtarın";
-  paintModelNow();
+  paintModelNow(); loadGroqModels();
   $("sStatus").className = "status"; $("sStatus").textContent = S.key ? `Kayıtlı anahtar: ${S.key.slice(0, 6)}…${S.key.slice(-4)}` : "";
   if (S.key) $("sStatus").classList.add("ok");
   renderMem(); $("settings").classList.add("show"); $("settings").scrollTop = 0; applyTheme();
@@ -1186,6 +1289,7 @@ function setStatus(id, ok, t) { const el = $(id); el.className = "status " + (ok
 $("sSave").onclick = () => {
   const k = $("sKey").value.trim();
   S.model = $("sModel").value.trim(); paintModelNow();
+  S.pb = { ...S.pb, model: $("pbModel").value.trim() };
   const n = $("sName").value.trim(); if (n) S.name = n;
   if (!k) { save(); setStatus("sStatus", false, "Anahtar boş, mevcut anahtar korunuyor."); return; }
   S.key = k; save(); setStatus("sStatus", true, `Kaydedildi: ${k.slice(0, 6)}…${k.slice(-4)}`);
@@ -1219,8 +1323,7 @@ function readPb() {
 }
 $("pbSave").onclick = () => {
   const pb = readPb();
-  if (!pb.model) { setStatus("pbStatus", false, "Model adı boş."); return; }
-  S.pb = pb; save(); setStatus("pbStatus", true, `Kaydedildi: ${pb.model}${pb.url ? " · " + pb.url : " · Groq"}`);
+  S.pb = pb; save(); setStatus("pbStatus", true, `Kaydedildi: ${pb.url || "Groq"}${pb.model ? " · " + pb.model : ""}`);
   if (S.tab === "projebot") render();
 };
 $("pbTest").onclick = async () => {
@@ -1231,6 +1334,36 @@ $("pbTest").onclick = async () => {
   err ? setStatus("pbStatus", false, err) : setStatus("pbStatus", true, "Projebot bağlantısı başarılı.");
 };
 $("tabSeg").onclick = (e) => { const b = e.target.closest("button"); if (b && b.dataset.v !== S.tab) switchTab(b.dataset.v); };
+$("plist").onclick = (e) => { const b = e.target.closest(".pitem"); if (b) showProject(b.dataset.id); };
+$("projClose").onclick = () => $("projSheet").classList.remove("show");
+$("projCopy").onclick = async () => { if (!openProj) return; try { await navigator.clipboard.writeText(projMarkdown(openProj)); toast("Proje kopyalandı"); } catch { toast("Kopyalanamadı"); } };
+let projDelArm = 0;
+$("projDel").onclick = (e) => {
+  if (!openProj) return;
+  if (Date.now() - projDelArm > 3000) { projDelArm = Date.now(); e.target.textContent = "Emin misin?"; setTimeout(() => (e.target.textContent = "Sil"), 3000); return; }
+  S.projects = S.projects.filter((x) => x.id !== openProj.id); save(); e.target.textContent = "Sil";
+  $("projSheet").classList.remove("show"); renderProjects(); toast("Proje silindi");
+};
+$("projCont").onclick = () => {
+  if (!openProj) return;
+  const p = openProj; $("projSheet").classList.remove("show");
+  if (S.tab !== "projebot") switchTab("projebot");
+  const s = curSession(); if (s && s.messages.length) newSession();
+  $("input").value = `"${p.ad}" projemle devam edelim.\n\nÖzet: ${p.ozet || "-"}`; autosize(); $("input").focus();
+};
+/* Groq model listesi: iki modeli aynı listeden seç */
+function fillModelList() { $("groqModels").innerHTML = S.groqModels.map((m) => `<option value="${esc(m)}">`).join(""); }
+async function loadGroqModels() {
+  fillModelList();
+  if (!S.key) return;
+  try {
+    const r = await fetch(GROQ_BASE + "/models", { headers: { Authorization: `Bearer ${S.key}` } });
+    if (!r.ok) return;
+    const skip = /whisper|guard|tts|embed|distil/i;
+    S.groqModels = ((await r.json()).data || []).map((m) => m.id).filter((id) => !skip.test(id)).sort();
+    save(); fillModelList();
+  } catch {}
+}
 $("memClear").onclick = () => { S.memory = []; save(); renderMem(); toast("Hafıza temizlendi"); };
 let delArm = 0;
 $("allClear").onclick = (e) => {
@@ -1312,6 +1445,7 @@ if (S.key && !S.model) resolveChatModel().catch(() => {});
 if (!S.key || !S.name) openOnboarding();
 // Android geri tuşu: önce açık paneli kapat
 window.coodeBack = () => {
+  if ($("projSheet").classList.contains("show")) { $("projClose").click(); return true; }
   if ($("settings").classList.contains("show")) { $("setClose").click(); return true; }
   if ($("drawer").classList.contains("show")) { closeDrawer(); return true; }
   return false;

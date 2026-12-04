@@ -124,6 +124,27 @@ def save_project(name: str, data: dict):
         )
 
 
+def list_projects() -> list[dict]:
+    """Projebot'un kaydettiği projeler, en yeni üstte."""
+    with _conn() as c:
+        rows = c.execute("SELECT name,data,updated FROM projects ORDER BY updated DESC").fetchall()
+    out = []
+    for r in rows:
+        try:
+            d = json.loads(r["data"])
+        except Exception:
+            d = {}
+        d.setdefault("ad", r["name"])
+        d["updated"] = r["updated"]
+        out.append(d)
+    return out
+
+
+def delete_project(name: str):
+    with _conn() as c:
+        c.execute("DELETE FROM projects WHERE name=?", (name,))
+
+
 def rename_session(session: str, new_name: str):
     """Bir session'a özel görünen ad atar (preferences tablosunda saklanır)."""
     set_pref(f"session_name_{session}", new_name)
