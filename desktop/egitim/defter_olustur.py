@@ -39,6 +39,9 @@ Sabah Drive > `Coode` klasöründe `coode-9b.gguf` ve `Modelfile` olur. PC'de `Y
 code(r'''
 #@title Ayarlar { display-mode: "form" }
 GROQ_KEY = ""  #@param {type:"string"}
+#@markdown GROQ_KEY isteğe bağlı: boş kalırsa yalnızca hazır veriyle eğitir.
+HF_TOKEN = ""  #@param {type:"string"}
+#@markdown HF_TOKEN isteğe bağlı: model Hugging Face'te izin istiyorsa (gated) huggingface.co/settings/tokens'tan al.
 KULLANICI = "Ahmet Selim"  #@param {type:"string"}
 BASE_MODEL = ""  #@param {type:"string"}
 #@markdown BASE_MODEL boşsa Qwen 3.8 9B Hugging Face'te otomatik bulunur.
@@ -71,9 +74,10 @@ durum("Başladı. GPU: " + os.popen("nvidia-smi --query-gpu=name,memory.total --
 
 code(r'''
 # 2) Paketler
+# Unsloth kendi uyumlu trl/transformers sürümlerini kurar; ayrıca yükseltme yapılmaz
 !pip install -q unsloth
-!pip install -q --upgrade --no-deps "trl>=0.15" datasets requests
-durum("Paketler kuruldu.")
+import importlib.metadata as _md
+durum("Paketler kuruldu: unsloth " + _md.version("unsloth") + ", trl " + _md.version("trl") + ", transformers " + _md.version("transformers"))
 ''')
 
 code("# 3) Coode kod araçları ve veri üretici (uygulamadakiyle birebir aynı)\n"
@@ -209,12 +213,16 @@ else:
 
 code(r'''
 # 5) Temel modeli bul ve 4-bit yükle
-from huggingface_hub import list_models
+from huggingface_hub import list_models, login
+if HF_TOKEN.strip():
+    login(HF_TOKEN.strip())
 if not BASE_MODEL:
     def ara(**kw):
         try: return [m.id for m in list_models(limit=300, **kw)]
         except Exception as e: print("arama hatası:", e); return []
     adaylar = ara(author="unsloth", search="Qwen3.8") + ara(author="Qwen", search="Qwen3.8")
+    if not any("9B" in a.upper() for a in adaylar):
+        adaylar += ara(search="Qwen3.8-9B")
     print("Bulunanlar:", *adaylar, sep="\n  ")
     def uygun(m):
         u = m.upper()
@@ -310,18 +318,23 @@ code(r'''
 from trl import SFTTrainer, SFTConfig
 from unsloth.chat_templates import train_on_responses_only
 
+import inspect
+_cfg_params = inspect.signature(SFTConfig.__init__).parameters
+_tr_params  = inspect.signature(SFTTrainer.__init__).parameters
+
 def egitici(bs, ga):
-    tr = SFTTrainer(
-        model=model, tokenizer=tokenizer, train_dataset=ds,
-        args=SFTConfig(
-            dataset_text_field="text", max_seq_length=MAX_LEN,
-            per_device_train_batch_size=bs, gradient_accumulation_steps=ga,
-            num_train_epochs=EPOCHS, learning_rate=2e-4, warmup_steps=5,
-            logging_steps=5, optim="adamw_8bit", lr_scheduler_type="cosine", weight_decay=0.01,
-            fp16=not torch.cuda.is_bf16_supported(), bf16=torch.cuda.is_bf16_supported(),
-            output_dir=CKPT, save_strategy="steps", save_steps=20, save_total_limit=2,
-            report_to="none", seed=42),
-    )
+    cfg = dict(dataset_text_field="text",
+               per_device_train_batch_size=bs, gradient_accumulation_steps=ga,
+               num_train_epochs=EPOCHS, learning_rate=2e-4, warmup_steps=5,
+               logging_steps=5, optim="adamw_8bit", lr_scheduler_type="cosine", weight_decay=0.01,
+               fp16=not torch.cuda.is_bf16_supported(), bf16=torch.cuda.is_bf16_supported(),
+               output_dir=CKPT, save_strategy="steps", save_steps=20, save_total_limit=2,
+               report_to="none", seed=42)
+    # trl sürümüne göre parametre adı değişiyor: max_seq_length (eski) / max_length (yeni)
+    cfg["max_seq_length" if "max_seq_length" in _cfg_params else "max_length"] = MAX_LEN
+    kw = dict(model=model, train_dataset=ds, args=SFTConfig(**cfg))
+    kw["processing_class" if "processing_class" in _tr_params and "tokenizer" not in _tr_params else "tokenizer"] = tokenizer
+    tr = SFTTrainer(**kw)
     # Yalnızca asistan cevaplarından öğren (araç çıktıları ve kullanıcı mesajları maskelenir)
     return train_on_responses_only(tr, instruction_part="<|im_start|>user\n", response_part="<|im_start|>assistant\n")
 
