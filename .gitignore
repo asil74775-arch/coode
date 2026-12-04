@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+desktop/data/*.db
+desktop/outputs/*
+android/app/build/
+android/.gradle/

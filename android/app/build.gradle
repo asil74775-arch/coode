@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.coode.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.coode.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 381
+        versionName "3.8.1"
+    }
+
+    // Sabit imza: yeni APK'lar eskisinin uzerine kurulur (sohbetler silinmez)
+    signingConfigs {
+        release {
+            storeFile file('coode.keystore')
+            storePassword 'coode372'
+            keyAlias 'coode'
+            keyPassword 'coode372'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
