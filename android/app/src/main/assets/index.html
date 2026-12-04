@@ -252,7 +252,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .composer{position:absolute;z-index:10;left:calc(var(--safe-l) + 12px);right:calc(var(--safe-r) + 12px);bottom:calc(var(--safe-b) + 10px);max-width:820px;margin:0 auto}
 .bar{display:flex;align-items:flex-end;gap:6px;padding:6px;border-radius:30px}
 .bar textarea{flex:1;min-width:0;border:0;outline:0;background:transparent;resize:none;font-size:16px;line-height:24px;padding:12px 4px 12px 14px;max-height:160px;color:var(--text)}
-.bar textarea::placeholder{color:var(--text-muted)}
+.bar textarea::placeholder{color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar:focus-within{box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent),0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent),var(--glass-shadow)}
 .mic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--text-2);flex:none}
 @media (hover:hover){.mic:hover{color:var(--text);background:rgb(var(--glass-tint)/var(--glass-a-thin))}}
@@ -262,6 +262,24 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .send svg{position:relative;width:22px;height:22px;stroke-width:2.2}
 .send .stop{display:none}
 .send.busy .go{display:none}.send.busy .stop{display:block}
+/* Model seçici: yazma kapsülünde hap, üstünde dok dilinde menü */
+.mpick{flex:none;height:40px;margin-bottom:4px;max-width:112px;display:flex;align-items:center;gap:3px;padding:0 8px 0 11px;font-size:12.5px !important;border-radius:var(--r-pill);font-size:13px;font-weight:500;color:var(--text-2);background:rgb(var(--glass-tint)/var(--glass-a-thin));box-shadow:inset 0 0 0 1px var(--glass-edge-soft,rgb(255 255 255/.08))}
+.mpick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpick svg{width:14px;height:14px;flex:none;stroke-width:2.2}
+.mpick.warn{color:var(--warning)}
+@media (hover:hover){.mpick:hover{color:var(--text)}}
+.mmenu{position:absolute;bottom:calc(100% + 8px);right:0;min-width:240px;max-width:min(340px,calc(100vw - 24px));padding:8px;border-radius:20px;display:none;flex-direction:column;gap:2px;z-index:12}
+.mmenu.show{display:flex;animation:pop .3s var(--ease-liquid)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.mmenu .mh{font-size:12px;color:var(--text-muted);padding:6px 12px 4px}
+.mmenu button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;font-size:14px;color:var(--text);min-height:44px}
+.mmenu button small{display:block;font-size:12px;color:var(--text-muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+.mmenu button .ck{width:18px;height:18px;flex:none;color:var(--accent-ink);opacity:0}
+.mmenu button[aria-current="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink)}
+.mmenu button[aria-current="true"] .ck{opacity:1}
+.mmenu button:disabled{opacity:.45}
+@media (hover:hover){.mmenu button:hover{background:rgb(var(--glass-tint)/var(--glass-a-thin))}}
+.mmenu hr{border:0;height:1px;background:var(--glass-edge-soft,rgb(255 255 255/.08));margin:4px 8px}
 .note{text-align:center;font-size:12px;color:var(--text-muted);margin-top:8px}
 
 /* ── Çekmece: dikey dok ───────────────────────────────────────── */
@@ -392,7 +410,8 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 
   <footer class="composer" id="composer">
     <div class="bar glass-thick liquid">
-      <textarea id="input" rows="1" placeholder="Coode'a bir şey sor…" enterkeyhint="send" aria-label="Mesaj"></textarea>
+      <textarea id="input" rows="1" placeholder="Bir şey sor…" enterkeyhint="send" aria-label="Mesaj"></textarea>
+      <button class="mpick press" id="mpick" aria-label="Model seç" aria-haspopup="menu"><span>Model</span><svg class="i" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg></button>
       <button class="mic press" id="micBtn" aria-label="Sesle yaz">
         <svg class="i" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V20.5"/></svg>
       </button>
@@ -401,6 +420,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
         <svg class="i stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></svg>
       </button>
     </div>
+    <div class="mmenu glass-thick" id="mmenu" role="menu"></div>
     <div class="note">Coode bir yapay zekadır. Hatalı olabilir.</div>
   </footer>
 </div>
@@ -550,6 +570,7 @@ const S = {
   autoModel: store.get("autoModel", null),
   tab:    store.get("tab", "sohbet"),
   pb:     store.get("pb", { model: "", url: "", key: "" }),
+  active: store.get("active", { sohbet: "chat", projebot: "pb" }),
   projects: store.get("projects", []),
   groqModels: store.get("groqModels", []),
   theme:  store.get("theme", "dark"),
@@ -560,7 +581,7 @@ const S = {
   cur:    store.get("cur", null),
 };
 const save = () => {
-  store.set("name", S.name); store.set("key", S.key); store.set("model", S.model); store.set("autoModel", S.autoModel); store.set("tab", S.tab); store.set("pb", S.pb); store.set("projects", S.projects); store.set("groqModels", S.groqModels);
+  store.set("name", S.name); store.set("key", S.key); store.set("model", S.model); store.set("autoModel", S.autoModel); store.set("tab", S.tab); store.set("pb", S.pb); store.set("projects", S.projects); store.set("groqModels", S.groqModels); store.set("active", S.active);
   store.set("theme", S.theme); store.set("agent", S.agent); store.set("voice", S.voice); store.set("memory", S.memory);
   store.set("sessions", S.sessions.slice(0, 60)); store.set("cur", S.cur);
 };
@@ -594,12 +615,19 @@ async function resolveChatModel(force) {
   } catch {}
   return (a && a.id) || DEFAULT_MODEL;
 }
+// Yazma çubuğundaki seçici: "chat" = Sohbet modeli (Groq), "pb" = Projebot modeli
+function activeOpt(tab) {
+  const a = S.active[tab] || (tab === "projebot" ? "pb" : "chat");
+  if (a === "pb" && !S.pb.model) return "chat";
+  return a;
+}
 async function endpoint(tab) {
-  if (tab === "projebot") {
+  const opt = activeOpt(tab);
+  if (opt === "chat") return { api: API, key: S.key, model: await resolveChatModel(), tab, opt };
+  {
     const url = (S.pb.url || "").trim();
-    return { api: chatURL(url), key: (S.pb.key || "").trim() || (url ? "" : S.key), model: (S.pb.model || "").trim(), tab };
+    return { api: chatURL(url), key: (S.pb.key || "").trim() || (url ? "" : S.key), model: (S.pb.model || "").trim(), tab, opt };
   }
-  return { api: API, key: S.key, model: await resolveChatModel(), tab };
 }
 
 /* ── Logo (yeşil C) ──────────────────────────────────────────────────── */
@@ -941,7 +969,7 @@ function switchTab(t, quiet) {
   paintSeg($("tabSeg"), S.tab);
   $("brandName").textContent = S.tab === "projebot" ? "Projebot" : "Coode";
   renderProjects(); paintModelLine();
-  $("input").placeholder = S.tab === "projebot" ? "Projebot'a proje fikrini anlat…" : "Coode'a bir şey sor…";
+  $("input").placeholder = S.tab === "projebot" ? "Proje fikrini anlat…" : "Bir şey sor…";
   if (!quiet) render._anim = false;
 }
 function renderList() {
@@ -1133,7 +1161,7 @@ async function send() {
   const history = s.messages.slice(0, -1).filter((m) => !m.error).slice(-20).map((m) => ({ role: m.role, content: cleanAI(m.content) }));
   const msgs = [{ role: "system", content: tab === "projebot" ? projebotPrompt() : systemPrompt() }, ...history];
   try {
-    if (S.agent && tab === "sohbet") {
+    if (S.agent && tab === "sohbet" && (ep.opt === "chat" || !S.pb.url)) {
       const ctx = { links: ai.links };
       let finalText = null;
       for (let step = 0; step < 5 && finalText === null; step++) {
@@ -1224,10 +1252,41 @@ function openDrawer() { renderList(); renderProjects(); paintModelLine(); const 
 function paintModelLine() {
   const el = $("modelLine"), sp = el.querySelector("span");
   let t;
-  if (S.tab === "projebot") t = S.pb.model ? `${S.pb.url ? S.pb.url.replace(/^https?:\/\//, "").split("/")[0] : "Groq"} · ${S.pb.model}` : "Model eklenmedi";
+  if (activeOpt(S.tab) === "pb") t = S.pb.model ? `${S.pb.url ? S.pb.url.replace(/^https?:\/\//, "").split("/")[0] : "Groq"} · ${S.pb.model}` : "Model eklenmedi";
   else t = "Groq · " + (S.model || S.autoModel?.id || DEFAULT_MODEL);
   sp.textContent = t; el.classList.toggle("warn", t === "Model eklenmedi");
+  paintPick();
 }
+const shortName = (m) => String(m || "").split("/").pop();
+function pbWhere() { return S.pb.url ? S.pb.url.replace(/^https?:\/\//, "").split("/")[0] : "Groq"; }
+function paintPick() {
+  const b = $("mpick"); if (!b) return;
+  const o = activeOpt(S.tab);
+  const name = o === "pb" ? shortName(S.pb.model) : shortName(S.model || S.autoModel?.id || DEFAULT_MODEL);
+  b.querySelector("span").textContent = name || "Model seç";
+  b.title = (o === "pb" ? pbWhere() : "Groq") + " · " + name;
+}
+function openPick() {
+  const m = $("mmenu"), o = activeOpt(S.tab);
+  const chatM = S.model || S.autoModel?.id || DEFAULT_MODEL;
+  const ck = '<svg class="i ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  m.innerHTML = `<div class="mh">Model</div>
+    <button role="menuitemradio" data-o="chat" aria-current="${o === "chat"}">${ck}<div>Sohbet modeli<small>Groq · ${esc(shortName(chatM))}</small></div></button>
+    <button role="menuitemradio" data-o="pb" aria-current="${o === "pb"}" ${S.pb.model ? "" : "disabled"}>${ck}<div>Projebot modeli<small>${S.pb.model ? esc(pbWhere() + " · " + shortName(S.pb.model)) : "Henüz eklenmedi"}</small></div></button>
+    <hr><button data-o="edit"><svg class="i ck" style="opacity:1;color:var(--text-2)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><div>Modelleri düzenle</div></button>`;
+  m.classList.add("show"); $("mpick").setAttribute("aria-expanded", "true");
+}
+function closePick() { $("mmenu").classList.remove("show"); $("mpick").setAttribute("aria-expanded", "false"); }
+$("mpick").onclick = (e) => { e.stopPropagation(); $("mmenu").classList.contains("show") ? closePick() : openPick(); };
+$("mmenu").onclick = (e) => {
+  e.stopPropagation();
+  const b = e.target.closest("button[data-o]"); if (!b || b.disabled) return;
+  closePick();
+  if (b.dataset.o === "edit") { openSettings(); return; }
+  S.active[S.tab] = b.dataset.o; save(); paintModelLine();
+  toast((b.dataset.o === "pb" ? "Projebot modeli" : "Sohbet modeli") + " seçildi");
+};
+document.addEventListener("click", () => closePick());
 function closeDrawer() { $("drawer").classList.remove("show"); $("scrim").classList.remove("show"); }
 $("menuBtn").onclick = openDrawer; $("brandBtn").onclick = openDrawer; $("scrim").onclick = closeDrawer;
 const startNew = () => { const s = curSession(); if (!s || s.messages.length) newSession(); closeDrawer(); input.focus(); };
@@ -1283,7 +1342,7 @@ function openSettings() {
 $("setBtn").onclick = openSettings;
 $("setClose").onclick = () => {
   const n = $("sName").value.trim(); if (n) { S.name = n; save(); }
-  $("settings").classList.remove("show"); render();
+  $("settings").classList.remove("show"); render(); paintModelLine();
 };
 function setStatus(id, ok, t) { const el = $(id); el.className = "status " + (ok ? "ok" : "bad"); el.textContent = t; }
 $("sSave").onclick = () => {
@@ -1445,6 +1504,7 @@ if (S.key && !S.model) resolveChatModel().catch(() => {});
 if (!S.key || !S.name) openOnboarding();
 // Android geri tuşu: önce açık paneli kapat
 window.coodeBack = () => {
+  if ($("mmenu").classList.contains("show")) { closePick(); return true; }
   if ($("projSheet").classList.contains("show")) { $("projClose").click(); return true; }
   if ($("settings").classList.contains("show")) { $("setClose").click(); return true; }
   if ($("drawer").classList.contains("show")) { closeDrawer(); return true; }

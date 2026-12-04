@@ -4,7 +4,7 @@
 import sys
 import argparse
 import threading
-from PySide6.QtCore    import Qt, QSize, QTimer
+from PySide6.QtCore    import Qt, QSize, QTimer, QPoint
 from PySide6.QtGui     import QPixmap, QFont
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QStackedWidget,
@@ -449,6 +449,21 @@ class ChatPanel(QWidget):
         self._input.returnPressed.connect(self._send)
         input_row.addWidget(self._input)
 
+        # Model seçici: anlık model değiştirme
+        self._model_btn = QPushButton()
+        self._model_btn.setFixedHeight(48)
+        self._model_btn.setCursor(Qt.PointingHandCursor)
+        self._model_btn.setToolTip("Modeli değiştir")
+        self._model_btn.setStyleSheet(
+            f"QPushButton{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; "
+            f"border-radius:24px; padding:0 16px; color:{th.get('text_dim')}; font-size:12px;}}"
+            f"QPushButton:hover{{border-color:{th.get('accent')}; color:{th.get('text')};}}"
+            f"QPushButton::menu-indicator{{image:none; width:0;}}"
+        )
+        self._model_btn.clicked.connect(self._pick_model)
+        input_row.addWidget(self._model_btn)
+        self.paint_model_btn()
+
         from widgets import mic_icon, send_icon
         self._voice_btn = QPushButton()
         self._voice_btn.setFixedSize(QSize(48, 48))
@@ -524,22 +539,35 @@ class ChatPanel(QWidget):
 
         history  = mem.get_history(self._session, limit=20)[:-1]
 
-        # ── Projebot sekmesi: kullanıcının eklediği model ──
+        from llm import (active_option, projebot_endpoint, build_projebot_messages,
+                         OpenAICompatWorker, local_available, groq_key as _gk)
+        opt = active_option(self._mode)
         if self._mode == "projebot":
-            from llm import projebot_endpoint, build_projebot_messages, OpenAICompatWorker
-            ep = projebot_endpoint()
-            if not ep["model"]:
-                self._on_error("Projebot'a henüz model eklenmedi. Ayarlar > Projebot bölümünden model adını gir.")
+            messages = build_projebot_messages(history, text)
+            if opt is None:
+                self._on_error("Projebot'a henüz model eklenmedi. Ayarlar > Groq API > Projebot modeli'ni seç.")
                 return
-            self._worker = OpenAICompatWorker(build_projebot_messages(history, text),
-                                              ep["api"], ep["key"], ep["model"])
-            self._worker.token.connect(self._on_token)
-            self._worker.finished.connect(self._on_done)
-            self._worker.error.connect(self._on_error)
-            self._worker.start()
-            return
+        else:
+            messages = build_messages(history, text)
 
-        messages = build_messages(history, text)
+        # ── Seçili model: yerel / Groq / Projebot modeli ──
+        def _start(worker):
+            self._worker = worker
+            worker.token.connect(self._on_token)
+            worker.finished.connect(self._on_done)
+            worker.error.connect(self._on_error)
+            worker.start()
+
+        if opt is not None and opt["kind"] == "pb":
+            ep = projebot_endpoint()
+            _start(OpenAICompatWorker(messages, ep["api"], ep["key"], ep["model"]))
+            return
+        if self._mode == "projebot" and opt is not None:
+            if opt["kind"] == "local" and local_available():
+                _start(GenerateWorker(messages, backend="ollama"))
+            else:
+                _start(GenerateWorker(messages, backend="groq", model=opt["model"] if opt["kind"] == "groq" else None))
+            return
 
         # ── Sohbet sekmesi: yerel Qwen 9B (varsa) ya da Groq ──
         # Araç gerektiren istekler (alarm, arama, dosya…) Groq'un araç kullanan ajanına gider;
@@ -554,6 +582,10 @@ class ChatPanel(QWidget):
             groq_model = mem.get_pref("groq_model") or GROQ_MODEL
             self._worker = CodeAgentWorker(messages, groq_key, groq_model)
             self._worker.step.connect(self._on_agent_step)
+        elif opt is not None and opt["kind"] == "local" and local_available():
+            self._worker = GenerateWorker(messages, backend="ollama")
+        elif opt is not None and opt["kind"] == "groq" and _gk():
+            self._worker = GenerateWorker(messages, backend="groq", model=opt["model"])
         else:
             self._worker = GenerateWorker(messages)
 
@@ -561,6 +593,48 @@ class ChatPanel(QWidget):
         self._worker.finished.connect(self._on_done)
         self._worker.error.connect(self._on_error)
         self._worker.start()
+
+    def paint_model_btn(self):
+        from llm import active_option
+        opt = active_option(self._mode)
+        if opt is None:
+            text = "Model seç"
+        else:
+            name = opt["model"].split("/")[-1]
+            text = ("Yerel · " if opt["kind"] == "local" else "") + (name if len(name) <= 22 else name[:21] + "…")
+        self._model_btn.setText(text + "  ▾")
+
+    def _pick_model(self):
+        from llm import model_options, active_option, set_active_option
+        menu = QMenu(self)
+        menu.setStyleSheet(
+            f"QMenu{{background:{th.get('surface')}; color:{th.get('text')}; border:1px solid {th.get('border2')}; "
+            f"border-radius:16px; padding:8px;}}"
+            f"QMenu::item{{padding:8px 22px 8px 28px; border-radius:12px;}}"
+            f"QMenu::item:selected{{background:{th.get('accent_glow')}; color:{th.get('text')};}}"
+            f"QMenu::indicator{{width:14px; left:8px;}}"
+            f"QMenu::separator{{height:1px; background:{th.get('border')}; margin:6px 10px;}}"
+        )
+        cur = active_option(self._mode)
+        opts = model_options(self._mode)
+        if not opts:
+            a = menu.addAction("Henüz model yok · Ayarlar'dan ekle")
+            a.triggered.connect(lambda: self._main._show_panel("settings"))
+        for o in opts:
+            label = o["label"] + ("" if o["ok"] else "  (kurulu değil)")
+            a = menu.addAction(label)
+            a.setCheckable(True)
+            a.setChecked(cur is not None and o["key"] == cur["key"])
+            a.triggered.connect(lambda _=False, k=o["key"]: self._choose_model(k))
+        menu.addSeparator()
+        menu.addAction("Modelleri düzenle…").triggered.connect(lambda: self._main._show_panel("settings"))
+        menu.exec(self._model_btn.mapToGlobal(self._model_btn.rect().topLeft()) - QPoint(0, menu.sizeHint().height() + 6))
+
+    def _choose_model(self, key: str):
+        from llm import set_active_option
+        set_active_option(self._mode, key)
+        self.paint_model_btn()
+        self._main._chat_container._paint_status()
 
     def _on_agent_step(self, step_desc: str):
         """CodeAgent bir araç çalıştırıyor — kullanıcıya adım bilgisi göster."""
@@ -861,6 +935,9 @@ class ChatTabsContainer(QWidget):
         self._status_lbl.setToolTip(text)
         self._status_dot.setStyleSheet(
             f"background:transparent; font-size:9px; color:{th.get('accent') if ok else th.get('warning')};")
+        for p in self.findChildren(ChatPanel):
+            if hasattr(p, "_model_btn"):
+                p.paint_model_btn()
 
     def set_mode(self, mode: str):
         mode = "projebot" if mode == "projebot" else "sohbet"

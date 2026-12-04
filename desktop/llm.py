@@ -206,14 +206,16 @@ class GenerateWorker(QThread):
     finished = Signal(str)
     error    = Signal(str)
 
-    def __init__(self, messages: list[dict]):
+    def __init__(self, messages: list[dict], backend: str | None = None, model: str | None = None):
         super().__init__()
         self._messages = messages
+        self._backend  = backend      # None = otomatik (_get_backend)
+        self._model    = model        # Groq için model zorlaması
         self._full     = ""
 
     def run(self):
         try:
-            backend = _get_backend()
+            backend = self._backend or _get_backend()
             if backend == "local":
                 self._run_local()
             elif backend == "groq":
@@ -230,7 +232,7 @@ class GenerateWorker(QThread):
         from groq import Groq
         from agent import _friendly_error
         groq_key   = mem.get_pref("groq_api_key") or GROQ_API_KEY
-        groq_model = mem.get_pref("groq_model")   or GROQ_MODEL
+        groq_model = self._model or mem.get_pref("groq_model") or GROQ_MODEL
         try:
             client = Groq(api_key=groq_key, timeout=60)
             kwargs = dict(model=groq_model, messages=self._messages,
@@ -315,23 +317,13 @@ class GenerateWorker(QThread):
 # ── Sekme bilgisi ─────────────────────────────────────────────────────────────
 def backend_label(mode: str = "sohbet") -> str:
     """Sekme başlığında gösterilen kısa model bilgisi."""
-    if mode == "projebot":
-        ep = projebot_endpoint()
-        if not ep["model"]:
-            return "Model eklenmedi"
-        where = "Groq" if ep["groq"] else ep["host"]
-        return f"{where} · {ep['model']}"
-    b = _get_backend()
-    if b == "local":
-        return "Yerel · fine-tune"
-    if b == "ollama":
-        return f"Yerel · {local_model_name()}"
-    if b == "groq":
+    opt = active_option(mode)
+    if opt is None:
+        return "Model eklenmedi" if mode == "projebot" else "Model bağlı değil"
+    if opt["kind"] == "local" and not local_available():
         from config import GROQ_MODEL as _GM
-        return f"Groq · {mem.get_pref('groq_model') or _GM}"
-    if b == "hf":
-        return "Hugging Face"
-    return "Model bağlı değil"
+        return f"Groq · {mem.get_pref('groq_model') or _GM} (yerel kapalı)"
+    return opt["label"]
 
 
 # ── Projebot ──────────────────────────────────────────────────────────────────
@@ -456,3 +448,48 @@ class OpenAICompatWorker(QThread):
             self.error.emit("Projebot modeline bağlanılamadı. API adresini ve interneti kontrol et.")
         except Exception as e:
             self.error.emit(str(e)[:240])
+
+
+# ── Yazma çubuğundaki model seçici ────────────────────────────────────────────
+def model_options(mode: str = "sohbet") -> list[dict]:
+    """Seçilebilir modeller: yerel Qwen 9B, Sohbet modeli (Groq), Projebot modeli."""
+    from config import GROQ_MODEL as _GM
+    opts = []
+    if local_model_name():
+        opts.append({"key": "local", "kind": "local", "model": local_model_name(),
+                     "label": f"Yerel · {local_model_name()}", "ok": local_available()})
+    if groq_key():
+        gm = mem.get_pref("groq_model") or _GM
+        opts.append({"key": "chat", "kind": "groq", "model": gm, "label": f"Groq · {gm}", "ok": True})
+    ep = projebot_endpoint()
+    if ep["model"]:
+        where = "Groq" if ep["groq"] else ep["host"]
+        opts.append({"key": "pb", "kind": "pb", "model": ep["model"], "label": f"{where} · {ep['model']}", "ok": True})
+    # Aynı modeli iki kez gösterme (ör. Sohbet ve Projebot modeli aynıysa)
+    seen, out = set(), []
+    for o in opts:
+        sig = (o["kind"] if o["kind"] == "local" else "remote", o["model"], o["label"])
+        if sig in seen:
+            continue
+        seen.add(sig)
+        out.append(o)
+    return out
+
+
+def active_option(mode: str = "sohbet") -> dict | None:
+    opts = model_options(mode)
+    if not opts:
+        return None
+    key = mem.get_pref(f"active_model_{mode}")
+    by_key = {o["key"]: o for o in opts}
+    if key in by_key:
+        return by_key[key]
+    if mode == "projebot":
+        return by_key.get("pb") or by_key.get("chat") or opts[0]
+    if "local" in by_key and by_key["local"]["ok"]:
+        return by_key["local"]
+    return by_key.get("chat") or opts[0]
+
+
+def set_active_option(mode: str, key: str):
+    mem.set_pref(f"active_model_{mode}", key)
