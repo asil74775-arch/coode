@@ -462,7 +462,7 @@ def model_options(mode: str = "sohbet") -> list[dict]:
         gm = mem.get_pref("groq_model") or _GM
         opts.append({"key": "chat", "kind": "groq", "model": gm, "label": f"Groq · {gm}", "ok": True})
     ep = projebot_endpoint()
-    if ep["model"]:
+    if ep["model"] and mode != "kod":
         where = "Groq" if ep["groq"] else ep["host"]
         opts.append({"key": "pb", "kind": "pb", "model": ep["model"], "label": f"{where} · {ep['model']}", "ok": True})
     # Aynı modeli iki kez gösterme (ör. Sohbet ve Projebot modeli aynıysa)

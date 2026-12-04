@@ -263,7 +263,7 @@ class LeftPanel(QWidget):
         self._new_btn.setText("+  Yeni Sohbet")
         self._refresh_projects(mode == "projebot")
         for s in mem.list_sessions():
-            if (s["session"].startswith("pb")) != (mode == "projebot"):
+            if mode_of(s["session"]) != mode:
                 continue
             custom  = mem.get_session_name(s["session"])
             name    = custom if custom != s["session"] else (s.get("preview") or "Sohbet")
@@ -402,11 +402,24 @@ class LeftPanel(QWidget):
         dlg.exec()
 
 
+def mode_of(session_id: str) -> str:
+    """Oturum kimliğinden sekme: pb… Projebot, kd… Kod, diğerleri Sohbet."""
+    s = session_id or ""
+    return "projebot" if s.startswith("pb") else "kod" if s.startswith("kd") else "sohbet"
+
+
+def kod_root() -> str:
+    import os
+    root = mem.get_pref("kod_root") or os.path.join(os.path.expanduser("~"), "Coode Projeler")
+    os.makedirs(root, exist_ok=True)
+    return root
+
+
 # ── Sohbet Paneli ─────────────────────────────────────────────────────────────
 class ChatPanel(QWidget):
     def __init__(self, user_name: str, main_win, mode: str = "sohbet", parent=None):
         super().__init__(parent)
-        self._mode    = "projebot" if mode == "projebot" else "sohbet"
+        self._mode    = mode if mode in ("projebot", "kod") else "sohbet"
         self._main    = main_win
         self._user    = user_name
         self._session = ""
@@ -438,7 +451,10 @@ class ChatPanel(QWidget):
 
         self._input = QLineEdit()
         self._input.setPlaceholderText(
-            "Projebot'a proje fikrini anlat..." if self._mode == "projebot" else "Coode'a bir şey yaz...")
+            {"projebot": "Projebot'a proje fikrini anlat...",
+             "kod": "Ne kodlayalım? Örn: hesap makinesi yaz ve çalıştır"}.get(self._mode, "Coode'a bir şey yaz..."))
+        if self._mode == "kod":
+            ilay.addLayout(self._build_kod_bar())
         self._input.setFixedHeight(48)
         self._input.setStyleSheet(
             f"QLineEdit{{background:{th.get('surface2')}; color:{th.get('text')}; "
@@ -542,6 +558,9 @@ class ChatPanel(QWidget):
         from llm import (active_option, projebot_endpoint, build_projebot_messages,
                          OpenAICompatWorker, local_available, groq_key as _gk)
         opt = active_option(self._mode)
+        if self._mode == "kod":
+            self._send_kod(history, text, opt)
+            return
         if self._mode == "projebot":
             messages = build_projebot_messages(history, text)
             if opt is None:
@@ -575,11 +594,14 @@ class ChatPanel(QWidget):
         from agent import should_use_agent, CodeAgentWorker
         from llm import groq_key as _gk
         use_agent = should_use_agent(text) and bool(_gk())
+        if opt is not None and opt["kind"] == "local" and local_available():
+            use_agent = False          # yerel model seçiliyse düz sohbet yerelde kalır
 
         if use_agent:
             from config import GROQ_API_KEY, GROQ_MODEL
             groq_key   = mem.get_pref("groq_api_key") or GROQ_API_KEY
-            groq_model = mem.get_pref("groq_model") or GROQ_MODEL
+            groq_model = (opt["model"] if opt is not None and opt["kind"] == "groq" else None) \
+                or mem.get_pref("groq_model") or GROQ_MODEL
             self._worker = CodeAgentWorker(messages, groq_key, groq_model)
             self._worker.step.connect(self._on_agent_step)
         elif opt is not None and opt["kind"] == "local" and local_available():
@@ -593,6 +615,90 @@ class ChatPanel(QWidget):
         self._worker.finished.connect(self._on_done)
         self._worker.error.connect(self._on_error)
         self._worker.start()
+
+    # ── Kod sekmesi ──────────────────────────────────────────────────────────
+    def _build_kod_bar(self):
+        row = QHBoxLayout()
+        row.setSpacing(8)
+        self._root_lbl = QLabel()
+        self._root_lbl.setStyleSheet(f"color:{th.get('text_dim')}; font-size:12px; background:transparent;")
+        pick = QPushButton("Klasör seç")
+        pick.setCursor(Qt.PointingHandCursor)
+        pick.setStyleSheet(
+            f"QPushButton{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:14px; "
+            f"padding:4px 14px; color:{th.get('text')}; font-size:12px;}}"
+            f"QPushButton:hover{{border-color:{th.get('accent')};}}")
+        pick.clicked.connect(self._pick_root)
+        opn = QPushButton("Aç")
+        opn.setCursor(Qt.PointingHandCursor)
+        opn.setStyleSheet(pick.styleSheet())
+        opn.clicked.connect(lambda: __import__("os").startfile(kod_root()) if hasattr(__import__("os"), "startfile") else None)
+        from PySide6.QtWidgets import QCheckBox
+        self._auto_cb = QCheckBox("Komutları sormadan çalıştır")
+        self._auto_cb.setChecked(mem.get_pref("kod_auto", "0") == "1")
+        self._auto_cb.setStyleSheet(f"color:{th.get('text_dim')}; font-size:12px; background:transparent;")
+        self._auto_cb.toggled.connect(lambda v: mem.set_pref("kod_auto", "1" if v else "0"))
+        row.addWidget(QLabel("Klasör:", styleSheet=f"color:{th.get('text_muted')}; font-size:12px; background:transparent;"))
+        row.addWidget(self._root_lbl, stretch=1)
+        row.addWidget(self._auto_cb)
+        row.addWidget(opn)
+        row.addWidget(pick)
+        self._paint_root()
+        return row
+
+    def _paint_root(self):
+        r = kod_root()
+        self._root_lbl.setText(self._root_lbl.fontMetrics().elidedText(r, Qt.ElideMiddle, 420))
+        self._root_lbl.setToolTip(r)
+
+    def _pick_root(self):
+        from PySide6.QtWidgets import QFileDialog
+        d = QFileDialog.getExistingDirectory(self, "Çalışma klasörü", kod_root())
+        if d:
+            mem.set_pref("kod_root", d)
+            self._paint_root()
+
+    def _send_kod(self, history, text, opt):
+        from code_agent import KodAgentWorker, kod_system
+        from llm import groq_key as _gk, GROQ_CHAT_URL, local_available, local_model_name
+        from config import OLLAMA_HOST, GROQ_MODEL
+        root = kod_root()
+        if opt is not None and opt["kind"] == "local" and local_available():
+            host = mem.get_pref("ollama_host") or OLLAMA_HOST
+            api, key, model, groq = host.rstrip("/") + "/v1/chat/completions", "", local_model_name(), False
+        elif _gk():
+            model = (opt["model"] if opt is not None and opt["kind"] == "groq" else None) \
+                or mem.get_pref("groq_model") or GROQ_MODEL
+            api, key, groq = GROQ_CHAT_URL, _gk(), True
+        else:
+            self._on_error("Coodekod için model yok. Yerel coode-9b'yi kur ya da Ayarlar > Groq API'ye anahtar gir.")
+            return
+        msgs = [{"role": "system", "content": kod_system(root)}]
+        msgs += [{"role": m["role"], "content": m["content"]} for m in history if m.get("role") in ("user", "assistant")]
+        msgs.append({"role": "user", "content": text})
+        w = KodAgentWorker(msgs, api, key, model, root, auto_approve=self._auto_cb.isChecked(), groq=groq)
+        self._worker = w
+        w.step.connect(self._on_agent_step)
+        w.ask.connect(self._ask_command)
+        w.finished.connect(self._on_done)
+        w.error.connect(self._on_error)
+        w.start()
+
+    def _ask_command(self, cmd: str):
+        box = QMessageBox(self)
+        box.setWindowTitle("Komut onayı")
+        box.setText("Coode şu komutu çalıştırmak istiyor:")
+        box.setInformativeText(cmd)
+        run = box.addButton("Çalıştır", QMessageBox.AcceptRole)
+        always = box.addButton("Hep izin ver", QMessageBox.YesRole)
+        box.addButton("Reddet", QMessageBox.RejectRole)
+        box.exec()
+        b = box.clickedButton()
+        if b is always:
+            self._auto_cb.setChecked(True)
+            self._worker._auto = True
+        if self._worker is not None and hasattr(self._worker, "answer"):
+            self._worker.answer(b in (run, always))
 
     def paint_model_btn(self):
         from llm import active_option
@@ -639,8 +745,9 @@ class ChatPanel(QWidget):
     def _on_agent_step(self, step_desc: str):
         """CodeAgent bir araç çalıştırıyor — kullanıcıya adım bilgisi göster."""
         self._agent_steps.append(step_desc)
-        steps = "\n".join(f"- `{x}`" for x in self._agent_steps[-6:])
-        self._chat_view.update_streaming_bubble(f"**CodeAgent calisiyor**\n\n{steps}")
+        n = 10 if self._mode == "kod" else 6
+        steps = "\n".join(f"- `{x}`" for x in self._agent_steps[-n:])
+        self._chat_view.update_streaming_bubble(f"**Çalışıyor** · {len(self._agent_steps)} adım\n\n{steps}")
 
     def _on_token(self, tok):
         self._stream_buf += tok
@@ -658,10 +765,14 @@ class ChatPanel(QWidget):
             if found:
                 names = pr.save_all(found, self._session)
                 full = clean + "\n\n**Projelere eklendi:** " + ", ".join(names)
+        if self._mode == "kod" and getattr(self._worker, "tools", None) is not None:
+            ch = list(dict.fromkeys(self._worker.tools.changed))
+            if ch:
+                full += "\n\n**Değişen dosyalar:** " + ", ".join(f"`{c}`" for c in ch)
         shown = full
         if getattr(self, "_agent_steps", None):
-            used = ", ".join(sorted(set(x.split("(")[0] for x in self._agent_steps)))
-            shown = f"*CodeAgent: {used}*\n\n{full}"
+            used = ", ".join(sorted(set(x.split("(")[0].split()[0] for x in self._agent_steps)))
+            shown = f"*{len(self._agent_steps)} adım: {used}*\n\n{full}"
         self._stream_buf = ""
         mid = mem.save_message(self._session, "assistant", full)
         self._chat_view.finalize_streaming_bubble(shown, mid)
@@ -858,9 +969,9 @@ class ChatTabsContainer(QWidget):
 
         # ── Sekmeler: Sohbet | Projebot ──
         self.mode  = mem.get_pref("chat_mode", "sohbet")
-        if self.mode not in ("sohbet", "projebot"):
+        if self.mode not in ("sohbet", "projebot", "kod"):
             self.mode = "sohbet"
-        self._last = {"sohbet": None, "projebot": None}
+        self._last = {"sohbet": None, "projebot": None, "kod": None}
         self._build_header()            # MainWindow sol panele yerleştirir
         lay.addWidget(self._chat_tabs, stretch=1)
 
@@ -881,10 +992,10 @@ class ChatTabsContainer(QWidget):
         group = QFrame()
         group.setObjectName("tab_group")
         g = QHBoxLayout(group)
-        g.setContentsMargins(4, 4, 4, 4)
-        g.setSpacing(4)
+        g.setContentsMargins(3, 3, 3, 3)
+        g.setSpacing(2)
         self._tab_btns = {}
-        for key, label in (("sohbet", "Sohbet"), ("projebot", "Projebot")):
+        for key, label in (("sohbet", "Sohbet"), ("kod", "Coodekod"), ("projebot", "Projebot")):
             b = QPushButton(label)
             b.setObjectName("tab")
             b.setCheckable(True)
@@ -908,9 +1019,9 @@ class ChatTabsContainer(QWidget):
 
     def _style_header(self):
         self._header.setStyleSheet(
-            f"QFrame#tab_group{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:20px;}}"
-            f"QPushButton#tab{{background:transparent; border:none; border-radius:15px; padding:6px 8px; "
-            f"color:{th.get('text_dim')}; font-size:13px; font-weight:500; min-height:18px;}}"
+            f"QFrame#tab_group{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:17px;}}"
+            f"QPushButton#tab{{background:transparent; border:none; border-radius:13px; padding:6px 2px; "
+            f"color:{th.get('text_dim')}; font-size:12px; font-weight:500; min-height:18px;}}"
             f"QPushButton#tab:hover{{color:{th.get('text')}; background:{th.get('surface3')};}}"
             f"QPushButton#tab:checked{{color:{th.get('accent')}; background:{th.get('accent_glow')}; "
             f"border:1px solid {th.get('accent_dim')};}}"
@@ -940,7 +1051,7 @@ class ChatTabsContainer(QWidget):
                 p.paint_model_btn()
 
     def set_mode(self, mode: str):
-        mode = "projebot" if mode == "projebot" else "sohbet"
+        mode = mode if mode in ("projebot", "kod") else "sohbet"
         cur = self.current_panel()
         if cur is not None and cur._worker is not None and mode != self.mode:
             self._paint_tabs()       # cevap bitmeden sekme değişmesin
@@ -953,7 +1064,7 @@ class ChatTabsContainer(QWidget):
             self._chat_tabs.setCurrentWidget(panel)
         else:
             sessions = [s["session"] for s in mem.list_sessions()
-                        if s["session"].startswith("pb") == (mode == "projebot")]
+                        if mode_of(s["session"]) == mode]
             self.new_chat(sessions[0] if sessions else "")
         self._paint_tabs()
         self._main.left.refresh_sessions()
@@ -971,8 +1082,8 @@ class ChatTabsContainer(QWidget):
                         self._paint_tabs()
                     return w
         if session_id:
-            self.mode = "projebot" if session_id.startswith("pb") else "sohbet"
-        sid   = session_id or (("pb" if self.mode == "projebot" else "") + str(int(time.time() * 10))[-9:])
+            self.mode = mode_of(session_id)
+        sid   = session_id or ({"projebot": "pb", "kod": "kd"}.get(self.mode, "") + str(int(time.time() * 10))[-9:])
         panel = ChatPanel(self._user, self._main, self.mode)
         panel.set_session(sid)
         if session_id:

@@ -12,6 +12,11 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if not exist coode-9b.gguf (
+  echo  coode-9b.gguf bulunamadi. Drive'daki Coode klasorunden indirip bu dosyanin yanina koy.
+  pause
+  exit /b 1
+)
 if not exist Modelfile (
   echo  Modelfile bulunamadi. Colab'dan indirdigin .gguf ve Modelfile bu klasorde olmali.
   pause
@@ -24,6 +29,6 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo  Tamam. Coode'u ac: Sohbet sekmesi artik yerel modeli kullanir.
+echo  Tamam. Coode'da yazma cubugundaki model dugmesinden Yerel - coode-9b'yi sec.
 ollama run coode-9b "Merhaba, sen kimsin?"
 pause

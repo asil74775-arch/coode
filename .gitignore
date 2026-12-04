@@ -4,3 +4,4 @@ desktop/data/*.db
 desktop/outputs/*
 android/app/build/
 android/.gradle/
+desktop/egitim/coode_egitim.jsonl
