@@ -1,10 +1,13 @@
 # llm.py — Model yükleme ve üretim
 #
-# Öncelik sırası:
-#   1. Yerel fine-tune model (config.FINETUNED_MODEL_PATH dolu ise)
-#   2. Groq API          (API key girildiyse)
-#   3. Hugging Face API  (config.HF_API_URL dolu ise)
-#   4. Ollama API        (fallback)
+# Sohbet sekmesi öncelik sırası:
+#   1. Yerel fine-tune model (config.FINETUNED_MODEL_PATH dolu ise, transformers)
+#   2. Yerel Qwen 9B        (Ollama'da "coode-9b" yüklüyse; Colab'da eğitilip GGUF olarak kurulur)
+#   3. Groq API             (API key girildiyse)
+#   4. Hugging Face API     (config.HF_API_URL dolu ise)
+#   5. Ollama               (son çare; yoksa anlaşılır hata)
+#
+# Projebot sekmesi: kullanıcının eklediği OpenAI uyumlu model (OpenAICompatWorker).
 #
 # GenerateWorker arayüzü her üç durumda da aynıdır:
 #   token    Signal(str)   — her yeni token'da tetiklenir
@@ -18,7 +21,7 @@ from PySide6.QtCore import QThread, Signal
 import memory as mem
 from config import (
     SYSTEM_PROMPT, FINETUNED_MODEL_PATH,
-    OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT,
+    OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT, LOCAL_MODEL,
     HF_API_URL, HF_API_KEY, HF_TIMEOUT,
     GROQ_API_KEY, GROQ_MODEL,
 )
@@ -58,15 +61,49 @@ def unload_local():
     torch.cuda.empty_cache()
 
 
+# ── Yerel Ollama modeli ───────────────────────────────────────────────────────
+import time as _time
+_local_cache = {"t": 0.0, "ok": False, "name": ""}
+
+
+def local_model_name() -> str:
+    return (mem.get_pref("local_model") or LOCAL_MODEL).strip()
+
+
+def local_available(force: bool = False) -> bool:
+    """Ollama çalışıyor ve yerel Qwen 9B kurulu mu? (20 sn önbellekli)"""
+    name = local_model_name()
+    if not name:
+        return False
+    now = _time.time()
+    if not force and _local_cache["name"] == name and now - _local_cache["t"] < 20:
+        return _local_cache["ok"]
+    ok = False
+    try:
+        host = mem.get_pref("ollama_host") or OLLAMA_HOST
+        tags = requests.get(host + "/api/tags", timeout=1.5).json().get("models", [])
+        base = name.split(":")[0]
+        ok = any(m.get("name") == name or m.get("name", "").split(":")[0] == base for m in tags)
+    except Exception:
+        ok = False
+    _local_cache.update(t=now, ok=ok, name=name)
+    return ok
+
+
+def groq_key() -> str:
+    return (mem.get_pref("groq_api_key") or GROQ_API_KEY or "").strip()
+
+
 # ── Aktif backend tespiti ─────────────────────────────────────────────────────
 def _get_backend() -> str:
     """
-    Kullanılacak backend'i döndürür:
-    'local' | 'groq' | 'hf' | 'ollama'
-    Öncelik: yerel model > Groq > HF > Ollama
+    Sohbet sekmesinin backend'i: 'local' | 'ollama' | 'groq' | 'hf'
+    Öncelik: yerel fine-tune > yerel Qwen 9B (Ollama) > Groq > HF > Ollama
     """
     if _model is not None:
         return "local"
+    if mem.get_pref("prefer_local", True) and local_available():
+        return "ollama"
     groq_key = mem.get_pref("groq_api_key") or GROQ_API_KEY
     if groq_key and groq_key.strip():
         return "groq"
@@ -96,13 +133,14 @@ def build_messages(history: list[dict], user_msg: str) -> list[dict]:
 def _ollama_stream(messages: list[dict]):
     """Ollama /api/chat endpoint'ine streaming POST atar; token token yield eder."""
     host  = mem.get_pref("ollama_host")  or OLLAMA_HOST
-    model = mem.get_pref("ollama_model") or OLLAMA_MODEL
+    model = local_model_name() or OLLAMA_MODEL
     url   = f"{host}/api/chat"
     payload = {
         "model":    model,
         "messages": messages,
         "stream":   True,
         "options":  {"temperature": 0.7, "top_p": 0.9},
+        "keep_alive": "15m",
     }
     with requests.post(url, json=payload, stream=True, timeout=OLLAMA_TIMEOUT) as r:
         r.raise_for_status()
@@ -219,13 +257,25 @@ class GenerateWorker(QThread):
             requests.get((mem.get_pref("ollama_host") or OLLAMA_HOST) + "/api/tags", timeout=3)
         except Exception:
             self.error.emit(
-                "Hicbir model bagli degil. Ayarlar > Groq API bolumune ucretsiz API anahtarini "
-                "yapistirip Kaydet'e bas (console.groq.com)."
+                "Hiçbir model bağlı değil. Ayarlar > Groq API bölümüne ücretsiz API anahtarını "
+                "yapıştırıp Kaydet'e bas (console.groq.com) ya da yerel Qwen 9B'yi Ollama'ya kur."
             )
             return
-        for tok in _ollama_stream(self._messages):
-            self._full += tok
-            self.token.emit(tok)
+        try:
+            for tok in _ollama_stream(self._messages):
+                self._full += tok
+                self.token.emit(tok)
+        except requests.HTTPError as e:
+            code = e.response.status_code if e.response is not None else 0
+            if code == 404:
+                self.error.emit(f"Yerel model bulunamadı ({local_model_name()}). "
+                                "Colab'da eğittiğin GGUF'u 'ollama create' ile kur ya da Ayarlar'dan model adını düzelt.")
+            else:
+                self.error.emit(f"Yerel model hatası ({code}).")
+            return
+        except requests.RequestException:
+            self.error.emit("Yerel modele ulaşılamadı. Ollama açık mı?")
+            return
         self.finished.emit(self._full)
 
     def _run_hf(self):
@@ -260,3 +310,144 @@ class GenerateWorker(QThread):
             self._full += tok
             self.token.emit(tok)
         self.finished.emit(self._full)
+
+
+# ── Sekme bilgisi ─────────────────────────────────────────────────────────────
+def backend_label(mode: str = "sohbet") -> str:
+    """Sekme başlığında gösterilen kısa model bilgisi."""
+    if mode == "projebot":
+        ep = projebot_endpoint()
+        if not ep["model"]:
+            return "Model eklenmedi"
+        where = "Groq" if ep["groq"] else ep["host"]
+        return f"{where} · {ep['model']}"
+    b = _get_backend()
+    if b == "local":
+        return "Yerel · fine-tune"
+    if b == "ollama":
+        return f"Yerel · {local_model_name()}"
+    if b == "groq":
+        from config import GROQ_MODEL as _GM
+        return f"Groq · {mem.get_pref('groq_model') or _GM}"
+    if b == "hf":
+        return "Hugging Face"
+    return "Model bağlı değil"
+
+
+# ── Projebot ──────────────────────────────────────────────────────────────────
+GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"
+
+
+def _chat_url(base: str) -> str:
+    base = (base or "").strip().rstrip("/")
+    if not base:
+        return GROQ_CHAT_URL
+    if not base.startswith(("http://", "https://")):
+        base = "https://" + base
+    return base if base.endswith("/chat/completions") else base + "/chat/completions"
+
+
+def projebot_endpoint() -> dict:
+    from config import PROJEBOT_MODEL
+    url   = (mem.get_pref("pb_url") or "").strip()
+    key   = (mem.get_pref("pb_key") or "").strip() or ("" if url else groq_key())
+    model = (mem.get_pref("pb_model") or PROJEBOT_MODEL or "").strip()
+    api   = _chat_url(url)
+    host  = api.split("//", 1)[-1].split("/", 1)[0]
+    return {"api": api, "key": key, "model": model, "groq": api == GROQ_CHAT_URL, "host": host}
+
+
+PROJEBOT_PROMPT = (
+    "Sen Projebot'sun: Coode'un proje asistanı. Ahmet Selim Şentürk tarafından geliştirildin. "
+    "Konuştuğun kişinin adı {user_name}.\n"
+    "Görevin Deneyap, TEKNOFEST, TÜBİTAK 4006, TÜBİTAK 2204 ve benzeri yarışmalar için özgün proje "
+    "fikirleri üretmek, fikri geliştirmek, başvuru formu metinlerini yazmak ve projeyi jüri gözüyle değerlendirmek.\n"
+    "- Her zaman Türkçe cevap ver. Net ve somut ol; bilmediğin şartname ayrıntısını uydurma, kontrol edilmesini söyle.\n"
+    "- Fikirler özgün, uygulanabilir ve öğrencinin seviyesine uygun olsun; malzeme, maliyet ve takvim öner.\n"
+    "- Form metinlerinde Amaç, Yöntem, Özgün değer, Yaygın etki, İş planı başlıklarını kullan."
+)
+
+
+def build_projebot_messages(history: list[dict], user_msg: str) -> list[dict]:
+    from datetime import datetime
+    user_name = (mem.get_pref("user_name") or "Ahmet Selim").strip(" ,.;:")
+    prompt = PROJEBOT_PROMPT.replace("{user_name}", user_name)
+    prompt += f"\n\nŞu an: {datetime.now().strftime('%d.%m.%Y %H:%M')}."
+    return [{"role": "system", "content": prompt}, *history[-20:], {"role": "user", "content": user_msg}]
+
+
+def test_endpoint(api: str, key: str, model: str) -> str | None:
+    """Bağlantıyı dener; sorun yoksa None, varsa Türkçe hata döner."""
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = f"Bearer {key}"
+    body = {"model": model, "messages": [{"role": "user", "content": "Sadece 'tamam' yaz."}], "max_tokens": 50}
+    try:
+        r = requests.post(api, json=body, headers=headers, timeout=30)
+    except requests.RequestException:
+        return "Adrese bağlanılamadı. İnternet bağlantını ve API adresini kontrol et."
+    return None if r.ok else _http_error(r.status_code, r.text, model)
+
+
+def _http_error(code: int, text: str, model: str) -> str:
+    if code == 401:
+        return "API anahtarı geçersiz."
+    if code == 404:
+        return f"Model bulunamadı ({model}). Model adını kontrol et."
+    if code == 429:
+        return "Limit doldu. Biraz bekleyip yeniden dene."
+    try:
+        msg = json.loads(text).get("error", {}).get("message", "")
+    except Exception:
+        msg = ""
+    return (msg or f"Hata ({code})")[:240]
+
+
+class OpenAICompatWorker(QThread):
+    """Groq, Ollama /v1, OpenRouter vb. her OpenAI uyumlu uç noktaya akışlı istek."""
+    token    = Signal(str)
+    finished = Signal(str)
+    error    = Signal(str)
+
+    def __init__(self, messages: list[dict], api: str, key: str, model: str):
+        super().__init__()
+        self._messages, self._api, self._key, self._model = messages, api, key, model
+        self._full = ""
+
+    def run(self):
+        headers = {"Content-Type": "application/json"}
+        if self._key:
+            headers["Authorization"] = f"Bearer {self._key}"
+        body = {"model": self._model, "messages": self._messages, "stream": True,
+                "max_tokens": 2048, "temperature": 0.7}
+        if self._api == GROQ_CHAT_URL:
+            body["reasoning_format"] = "hidden"
+        try:
+            r = requests.post(self._api, json=body, headers=headers, stream=True, timeout=90)
+            if r.status_code == 400 and "reasoning" in r.text.lower():
+                body.pop("reasoning_format", None)
+                r = requests.post(self._api, json=body, headers=headers, stream=True, timeout=90)
+            if not r.ok:
+                self.error.emit(_http_error(r.status_code, r.text, self._model))
+                return
+            for line in r.iter_lines():
+                if not line:
+                    continue
+                text = line.decode("utf-8", "ignore") if isinstance(line, bytes) else line
+                if not text.startswith("data:"):
+                    continue
+                raw = text[5:].strip()
+                if raw == "[DONE]":
+                    break
+                try:
+                    tok = (json.loads(raw).get("choices") or [{}])[0].get("delta", {}).get("content") or ""
+                except json.JSONDecodeError:
+                    continue
+                if tok:
+                    self._full += tok
+                    self.token.emit(tok)
+            self.finished.emit(self._full)
+        except requests.RequestException:
+            self.error.emit("Projebot modeline bağlanılamadı. API adresini ve interneti kontrol et.")
+        except Exception as e:
+            self.error.emit(str(e)[:240])

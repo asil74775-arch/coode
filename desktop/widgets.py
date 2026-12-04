@@ -182,6 +182,7 @@ class ChatBubble(QFrame):
 
         if not is_user:
             name_lbl = QLabel("Coode")
+            self._name_lbl = name_lbl
             name_lbl.setStyleSheet(
                 f"color:{th.get('accent')}; font-size:11px; font-weight:700;"
                 f"letter-spacing:1px; background:transparent; border:none;"
@@ -358,7 +359,11 @@ class ChatView(QScrollArea):
         self.setWidget(self._container)
         self._streaming = None
 
+    ai_name = "Coode"   # Projebot sekmesinde "Projebot"
+
     def _wire(self, b: "ChatBubble"):
+        if getattr(b, "_name_lbl", None) is not None:
+            b._name_lbl.setText(self.ai_name)
         b.edit_submitted.connect(self.edit_submitted)
         b.speak_requested.connect(self.speak_requested)
 

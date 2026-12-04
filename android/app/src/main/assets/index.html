@@ -135,6 +135,15 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .topbar{position:absolute;z-index:10;top:calc(var(--safe-t) + 10px);left:calc(var(--safe-l) + 12px);right:calc(var(--safe-r) + 12px);
   max-width:820px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--r-pill)}
 .brand{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding-left:4px}
+.brand .tabs{flex:none;margin:0 auto 0 4px}
+.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:36px;padding:0 15px;font-size:14px}
+.tabs button svg{width:16px;height:16px}
+@media (max-width:480px){.tabs button{padding:0 13px}.tabs button svg{display:none}.brand{gap:6px}}
+@media (max-width:360px){.brand>.logo{display:none}.tabs button{padding:0 10px}}
+.pb-empty{max-width:440px;width:100%;padding:22px;border-radius:var(--r-xl);text-align:left;margin-top:4px}
+.pb-empty h3{margin:0 0 6px;font-size:19px}
+.pb-empty p{margin:0 0 16px;color:var(--text-2);font-size:15px}
+.model-now{display:inline-flex;align-items:center;gap:8px;margin:10px 4px 0;font:12.5px var(--mono);color:var(--text-muted)}
 .brand .name{font:600 19px/1 var(--font-display);letter-spacing:-.02em}
 .logo{display:block;flex:none;line-height:0}
 
@@ -354,7 +363,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
     <button class="icon-btn press" id="menuBtn" aria-label="Menü">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg>
     </button>
-    <div class="brand"><span class="logo" data-logo="30"></span><span class="name">Coode</span><span class="badge" id="modeTag"><i class="dot live"></i>Ajan</span></div>
+    <div class="brand"><span class="logo" data-logo="30"></span><div class="seg tabs glass-thin" id="tabSeg" aria-label="Sekmeler"><button data-v="sohbet"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>Sohbet</button><button data-v="projebot"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Projebot</button></div></div>
     <button class="icon-btn press" id="voiceBtn" aria-label="Sesli cevap">
       <svg class="i" viewBox="0 0 24 24"><path d="M11 5 6.5 9H4v6h2.5l4.5 4V5Z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.5 6.2a8.3 8.3 0 0 1 0 11.6"/></svg>
     </button>
@@ -384,7 +393,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
   <div class="nav">
     <button class="menu-item new" id="newBtn2"><span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">Yeni sohbet</span></button>
   </div>
-  <div class="sec">Sohbetler</div>
+  <div class="sec" id="secTitle">Sohbetler</div>
   <div class="slist" id="slist"></div>
   <div class="dfoot">
     <div class="avatar" id="avatar">C</div>
@@ -431,9 +440,22 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
       <label for="sKey">API anahtarı</label>
       <div class="field"><input class="inp mono" id="sKey" type="password" placeholder="gsk_…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <label for="sModel">Model</label>
-      <div class="field"><input class="inp mono" id="sModel" placeholder="qwen/qwen3.8-27b" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><input class="inp mono" id="sModel" placeholder="Otomatik: Groq'un en iyi Qwen 3.8 modeli" autocapitalize="off" spellcheck="false"></div>
+      <div class="model-now" id="modelNow"></div>
       <div class="row"><button class="btn btn-drop press grow" id="sSave">Kaydet</button><button class="btn btn-glass press" id="sTest">Test et</button></div>
       <div class="status" id="sStatus"></div>
+    </div>
+    <div class="card glass" id="pbCard">
+      <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></span>Projebot</h3>
+      <p class="sub">Projebot sekmesinin modeli. Adres boşsa Groq kullanılır.</p>
+      <label for="pbModel">Model</label>
+      <div class="field"><input class="inp mono" id="pbModel" placeholder="örn. qwen/qwen3.8-27b" autocapitalize="off" spellcheck="false"></div>
+      <label for="pbUrl">API adresi (isteğe bağlı)</label>
+      <div class="field"><input class="inp mono" id="pbUrl" placeholder="Boş = Groq · https://…/v1" autocapitalize="off" spellcheck="false" inputmode="url"></div>
+      <label for="pbKey">API anahtarı (isteğe bağlı)</label>
+      <div class="field"><input class="inp mono" id="pbKey" type="password" placeholder="Boş = Groq anahtarın" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="row"><button class="btn btn-glass press grow" id="pbSave">Projebot'u kaydet</button><button class="btn btn-glass press" id="pbTest">Test et</button></div>
+      <div class="status" id="pbStatus"></div>
     </div>
     <div class="card glass">
       <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>Profil</h3>
@@ -471,7 +493,9 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 <script>
 "use strict";
 const VERSION = "3.8.1";
-const DEFAULT_MODEL = "qwen/qwen3.8-27b";
+const DEFAULT_MODEL = "qwen/qwen3.8-27b";      // Groq'taki en iyi Qwen 3.8
+// Telefonda Sohbet sekmesi Groq'un en iyi Qwen 3.8 modelini kullanır; yerel 9B yalnızca PC'de çalışır
+const PREFERRED = [/^qwen\/qwen3\.8-27b$/i, /qwen3\.8.*(32|30|27)b/i];
 const API = "https://api.groq.com/openai/v1/chat/completions";
 
 /* ── Kalıcı depo (telefonda) ─────────────────────────────────────────── */
@@ -482,7 +506,10 @@ const store = {
 const S = {
   name:   store.get("name", ""),
   key:    store.get("key", ""),
-  model:  store.get("model", DEFAULT_MODEL),
+  model:  store.get("model", ""),        // boş = otomatik (Groq'un en iyi Qwen 3.8 modeli)
+  autoModel: store.get("autoModel", null),
+  tab:    store.get("tab", "sohbet"),
+  pb:     store.get("pb", { model: "", url: "", key: "" }),
   theme:  store.get("theme", "dark"),
   agent:  store.get("agent", true),
   voice:  store.get("voice", false),
@@ -491,11 +518,47 @@ const S = {
   cur:    store.get("cur", null),
 };
 const save = () => {
-  store.set("name", S.name); store.set("key", S.key); store.set("model", S.model);
+  store.set("name", S.name); store.set("key", S.key); store.set("model", S.model); store.set("autoModel", S.autoModel); store.set("tab", S.tab); store.set("pb", S.pb);
   store.set("theme", S.theme); store.set("agent", S.agent); store.set("voice", S.voice); store.set("memory", S.memory);
   store.set("sessions", S.sessions.slice(0, 60)); store.set("cur", S.cur);
 };
 const $ = (id) => document.getElementById(id);
+if (S.model === DEFAULT_MODEL) S.model = "";   // eski varsayılan: otomatik seçime geç
+if (S.tab !== "projebot") S.tab = "sohbet";
+const tabOf = (s) => (s.tab === "projebot" ? "projebot" : "sohbet");
+
+/* ── Model ve uç nokta seçimi ────────────────────────────────────────── */
+const GROQ_BASE = "https://api.groq.com/openai/v1";
+function chatURL(base) {
+  base = String(base || "").trim().replace(/\/+$/, "");
+  if (!base) return API;
+  if (!/^https?:\/\//.test(base)) base = "https://" + base;
+  return /\/chat\/completions$/.test(base) ? base : base + "/chat/completions";
+}
+// Groq'un model listesinden en iyi Qwen 3.8'i seç; bulunamazsa yedek
+async function resolveChatModel(force) {
+  if (S.model) return S.model;
+  const a = S.autoModel;
+  if (!force && a && a.id && Date.now() - a.ts < 864e5) return a.id;
+  try {
+    const r = await fetch(GROQ_BASE + "/models", { headers: { Authorization: `Bearer ${S.key}` } });
+    if (r.ok) {
+      const ids = ((await r.json()).data || []).map((m) => m.id);
+      let id = null;
+      for (const re of PREFERRED) { id = ids.find((x) => re.test(x)); if (id) break; }
+      if (!id) id = ids.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : ids.find((x) => /qwen3\.8/i.test(x)) || DEFAULT_MODEL;
+      S.autoModel = { id, ts: Date.now() }; save(); return id;
+    }
+  } catch {}
+  return (a && a.id) || DEFAULT_MODEL;
+}
+async function endpoint(tab) {
+  if (tab === "projebot") {
+    const url = (S.pb.url || "").trim();
+    return { api: chatURL(url), key: (S.pb.key || "").trim() || (url ? "" : S.key), model: (S.pb.model || "").trim(), tab };
+  }
+  return { api: API, key: S.key, model: await resolveChatModel(), tab };
+}
 
 /* ── Logo (yeşil C) ──────────────────────────────────────────────────── */
 function logoSVG(size) {
@@ -574,6 +637,17 @@ Telefon araçların (Android):
 - flashlight: feneri aç/kapat. - open_app: yüklü bir uygulamayı adıyla aç.
 Araç sonucu "error" ise kullanıcıya nedenini kısaca söyle.` : "");
   return p;
+}
+
+function projebotPrompt() {
+  const name = (S.name || "dostum").trim();
+  const now = new Date().toLocaleString("tr-TR", { dateStyle: "full", timeStyle: "short" });
+  return `Sen Projebot'sun: Coode'un proje asistanı. Ahmet Selim Şentürk tarafından geliştirildin. Konuştuğun kişinin adı ${name}.
+Görevin Deneyap, TEKNOFEST, TÜBİTAK 4006, TÜBİTAK 2204 ve benzeri yarışmalar için özgün proje fikirleri üretmek, fikri geliştirmek, başvuru formu metinlerini yazmak ve projeyi jüri gözüyle değerlendirmek.
+- Her zaman Türkçe cevap ver. Net ve somut ol; bilmediğin şartname ayrıntısını uydurma, kontrol edilmesini söyle.
+- Fikirler özgün, uygulanabilir ve öğrencinin seviyesine uygun olsun; malzeme, maliyet ve takvim öner.
+- Form metinlerinde başlıkları (Amaç, Yöntem, Özgün değer, Yaygın etki, İş planı) kullan.
+- Şu an: ${now}.`;
 }
 
 /* ── CodeAgent araçları ──────────────────────────────────────────────── */
@@ -728,11 +802,13 @@ function friendly(status, msg) {
   if (status === 0) return "Groq'a bağlanılamadı. İnternet bağlantını kontrol et.";
   return msg.slice(0, 240) || `Hata (${status})`;
 }
-async function groq(body, signal) {
+async function groq(body, signal, ep) {
+  ep = ep || { api: API, key: S.key };
   const go = async (b) => {
     let r;
     try {
-      r = await fetch(API, { method: "POST", signal, headers: { "Content-Type": "application/json", Authorization: `Bearer ${S.key}` }, body: JSON.stringify(b) });
+      const h = { "Content-Type": "application/json" }; if (ep.key) h.Authorization = `Bearer ${ep.key}`;
+      r = await fetch(ep.api, { method: "POST", signal, headers: h, body: JSON.stringify(b) });
     } catch (e) { if (e.name === "AbortError") throw e; const err = new Error(friendly(0)); err.status = 0; throw err; }
     if (!r.ok) {
       let m = ""; try { m = (await r.json()).error?.message || ""; } catch {}
@@ -740,6 +816,7 @@ async function groq(body, signal) {
     }
     return r;
   };
+  if (ep.api !== API) return go(body);   // başka sağlayıcı: Groq'a özel alan gönderme
   try { return await go({ ...body, reasoning_format: "hidden" }); }
   catch (e) { if (e.status === 400 && /reasoning/i.test(e.raw || "")) return go(body); throw e; }
 }
@@ -760,16 +837,26 @@ async function streamText(resp, onTok) {
 }
 
 /* ── Oturumlar ───────────────────────────────────────────────────────── */
-const curSession = () => S.sessions.find((s) => s.id === S.cur);
+const curSession = () => S.sessions.find((s) => s.id === S.cur && tabOf(s) === S.tab);
 function newSession() {
-  const s = { id: Date.now().toString(36), title: "Yeni sohbet", messages: [], ts: Date.now() };
+  const s = { id: Date.now().toString(36), title: S.tab === "projebot" ? "Yeni proje" : "Yeni sohbet", messages: [], ts: Date.now(), tab: S.tab };
   S.sessions.unshift(s); S.cur = s.id; save(); render(); renderList();
   return s;
 }
+function switchTab(t, quiet) {
+  if (busy && t !== S.tab) { toast("Cevap bitince sekme değiştir."); paintSeg($("tabSeg"), S.tab); return; }
+  S.tab = t === "projebot" ? "projebot" : "sohbet";
+  if (!curSession()) S.cur = S.sessions.find((x) => tabOf(x) === S.tab)?.id || null;
+  if (!curSession()) { newSession(); } else { save(); render(); renderList(); }
+  paintSeg($("tabSeg"), S.tab);
+  $("input").placeholder = S.tab === "projebot" ? "Projebot'a proje fikrini anlat…" : "Coode'a bir şey sor…";
+  if (!quiet) render._anim = false;
+}
 function renderList() {
   const el = $("slist"); el.innerHTML = "";
-  const list = S.sessions.filter((s) => s.messages.length || s.id === S.cur);
-  if (!list.length) { el.innerHTML = `<div class="empty-list">Henüz sohbet yok.</div>`; return; }
+  const list = S.sessions.filter((s) => tabOf(s) === S.tab && (s.messages.length || s.id === S.cur));
+  $("secTitle").textContent = S.tab === "projebot" ? "Projeler" : "Sohbetler";
+  if (!list.length) { el.innerHTML = `<div class="empty-list">${S.tab === "projebot" ? "Henüz proje yok." : "Henüz sohbet yok."}</div>`; return; }
   for (const s of list) {
     const row = document.createElement("div"); row.className = "sitem";
     if (s.id === S.cur) row.setAttribute("aria-current", "true");
@@ -777,7 +864,7 @@ function renderList() {
     row.querySelector(".st").onclick = () => { S.cur = s.id; save(); render(); renderList(); closeDrawer(); };
     row.querySelector(".del").onclick = () => {
       S.sessions = S.sessions.filter((x) => x.id !== s.id);
-      if (S.cur === s.id) S.cur = S.sessions[0]?.id || null;
+      if (S.cur === s.id) S.cur = S.sessions.find((x) => tabOf(x) === S.tab)?.id || null;
       save(); if (!curSession()) newSession(); else { render(); renderList(); }
     };
     el.appendChild(row);
@@ -794,7 +881,7 @@ const IC = {
 };
 const ICON_EXT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
 function aiHTML(m) {
-  let h = `<div class="who"><span class="logo">${logoSVG(22)}</span>Coode</div>`;
+  let h = `<div class="who"><span class="logo">${logoSVG(22)}</span>${S.tab === "projebot" ? "Projebot" : "Coode"}</div>`;
   if (m.steps?.length) h += `<div class="steps">${m.steps.map((s, i) => `<div class="step glass-thin"><i class="dot${m.pending && i === m.steps.length - 1 ? " live" : ""}"></i>${esc(s)}</div>`).join("")}</div>`;
   if (m.pending && !m.content) h += `<div class="typing" aria-label="Yazıyor"><i></i><i></i><i></i></div>`;
   else if (m.error) h += `<div class="errbox">${IC.alert}<div>${esc(cleanAI(m.content))}</div></div>`;
@@ -818,7 +905,25 @@ function bubble(m) {
 function render() {
   const inner = $("inner"); inner.innerHTML = "";
   const s = curSession();
-  $("modeTag").style.display = S.agent ? "" : "none";
+  if ((!s || !s.messages.length) && S.tab === "projebot") {
+    const ic = (p) => `<span class="ci"><svg class="i" viewBox="0 0 24 24">${p}</svg></span>`;
+    if (!(S.pb.model || "").trim()) {
+      inner.innerHTML = `<div class="empty rise"><span class="hero-logo logo">${logoSVG(76)}</span><h1>Projebot</h1><p>Yarışma projelerin için ayrı bir yardımcı.</p>
+        <div class="pb-empty glass"><h3>Model ekle</h3><p>Projebot'un kullanacağı modeli Ayarlar'dan gir. Groq modeli olabilir ya da kendi API adresin.</p>
+        <button class="btn btn-glass press" id="pbAdd">Model ekle</button></div></div>`;
+      $("pbAdd").onclick = () => { openSettings(); setTimeout(() => $("pbCard").scrollIntoView({ behavior: "smooth", block: "start" }), 80); $("pbModel").focus({ preventScroll: true }); };
+      return;
+    }
+    inner.innerHTML = `<div class="empty rise"><span class="hero-logo logo">${logoSVG(76)}</span><h1>Projebot</h1><p>Hangi yarışmaya hazırlanıyoruz?</p>
+      <div class="chips">
+        <button class="chip glass press" data-q="Deneyap için özgün bir proje fikri öner">${ic('<path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/>')}<span>Deneyap proje fikri<small>Özgün fikir üretir</small></span></button>
+        <button class="chip glass press" data-q="TEKNOFEST için takım projesi fikri ve yol haritası hazırla">${ic('<path d="M12 3c3 2 5 5.5 5 9.5L15 15H9l-2-2.5C7 8.5 9 5 12 3Z"/><path d="M9 15l-2 4 3-1M15 15l2 4-3-1"/><circle cx="12" cy="9.5" r="1.6"/>')}<span>TEKNOFEST planı<small>Yol haritası çıkarır</small></span></button>
+        <button class="chip glass press" data-q="TÜBİTAK 2204 başvuru formu için proje özeti yaz">${ic('<path d="M7 3.5h7l4 4v13H7a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 7 3.5Z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>')}<span>TÜBİTAK 2204 özeti<small>Form metni yazar</small></span></button>
+        <button class="chip glass press" data-q="Projemin zayıf yanlarını jüri gözüyle değerlendir">${ic('<path d="M12 4 4.5 8v4.5c0 4 3.2 6.8 7.5 7.5 4.3-.7 7.5-3.5 7.5-7.5V8Z"/><path d="m9 12 2 2 4-4"/>')}<span>Jüri gözüyle bak<small>Eksikleri bulur</small></span></button>
+      </div></div>`;
+    inner.querySelectorAll(".chip").forEach((c) => (c.onclick = () => { $("input").value = c.dataset.q; send(); }));
+    return;
+  }
   if (!s || !s.messages.length) {
     const first = (S.name || "").trim().split(/\s+/)[0] || "";
     const ic = (p) => `<span class="ci"><svg class="i" viewBox="0 0 24 24">${p}</svg></span>`;
@@ -920,6 +1025,8 @@ async function send() {
   const inp = $("input"); const text = inp.value.trim();
   if (!text || busy) return;
   if (!S.key) { openOnboarding(); return; }
+  const tab = S.tab;
+  if (tab === "projebot" && !(S.pb.model || "").trim()) { toast("Önce Projebot'a model ekle."); $("pbAdd")?.click(); return; }
   inp.value = ""; autosize();
   let s = curSession() || newSession();
   if (!s.messages.length) { s.title = text.replace(/\s+/g, " ").slice(0, 34); }
@@ -930,15 +1037,16 @@ async function send() {
   const paint = () => { el.innerHTML = aiHTML(ai); scrollEnd(); };
 
   busy = true; setBusy(true); abortCtl = new AbortController();
+  const ep = await endpoint(tab);
   const history = s.messages.slice(0, -1).filter((m) => !m.error).slice(-20).map((m) => ({ role: m.role, content: cleanAI(m.content) }));
-  const msgs = [{ role: "system", content: systemPrompt() }, ...history];
+  const msgs = [{ role: "system", content: tab === "projebot" ? projebotPrompt() : systemPrompt() }, ...history];
   try {
-    if (S.agent) {
+    if (S.agent && tab === "sohbet") {
       const ctx = { links: ai.links };
       let finalText = null;
       for (let step = 0; step < 5 && finalText === null; step++) {
         let r;
-        try { r = await groq({ model: S.model, messages: msgs, tools: TOOLS, tool_choice: "auto", max_tokens: 2048, temperature: 0.6 }, abortCtl.signal); }
+        try { r = await groq({ model: ep.model, messages: msgs, tools: TOOLS, tool_choice: "auto", max_tokens: 2048, temperature: 0.6 }, abortCtl.signal, ep); }
         catch (e) { if (e.status === 400 && /tool|function/i.test(e.raw || "")) break; throw e; }
         const msg = (await r.json()).choices[0].message;
         if (!msg.tool_calls?.length) { finalText = msg.content || ""; break; }
@@ -956,14 +1064,19 @@ async function send() {
         ai.content = full;
       }
     }
-    if (!S.agent || !ai.content) {
-      const r = await groq({ model: S.model, messages: msgs, stream: true, max_tokens: 2048, temperature: 0.7 }, abortCtl.signal);
+    if (!S.agent || tab === "projebot" || !ai.content) {
+      const r = await groq({ model: ep.model, messages: msgs, stream: true, max_tokens: 2048, temperature: 0.7 }, abortCtl.signal, ep);
       ai.content = await streamText(r, (full) => { ai.content = full; paint(); });
     }
     ai.content = cleanAI(ai.content) || "(boş cevap)";
   } catch (e) {
     if (e.name === "AbortError") ai.content = ai.content || "(durduruldu)";
-    else { ai.error = true; ai.content = e.status === undefined ? e.message : friendly(e.status, e.raw || e.message); }
+    else {
+      ai.error = true; ai.content = e.status === undefined ? e.message : friendly(e.status, e.raw || e.message);
+      if (tab === "projebot" && e.status === 404) ai.content = `Projebot modeli bulunamadı (${ep.model}). Ayarlar > Projebot'tan kontrol et.`;
+      else if (tab === "projebot" && e.status === 401 && ep.api !== API) ai.content = "Projebot API anahtarı geçersiz. Ayarlar > Projebot'tan kontrol et.";
+      if (tab === "sohbet" && e.status === 404 && !S.model) { S.autoModel = null; save(); }
+    }
   }
   delete ai.pending; if (!ai.steps.length) delete ai.steps; if (!ai.links.length) delete ai.links;
   save(); paint();
@@ -1043,6 +1156,7 @@ function applyTheme() {
   paintSeg($("themeSeg"), S.theme);
   paintSeg($("agentSeg"), S.agent ? "1" : "0");
   paintSeg($("voiceSeg"), S.voice ? "1" : "0");
+  paintSeg($("tabSeg"), S.tab);
   if ($("voiceBtn")) paintVoice();
 }
 $("themeSeg").onclick = (e) => { const b = e.target.closest("button"); if (b) { S.theme = b.dataset.v; save(); applyTheme(); } };
@@ -1056,6 +1170,9 @@ function renderMem() {
 function openSettings() {
   closeDrawer();
   $("sKey").value = S.key; $("sModel").value = S.model; $("sName").value = S.name;
+  $("pbModel").value = S.pb.model || ""; $("pbUrl").value = S.pb.url || ""; $("pbKey").value = ""; $("pbStatus").textContent = "";
+  $("pbKey").placeholder = S.pb.key ? `Kayıtlı: ${S.pb.key.slice(0, 4)}…${S.pb.key.slice(-4)}` : "Boş = Groq anahtarın";
+  paintModelNow();
   $("sStatus").className = "status"; $("sStatus").textContent = S.key ? `Kayıtlı anahtar: ${S.key.slice(0, 6)}…${S.key.slice(-4)}` : "";
   if (S.key) $("sStatus").classList.add("ok");
   renderMem(); $("settings").classList.add("show"); $("settings").scrollTop = 0; applyTheme();
@@ -1068,14 +1185,16 @@ $("setClose").onclick = () => {
 function setStatus(id, ok, t) { const el = $(id); el.className = "status " + (ok ? "ok" : "bad"); el.textContent = t; }
 $("sSave").onclick = () => {
   const k = $("sKey").value.trim();
-  S.model = $("sModel").value.trim() || DEFAULT_MODEL;
+  S.model = $("sModel").value.trim(); paintModelNow();
   const n = $("sName").value.trim(); if (n) S.name = n;
   if (!k) { save(); setStatus("sStatus", false, "Anahtar boş, mevcut anahtar korunuyor."); return; }
   S.key = k; save(); setStatus("sStatus", true, `Kaydedildi: ${k.slice(0, 6)}…${k.slice(-4)}`);
 };
-async function testKey(key, model) {
-  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model, messages: [{ role: "user", content: "Sadece 'tamam' yaz." }], max_tokens: 200, reasoning_format: "hidden" }) })
+async function testKey(key, model, api) {
+  api = api || API;
+  const h = { "Content-Type": "application/json" }; if (key) h.Authorization = `Bearer ${key}`;
+  const body = { model, messages: [{ role: "user", content: "Sadece 'tamam' yaz." }], max_tokens: 200 }; if (api === API) body.reasoning_format = "hidden";
+  const r = await fetch(api, { method: "POST", headers: h, body: JSON.stringify(body) })
     .catch(() => ({ ok: false, status: 0, json: async () => ({}) }));
   if (r.ok) return null;
   let m = ""; try { m = (await r.json()).error?.message || ""; } catch {}
@@ -1085,9 +1204,33 @@ async function testKey(key, model) {
 $("sTest").onclick = async () => {
   const k = $("sKey").value.trim() || S.key; if (!k) { setStatus("sStatus", false, "API anahtarı boş."); return; }
   setStatus("sStatus", true, "Test ediliyor…");
-  const err = await testKey(k, $("sModel").value.trim() || DEFAULT_MODEL);
+  const typed = $("sModel").value.trim();
+  const err = await testKey(k, typed || (k === S.key ? await resolveChatModel(true) : DEFAULT_MODEL)); paintModelNow();
   err ? setStatus("sStatus", false, err) : setStatus("sStatus", true, "Bağlantı başarılı.");
 };
+function paintModelNow() {
+  const el = $("modelNow");
+  if (S.model) { el.textContent = "Elle seçildi: " + S.model; return; }
+  el.textContent = S.autoModel?.id ? "Otomatik: " + S.autoModel.id : "Otomatik: ilk mesajda Groq'tan seçilecek";
+}
+function readPb() {
+  const k = $("pbKey").value.trim();
+  return { model: $("pbModel").value.trim(), url: $("pbUrl").value.trim(), key: k || S.pb.key || "" };
+}
+$("pbSave").onclick = () => {
+  const pb = readPb();
+  if (!pb.model) { setStatus("pbStatus", false, "Model adı boş."); return; }
+  S.pb = pb; save(); setStatus("pbStatus", true, `Kaydedildi: ${pb.model}${pb.url ? " · " + pb.url : " · Groq"}`);
+  if (S.tab === "projebot") render();
+};
+$("pbTest").onclick = async () => {
+  const pb = readPb();
+  if (!pb.model) { setStatus("pbStatus", false, "Model adı boş."); return; }
+  setStatus("pbStatus", true, "Test ediliyor…");
+  const err = await testKey(pb.key || (pb.url ? "" : S.key), pb.model, chatURL(pb.url));
+  err ? setStatus("pbStatus", false, err) : setStatus("pbStatus", true, "Projebot bağlantısı başarılı.");
+};
+$("tabSeg").onclick = (e) => { const b = e.target.closest("button"); if (b && b.dataset.v !== S.tab) switchTab(b.dataset.v); };
 $("memClear").onclick = () => { S.memory = []; save(); renderMem(); toast("Hafıza temizlendi"); };
 let delArm = 0;
 $("allClear").onclick = (e) => {
@@ -1164,8 +1307,8 @@ $("aboutVer").textContent = VERSION;
 
 /* ── Başlat ──────────────────────────────────────────────────────────── */
 applyTheme();
-if (!curSession()) { S.cur = S.sessions[0]?.id || null; if (!curSession()) newSession(); }
-render();
+switchTab(S.tab, true);
+if (S.key && !S.model) resolveChatModel().catch(() => {});
 if (!S.key || !S.name) openOnboarding();
 // Android geri tuşu: önce açık paneli kapat
 window.coodeBack = () => {

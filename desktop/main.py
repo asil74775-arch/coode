@@ -107,6 +107,7 @@ class LeftPanel(QWidget):
 
         # ── Yeni sohbet ───────────────────────────────────────────────────────
         new_btn = QPushButton("+  Yeni Sohbet")
+        self._new_btn = new_btn
         new_btn.setFixedHeight(38)
         new_btn.setStyleSheet(
             f"QPushButton{{background:{th.get('accent')}; color:{th.get('accent_text')}; "
@@ -120,6 +121,7 @@ class LeftPanel(QWidget):
 
         # ── Oturum listesi ────────────────────────────────────────────────────
         sec_lbl = QLabel("SOHBETLER")
+        self._sec_lbl = sec_lbl
         sec_lbl.setStyleSheet(
             f"color:{th.get('text_muted')}; font-size:9px; font-weight:700; "
             f"letter-spacing:1.5px; background:transparent;"
@@ -222,7 +224,13 @@ class LeftPanel(QWidget):
 
     def refresh_sessions(self):
         self._session_list.clear()
+        cont = getattr(self._main, "_chat_container", None)
+        mode = getattr(cont, "mode", "sohbet")
+        self._sec_lbl.setText("PROJELER" if mode == "projebot" else "SOHBETLER")
+        self._new_btn.setText("+  Yeni Proje" if mode == "projebot" else "+  Yeni Sohbet")
         for s in mem.list_sessions():
+            if (s["session"].startswith("pb")) != (mode == "projebot"):
+                continue
             custom  = mem.get_session_name(s["session"])
             name    = custom if custom != s["session"] else (s.get("preview") or "Sohbet")
             name    = name.replace("\n", " ")
@@ -279,8 +287,9 @@ class LeftPanel(QWidget):
 
 # ── Sohbet Paneli ─────────────────────────────────────────────────────────────
 class ChatPanel(QWidget):
-    def __init__(self, user_name: str, main_win, parent=None):
+    def __init__(self, user_name: str, main_win, mode: str = "sohbet", parent=None):
         super().__init__(parent)
+        self._mode    = "projebot" if mode == "projebot" else "sohbet"
         self._main    = main_win
         self._user    = user_name
         self._session = ""
@@ -292,6 +301,7 @@ class ChatPanel(QWidget):
         lay.setSpacing(0)
 
         self._chat_view = ChatView()
+        self._chat_view.ai_name = "Projebot" if self._mode == "projebot" else "Coode"
         self._chat_view.edit_submitted.connect(self._on_edit)
         self._chat_view.speak_requested.connect(self._speak_text)
         lay.addWidget(self._chat_view, stretch=1)
@@ -310,7 +320,8 @@ class ChatPanel(QWidget):
         input_row.setSpacing(8)
 
         self._input = QLineEdit()
-        self._input.setPlaceholderText("Coode'a bir sey yaz...")
+        self._input.setPlaceholderText(
+            "Projebot'a proje fikrini anlat..." if self._mode == "projebot" else "Coode'a bir şey yaz...")
         self._input.setFixedHeight(48)
         self._input.setStyleSheet(
             f"QLineEdit{{background:{th.get('surface2')}; color:{th.get('text')}; "
@@ -395,16 +406,30 @@ class ChatPanel(QWidget):
         self._chat_view.add_streaming_bubble()
 
         history  = mem.get_history(self._session, limit=20)[:-1]
+
+        # ── Projebot sekmesi: kullanıcının eklediği model ──
+        if self._mode == "projebot":
+            from llm import projebot_endpoint, build_projebot_messages, OpenAICompatWorker
+            ep = projebot_endpoint()
+            if not ep["model"]:
+                self._on_error("Projebot'a henüz model eklenmedi. Ayarlar > Projebot bölümünden model adını gir.")
+                return
+            self._worker = OpenAICompatWorker(build_projebot_messages(history, text),
+                                              ep["api"], ep["key"], ep["model"])
+            self._worker.token.connect(self._on_token)
+            self._worker.finished.connect(self._on_done)
+            self._worker.error.connect(self._on_error)
+            self._worker.start()
+            return
+
         messages = build_messages(history, text)
 
-        # Agent mı sohbet mi? — otomatik karar
+        # ── Sohbet sekmesi: yerel Qwen 9B (varsa) ya da Groq ──
+        # Araç gerektiren istekler (alarm, arama, dosya…) Groq'un araç kullanan ajanına gider;
+        # düz sohbet yerel model kuruluysa yerelde kalır.
         from agent import should_use_agent, CodeAgentWorker
-        from llm import _get_backend
-        backend = _get_backend()
-        use_agent = (
-            should_use_agent(text)
-            and backend == "groq"   # agent sadece Groq'ta (tool-use destekli)
-        )
+        from llm import groq_key as _gk
+        use_agent = should_use_agent(text) and bool(_gk())
 
         if use_agent:
             from config import GROQ_API_KEY, GROQ_MODEL
@@ -449,6 +474,7 @@ class ChatPanel(QWidget):
 
     def _on_error(self, msg):
         self._chat_view.finalize_streaming_bubble(f"Hata: {msg}")
+        self._stream_buf = ""
         self._worker = None
         self._send_btn.setEnabled(True)
 
@@ -629,10 +655,99 @@ class ChatTabsContainer(QWidget):
         self._chat_tabs.tabCloseRequested.connect(self._close_tab)
 
         self._chat_tabs.tabBar().hide()
-        lay.addWidget(self._chat_tabs)
+
+        # ── Sekmeler: Sohbet | Projebot ──
+        self.mode  = mem.get_pref("chat_mode", "sohbet")
+        if self.mode not in ("sohbet", "projebot"):
+            self.mode = "sohbet"
+        self._last = {"sohbet": None, "projebot": None}
+        lay.addWidget(self._build_header())
+        lay.addWidget(self._chat_tabs, stretch=1)
 
         # İlk sohbet
         self.new_chat()
+        self._paint_tabs()
+        self._status_timer = QTimer(self)
+        self._status_timer.timeout.connect(self._paint_status)
+        self._status_timer.start(15000)
+
+    def _build_header(self) -> QWidget:
+        hdr = QWidget()
+        hdr.setObjectName("chat_header")
+        self._header = hdr
+        h = QHBoxLayout(hdr)
+        h.setContentsMargins(20, 14, 20, 4)
+        h.setSpacing(10)
+        group = QFrame()
+        group.setObjectName("tab_group")
+        g = QHBoxLayout(group)
+        g.setContentsMargins(4, 4, 4, 4)
+        g.setSpacing(4)
+        self._tab_btns = {}
+        for key, label in (("sohbet", "Sohbet"), ("projebot", "Projebot")):
+            b = QPushButton(label)
+            b.setObjectName("tab")
+            b.setCheckable(True)
+            b.setCursor(Qt.PointingHandCursor)
+            b.setMinimumWidth(104)
+            b.clicked.connect(lambda _=False, k=key: self.set_mode(k))
+            g.addWidget(b)
+            self._tab_btns[key] = b
+        h.addWidget(group)
+        h.addStretch()
+        self._status_dot = QLabel("●")
+        self._status_lbl = QLabel("")
+        h.addWidget(self._status_dot)
+        h.addWidget(self._status_lbl)
+        self._style_header()
+        return hdr
+
+    def _style_header(self):
+        self._header.setStyleSheet(
+            f"QFrame#tab_group{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:20px;}}"
+            f"QPushButton#tab{{background:transparent; border:none; border-radius:16px; padding:7px 18px; "
+            f"color:{th.get('text_dim')}; font-size:13px; font-weight:500; min-height:18px;}}"
+            f"QPushButton#tab:hover{{color:{th.get('text')}; background:{th.get('surface3')};}}"
+            f"QPushButton#tab:checked{{color:{th.get('accent')}; background:{th.get('accent_glow')}; "
+            f"border:1px solid {th.get('accent_dim')};}}"
+            f"QLabel{{background:transparent; color:{th.get('text_muted')}; font-size:11px;}}"
+        )
+
+    def _paint_tabs(self):
+        for k, b in self._tab_btns.items():
+            b.setChecked(k == self.mode)
+        self._paint_status()
+
+    def _paint_status(self):
+        from llm import backend_label
+        try:
+            text = backend_label(self.mode)
+        except Exception:
+            text = ""
+        ok = not text.startswith(("Model", "Hiç"))
+        local = text.startswith("Yerel")
+        self._status_lbl.setText(text)
+        self._status_dot.setStyleSheet(
+            f"background:transparent; font-size:9px; color:{th.get('accent') if ok else th.get('warning')};")
+        self._status_lbl.setToolTip("Yerel model ekran kartında çalışıyor" if local else "")
+
+    def set_mode(self, mode: str):
+        mode = "projebot" if mode == "projebot" else "sohbet"
+        cur = self.current_panel()
+        if cur is not None and cur._worker is not None and mode != self.mode:
+            self._paint_tabs()       # cevap bitmeden sekme değişmesin
+            return
+        self.mode = mode
+        mem.set_pref("chat_mode", mode)
+        panel = self._last.get(mode)
+        if panel is not None and self._chat_tabs.indexOf(panel) >= 0:
+            self._chat_tabs.setCurrentWidget(panel)
+        else:
+            sessions = [s["session"] for s in mem.list_sessions()
+                        if s["session"].startswith("pb") == (mode == "projebot")]
+            self.new_chat(sessions[0] if sessions else "")
+        self._paint_tabs()
+        self._main.left.refresh_sessions()
 
     def new_chat(self, session_id: str = "") -> ChatPanel:
         import time
@@ -641,9 +756,15 @@ class ChatTabsContainer(QWidget):
                 w = self._chat_tabs.widget(i)
                 if getattr(w, "_session", None) == session_id:
                     self._chat_tabs.setCurrentIndex(i)
+                    self.mode = w._mode
+                    self._last[self.mode] = w
+                    if hasattr(self, "_tab_btns"):
+                        self._paint_tabs()
                     return w
-        sid   = session_id or str(int(time.time()))[-8:]
-        panel = ChatPanel(self._user, self._main)
+        if session_id:
+            self.mode = "projebot" if session_id.startswith("pb") else "sohbet"
+        sid   = session_id or (("pb" if self.mode == "projebot" else "") + str(int(time.time() * 10))[-9:])
+        panel = ChatPanel(self._user, self._main, self.mode)
         panel.set_session(sid)
         if session_id:
             panel.load_history()
@@ -654,6 +775,9 @@ class ChatTabsContainer(QWidget):
             label = "Yeni Sohbet"
         self._chat_tabs.addTab(panel, label)
         self._chat_tabs.setCurrentWidget(panel)
+        self._last[self.mode] = panel
+        if hasattr(self, "_tab_btns"):
+            self._paint_tabs()
         return panel
 
     def current_panel(self) -> "ChatPanel | None":
@@ -836,6 +960,8 @@ class MainWindow(QMainWindow):
         th.load()
         QApplication.instance().setStyleSheet(th.build_qss())
         self.left.refresh_theme()
+        self._chat_container._style_header()
+        self._chat_container._paint_status()
 
     def _start_radar(self):
         self._radar_w = RadarWorker()

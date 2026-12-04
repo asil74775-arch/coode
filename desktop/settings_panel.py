@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
 )
 import theme as th
 import memory as mem
-from config import OLLAMA_HOST, OLLAMA_MODEL, HF_API_URL, HF_API_KEY, GROQ_API_KEY, GROQ_MODEL
+from config import OLLAMA_HOST, OLLAMA_MODEL, LOCAL_MODEL, HF_API_URL, HF_API_KEY, GROQ_API_KEY, GROQ_MODEL
 
 
 class SettingsPanel(QWidget):
@@ -53,14 +53,14 @@ class SettingsPanel(QWidget):
         lay.addWidget(theme_card)
 
         # ── Groq API ──────────────────────────────────────────────────────────
-        lay.addWidget(self._section("Groq API (Llama 70B — Ucretsiz)"))
+        lay.addWidget(self._section("Groq API (ücretsiz)"))
         groq_card = self._card()
         gc_lay    = QVBoxLayout(groq_card)
 
         groq_info = QLabel(
-            "groq.com'dan ucretsiz API key al.\n"
-            "Groq key varsa Coode otomatik olarak Groq'u kullanir.\n"
-            "Agent modu (CodeAgent) sadece Groq ile calisir."
+            "console.groq.com'dan ücretsiz API anahtarı al.\n"
+            "Yerel Qwen 9B kurulu değilse Sohbet sekmesi Groq'u kullanır.\n"
+            "Araç gerektiren işler (alarm, arama, dosya…) her zaman Groq'taki ajanla çalışır."
         )
         groq_info.setWordWrap(True)
         groq_info.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
@@ -101,10 +101,17 @@ class SettingsPanel(QWidget):
         gc_lay.addWidget(self._groq_status)
         lay.addWidget(groq_card)
 
-        # ── Ollama / Model ────────────────────────────────────────────────────
-        lay.addWidget(self._section("Model"))
+        # ── Yerel model (Sohbet sekmesi) ──────────────────────────────────────
+        lay.addWidget(self._section("Yerel model · Sohbet sekmesi"))
         model_card = self._card()
         mc_lay     = QVBoxLayout(model_card)
+        local_info = QLabel(
+            "Colab'da eğitilen Qwen 9B, Ollama ile bu bilgisayarın ekran kartında çalışır "
+            "(Q4, yaklaşık 6 GB VRAM). Kuruluysa Sohbet sekmesi önce onu kullanır, yoksa Groq'a geçer."
+        )
+        local_info.setWordWrap(True)
+        local_info.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
+        mc_lay.addWidget(local_info)
 
         row1 = QHBoxLayout()
         row1.addWidget(QLabel("Ollama sunucu:"))
@@ -114,15 +121,66 @@ class SettingsPanel(QWidget):
 
         row2 = QHBoxLayout()
         row2.addWidget(QLabel("Model:"))
-        self._model_input = QLineEdit(mem.get_pref("ollama_model") or OLLAMA_MODEL)
+        self._model_input = QLineEdit(mem.get_pref("local_model") or LOCAL_MODEL)
+        self._model_input.setPlaceholderText("coode-9b")
         row2.addWidget(self._model_input)
         mc_lay.addLayout(row2)
 
+        local_btns = QHBoxLayout()
         btn_save_model = QPushButton("Kaydet")
         btn_save_model.setObjectName("primary")
         btn_save_model.clicked.connect(self._save_model)
-        mc_lay.addWidget(btn_save_model)
+        btn_check_local = QPushButton("Kontrol et")
+        btn_check_local.clicked.connect(self._check_local)
+        local_btns.addWidget(btn_save_model)
+        local_btns.addWidget(btn_check_local)
+        local_btns.addStretch()
+        mc_lay.addLayout(local_btns)
+        self._local_status = QLabel("")
+        self._local_status.setWordWrap(True)
+        self._local_status.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
+        mc_lay.addWidget(self._local_status)
         lay.addWidget(model_card)
+
+        # ── Projebot sekmesi ──────────────────────────────────────────────────
+        lay.addWidget(self._section("Projebot"))
+        pb_card = self._card()
+        pb_lay  = QVBoxLayout(pb_card)
+        pb_info = QLabel("Projebot sekmesinin modeli. Adres boşsa Groq ve Groq anahtarın kullanılır. "
+                         "Ollama için adres: http://localhost:11434/v1")
+        pb_info.setWordWrap(True)
+        pb_info.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
+        pb_lay.addWidget(pb_info)
+        self._pb_inputs = {}
+        for key, label, ph, secret in (("pb_model", "Model:", "örn. qwen/qwen3.8-27b", False),
+                                       ("pb_url", "API adresi:", "Boş = Groq", False),
+                                       ("pb_key", "API anahtarı:", "Boş = Groq anahtarın", True)):
+            row = QHBoxLayout()
+            lbl = QLabel(label)
+            lbl.setFixedWidth(90)
+            inp = QLineEdit(mem.get_pref(key) or "")
+            inp.setPlaceholderText(ph)
+            if secret:
+                inp.setEchoMode(QLineEdit.Password)
+            row.addWidget(lbl)
+            row.addWidget(inp)
+            pb_lay.addLayout(row)
+            self._pb_inputs[key] = inp
+        pb_btns = QHBoxLayout()
+        btn_pb_save = QPushButton("Kaydet")
+        btn_pb_save.setObjectName("primary")
+        btn_pb_save.clicked.connect(self._save_pb)
+        btn_pb_test = QPushButton("Test et")
+        btn_pb_test.clicked.connect(self._test_pb)
+        pb_btns.addWidget(btn_pb_save)
+        pb_btns.addWidget(btn_pb_test)
+        pb_btns.addStretch()
+        pb_lay.addLayout(pb_btns)
+        self._pb_status = QLabel("")
+        self._pb_status.setWordWrap(True)
+        self._pb_status.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
+        pb_lay.addWidget(self._pb_status)
+        lay.addWidget(pb_card)
 
         # ── Hugging Face API ──────────────────────────────────────────────────
         lay.addWidget(self._section("Hugging Face API (GPU'suz)"))
@@ -214,9 +272,12 @@ class SettingsPanel(QWidget):
 
     def _card(self) -> QFrame:
         f = QFrame()
+        f.setObjectName("card")
+        # Yalnızca kartın kendisine: içindeki QLabel'lar (QFrame türevi) çerçeve almasın
         f.setStyleSheet(
-            f"QFrame{{background:{th.get('surface')}; border:1px solid {th.get('border')}; "
-            f"border-radius:{th.get('radius')}px; padding:4px;}}"
+            f"QFrame#card{{background:{th.get('surface')}; border:1px solid {th.get('border')}; "
+            f"border-radius:20px; padding:6px;}}"
+            f"QLabel{{background:transparent; border:none;}}"
         )
         return f
 
@@ -232,9 +293,49 @@ class SettingsPanel(QWidget):
         self._update_theme_btn()
         self.theme_changed.emit()
 
+    def _status(self, lbl: QLabel, ok: bool, text: str):
+        lbl.setStyleSheet(f"color:{th.get('success') if ok else th.get('error')}; font-size:11px;")
+        lbl.setText(text)
+
     def _save_model(self):
-        mem.set_pref("ollama_host",  self._host_input.text().strip())
-        mem.set_pref("ollama_model", self._model_input.text().strip())
+        mem.set_pref("ollama_host",  self._host_input.text().strip() or OLLAMA_HOST)
+        mem.set_pref("local_model",  self._model_input.text().strip() or LOCAL_MODEL)
+        self._status(self._local_status, True, "Kaydedildi.")
+        self._check_local()
+
+    def _check_local(self):
+        from llm import local_available, local_model_name
+        name = local_model_name()
+        if local_available(force=True):
+            self._status(self._local_status, True, f"{name} kurulu. Sohbet sekmesi yerel modeli kullanıyor.")
+        else:
+            self._status(self._local_status, False,
+                         f"{name} bulunamadı. Ollama açık mı, model 'ollama create {name}' ile kuruldu mu? "
+                         "Kurulana kadar Sohbet sekmesi Groq'u kullanır.")
+
+    def _pb_values(self) -> dict:
+        return {k: w.text().strip() for k, w in self._pb_inputs.items()}
+
+    def _save_pb(self):
+        v = self._pb_values()
+        if not v["pb_model"]:
+            self._status(self._pb_status, False, "Model adı boş.")
+            return
+        for k in ("pb_model", "pb_url"):
+            mem.set_pref(k, v[k])
+        if v["pb_key"]:
+            mem.set_pref("pb_key", v["pb_key"])
+        self._status(self._pb_status, True, f"Kaydedildi: {v['pb_model']} · {v['pb_url'] or 'Groq'}")
+
+    def _test_pb(self):
+        from llm import _chat_url, groq_key, test_endpoint
+        v = self._pb_values()
+        if not v["pb_model"]:
+            self._status(self._pb_status, False, "Model adı boş.")
+            return
+        key = v["pb_key"] or mem.get_pref("pb_key") or ("" if v["pb_url"] else groq_key())
+        err = test_endpoint(_chat_url(v["pb_url"]), key, v["pb_model"])
+        self._status(self._pb_status, err is None, err or "Projebot bağlantısı başarılı.")
 
     def showEvent(self, event):
         """Ayarlar her açıldığında kayıtlı değerleri yeniden yükle

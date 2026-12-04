@@ -63,7 +63,9 @@ DB_PATH = os.path.join(DATA_DIR, "coode.db")
 # ── Model ─────────────────────────────────────────────────────────────────────
 # Ollama tabanlı (Qwen3-14B Q4 varsayılan). llm.py bu değerleri kullanır.
 OLLAMA_HOST    = "http://localhost:11434"
-OLLAMA_MODEL   = "qwen3:14b"          # ollama pull qwen3:14b
+OLLAMA_MODEL   = "coode-9b"           # Colab'da eğitilen Qwen 9B (GGUF Q4_K_M, ~6 GB VRAM)
+LOCAL_MODEL    = OLLAMA_MODEL         # Sohbet sekmesinin yerel modeli
+PROJEBOT_MODEL = ""                   # Projebot sekmesi: kullanıcı Ayarlar'dan ekler
 OLLAMA_TIMEOUT = 120                  # saniye
 
 # Fine-tune edilmiş model varsa bu yolu doldur, boşsa Ollama kullanılır.
