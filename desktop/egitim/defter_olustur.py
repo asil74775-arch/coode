@@ -242,6 +242,8 @@ model = FastLanguageModel.get_peft_model(
     model, r=LORA_R, lora_alpha=LORA_R * 2, lora_dropout=0, bias="none",
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     use_gradient_checkpointing="unsloth", random_state=42)
+# Qwen 3.5/3.8 gibi görsel+metin modellerde Unsloth bir "processor" döndürür; metin tokenizer'ı içindedir
+tokenizer = getattr(tokenizer, "tokenizer", tokenizer)
 assert tokenizer.convert_tokens_to_ids("<|im_start|>") != tokenizer.unk_token_id, "Bu model ChatML (<|im_start|>) kullanmıyor"
 durum(f"Model yüklendi, GPU bellek {torch.cuda.memory_allocated() / 1e9:.1f} GB")
 ''')
