@@ -94,6 +94,10 @@ TOOLS = [
         "Guvenli terminal komutu calistir (dir, echo, ipconfig, systeminfo, tasklist, "
         "pip list, git status/log).",
         {"cmd": {"type": "string", "description": "Komut"}}, ["cmd"]),
+    _fn("use_skill", "Kayitli bir Coode becerisinin (skill) talimatlarini yukler. Istek bir beceriye uyuyorsa once bunu cagir.",
+        {"name": {"type": "string", "description": "Beceri adi"}}, ["name"]),
+    _fn("fetch_url", "Bir web sayfasini acip duz metnini okur.",
+        {"url": {"type": "string", "description": "Tam adres"}}, ["url"]),
 ]
 
 AGENT_INSTRUCTIONS = """
@@ -400,7 +404,19 @@ def _tool_call(a):
     return "Arama acilamadi: bilgisayarda Telefon Baglantisi (Phone Link) kurulu ve telefona bagli olmali."
 
 
+def _tool_use_skill(a):
+    from kod_tools import KodTools
+    return KodTools(OUTPUTS_DIR).use_skill(a.get("name", ""))
+
+
+def _tool_fetch_url(a):
+    from kod_tools import fetch_url
+    return fetch_url(a.get("url", ""))
+
+
 _TOOL_DISPATCH = {
+    "use_skill":       _tool_use_skill,
+    "fetch_url":       _tool_fetch_url,
     "set_alarm":       _tool_set_alarm,
     "set_timer":       _tool_set_timer,
     "add_reminder":    _tool_add_reminder,

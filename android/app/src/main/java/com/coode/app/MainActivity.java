@@ -17,6 +17,7 @@ import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -44,6 +45,8 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int REQ_SPEECH = 42;
     private static final int REQ_CONTACTS = 43;
+    private static final int REQ_FILE = 44;
+    private ValueCallback<Uri[]> fileCallback;
     private static final Locale TR = new Locale("tr", "TR");
 
     private WebView web;
@@ -83,7 +86,24 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            // <input type="file"> için dosya seçici (sohbete dosya ekleme)
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCallback != null) fileCallback.onReceiveValue(null);
+                fileCallback = cb;
+                try {
+                    Intent i = params.createIntent();
+                    i.setType("*/*");
+                    if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                    startActivityForResult(i, REQ_FILE);
+                } catch (Exception e) {
+                    fileCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
         web.addJavascriptInterface(new Bridge(), "CoodeAndroid");
 
         initTts();
@@ -145,6 +165,36 @@ public class MainActivity extends Activity {
 
     /** JavaScript'ten cagrilan yerel ozellikler. */
     private class Bridge {
+        // İnternet araması ve sayfa okuma (WebView'de CORS engeli olmasın diye uygulama tarafında).
+        // JavascriptInterface çağrıları arka plan iş parçacığında çalışır; ağ isteği burada serbest.
+        @JavascriptInterface
+        public String http(String url, String form) {
+            java.net.HttpURLConnection c = null;
+            try {
+                c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setConnectTimeout(12000);
+                c.setReadTimeout(15000);
+                c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36");
+                c.setRequestProperty("Accept-Language", "tr,en;q=0.8");
+                if (form != null && !form.isEmpty()) {
+                    c.setRequestMethod("POST");
+                    c.setDoOutput(true);
+                    c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+                    c.getOutputStream().write(form.getBytes("UTF-8"));
+                }
+                java.io.InputStream in = c.getResponseCode() < 400 ? c.getInputStream() : c.getErrorStream();
+                java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int r, total = 0;
+                while ((r = in.read(buf)) > 0 && total < 1500000) { b.write(buf, 0, r); total += r; }
+                return b.toString("UTF-8");
+            } catch (Exception e) {
+                return "ERROR:" + e.getMessage();
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }
+
 
         @JavascriptInterface
         public String version() { return BuildConfigHolder.VERSION; }
@@ -344,6 +394,23 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_FILE) {
+            if (fileCallback != null) {
+                Uri[] out = null;
+                if (res == RESULT_OK && data != null) {
+                    if (data.getClipData() != null) {
+                        int n = data.getClipData().getItemCount();
+                        out = new Uri[n];
+                        for (int k = 0; k < n; k++) out[k] = data.getClipData().getItemAt(k).getUri();
+                    } else if (data.getData() != null) {
+                        out = new Uri[]{data.getData()};
+                    }
+                }
+                fileCallback.onReceiveValue(out);
+                fileCallback = null;
+            }
+            return;
+        }
         if (req != REQ_SPEECH) return;
         if (res == RESULT_OK && data != null) {
             ArrayList<String> r = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);

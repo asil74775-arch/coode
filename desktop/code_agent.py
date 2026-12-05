@@ -6,13 +6,45 @@ import threading
 import requests
 from PySide6.QtCore import QThread, Signal
 
-from kod_tools import KOD_SYSTEM, KOD_TOOLS, KodTools, parse_args
+from kod_tools import KOD_SYSTEM, ALL_TOOLS, KodTools, parse_args
 
 TOOL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.S)
 
 
 def kod_system(root: str) -> str:
-    return KOD_SYSTEM + f"\n\nÇalışma klasörü: {root}"
+    try:
+        import skills
+        extra = skills.prompt_list()
+    except Exception:
+        extra = ""
+    return (KOD_SYSTEM + " İnternette arama (web_search), sayfa okuma (fetch_url), tarayıcıda adres açma (open_url) "
+            "ve bilgisayarda uygulama/dosya açma (open_app) araçların da var." + extra + f"\n\nÇalışma klasörü: {root}")
+
+
+class OneShotWorker(QThread):
+    """Tek seferlik, araçsız istek (özet, beceri yazımı vb.)."""
+    finished = Signal(str)
+    error    = Signal(str)
+
+    def __init__(self, messages, api, key, model, groq=True, max_tokens=2048):
+        super().__init__()
+        self._m, self._api, self._key, self._model, self._groq, self._max = messages, api, key, model, groq, max_tokens
+
+    def run(self):
+        try:
+            body = {"model": self._model, "messages": self._m, "temperature": 0.3, "max_tokens": self._max}
+            if self._groq:
+                body["reasoning_format"] = "hidden"
+            h = {"Content-Type": "application/json"}
+            if self._key:
+                h["Authorization"] = f"Bearer {self._key}"
+            r = requests.post(self._api, json=body, headers=h, timeout=180)
+            if r.status_code >= 400:
+                raise RuntimeError(f"{r.status_code}: {r.text[:300]}")
+            t = r.json()["choices"][0]["message"].get("content") or ""
+            self.finished.emit(re.sub(r"<think>.*?</think>", "", t, flags=re.S).strip())
+        except Exception as e:
+            self.error.emit(str(e)[:300])
 
 
 class KodAgentWorker(QThread):
@@ -56,7 +88,7 @@ class KodAgentWorker(QThread):
     def _post(self, msgs, tools=True):
         body = {"model": self._model, "messages": msgs, "temperature": 0.3, "max_tokens": 4096}
         if tools:
-            body.update(tools=KOD_TOOLS, tool_choice="auto")
+            body.update(tools=ALL_TOOLS, tool_choice="auto")
         if self._groq:
             body["reasoning_format"] = "hidden"
         h = {"Content-Type": "application/json"}
@@ -117,7 +149,8 @@ class KodAgentWorker(QThread):
             for c in calls:
                 name = c["function"]["name"]
                 args = parse_args(c["function"].get("arguments"))
-                short = args.get("path") or args.get("command") or args.get("pattern") or ""
+                short = (args.get("path") or args.get("command") or args.get("pattern") or args.get("query")
+                         or args.get("url") or args.get("name") or "")
                 self.step.emit(f"{name}  {str(short)[:60]}")
                 out = self.tools.run(name, args)
                 msgs.append({"role": "tool", "tool_call_id": c["id"], "content": out})

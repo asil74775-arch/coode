@@ -123,8 +123,13 @@ def build_messages(history: list[dict], user_msg: str) -> list[dict]:
     facts = mem.get_pref("contacts", {}) or {}
     if facts:
         prompt += "\nKayitli kisiler: " + ", ".join(facts.keys())
+    try:
+        import skills
+        prompt += skills.prompt_list()
+    except Exception:
+        pass
     msgs = [{"role": "system", "content": prompt}]
-    msgs.extend(history[-20:])          # son 20 tur
+    msgs.extend(history)                # geçmiş: context.model_history (sıkıştırma özeti dahil)
     msgs.append({"role": "user", "content": user_msg})
     return msgs
 

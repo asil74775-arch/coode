@@ -35,7 +35,34 @@ def load() -> dict:
     _data["font_size"]   = _raw.get("font_size", 13)
     _data["radius"]      = _raw.get("radius", 16)
     _data["mode"]        = mode
+    acc = ACCENTS.get(_raw.get("accent", "yesil"), ACCENTS["yesil"])[mode]
+    _data["accent"], _data["accent_dim"], _data["accent_glow"], _data["success"] = acc[0], acc[1], acc[2], acc[0]
+    _data["accent_name"] = _raw.get("accent", "yesil")
     return _data
+
+
+# Vurgu rengi seçenekleri: (koyu: renk, koyu ton, parıltı) / (açık: ...)
+ACCENTS = {
+    "yesil":   {"dark": ("#22c55e", "#15803d", "rgba(34,197,94,0.16)"),  "light": ("#16a34a", "#166534", "rgba(22,163,74,0.14)")},
+    "mavi":    {"dark": ("#38bdf8", "#0369a1", "rgba(56,189,248,0.16)"), "light": ("#0284c7", "#075985", "rgba(2,132,199,0.14)")},
+    "mor":     {"dark": ("#a78bfa", "#6d28d9", "rgba(167,139,250,0.16)"), "light": ("#7c3aed", "#5b21b6", "rgba(124,58,237,0.14)")},
+    "turuncu": {"dark": ("#fb923c", "#c2410c", "rgba(251,146,60,0.16)"), "light": ("#ea580c", "#9a3412", "rgba(234,88,12,0.14)")},
+    "pembe":   {"dark": ("#f472b6", "#be185d", "rgba(244,114,182,0.16)"), "light": ("#db2777", "#9d174d", "rgba(219,39,119,0.14)")},
+    "kirmizi": {"dark": ("#f87171", "#b91c1c", "rgba(248,113,113,0.16)"), "light": ("#dc2626", "#991b1b", "rgba(220,38,38,0.14)")},
+}
+ACCENT_NAMES = {"yesil": "Yeşil", "mavi": "Mavi", "mor": "Mor", "turuncu": "Turuncu", "pembe": "Pembe", "kirmizi": "Kırmızı"}
+
+
+def set_accent(name: str):
+    if name not in ACCENTS:
+        return
+    _raw["accent"] = name
+    try:
+        with open(THEME_PATH, "w", encoding="utf-8") as f:
+            json.dump(_raw, f, indent=2, ensure_ascii=False)
+    except Exception:
+        pass
+    load()
 
 
 def reload() -> dict:

@@ -99,7 +99,6 @@ class LeftPanel(QWidget):
         lay.addWidget(_nav_btn("Artifact",  "◈", lambda: main_win._show_panel("artifact")))
         lay.addWidget(_nav_btn("Dosyalar",  "◉", lambda: main_win._show_panel("files")))
         lay.addWidget(_nav_btn("Sohbet",    "◇", lambda: main_win._show_panel("chat")))
-        lay.addWidget(_nav_btn("Ayarlar",   "◎", lambda: main_win._show_panel("settings")))
         lay.addSpacing(16)
 
         # ── Ayırıcı ──────────────────────────────────────────────────────────
@@ -219,20 +218,103 @@ class LeftPanel(QWidget):
         lay.addWidget(self.telemetry_bar)
         lay.addSpacing(10)
 
-        # ── Kullanıcı adı ─────────────────────────────────────────────────────
-        uname_row = QHBoxLayout()
-        dot = QLabel("●")
-        dot.setStyleSheet(f"color:{th.get('accent')}; font-size:8px; background:transparent;")
-        uname_lbl = QLabel(user_name)
-        uname_lbl.setStyleSheet(
-            f"color:{th.get('text_dim')}; font-size:11px; font-weight:500; background:transparent;"
-        )
-        uname_row.addWidget(dot)
-        uname_row.addWidget(uname_lbl)
-        uname_row.addStretch()
-        lay.addLayout(uname_row)
+        # ── Kullanıcı: tıklayınca hesap menüsü ───────────────────────────────
+        self._user_name = user_name
+        self._user_btn = QPushButton()
+        self._user_btn.setCursor(Qt.PointingHandCursor)
+        self._user_btn.setFixedHeight(46)
+        self._user_btn.clicked.connect(self._account_menu)
+        ub = QHBoxLayout(self._user_btn)
+        ub.setContentsMargins(8, 0, 10, 0)
+        ub.setSpacing(10)
+        self._avatar = QLabel()
+        self._avatar.setFixedSize(28, 28)
+        self._avatar.setAlignment(Qt.AlignCenter)
+        self._uname = QLabel()
+        self._dots = QLabel("⋯")
+        for x in (self._avatar, self._uname, self._dots):
+            x.setAttribute(Qt.WA_TransparentForMouseEvents)
+        ub.addWidget(self._avatar)
+        ub.addWidget(self._uname, 1)
+        ub.addWidget(self._dots)
+        self._paint_user_btn()
+        lay.addWidget(self._user_btn)
 
         self.refresh_sessions()
+
+    def _paint_user_btn(self):
+        n = (self._user_name or "Kullanıcı").strip()
+        self._avatar.setText(n[:1].upper())
+        self._avatar.setStyleSheet(f"background:{th.get('accent')}; color:{th.get('accent_text')}; border-radius:14px; "
+                                   f"font-size:13px; font-weight:700;")
+        self._uname.setText(n)
+        self._uname.setStyleSheet(f"background:transparent; color:{th.get('text')}; font-size:12px; font-weight:600;")
+        self._dots.setStyleSheet(f"background:transparent; color:{th.get('text_dim')}; font-size:18px;")
+        self._user_btn.setToolTip("Hesap menüsü")
+        self._user_btn.setStyleSheet(
+            f"QPushButton{{text-align:left; background:transparent; border:1px solid transparent; border-radius:14px; "
+            f"padding:0 10px; color:{th.get('text')}; font-size:12px; font-weight:600;}}"
+            f"QPushButton:hover{{background:{th.get('surface2')}; border-color:{th.get('border2')};}}")
+
+    def _account_menu(self):
+        m = self._main
+        menu = QMenu(self)
+        menu.setStyleSheet(
+            f"QMenu{{background:{th.get('surface')}; color:{th.get('text')}; border:1px solid {th.get('border2')}; "
+            f"border-radius:18px; padding:8px;}}"
+            f"QMenu::item{{padding:9px 28px 9px 14px; border-radius:12px;}}"
+            f"QMenu::item:selected{{background:{th.get('accent_glow')};}}"
+            f"QMenu::item:disabled{{color:{th.get('text_muted')};}}"
+            f"QMenu::separator{{height:1px; background:{th.get('border')}; margin:6px 10px;}}"
+            f"QMenu::indicator{{width:12px; left:4px;}}")
+        hdr = menu.addAction(self._user_name or "Kullanıcı")
+        hdr.setEnabled(False)
+        a = menu.addAction("Ayarlar")
+        a.setShortcut("Ctrl+,")
+        a.triggered.connect(lambda: m._show_panel("settings"))
+        menu.addAction("Kullanım").triggered.connect(m._show_usage)
+
+        renk = menu.addMenu("Renk")
+        renk.setStyleSheet(menu.styleSheet())
+        cur = th.get("accent_name", "yesil")
+        for k, ad in th.ACCENT_NAMES.items():
+            x = renk.addAction(ad)
+            x.setCheckable(True)
+            x.setChecked(k == cur)
+            x.triggered.connect(lambda _=False, k=k: (th.set_accent(k), m._apply_theme()))
+        renk.addSeparator()
+        for mode, ad in (("dark", "Gece"), ("light", "Gündüz")):
+            x = renk.addAction(ad)
+            x.setCheckable(True)
+            x.setChecked(th.get("mode") == mode)
+            x.triggered.connect(lambda _=False, mode=mode: (th.set_mode(mode), m._apply_theme()))
+
+        dil = menu.addMenu("Dil")
+        dil.setStyleSheet(menu.styleSheet())
+        t = dil.addAction("Türkçe")
+        t.setCheckable(True)
+        t.setChecked(True)
+        e = dil.addAction("English (yakında)")
+        e.setEnabled(False)
+
+        yardim = menu.addMenu("Yardım")
+        yardim.setStyleSheet(menu.styleSheet())
+        yardim.addAction("Komutlar").triggered.connect(lambda: m._cmd("/yardim"))
+        yardim.addAction("Beceriler").triggered.connect(lambda: m._cmd("/skills"))
+        yardim.addAction(f"Coode {__import__('config').APP_VERSION} hakkında").triggered.connect(m._about)
+
+        menu.addAction("Geri bildirim gönder").triggered.connect(
+            lambda: __import__("webbrowser").open(f"https://github.com/{__import__('config').GITHUB_REPO}/issues/new"))
+        menu.addSeparator()
+        menu.addAction("Güncellemeleri denetle").triggered.connect(lambda: m._check_updates(manual=True))
+        menu.addAction("Becerileri yönet").triggered.connect(m._skills_dialog)
+        menu.addAction("Telefon uygulamasını edin").triggered.connect(
+            lambda: __import__("webbrowser").open(f"https://github.com/{__import__('config').GITHUB_REPO}/releases"))
+        menu.addAction("API anahtarlarını al").triggered.connect(
+            lambda: __import__("webbrowser").open("https://console.groq.com/keys"))
+        menu.addSeparator()
+        menu.addAction("Oturumu kapat").triggered.connect(m._logout)
+        menu.exec(self._user_btn.mapToGlobal(self._user_btn.rect().topLeft()) - QPoint(0, menu.sizeHint().height() + 6))
 
     def add_mode_switch(self, w: QWidget):
         self._mode_slot.addWidget(w)
@@ -408,6 +490,71 @@ def mode_of(session_id: str) -> str:
     return "projebot" if s.startswith("pb") else "kod" if s.startswith("kd") else "sohbet"
 
 
+class CtxRing(QPushButton):
+    """Bağlam penceresi: ortada yüzde, etrafında doluluk halkası."""
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._pct = 0
+        self.setFixedSize(QSize(48, 48))
+        self.setCursor(Qt.PointingHandCursor)
+
+    def set_pct(self, pct: int):
+        self._pct = max(0, min(100, int(pct)))
+        self.update()
+
+    def paintEvent(self, e):
+        from PySide6.QtGui import QPainter, QPen, QColor, QFont
+        from PySide6.QtCore import QRectF
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        r = QRectF(3, 3, self.width() - 6, self.height() - 6)
+        p.setPen(QPen(QColor(th.get("border2")), 1))
+        p.setBrush(QColor(th.get("surface2")))
+        p.drawEllipse(r)
+        ring = r.adjusted(5, 5, -5, -5)
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(QColor(th.get("border2")), 3.2, Qt.SolidLine, Qt.RoundCap))
+        p.drawEllipse(ring)
+        col = th.get("error") if self._pct >= 90 else th.get("warning") if self._pct >= 70 else th.get("accent")
+        if self._pct > 0:
+            p.setPen(QPen(QColor(col), 3.2, Qt.SolidLine, Qt.RoundCap))
+            p.drawArc(ring, 90 * 16, -int(max(2, self._pct) * 3.6 * 16))
+        f = QFont(self.font())
+        f.setPixelSize(10)
+        f.setBold(True)
+        p.setFont(f)
+        p.setPen(QColor(th.get("text_dim") if self.underMouse() is False else th.get("text")))
+        p.drawText(r, Qt.AlignCenter, f"%{self._pct}")
+        p.end()
+
+
+def context_mod():
+    import context
+    return context
+
+
+COMMANDS = [
+    ("/yardim", "Komutları ve becerileri gösterir"),
+    ("/yeni", "Yeni sohbet açar"),
+    ("/temizle", "Bu sohbeti temizler"),
+    ("/compact", "Konuşmayı özetleyip bağlamı küçültür (/compact <odak>)"),
+    ("/autocompact", "Otomatik sıkıştırma: aç, kapat ya da eşik (/autocompact 70)"),
+    ("/baglam", "Bağlam penceresinin doluluğunu gösterir"),
+    ("/model", "Model seçer (/model yerel)"),
+    ("/skill", "Beceri: oluştur, yükle <adres>, sil <ad>"),
+    ("/skills", "Kayıtlı becerileri listeler"),
+    ("/ara", "İnternette arar (/ara <sorgu>)"),
+    ("/dosya", "Dosya ekler, model okur"),
+    ("/tema", "Gece / gündüz"),
+    ("/renk", "Vurgu rengi (/renk mavi)"),
+    ("/kullanim", "Kullanım bilgisi"),
+    ("/guncelle", "GitHub'da yeni sürüm var mı bakar"),
+    ("/disa-aktar", "Sohbeti markdown olarak kaydeder"),
+    ("/klasor", "Coodekod çalışma klasörünü değiştirir"),
+    ("/ayarlar", "Ayarları açar"),
+]
+
+
 def kod_root() -> str:
     import os
     root = mem.get_pref("kod_root") or os.path.join(os.path.expanduser("~"), "Coode Projeler")
@@ -445,9 +592,23 @@ class ChatPanel(QWidget):
         ilay.setContentsMargins(24, 8, 24, 10)
         ilay.setSpacing(8)
 
+        # Ek çipleri (eklenen dosyalar)
+        self._attachments = []
+        self._chips = QHBoxLayout()
+        self._chips.setSpacing(6)
+        self._chips.addStretch()
+        ilay.addLayout(self._chips)
+
         # Input satırı
         input_row = QHBoxLayout()
         input_row.setSpacing(8)
+
+        self._attach_btn = QPushButton("+")
+        self._attach_btn.setFixedSize(QSize(48, 48))
+        self._attach_btn.setCursor(Qt.PointingHandCursor)
+        self._attach_btn.setToolTip("Dosya ekle (/dosya)")
+        self._attach_btn.clicked.connect(self._attach_files)
+        input_row.addWidget(self._attach_btn)
 
         self._input = QLineEdit()
         self._input.setPlaceholderText(
@@ -463,6 +624,7 @@ class ChatPanel(QWidget):
             f"QLineEdit:focus{{border:1px solid {th.get('accent')};}}"
         )
         self._input.returnPressed.connect(self._send)
+        self._setup_completer()
         input_row.addWidget(self._input)
 
         # Model seçici: anlık model değiştirme
@@ -479,6 +641,11 @@ class ChatPanel(QWidget):
         self._model_btn.clicked.connect(self._pick_model)
         input_row.addWidget(self._model_btn)
         self.paint_model_btn()
+
+        # Bağlam penceresi göstergesi
+        self._ctx_btn = CtxRing()
+        self._ctx_btn.clicked.connect(lambda: self._run_command("/baglam"))
+        input_row.addWidget(self._ctx_btn)
 
         from widgets import mic_icon, send_icon
         self._voice_btn = QPushButton()
@@ -527,14 +694,20 @@ class ChatPanel(QWidget):
         )
         ilay.addWidget(disclaimer)
         lay.addWidget(input_wrapper)
+        self._style_controls()
+        self._skill_create = False
 
     def set_session(self, session_id: str):
         self._session = session_id
 
     def load_history(self):
+        from context import display_text
         self._chat_view.clear()
         for msg in mem.get_history_rows(self._session):
-            self._chat_view.add_bubble(msg["role"], msg["content"], msg["id"])
+            self._chat_view.add_bubble(msg["role"], display_text(msg["content"]), msg["id"])
+        if context_mod().compaction(self._session).get("summary"):
+            self._notice("*Bu sohbetin eski kısmı sıkıştırıldı; model özetini ve sonraki mesajları görüyor.*")
+        self._paint_ctx()
 
     def insert_message(self, text: str):
         self._input.setText(text)
@@ -542,22 +715,38 @@ class ChatPanel(QWidget):
 
     def _send(self):
         text = self._input.text().strip()
-        if not text or self._worker:
+        if (not text and not self._attachments) or self._worker:
             return
         self._input.clear()
+        self._skill_create = False
+        shown = None
+        if text.startswith("/") and not self._attachments:
+            shown = text
+            text = self._run_command(text)
+            if not text:
+                return
+        if self._attachments:
+            from context import attach_block
+            text = (text or "Bu dosyalara bak.") + "\n\n" + "\n\n".join(attach_block(n, c) for n, c in self._attachments)
+            self._clear_attachments()
+        self._send_text(text, shown)
+
+    def _send_text(self, text: str, shown: str | None = None):
+        from context import display_text, attach_block
+        if shown:   # komutla üretilen istem: ekranda komutu göster, modele istemi gönder
+            text = shown + "\n\n" + attach_block("komut", text)
         mid = mem.save_message(self._session, "user", text)
-        self._chat_view.add_bubble("user", text, mid)
+        self._chat_view.add_bubble("user", display_text(text), mid)
 
         self._stream_buf = ""
         self._agent_steps = []
         self._send_btn.setEnabled(False)
         self._chat_view.add_streaming_bubble()
 
-        history  = mem.get_history(self._session, limit=20)[:-1]
-
         from llm import (active_option, projebot_endpoint, build_projebot_messages,
                          OpenAICompatWorker, local_available, groq_key as _gk)
         opt = active_option(self._mode)
+        history = self._fit_history(context_mod().model_history(self._session)[:-1], opt)
         if self._mode == "kod":
             self._send_kod(history, text, opt)
             return
@@ -658,21 +847,30 @@ class ChatPanel(QWidget):
             mem.set_pref("kod_root", d)
             self._paint_root()
 
-    def _send_kod(self, history, text, opt):
-        from code_agent import KodAgentWorker, kod_system
-        from llm import groq_key as _gk, GROQ_CHAT_URL, local_available, local_model_name
+    def _endpoint(self, opt):
+        """Seçili modelin OpenAI uyumlu uç noktası: (api, key, model, groq) ya da None."""
+        from llm import groq_key as _gk, GROQ_CHAT_URL, local_available, local_model_name, projebot_endpoint
         from config import OLLAMA_HOST, GROQ_MODEL
-        root = kod_root()
         if opt is not None and opt["kind"] == "local" and local_available():
             host = mem.get_pref("ollama_host") or OLLAMA_HOST
-            api, key, model, groq = host.rstrip("/") + "/v1/chat/completions", "", local_model_name(), False
-        elif _gk():
+            return host.rstrip("/") + "/v1/chat/completions", "", local_model_name(), False
+        if opt is not None and opt["kind"] == "pb":
+            ep = projebot_endpoint()
+            return ep["api"], ep["key"], ep["model"], ep["groq"]
+        if _gk():
             model = (opt["model"] if opt is not None and opt["kind"] == "groq" else None) \
                 or mem.get_pref("groq_model") or GROQ_MODEL
-            api, key, groq = GROQ_CHAT_URL, _gk(), True
-        else:
+            return GROQ_CHAT_URL, _gk(), model, True
+        return None
+
+    def _send_kod(self, history, text, opt):
+        from code_agent import KodAgentWorker, kod_system
+        root = kod_root()
+        ep = self._endpoint(opt if (opt is None or opt["kind"] != "pb") else None)
+        if ep is None:
             self._on_error("Coodekod için model yok. Yerel coode-9b'yi kur ya da Ayarlar > Groq API'ye anahtar gir.")
             return
+        api, key, model, groq = ep
         msgs = [{"role": "system", "content": kod_system(root)}]
         msgs += [{"role": m["role"], "content": m["content"]} for m in history if m.get("role") in ("user", "assistant")]
         msgs.append({"role": "user", "content": text})
@@ -699,6 +897,310 @@ class ChatPanel(QWidget):
             self._worker._auto = True
         if self._worker is not None and hasattr(self._worker, "answer"):
             self._worker.answer(b in (run, always))
+
+    # ── Komutlar, bağlam, ekler ──────────────────────────────────────────────
+    def _style_controls(self):
+        pill = (f"QPushButton{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; "
+                f"border-radius:24px; padding:0 14px; color:{th.get('text_dim')}; font-size:12px;}}"
+                f"QPushButton:hover{{border-color:{th.get('accent')}; color:{th.get('text')};}}"
+                f"QPushButton::menu-indicator{{image:none; width:0;}}")
+        self._input.setStyleSheet(
+            f"QLineEdit{{background:{th.get('surface2')}; color:{th.get('text')}; "
+            f"border:1px solid {th.get('border2')}; border-radius:24px; padding:0px 22px; font-size:13px;}}"
+            f"QLineEdit:focus{{border:1px solid {th.get('accent')};}}")
+        self._pill = pill
+        self._model_btn.setStyleSheet(pill)
+        self._attach_btn.setStyleSheet(pill.replace("font-size:12px", "font-size:20px").replace("padding:0 14px", "padding:0"))
+        self._voice_btn.setStyleSheet(
+            f"QPushButton{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:24px;}}"
+            f"QPushButton:hover{{border-color:{th.get('accent')};}}")
+        self._send_btn.setStyleSheet(
+            f"QPushButton{{background:transparent; border:1px solid {th.get('border2')}; border-radius:24px;}}"
+            f"QPushButton:hover{{border:1px solid {th.get('accent')};}}"
+            f"QPushButton:disabled{{border:1px dashed {th.get('text_muted')};}}")
+        self._paint_speak()
+        self._paint_ctx()
+
+    def _setup_completer(self):
+        from PySide6.QtWidgets import QCompleter
+        import skills
+        words = [c for c, _ in COMMANDS] + ["/" + s["name"] for s in skills.list_skills()]
+        comp = QCompleter(words, self)
+        comp.setCaseSensitivity(Qt.CaseInsensitive)
+        comp.setFilterMode(Qt.MatchStartsWith)
+        comp.popup().setStyleSheet(
+            f"QListView{{background:{th.get('surface')}; color:{th.get('text')}; border:1px solid {th.get('border2')}; "
+            f"border-radius:12px; padding:4px;}} QListView::item{{padding:6px 10px; border-radius:8px;}}"
+            f"QListView::item:selected{{background:{th.get('accent_glow')}; color:{th.get('text')};}}")
+        self._input.setCompleter(comp)
+
+    def _notice(self, text: str):
+        """Modele gitmeyen, kaydedilmeyen bilgi balonu."""
+        b = self._chat_view.add_bubble("assistant", text, None)
+        try:
+            b.set_actions_visible(False)
+        except Exception:
+            pass
+
+    # Ekler
+    def _attach_files(self):
+        from PySide6.QtWidgets import QFileDialog
+        paths, _ = QFileDialog.getOpenFileNames(self, "Dosya ekle", kod_root() if self._mode == "kod" else "")
+        from context import read_any
+        import os
+        for pth in paths:
+            self._attachments.append((os.path.basename(pth), read_any(pth)))
+        self._paint_chips()
+
+    def _clear_attachments(self):
+        self._attachments = []
+        self._paint_chips()
+
+    def _paint_chips(self):
+        while self._chips.count() > 1:
+            it = self._chips.takeAt(0)
+            if it.widget():
+                it.widget().deleteLater()
+        for i, (name, content) in enumerate(self._attachments):
+            b = QPushButton(f"{name}  ·  {len(content) // 1000 + 1}K   ×")
+            b.setCursor(Qt.PointingHandCursor)
+            b.setToolTip("Kaldırmak için tıkla")
+            b.setStyleSheet(
+                f"QPushButton{{background:{th.get('accent_glow')}; border:1px solid {th.get('accent_dim')}; "
+                f"border-radius:14px; padding:4px 12px; color:{th.get('text')}; font-size:12px;}}")
+            b.clicked.connect(lambda _=False, k=i: (self._attachments.pop(k), self._paint_chips()))
+            self._chips.insertWidget(self._chips.count() - 1, b)
+
+    # Bağlam
+    def _system_text(self) -> str:
+        try:
+            if self._mode == "kod":
+                from code_agent import kod_system
+                return kod_system(kod_root())
+            from llm import build_messages
+            return build_messages([], "")[0]["content"]
+        except Exception:
+            return ""
+
+    def _fit_history(self, history, opt):
+        """Bağlam penceresine sığmayan en eski mesajları at (sıkıştırma kapalıyken güvence)."""
+        cm = context_mod()
+        limit = int(cm.window(opt) * 0.85) - cm.tokens(self._system_text()) - 1500
+        while history and sum(cm.tokens(m["content"]) for m in history) > max(limit, 1000):
+            history = history[1:]
+        return history
+
+    def _paint_ctx(self):
+        if not hasattr(self, "_ctx_btn") or not self._session:
+            return
+        from llm import active_option
+        cm = context_mod()
+        u = cm.usage(self._session, self._system_text())
+        win = cm.window(active_option(self._mode))
+        pct = min(100, round(u["total"] * 100 / win))
+        self._ctx_btn.set_pct(pct)
+        self._ctx_btn.setToolTip(f"Bağlam penceresi: ~{u['total']:,} / {win:,} token".replace(",", ".")
+                                 + ("\nEski kısım sıkıştırıldı" if u["compacted"] else "") + "\nAyrıntı: /baglam")
+        self._ctx_btn.update()
+
+    def _maybe_autocompact(self):
+        if not mem.get_pref("autocompact", True):
+            return
+        from llm import active_option
+        cm = context_mod()
+        u = cm.usage(self._session, self._system_text())
+        esik = int(mem.get_pref("autocompact_pct", cm.AUTO_DEFAULT))
+        if u["total"] * 100 / cm.window(active_option(self._mode)) >= esik and u["count"] > 4:
+            self._notice(f"*Bağlam %{esik} sınırını geçti, otomatik sıkıştırılıyor…*")
+            self._compact("")
+
+    def _compact(self, focus: str):
+        from llm import active_option
+        from code_agent import OneShotWorker
+        cm = context_mod()
+        msgs, upto = cm.summary_request(self._session, focus)
+        if not msgs:
+            self._notice("Sıkıştırılacak mesaj yok.")
+            return
+        opt = active_option(self._mode)
+        ep = self._endpoint(opt)
+        if ep is None:
+            self._notice("Sıkıştırmak için model yok.")
+            return
+        once = cm.usage(self._session, self._system_text())["total"]
+        api, key, model, groq = ep
+        w = OneShotWorker(msgs, api, key, model, groq)
+        self._worker = w
+        self._send_btn.setEnabled(False)
+
+        def bitti(summary):
+            cm.set_compaction(self._session, upto, summary)
+            sonra = cm.usage(self._session, self._system_text())["total"]
+            self._worker = None
+            self._send_btn.setEnabled(True)
+            self._notice(f"**Konuşma sıkıştırıldı** (~{once:,} → ~{sonra:,} token).".replace(",", ".")
+                         + "\n\n" + summary)
+            self._paint_ctx()
+
+        def hata(e):
+            self._worker = None
+            self._send_btn.setEnabled(True)
+            self._notice("Sıkıştırılamadı: " + e)
+
+        w.finished.connect(bitti)
+        w.error.connect(hata)
+        w.start()
+
+    def _run_command(self, text: str):
+        """Eğik çizgi komutu. Modele gidecek metin dönerse gönderilir; None ise komut burada bitti."""
+        import skills
+        import webbrowser
+        from llm import active_option
+        cm = context_mod()
+        parts = text.strip().split(maxsplit=1)
+        cmd = parts[0].lower()
+        arg = parts[1].strip() if len(parts) > 1 else ""
+        tr = str.maketrans("çğıöşü", "cgiosu")
+        key = cmd.translate(tr)
+        main = self._main
+
+        if key in ("/yardim", "/help", "/komutlar"):
+            rows = "\n".join(f"- `{c}`  {d.replace('<', '‹').replace('>', '›')}" for c, d in COMMANDS)
+            ss = skills.list_skills()
+            extra = ("\n\n**Beceriler:** " + ", ".join(f"`/{s['name']}`" for s in ss)) if ss else ""
+            self._notice("**Komutlar**\n\n" + rows + extra)
+        elif key in ("/yeni", "/new"):
+            main._chat_container.new_chat()
+        elif key in ("/temizle", "/clear"):
+            mem.clear_session(self._session)
+            mem.set_pref(f"compact_{self._session}", {})
+            self._chat_view.clear()
+            self._paint_ctx()
+            self._notice("Sohbet temizlendi.")
+        elif key in ("/sikistir", "/compact"):
+            self._compact(arg)
+        elif key == "/autocompact":
+            a = arg.lower().translate(tr)
+            if a in ("kapat", "off", "kapali"):
+                mem.set_pref("autocompact", False)
+            elif a in ("ac", "on", "acik", "auto", "auto all", ""):
+                mem.set_pref("autocompact", True)
+            if a.rstrip("%").isdigit():
+                mem.set_pref("autocompact", True)
+                mem.set_pref("autocompact_pct", max(30, min(95, int(a.rstrip("%")))))
+            on = mem.get_pref("autocompact", True)
+            self._notice(f"Otomatik sıkıştırma **{'açık' if on else 'kapalı'}**"
+                         + (f": bağlam %{mem.get_pref('autocompact_pct', cm.AUTO_DEFAULT)} dolunca eski kısım özetlenir." if on else ".")
+                         + "\n\n`/autocompact kapat` · `/autocompact aç` · `/autocompact 70`")
+        elif key in ("/baglam", "/context"):
+            u = cm.usage(self._session, self._system_text())
+            win = cm.window(active_option(self._mode))
+            pct = u["total"] * 100 / win
+            bar = "█" * round(pct / 5) + "░" * (20 - round(pct / 5))
+            sk = skills.list_skills()
+            self._notice(
+                f"**Bağlam penceresi** · %{pct:.0f}\n\n`{bar}`\n\n"
+                f"| Bölüm | Token (tahmini) |\n|---|---|\n"
+                f"| Sistem istemi | {u['system']:,} |\n| Mesajlar ({u['count']}) | {u['messages']:,} |\n"
+                f"| Toplam | {u['total']:,} / {win:,} |\n\n".replace(",", ".")
+                + f"Beceri: {len(sk)} · Sıkıştırılmış: {'evet' if u['compacted'] else 'hayır'} · "
+                f"Otomatik sıkıştırma: {'açık' if mem.get_pref('autocompact', True) else 'kapalı'}\n\n"
+                "`/compact` ile şimdi sıkıştırabilirsin.")
+        elif key == "/model":
+            if arg:
+                from llm import model_options, set_active_option
+                hit = [o for o in model_options(self._mode) if arg.lower() in (o["label"] + o["key"]).lower()]
+                if hit:
+                    set_active_option(self._mode, hit[0]["key"])
+                    self.paint_model_btn()
+                    main._chat_container._paint_status()
+                    self._notice(f"Model: **{hit[0]['label']}**")
+                else:
+                    self._notice("Bu ada uyan model yok.")
+            else:
+                self._pick_model()
+        elif key in ("/tema", "/theme"):
+            a = arg.lower().translate(tr)
+            th.set_mode("light" if a in ("gunduz", "acik", "light") else "dark" if a in ("gece", "koyu", "dark")
+                        else ("light" if th.get("mode") == "dark" else "dark"))
+            main._apply_theme()
+        elif key in ("/renk", "/color"):
+            a = arg.lower().translate(tr)
+            if a in th.ACCENTS:
+                th.set_accent(a)
+                main._apply_theme()
+            else:
+                self._notice("Renkler: " + ", ".join(f"`/renk {k}`" for k in th.ACCENTS))
+        elif key in ("/skills", "/beceriler"):
+            ss = skills.list_skills()
+            self._notice("**Beceriler**\n\n" + ("\n".join(f"- `/{s['name']}`: {s['description']}" for s in ss) if ss
+                         else "Henüz beceri yok.") +
+                         "\n\n`/skill oluştur <ne yapsın>` · `/skill yükle <adres>` · `/skill sil <ad>`")
+        elif key in ("/skill", "/beceri"):
+            sub, _, rest = arg.partition(" ")
+            sub = sub.lower().translate(tr)
+            if sub in ("olustur", "create", "yap", "yeni"):
+                if not rest:
+                    self._notice("Ne yapan bir beceri istediğini yaz: `/skill oluştur Deneyap başvuru formu dolduran`")
+                    return None
+                self._skill_create = True
+                return skills.CREATE_PROMPT.format(tarif=rest)
+            if sub in ("yukle", "install", "ekle", "indir"):
+                try:
+                    n = skills.install(rest)
+                    self._setup_completer()
+                    self._notice(f"Beceri yüklendi: `/{n}`")
+                except Exception as e:
+                    self._notice(f"Yüklenemedi: {e}\n\nSKILL.md dosyasının adresini ya da GitHub klasör adresini ver.")
+            elif sub in ("sil", "delete", "kaldir"):
+                self._notice("Silindi." if skills.delete(rest) else "Bu adda beceri yok.")
+                self._setup_completer()
+            else:
+                return self._run_command("/skills")
+        elif key in ("/ara", "/search"):
+            if not arg:
+                self._notice("Ne arayayım? `/ara Python liste sıralama`")
+                return None
+            return f"İnternette ara ve kaynaklarıyla özetle: {arg}"
+        elif key in ("/disa-aktar", "/disaaktar", "/export"):
+            import os
+            from config import OUTPUTS_DIR
+            from context import display_text
+            rows = mem.get_history_rows(self._session, limit=1000)
+            path = os.path.join(OUTPUTS_DIR, f"sohbet_{self._session}.md")
+            with open(path, "w", encoding="utf-8") as f:
+                for r in rows:
+                    f.write(("## Sen\n\n" if r["role"] == "user" else "## Coode\n\n") + display_text(r["content"]) + "\n\n")
+            self._notice(f"Dışa aktarıldı: `{path}`")
+            try:
+                os.startfile(OUTPUTS_DIR)
+            except Exception:
+                pass
+        elif key in ("/kullanim", "/usage", "/cost"):
+            main._show_usage()
+        elif key in ("/guncelle", "/update", "/surum"):
+            main._check_updates(manual=True)
+        elif key in ("/dosya", "/file", "/ekle"):
+            self._attach_files()
+        elif key in ("/klasor", "/cd") and self._mode == "kod":
+            if arg:
+                import os
+                if os.path.isdir(arg):
+                    mem.set_pref("kod_root", arg)
+                    self._paint_root()
+                    self._notice(f"Çalışma klasörü: `{arg}`")
+                else:
+                    self._notice("Böyle bir klasör yok.")
+            else:
+                self._pick_root()
+        elif key in ("/ayarlar", "/settings", "/config"):
+            main._show_panel("settings")
+        else:
+            s = skills.get(cmd[1:])
+            if s:
+                return f"{skills.as_instructions(s)}\n\nBu beceriye uyarak şunu yap: {arg or 'beceriyi uygula'}"
+            self._notice(f"`{cmd}` diye bir komut yok. `/yardim` yaz.")
+        return None
 
     def paint_model_btn(self):
         from llm import active_option
@@ -765,6 +1267,14 @@ class ChatPanel(QWidget):
             if found:
                 names = pr.save_all(found, self._session)
                 full = clean + "\n\n**Projelere eklendi:** " + ", ".join(names)
+        if self._skill_create:
+            import skills
+            clean, names = skills.from_reply(full)
+            self._skill_create = False
+            if names:
+                full = clean + "\n\n**Beceri kaydedildi:** " + ", ".join(f"`{n}`" for n in names) + \
+                    "\n\nKullanmak için `/" + names[0] + "` yaz; ilgili isteklerde model kendisi de kullanır."
+                self._setup_completer()
         if self._mode == "kod" and getattr(self._worker, "tools", None) is not None:
             ch = list(dict.fromkeys(self._worker.tools.changed))
             if ch:
@@ -779,11 +1289,14 @@ class ChatPanel(QWidget):
         self._worker = None
         self._send_btn.setEnabled(True)
         self._main.left.refresh_sessions()
+        self._paint_ctx()
+        self._maybe_autocompact()
         if mem.get_pref("voice_reply", False):
             import speech
             speech.speak(full)
 
     def _on_error(self, msg):
+        self._skill_create = False
         self._chat_view.finalize_streaming_bubble(f"Hata: {msg}")
         self._stream_buf = ""
         self._worker = None
@@ -1152,6 +1665,8 @@ class MainWindow(QMainWindow):
         self._chat_container = ChatTabsContainer(user_name, self)
         self._stack.addWidget(self._chat_container)   # idx 0
         self.left.add_mode_switch(self._chat_container._header)
+        from PySide6.QtGui import QShortcut, QKeySequence
+        QShortcut(QKeySequence("Ctrl+,"), self, activated=lambda: self._show_panel("settings"))
         self.left.refresh_sessions()
 
         self._artifact = ArtifactPanel()
@@ -1282,8 +1797,127 @@ class MainWindow(QMainWindow):
         th.load()
         QApplication.instance().setStyleSheet(th.build_qss())
         self.left.refresh_theme()
+        self.left._paint_user_btn()
         self._chat_container._style_header()
         self._chat_container._paint_status()
+        for p in self._chat_container.findChildren(ChatPanel):
+            p._style_controls()
+
+    # ── Hesap menüsü işlemleri ───────────────────────────────────────────────
+    def _cmd(self, text: str):
+        self._show_panel("chat")
+        p = self._chat_container.current_panel()
+        if p is not None:
+            p._run_command(text)
+
+    def _show_usage(self):
+        import context
+        sessions = mem.list_sessions()
+        msgs = toks = 0
+        for s_ in sessions:
+            for r in mem.get_history_rows(s_["session"], limit=2000):
+                msgs += 1
+                toks += context.tokens(r["content"])
+        p = self._chat_container.current_panel()
+        cur = context.usage(p._session, p._system_text())["total"] if p else 0
+        QMessageBox.information(self, "Kullanım",
+            f"Sohbet sayısı: {len(sessions)}\nMesaj sayısı: {msgs}\n"
+            f"Toplam metin: ~{toks:,} token\nBu sohbetin bağlamı: ~{cur:,} token\n\n".replace(",", ".")
+            + "Groq'un günlük ve dakikalık sınırlarını console.groq.com adresinden görebilirsin. "
+              "Yerel model (coode-9b) sınırsızdır.")
+
+    def _about(self):
+        from config import APP_VERSION
+        QMessageBox.information(self, "Coode", f"Coode {APP_VERSION}\nGeliştiren: Ahmet Selim Şentürk\n\n"
+                                "Coode bir yapay zekadır. Hatalı olabilir.")
+
+    def _check_updates(self, manual: bool = False):
+        from updater import UpdateCheckWorker, UpdateDialog
+        from config import APP_VERSION
+        w = UpdateCheckWorker(self)
+        self._upd_worker = w
+        w.update_available.connect(lambda v, n, u, pg: UpdateDialog(v, n, u, pg, self).exec())
+        if manual:
+            w.no_update.connect(lambda: QMessageBox.information(self, "Güncelleme", f"Coode güncel ({APP_VERSION})."))
+            w.check_failed.connect(lambda e: QMessageBox.warning(self, "Güncelleme", f"Kontrol edilemedi: {e[:200]}"))
+        w.start()
+
+    def _skills_dialog(self):
+        import skills
+        from PySide6.QtWidgets import QDialog, QListWidget
+        dlg = QDialog(self)
+        dlg.setWindowTitle("Beceriler")
+        dlg.resize(520, 420)
+        v = QVBoxLayout(dlg)
+        info = QLabel("Beceriler, Coode'un belirli işlerde uyduğu talimatlardır. Sohbette /ad ile çağırırsın; "
+                      "ilgili isteklerde model kendisi de kullanır.")
+        info.setWordWrap(True)
+        v.addWidget(info)
+        lst = QListWidget()
+        v.addWidget(lst, 1)
+
+        def doldur():
+            lst.clear()
+            for s_ in skills.list_skills():
+                it = QListWidgetItem(f"/{s_['name']}  ·  {s_['description']}")
+                it.setData(Qt.UserRole, s_["name"])
+                lst.addItem(it)
+        doldur()
+        row = QHBoxLayout()
+        b_new = QPushButton("Yeni beceri")
+        b_url = QPushButton("İnternetten yükle")
+        b_del = QPushButton("Sil")
+        b_open = QPushButton("Klasörü aç")
+        for b in (b_new, b_url, b_del, b_open):
+            row.addWidget(b)
+        v.addLayout(row)
+
+        def yeni():
+            t, ok = QInputDialog.getText(dlg, "Yeni beceri", "Beceri ne yapsın? (Coode yazar)")
+            if ok and t.strip():
+                dlg.accept()
+                self._show_panel("chat")
+                p = self._chat_container.current_panel()
+                p._input.setText("/skill oluştur " + t.strip())
+                p._send()
+
+        def yukle():
+            t, ok = QInputDialog.getText(dlg, "İnternetten yükle", "SKILL.md ya da GitHub klasör adresi:")
+            if ok and t.strip():
+                try:
+                    n = skills.install(t.strip())
+                    QMessageBox.information(dlg, "Beceriler", f"Yüklendi: /{n}")
+                    doldur()
+                except Exception as e:
+                    QMessageBox.warning(dlg, "Beceriler", f"Yüklenemedi: {e}")
+
+        def sil():
+            it = lst.currentItem()
+            if it and QMessageBox.question(dlg, "Sil", f"/{it.data(Qt.UserRole)} silinsin mi?") == QMessageBox.Yes:
+                skills.delete(it.data(Qt.UserRole))
+                doldur()
+
+        def klasor():
+            try:
+                __import__("os").startfile(skills.SKILLS_DIR)
+            except Exception:
+                pass
+        b_new.clicked.connect(yeni)
+        b_url.clicked.connect(yukle)
+        b_del.clicked.connect(sil)
+        b_open.clicked.connect(klasor)
+        dlg.exec()
+        for p in self._chat_container.findChildren(ChatPanel):
+            p._setup_completer()
+
+    def _logout(self):
+        if QMessageBox.question(self, "Oturumu kapat",
+                                "Kullanıcı adın ve Groq anahtarın silinip Coode kapanacak. Sohbetlerin kalır. Emin misin?"
+                                ) != QMessageBox.Yes:
+            return
+        for k in ("user_name", "groq_api_key", "tour_done"):
+            mem.set_pref(k, "")
+        QApplication.instance().quit()
 
     def _start_radar(self):
         self._radar_w = RadarWorker()

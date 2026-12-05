@@ -44,6 +44,78 @@ KOD_TOOLS = [
         {"command": {"type": "string", "description": "Komut"}}, ["command"]),
 ]
 
+# İnternet ve bilgisayar araçları (uygulamada açık; eğitim verisi yalnızca yukarıdakileri kullanır)
+WEB_TOOLS = [
+    _fn("web_search", "İnternette arar; başlık, adres ve özet döner. Güncel bilgi, belge, hata mesajı araştırmak için.",
+        {"query": {"type": "string", "description": "Arama sorgusu"}}, ["query"]),
+    _fn("fetch_url", "Bir web sayfasını açıp düz metnini okur (belge, makale, README).",
+        {"url": {"type": "string", "description": "Tam adres"}}, ["url"]),
+    _fn("open_url", "Kullanıcının tarayıcısında bir adres açar.",
+        {"url": {"type": "string", "description": "Tam adres"}}, ["url"]),
+    _fn("open_app", "Kullanıcının bilgisayarında bir uygulama, dosya ya da klasör açar (örn. notepad, calc, code, explorer, ya da çalışma klasöründeki bir dosya).",
+        {"name": {"type": "string", "description": "Uygulama adı ya da dosya yolu"}}, ["name"]),
+    _fn("use_skill", "Kayıtlı bir Coode becerisinin talimatlarını yükler. İstek bir beceriye uyuyorsa önce bunu çağır.",
+        {"name": {"type": "string", "description": "Beceri adı"}}, ["name"]),
+]
+ALL_TOOLS = KOD_TOOLS + WEB_TOOLS
+
+_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+
+def _http(url, data=None, timeout=15):
+    import urllib.request
+    import urllib.parse
+    if data is not None:
+        data = urllib.parse.urlencode(data).encode()
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": _UA, "Accept-Language": "tr,en;q=0.8"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(2_000_000).decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+
+
+def _strip_html(t):
+    import html
+    t = re.sub(r"(?is)<(script|style|noscript|svg|head)[^>]*>.*?</\1>", " ", t)
+    t = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr)>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    t = re.sub(r"[ \t\r\f\v]+", " ", t)
+    return re.sub(r"\n\s*\n+", "\n\n", t).strip()
+
+
+def web_search(query: str) -> str:
+    import urllib.parse
+    out = []
+    try:
+        body = _http("https://html.duckduckgo.com/html/", {"q": query})
+        for m in re.finditer(r'class="result__a"[^>]*href="([^"]+)"[^>]*>(.*?)</a>.*?class="result__snippet"[^>]*>(.*?)</', body, re.S):
+            href = m.group(1)
+            if "uddg=" in href:
+                href = urllib.parse.unquote(href.split("uddg=")[1].split("&")[0])
+            out.append((_strip_html(m.group(2)), href, _strip_html(m.group(3))))
+    except Exception:
+        pass
+    if not out:
+        try:
+            body = _http("https://www.bing.com/search?setlang=tr&q=" + urllib.parse.quote_plus(query))
+            for block in re.findall(r'<li class="b_algo".*?</li>', body, re.S):
+                a = re.search(r'<h2[^>]*><a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
+                p = re.search(r"<p[^>]*>(.*?)</p>", block, re.S)
+                if a:
+                    out.append((_strip_html(a.group(2)), a.group(1), _strip_html(p.group(1)) if p else ""))
+        except Exception as e:
+            return f"Arama yapılamadı: {e}"
+    if not out:
+        return "Sonuç bulunamadı."
+    return "\n\n".join(f"- {t}\n  {u}\n  {s}" for t, u, s in out[:8])
+
+
+def fetch_url(url: str) -> str:
+    if not re.match(r"https?://", url or ""):
+        url = "https://" + (url or "")
+    try:
+        return _cut(_strip_html(_http(url)), 10000)
+    except Exception as e:
+        return f"Sayfa açılamadı: {e}"
+
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", "dist", "build", ".idea", ".vscode"}
 MAX_OUT = 6000
 
@@ -158,8 +230,48 @@ class KodTools:
         out = (dec(r.stdout) + ("\n" + dec(r.stderr) if r.stderr else "")).strip()
         return _cut(f"çıkış kodu {r.returncode}\n{out}" if out else f"çıkış kodu {r.returncode} (çıktı yok)")
 
+    # ── internet ve bilgisayar ──
+    def web_search(self, query):
+        return web_search(query)
+
+    def fetch_url(self, url):
+        return fetch_url(url)
+
+    def open_url(self, url):
+        import webbrowser
+        if not re.match(r"https?://", url or ""):
+            url = "https://" + (url or "")
+        webbrowser.open(url)
+        return f"Tarayıcıda açıldı: {url}"
+
+    def open_app(self, name):
+        name = (name or "").strip()
+        local = os.path.join(self.root, name)
+        target = local if os.path.exists(local) else name
+        try:
+            if sys.platform == "win32":
+                os.startfile(target)
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", target])
+            else:
+                subprocess.Popen(["xdg-open", target])
+            return f"Açıldı: {name}"
+        except Exception as e:
+            return f"Açılamadı ({name}): {e}"
+
+    def use_skill(self, name):
+        try:
+            import skills
+        except Exception:
+            return "Beceri sistemi bu ortamda yok."
+        s = skills.get(name)
+        if not s:
+            have = ", ".join(x["name"] for x in skills.list_skills()) or "yok"
+            return f"'{name}' adında beceri yok. Kayıtlı beceriler: {have}"
+        return skills.as_instructions(s)
+
     def run(self, name: str, args: dict) -> str:
-        fn = getattr(self, name, None) if name in {t["function"]["name"] for t in KOD_TOOLS} else None
+        fn = getattr(self, name, None) if name in {t["function"]["name"] for t in ALL_TOOLS} else None
         if fn is None:
             return f"Bilinmeyen araç: {name}"
         try:
@@ -171,7 +283,7 @@ class KodTools:
             return f"Hata: {e}"
 
 
-KOD_PARAMS = {t["function"]["name"]: set(t["function"]["parameters"]["properties"]) for t in KOD_TOOLS}
+KOD_PARAMS = {t["function"]["name"]: set(t["function"]["parameters"]["properties"]) for t in KOD_TOOLS + WEB_TOOLS}
 
 
 def parse_args(raw) -> dict:
