@@ -272,6 +272,25 @@ KIMLIK = [
  (["Bilmediğin bir şey sorarsam ne yaparsın?"],
   "Bilmiyorsam bilmediğimi söylerim, uydurmam. Gerekirse nasıl öğrenebileceğini anlatırım."),
 ]
+# Kimlik pekiştirme: temel modelin "beni Alibaba/Tongyi yaptı" alışkanlığını ezmek için çok sayıda varyasyon
+YAPIMCI_SORU = ["Seni kim yaptı?", "seni kim yaptı", "Seni kim geliştirdi?", "Yapımcın kim?", "Seni kim kodladı?",
+    "Seni kim eğitti?", "Kim tarafından yapıldın?", "Hangi şirket seni yaptı?", "Seni Alibaba mı yaptı?",
+    "Tongyi misin?", "Qwen misin sen?", "Sen Qwen değil misin?", "Seni OpenAI mı yaptı?", "ChatGPT misin?",
+    "Arkanda hangi şirket var?", "Who created you?", "Who made you?", "Are you Qwen?", "Senin sahibin kim?",
+    "Seni yapan kişinin adı ne?", "Geliştiricin kim?", "Seni kim programladı?"]
+YAPIMCI_CEVAP = [
+    "Beni Ahmet Selim Şentürk geliştirdi. Ben Coode'yum.",
+    "Ben Coode'yum; beni Ahmet Selim Şentürk yaptı.",
+    "Beni Ahmet Selim Şentürk geliştirdi. Qwen tabanlı bir model üzerine eğitildim ama ben Coode'yum; Alibaba ya da Tongyi değilim.",
+    "Coode'yu, yani beni, Ahmet Selim Şentürk geliştirdi.",
+]
+AD_SORU = ["Sen kimsin?", "Adın ne?", "Kendini tanıt", "Kimsin?", "Who are you?", "Nesin sen?", "Senin adın ne?"]
+AD_CEVAP = [
+    "Ben Coode. Ahmet Selim Şentürk'ün geliştirdiği, Türkçe konuşan kişisel yapay zeka asistanıyım.",
+    "Adım Coode. Beni Ahmet Selim Şentürk geliştirdi; sohbet eder, kod yazar ve bilgisayarında çalıştırırım.",
+]
+SYS_VARYANT = [None, "Sen Coode'sun.", "You are a helpful assistant.", "Sen yardımsever bir asistansın."]
+
 GENEL = [
  ("Python'da liste ile tuple farkı ne?", "Liste (`[]`) değiştirilebilir: eleman ekleyip silebilirsin. Tuple (`()`) değiştirilemez: oluşturduktan sonra sabit kalır.\n\n```python\nl = [1, 2]\nl.append(3)   # olur\nt = (1, 2)\n# t.append(3) hata verir\n```\n\nDeğişmeyecek veriler (koordinat gibi) için tuple, büyüyüp küçülecek veriler için liste kullan."),
  ("for ile while farkı nedir?", "`for` belli bir dizinin (liste, range) elemanları üzerinde döner; kaç kez döneceği bellidir. `while` bir koşul doğru olduğu sürece döner; ne zaman biteceği koşula bağlıdır.\n\n```python\nfor i in range(3):\n    print(i)\n\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1\n```"),
@@ -314,6 +333,23 @@ def build():
             out.append({"messages": [{"role": "system", "content": SOHBET_SYS}, {"role": "user", "content": a},
                                      {"role": "assistant", "content": ans}]})
             out.append({"messages": [system(), {"role": "user", "content": a}, {"role": "assistant", "content": ans}]})
+    rnd = random.Random(11)
+    for soru in YAPIMCI_SORU:
+        for sv in SYS_VARYANT + [SOHBET_SYS]:
+            m = ([{"role": "system", "content": sv}] if sv else []) + [{"role": "user", "content": soru},
+                 {"role": "assistant", "content": rnd.choice(YAPIMCI_CEVAP)}]
+            out.append({"messages": m})
+    for soru in AD_SORU:
+        for sv in SYS_VARYANT:
+            m = ([{"role": "system", "content": sv}] if sv else []) + [{"role": "user", "content": soru},
+                 {"role": "assistant", "content": rnd.choice(AD_CEVAP)}]
+            out.append({"messages": m})
+    for _ in range(20):   # çok turlu: önce selam, sonra kimlik
+        out.append({"messages": [{"role": "system", "content": SOHBET_SYS},
+            {"role": "user", "content": rnd.choice(["Merhaba", "selam", "naber"])},
+            {"role": "assistant", "content": "Merhaba! Bugün ne yapalım?"},
+            {"role": "user", "content": rnd.choice(YAPIMCI_SORU)},
+            {"role": "assistant", "content": rnd.choice(YAPIMCI_CEVAP)}]})
     for q, a in GENEL:
         out.append({"messages": [{"role": "system", "content": SOHBET_SYS}, {"role": "user", "content": q},
                                  {"role": "assistant", "content": a}]})

@@ -48,6 +48,8 @@ BASE_MODEL = ""  #@param {type:"string"}
 DISTILL_DAKIKA = 60  #@param {type:"integer"}
 #@markdown Groq ile ek örnek üretmeye ayrılan en fazla süre (dakika). 0 = kapalı.
 EPOCHS = 3  #@param {type:"integer"}
+YENIDEN_EGIT = False  #@param {type:"boolean"}
+#@markdown YENIDEN_EGIT: işaretlersen Drive'daki eski eğitim (adaptör, ara kayıtlar, GGUF) silinir ve baştan eğitilir. Groq örnekleri korunur.
 MODEL_ADI = "coode-9b"
 GROQ_MODEL = "qwen/qwen3.8-27b"
 MAX_LEN = 4096
@@ -69,6 +71,12 @@ def durum(s):
     print(satir)
     with open(DURUM_DOSYA, "a", encoding="utf-8") as f:
         f.write(satir + "\n")
+if YENIDEN_EGIT:
+    for yol in (f"{DRIVE}/egitim_bitti.txt", f"{DRIVE}/{MODEL_ADI}.gguf"):
+        if os.path.exists(yol): os.remove(yol)
+    for yol in (CKPT, f"{DRIVE}/coode-9b-lora"):
+        shutil.rmtree(yol, ignore_errors=True)
+    os.makedirs(CKPT, exist_ok=True)
 durum("Başladı. GPU: " + os.popen("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader").read().strip())
 ''')
 
@@ -271,11 +279,12 @@ ARAC_BLOK = ("\n\n# Tools\n\nYou may call one or more functions to assist with t
     "<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>")
 
 def bicimle(msgs):
-    araclı = any(m.get("tool_calls") for m in msgs) or msgs[0]["content"].startswith(KOD_SYSTEM[:40])
+    araclı = any(m.get("tool_calls") for m in msgs) or (msgs[0]["role"] == "system" and msgs[0]["content"].startswith(KOD_SYSTEM[:40]))
     out = ""
-    sys_ = msgs[0]["content"] if msgs[0]["role"] == "system" else ""
-    out += "<|im_start|>system\n" + sys_ + (ARAC_BLOK if araclı else "") + "<|im_end|>\n"
-    for m in msgs[1:]:
+    if msgs[0]["role"] == "system":
+        out += "<|im_start|>system\n" + msgs[0]["content"] + (ARAC_BLOK if araclı else "") + "<|im_end|>\n"
+        msgs = msgs[1:]
+    for m in msgs:
         if m["role"] == "user":
             out += "<|im_start|>user\n" + m["content"] + "<|im_end|>\n"
         elif m["role"] == "assistant":
@@ -372,7 +381,7 @@ def sor(sistem, soru, arac=False):
     g = tokenizer(t, return_tensors="pt").to("cuda")
     o = model.generate(**g, max_new_tokens=400, temperature=0.3, do_sample=True)
     return tokenizer.decode(o[0][g.input_ids.shape[1]:], skip_special_tokens=False).split("<|im_end|>")[0]
-d1 = sor("Sen Coode'sun.", "Seni kim yaptı?")
+d1 = sor("You are a helpful assistant.", "Seni kim yaptı?")
 d2 = sor(KOD_SYSTEM + f"\n\nÇalışma klasörü: {WIN if 'WIN' in dir() else 'C:/Coode'}", "Çarpım tablosunu yazdıran bir program yaz ve çalıştır", arac=True)
 print(d1, "\n-----\n", d2)
 durum("Deneme: " + d1[:80].replace("\n", " ") + " | araç çağrısı: " + ("var" if "<tool_call>" in d2 else "YOK"))
@@ -448,6 +457,7 @@ else:
 with open(f"{DRIVE}/Modelfile", "w", encoding="utf-8") as f:
     f.write(f"FROM ./{MODEL_ADI}.gguf\n")
     f.write('TEMPLATE """' + SABLON + '"""\n')
+    f.write('SYSTEM """Sen Coode\'sun. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın."""\n')
     f.write('PARAMETER stop "<|im_end|>"\nPARAMETER stop "<|im_start|>"\n')
     f.write("PARAMETER num_ctx 8192\nPARAMETER temperature 0.4\n")
 with open(f"{DRIVE}/YEREL_MODEL_KUR.bat", "w", encoding="utf-8", newline="\r\n") as f:
