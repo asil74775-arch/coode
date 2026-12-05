@@ -26,6 +26,20 @@ if not exist Modelfile (
   pause
   exit /b 1
 )
+rem Ollama arka planda calismiyorsa baslat
+ollama list >nul 2>nul
+if errorlevel 1 (
+  echo  Ollama baslatiliyor...
+  start "" /min ollama serve
+  timeout /t 6 /nobreak >nul
+)
+ollama list >nul 2>nul
+if errorlevel 1 (
+  echo  Ollama baslatilamadi. Baslat menusunden Ollama'yi ac, sonra bu dosyayi tekrar calistir.
+  pause
+  exit /b 1
+)
+echo  Model ekleniyor, 1-2 dakika surebilir...
 ollama create coode-9b -f Modelfile
 if errorlevel 1 (
   echo  Kurulum basarisiz. Yukaridaki hataya bak.
