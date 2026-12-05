@@ -13,7 +13,11 @@ if errorlevel 1 (
   exit /b 1
 )
 if not exist coode-9b.gguf (
-  echo  coode-9b.gguf bulunamadi. Drive'daki Coode klasorunden indirip bu dosyanin yanina koy.
+  rem Drive indirirken adi degisebilir ^(coode-9b-.gguf, coode-9b (1).gguf^): bulunan ilk .gguf'u kullan
+  for %%f in (*.gguf) do if not exist coode-9b.gguf ren "%%f" coode-9b.gguf
+)
+if not exist coode-9b.gguf (
+  echo  .gguf dosyasi bulunamadi. Drive'daki Coode klasorunden indirip bu dosyanin yanina koy.
   pause
   exit /b 1
 )
