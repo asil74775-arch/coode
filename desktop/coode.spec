@@ -11,7 +11,7 @@ a = Analysis(
         ("coode.ico", "."),
         ("theme.json", "."),
     ],
-    hiddenimports=["groq", "agent", "pyautogui", "psutil", "pynvml", "speech", "reminders", "PySide6.QtTextToSpeech"],
+    hiddenimports=["groq", "agent", "skills", "context", "fx", "code_agent", "kod_tools", "pyautogui", "psutil", "pynvml", "speech", "reminders", "PySide6.QtTextToSpeech"],
     excludes=[
         "torch", "transformers", "peft", "bitsandbytes", "datasets", "deepspeed",
         "accelerate", "tensorflow", "jax", "diffusers", "faster_whisper", "vosk",

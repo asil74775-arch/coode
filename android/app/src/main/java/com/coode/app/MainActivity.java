@@ -449,6 +449,6 @@ public class MainActivity extends Activity {
 
     /** Surum bilgisi (BuildConfig'e bagimli olmadan). */
     static final class BuildConfigHolder {
-        static final String VERSION = "3.8.1";
+        static final String VERSION = "3.9.0";
     }
 }

@@ -129,6 +129,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
   background:color-mix(in srgb,var(--accent) 22%,rgb(var(--glass-tint)/.85));
   box-shadow:inset 0 1px 0 var(--glass-edge),0 2px 10px -2px color-mix(in srgb,var(--accent) 45%,transparent);
   transition:left var(--t) var(--ease-liquid),width var(--t) var(--ease-liquid)}
+.seg{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.seg.dragging .seg-thumb{transition:none;transform:scale(1.04,1.1);box-shadow:inset 0 1px 0 var(--glass-edge),0 6px 18px -4px color-mix(in srgb,var(--accent) 55%,transparent)}
+.seg-thumb{transform-origin:center}
+.seg-hov{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:var(--r-pill);z-index:0;pointer-events:none;opacity:0;
+  background:rgb(var(--glass-tint)/.5);box-shadow:inset 0 0 0 1px var(--glass-edge-low);
+  transition:left 140ms var(--ease-out),width 200ms var(--ease-out),opacity 200ms}
+.seg.hovering .seg-hov{opacity:1}
 
 /* ── Uygulama iskeleti ────────────────────────────────────────── */
 .app{position:fixed;inset:0;height:100dvh;overflow:hidden}
@@ -488,7 +495,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 
 <div class="scrim" id="scrim"></div>
 <nav class="drawer glass-thick" id="drawer" aria-label="Sohbetler">
-  <div class="dhead"><span class="logo" data-logo="40"></span><div><div class="t">Coode</div><div class="v" id="verTag">v3.8.1 · mobil</div></div></div>
+  <div class="dhead"><span class="logo" data-logo="40"></span><div><div class="t">Coode</div><div class="v" id="verTag">v3.9.0 · mobil</div></div></div>
   <div class="seg tabs dtabs glass-thin" id="tabSeg" aria-label="Sekmeler"><button data-v="sohbet"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>Sohbet</button><button data-v="projebot"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Projebot</button></div>
   <div class="model-line" id="modelLine"><i class="dot"></i><span></span></div>
   <div class="nav">
@@ -590,7 +597,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
       <div class="row"><button class="btn btn-glass press" id="memClear">Hafızayı temizle</button><button class="btn btn-glass btn-danger press" id="allClear">Tüm sohbetleri sil</button></div>
     </div>
     <div class="card glass">
-      <div class="about"><span class="logo" data-logo="48"></span><div><b>Coode <span class="num" id="aboutVer">3.8.1</span></b><span>Geliştirici: Ahmet Selim Şentürk</span></div></div>
+      <div class="about"><span class="logo" data-logo="48"></span><div><b>Coode <span class="num" id="aboutVer">3.9.0</span></b><span>Geliştirici: Ahmet Selim Şentürk</span></div></div>
       <div class="hint">Coode bir yapay zekadır. Hatalı olabilir.</div>
     </div>
   </div>
@@ -625,7 +632,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 <div class="toast glass-thick" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-const VERSION = "3.8.1";
+const VERSION = "3.9.0";
 const DEFAULT_MODEL = "qwen/qwen3.8-27b";      // Groq'taki en iyi Qwen 3.8
 // Telefonda Sohbet sekmesi Groq'un en iyi Qwen 3.8 modelini kullanır; yerel 9B yalnızca PC'de çalışır
 const PREFERRED = [/^qwen\/qwen3\.8-27b$/i, /qwen3\.8.*(32|30|27)b/i];
@@ -1405,7 +1412,7 @@ $("menuBtn").onclick = openDrawer; $("brandBtn").onclick = openDrawer; $("scrim"
 const startNew = () => { const s = curSession(); if (!s || s.messages.length) newSession(); closeDrawer(); input.focus(); };
 $("newBtn").onclick = startNew; $("newBtn2").onclick = startNew;
 let tx = null;
-$("drawer").addEventListener("touchstart", (e) => (tx = e.touches[0].clientX), { passive: true });
+$("drawer").addEventListener("touchstart", (e) => (tx = e.target.closest(".seg") ? null : e.touches[0].clientX), { passive: true });
 $("drawer").addEventListener("touchend", (e) => { if (tx !== null && tx - e.changedTouches[0].clientX > 60) closeDrawer(); tx = null; });
 
 /* ── Tema ────────────────────────────────────────────────────────────── */
@@ -1990,6 +1997,52 @@ $("amenu").onclick = (e) => {
 };
 document.addEventListener("click", (e) => { if (!e.target.closest("#amenu")) closeAcct(); });
 setTimeout(() => checkUpdate(false), 4000);
+
+/* ── Akan seçim: basılı tutup kaydırarak geç; fareyle gezerken kutu fareyle gelir ── */
+(function segDrag() {
+  let el = null, sx = 0, drag = false, pid = 0;
+  const btns = (e) => [...e.querySelectorAll("button")];
+  const nearest = (e, x) => { let best = null, d = 1e9; for (const b of btns(e)) { const c = b.offsetLeft + b.offsetWidth / 2, dd = Math.abs(c - x); if (dd < d) { d = dd; best = b; } } return best; };
+  document.addEventListener("pointerdown", (ev) => {
+    const e = ev.target.closest(".seg"); if (!e || ev.button > 0) return;
+    el = e; sx = ev.clientX; drag = false; pid = ev.pointerId;
+  }, true);
+  document.addEventListener("pointermove", (ev) => {
+    const e = ev.target.closest && ev.target.closest(".seg");
+    // fareyle gezinme: vurgu kutusu fareyi izler
+    if (ev.pointerType === "mouse" && !el) {
+      document.querySelectorAll(".seg.hovering").forEach((x) => { if (x !== e) x.classList.remove("hovering"); });
+      if (e) {
+        let h = e.querySelector(".seg-hov"); if (!h) { h = document.createElement("span"); h.className = "seg-hov"; e.prepend(h); }
+        const r = e.getBoundingClientRect(), x = ev.clientX - r.left, b = nearest(e, x) || btns(e)[0];
+        const w = b.offsetWidth, l = Math.max(4, Math.min(e.clientWidth - 4 - w, x - w / 2));
+        h.style.left = l + "px"; h.style.width = w + "px"; e.classList.add("hovering");
+      }
+      return;
+    }
+    if (!el || ev.pointerId !== pid) return;
+    if (!drag && Math.abs(ev.clientX - sx) < 6) return;
+    if (!drag) { drag = true; el.classList.add("dragging"); try { el.setPointerCapture(pid); } catch {} }
+    const th = el.querySelector(".seg-thumb"); if (!th) return;
+    const r = el.getBoundingClientRect(), x = ev.clientX - r.left, b = nearest(el, x);
+    const w = b.offsetWidth; th.style.width = w + "px";
+    th.style.left = Math.max(4, Math.min(el.clientWidth - 4 - w, x - w / 2)) + "px";
+    ev.preventDefault();
+  }, { passive: false });
+  const end = (ev) => {
+    if (!el) return;
+    const e = el; el = null;
+    if (!drag) return;
+    drag = false; e.classList.remove("dragging");
+    const th = e.querySelector(".seg-thumb");
+    const b = nearest(e, th.offsetLeft + th.offsetWidth / 2);
+    e._noclick = true; setTimeout(() => { e._noclick = false; if (b.getAttribute("aria-selected") === "true") paintSeg(e, b.dataset.v); else b.click(); }, 0);
+  };
+  document.addEventListener("pointerup", end, true);
+  document.addEventListener("pointercancel", end, true);
+  document.addEventListener("click", (ev) => { const e = ev.target.closest && ev.target.closest(".seg"); if (e && e._noclick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+  document.addEventListener("pointerleave", () => document.querySelectorAll(".seg.hovering").forEach((x) => x.classList.remove("hovering")));
+})();
 
 /* ── Başlat ──────────────────────────────────────────────────────────── */
 applyTheme();

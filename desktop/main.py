@@ -1518,6 +1518,8 @@ class ChatTabsContainer(QWidget):
             g.addWidget(b)
             self._tab_btns[key] = b
         h.addWidget(group)
+        from fx import SlideSeg
+        self._seg = SlideSeg(group, list(self._tab_btns.values()))
         st = QHBoxLayout()
         st.setContentsMargins(8, 0, 0, 0)
         st.setSpacing(6)
@@ -1535,15 +1537,17 @@ class ChatTabsContainer(QWidget):
             f"QFrame#tab_group{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:17px;}}"
             f"QPushButton#tab{{background:transparent; border:none; border-radius:13px; padding:6px 2px; "
             f"color:{th.get('text_dim')}; font-size:12px; font-weight:500; min-height:18px;}}"
-            f"QPushButton#tab:hover{{color:{th.get('text')}; background:{th.get('surface3')};}}"
-            f"QPushButton#tab:checked{{color:{th.get('accent')}; background:{th.get('accent_glow')}; "
-            f"border:1px solid {th.get('accent_dim')};}}"
+            f"QPushButton#tab:hover{{color:{th.get('text')};}}"
+            f"QPushButton#tab:checked{{color:{th.get('accent')};}}"
             f"QLabel{{background:transparent; color:{th.get('text_muted')}; font-size:11px;}}"
         )
 
     def _paint_tabs(self):
         for k, b in self._tab_btns.items():
             b.setChecked(k == self.mode)
+        if hasattr(self, "_seg"):
+            self._seg.restyle()
+            self._seg.select(self._tab_btns[self.mode])
         self._paint_status()
 
     def _paint_status(self):
@@ -1646,6 +1650,14 @@ class MainWindow(QMainWindow):
         root = QWidget()
         root.setObjectName("main_root")
         self.setCentralWidget(root)
+        # Apple tarzı imleç ve imlecin etrafında ışıltı
+        try:
+            from fx import mac_cursor, CursorGlow
+            self.setCursor(mac_cursor())
+            if mem.get_pref("cursor_glow", True):
+                self._glow = CursorGlow(self)
+        except Exception as e:
+            print("[fx]", e)
         root_lay = QHBoxLayout(root)
         root_lay.setContentsMargins(10, 10, 10, 10)
         root_lay.setSpacing(10)
@@ -1799,6 +1811,12 @@ class MainWindow(QMainWindow):
         self.left.refresh_theme()
         self.left._paint_user_btn()
         self._chat_container._style_header()
+        self._chat_container._paint_tabs()
+        try:
+            from fx import mac_cursor
+            self.setCursor(mac_cursor())
+        except Exception:
+            pass
         self._chat_container._paint_status()
         for p in self._chat_container.findChildren(ChatPanel):
             p._style_controls()

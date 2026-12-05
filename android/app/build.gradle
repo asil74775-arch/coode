@@ -10,8 +10,8 @@ android {
         applicationId "com.coode.app"
         minSdk 24
         targetSdk 34
-        versionCode 381
-        versionName "3.8.1"
+        versionCode 390
+        versionName "3.9.0"
     }
 
     // Sabit imza: yeni APK'lar eskisinin uzerine kurulur (sohbetler silinmez)

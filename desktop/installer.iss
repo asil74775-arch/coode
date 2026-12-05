@@ -3,7 +3,7 @@
 
 #define AppName "Coode"
 #ifndef AppVersion
-  #define AppVersion "3.8.1"
+  #define AppVersion "3.9.0"
 #endif
 #define AppPublisher "Ahmet Selim Senturk"
 

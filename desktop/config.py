@@ -6,7 +6,7 @@ import sys
 
 # ── Kimlik ────────────────────────────────────────────────────────────────────
 APP_NAME    = "Coode"
-APP_VERSION = "3.8.1"
+APP_VERSION = "3.9.0"
 AUTHOR      = "Ahmet Selim Şentürk"
 
 SYSTEM_PROMPT = """Sen Coode'sun. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı {user_name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
