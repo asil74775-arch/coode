@@ -7,7 +7,7 @@ Kullanıcı her güncelleme istediğinde değişiklik GitHub'da yayınlanır:
    `android/app/src/main/assets/index.html` (VERSION ve görünen sürüm yazıları).
 2. `Coode_Kaynak.zip`'i yeniden üret (desktop/ + android/ + VERSION + GUNCELLEME.md, `desktop/egitim/` hariç) ve push et.
    "Coode Derle" iş akışı EXE ve APK'yı derleyip `v<sürüm>` Release'i yayınlar.
-3. Bu oturum türü Release açıklamasını düzenleyemiyor ve build.yml değişikliği izin istiyor; yenilik notlarını kullanıcıya ayrıca ver.
+3. Yenilikleri pakete `NOTLAR.md` olarak koy; iş akışı Release açıklamasını buradan alır, eski sürümler açılışta bu metni görür.
 
 - APK imzası değişmez: `android/app/coode.keystore`, alias `coode`.
 - Arayüzde emoji yok; alt yazı: "Coode bir yapay zekadır. Hatalı olabilir."

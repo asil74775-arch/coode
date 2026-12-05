@@ -75,6 +75,12 @@ jobs:
     needs: [prep, apk, windows]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - name: Surum notlari (eski surumler acilista bu metni gorur)
+        run: |
+          unzip -o Coode_Kaynak.zip -d src
+          if [ -f src/NOTLAR.md ]; then cp src/NOTLAR.md notes.md; else printf 'Coode yeni surum.\n' > notes.md; fi
+          printf '\nPC: Coode_Setup dosyasini indir ve calistir (eskisinin uzerine kurulur, sohbetler silinmez).\nTelefon: Coode apk dosyasini indir ve kur.\n' >> notes.md
       - uses: actions/download-artifact@v4
         with:
           path: out
@@ -90,7 +96,5 @@ jobs:
           tag_name: v${{ needs.prep.outputs.ver }}
           name: Coode ${{ needs.prep.outputs.ver }}
           make_latest: true
-          body: |
-            PC: Coode_Setup dosyasini indir ve calistir (eskisinin uzerine kurulur, sohbetler silinmez).
-            Telefon: Coode apk dosyasini indir ve kur.
+          body_path: notes.md
           files: rel/*
