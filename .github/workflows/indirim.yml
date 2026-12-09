@@ -1,0 +1,35 @@
+name: İndirim botu - günlük kontrol
+on:
+  schedule:
+    - cron: "17 5 * * *"   # her gün 08:17 (Türkiye saati)
+  workflow_dispatch:
+    inputs:
+      mod:
+        description: "gunluk = takip + fırsatlar + mail, takip = sadece takip listesi"
+        default: gunluk
+        type: choice
+        options: [gunluk, takip]
+permissions:
+  contents: write
+concurrency:
+  group: indirim-gunluk
+  cancel-in-progress: false
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r indirim-botu/requirements.txt
+      - name: Fiyatları kontrol et
+        working-directory: indirim-botu
+        env:
+          GMAIL_ADRES: ${{ secrets.GMAIL_ADRES }}
+          GMAIL_UYGULAMA_SIFRESI: ${{ secrets.GMAIL_UYGULAMA_SIFRESI }}
+          MAIL_ALICI: ${{ secrets.MAIL_ALICI }}
+        run: python bot.py ${{ inputs.mod || 'gunluk' }}
+      - name: Sonuçları kaydet
+        run: bash indirim-botu/kaydet.sh "İndirim botu: fiyatlar güncellendi"
