@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-11T19:50:58+03:00",
+ "guncellendi": "2026-12-11T19:51:17+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -149,7 +149,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-11T19:50:54+03:00"
+   "kontrol": "2026-12-11T19:51:10+03:00"
   },
   "tmxj82hfu": {
    "sorgu": "thrustmaster tca quadrant",
@@ -331,7 +331,189 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-11T19:50:58+03:00"
+   "kontrol": "2026-12-11T19:51:13+03:00"
+  },
+  "tmxj82j0n": {
+   "sorgu": "thrustmaster tca quadrant",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-11",
+     "fiyat": 6499.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "Thrustmaster TCA Quadrant Add-on AirbusEdition Joystick",
+   "akakce": "https://www.akakce.com/joystick/en-ucuz-thrustmaster-tca-quadrant-add-on-airbusedition-joystick-fiyati,863778283.html",
+   "fiyat": 6499.0,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B08BKNBYLP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "resim": "https://cdn.akakce.com/z/thrustmaster/thrustmaster-tca-quadrant-add-on-airbusedition-joystick.jpg",
+   "teklif_sayisi": 9,
+   "min60": 5399.0,
+   "gecmis": [
+    {
+     "tarih": "2026-12-10",
+     "fiyat": 6499.0
+    },
+    {
+     "tarih": "2026-12-09",
+     "fiyat": 6434.01
+    },
+    {
+     "tarih": "2026-12-08",
+     "fiyat": 6401.52
+    },
+    {
+     "tarih": "2026-12-05",
+     "fiyat": 6369.02
+    },
+    {
+     "tarih": "2026-12-03",
+     "fiyat": 6499.0
+    },
+    {
+     "tarih": "2026-10-26",
+     "fiyat": 5399.0
+    },
+    {
+     "tarih": "2026-10-25",
+     "fiyat": 5589.14
+    },
+    {
+     "tarih": "2026-10-23",
+     "fiyat": 5524.15
+    },
+    {
+     "tarih": "2026-10-21",
+     "fiyat": 6015.82
+    },
+    {
+     "tarih": "2026-10-17",
+     "fiyat": 6499.0
+    },
+    {
+     "tarih": "2026-10-16",
+     "fiyat": 6435.24
+    },
+    {
+     "tarih": "2026-10-15",
+     "fiyat": 5750.95
+    },
+    {
+     "tarih": "2026-10-13",
+     "fiyat": 6435.24
+    },
+    {
+     "tarih": "2026-10-10",
+     "fiyat": 8369.76
+    },
+    {
+     "tarih": "2026-10-08",
+     "fiyat": 5750.95
+    },
+    {
+     "tarih": "2026-10-07",
+     "fiyat": 8369.76
+    },
+    {
+     "tarih": "2026-10-06",
+     "fiyat": 9150.0
+    },
+    {
+     "tarih": "2026-10-05",
+     "fiyat": 9200.0
+    },
+    {
+     "tarih": "2026-10-04",
+     "fiyat": 9150.0
+    },
+    {
+     "tarih": "2026-10-03",
+     "fiyat": 9100.0
+    },
+    {
+     "tarih": "2026-10-01",
+     "fiyat": 5750.95
+    },
+    {
+     "tarih": "2026-09-25",
+     "fiyat": 7688.0
+    },
+    {
+     "tarih": "2026-09-18",
+     "fiyat": 12500.0
+    },
+    {
+     "tarih": "2026-09-17",
+     "fiyat": 12600.0
+    },
+    {
+     "tarih": "2026-09-15",
+     "fiyat": 7700.0
+    },
+    {
+     "tarih": "2026-09-06",
+     "fiyat": 7500.0
+    },
+    {
+     "tarih": "2026-09-05",
+     "fiyat": 7550.0
+    },
+    {
+     "tarih": "2026-09-04",
+     "fiyat": 7700.0
+    },
+    {
+     "tarih": "2026-09-02",
+     "fiyat": 7500.0
+    },
+    {
+     "tarih": "2026-09-01",
+     "fiyat": 7700.0
+    },
+    {
+     "tarih": "2026-08-29",
+     "fiyat": 8049.0
+    },
+    {
+     "tarih": "2026-08-22",
+     "fiyat": 18522.15
+    },
+    {
+     "tarih": "2026-08-17",
+     "fiyat": 7156.18
+    },
+    {
+     "tarih": "2026-08-15",
+     "fiyat": 6798.37
+    },
+    {
+     "tarih": "2026-08-14",
+     "fiyat": 7156.18
+    },
+    {
+     "tarih": "2026-08-12",
+     "fiyat": 8049.0
+    },
+    {
+     "tarih": "2026-08-07",
+     "fiyat": 7156.15
+    },
+    {
+     "tarih": "2026-08-04",
+     "fiyat": 7089.0
+    },
+    {
+     "tarih": "2026-07-28",
+     "fiyat": 6909.0
+    },
+    {
+     "tarih": "2026-07-22",
+     "fiyat": 6879.0
+    }
+   ],
+   "kontrol": "2026-12-11T19:51:17+03:00"
   }
  }
 }
