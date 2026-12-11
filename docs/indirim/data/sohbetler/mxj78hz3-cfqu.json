@@ -29,8 +29,14 @@
    "rol": "kullanici",
    "metin": "ucuz kaliteli oyuncu koltuğu",
    "zaman": "2026-12-11T17:00:40.638Z"
+  },
+  {
+   "rol": "bot",
+   "zaman": "2026-12-11T20:02:51+03:00",
+   "hata": true,
+   "metin": "Bir sorun çıktı, biraz sonra tekrar dene. (Yapay zekadan cevap alınamadı, biraz sonra tekrar dene. (HTTP 503 (kota dolmuş ya da servis meşgul)))"
   }
  ],
- "durum": "bekliyor",
- "guncellendi": "2026-12-11T17:00:40.638Z"
+ "durum": "hata",
+ "guncellendi": "2026-12-11T20:02:51+03:00"
 }
