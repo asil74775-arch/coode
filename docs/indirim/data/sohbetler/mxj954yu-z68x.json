@@ -7,8 +7,59 @@
    "rol": "kullanici",
    "metin": "yeni bir oyuncu koltuğu alacağım kaliteli olsun ve ucuz olsun",
    "zaman": "2026-12-11T17:20:40.806Z"
+  },
+  {
+   "rol": "bot",
+   "zaman": "2026-12-11T20:26:25+03:00",
+   "metin": "Kaliteli ve bütçe dostu oyuncu koltuğu arayışın için en uygun seçenekleri fiyata göre sıraladım! Aralarındaki en ucuz model 7.999 TL fiyatıyla Hawk Fab E1 olurken, metal ayak ve daha gelişmiş ergonomi sunan xDrive 15'li Plus ile Hawk Fab V4 modelleri de tam bir fiyat/performans ürünü. Bütçene ve zevkine en uygun olanı rahatlıkla seçebilirsin.",
+   "urunler": [
+    {
+     "ad": "Hawk Gaming Chair Fab E1 Siyah Kumaş Oyuncu Koltuğu",
+     "fiyat": 7999.0,
+     "satici": "Amazon Türkiye/Hawk Gaming Chair",
+     "link": "https://www.amazon.com.tr/dp/B0GPQKFJNT?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+     "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-e1-siyah-kumas-fiyati,1432926695.html",
+     "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-e1-siyah-kumas.jpg",
+     "min60": 7989.0,
+     "cikis_yili": null,
+     "teklif_sayisi": 18
+    },
+    {
+     "ad": "xDrive 15'li Plus Gri-Siyah Kumaş Oyuncu Koltuğu",
+     "fiyat": 8449.0,
+     "satici": "Amazon Türkiye/xDrive",
+     "link": "https://www.amazon.com.tr/dp/B0CRSM6M6B?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+     "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
+     "resim": "https://cdn.akakce.com/z/xdrive/xdrive-15-li-plus-profesyonel-kumas-gri-siyah.jpg",
+     "min60": 8116.65,
+     "cikis_yili": null,
+     "teklif_sayisi": 38
+    },
+    {
+     "ad": "Hawk Gaming Chair Fab V4 Siyah Kumaş Oyuncu Koltuğu",
+     "fiyat": 8499.0,
+     "satici": "n11/hawkchair",
+     "link": "https://www.n11.com/urun/hawk-gaming-chair-fab-v4-oyuncu-koltugu-31180162?magaza=hawkchair",
+     "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawkchair-hawk-kumas-fab-v4-fiyati,1434038221.html",
+     "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawkchair-hawk-kumas-fab-v4.jpg",
+     "min60": 8069.0,
+     "cikis_yili": null,
+     "teklif_sayisi": 57
+    },
+    {
+     "ad": "Hawk Gaming Chair Fab V5 Antrasit Kumaş Oyuncu Koltuğu",
+     "fiyat": 8499.0,
+     "satici": "n11/hawkchair",
+     "link": "https://www.n11.com/urun/hawk-gaming-chair-fab-v5-oyuncu-koltugu-31180518?magaza=hawkchair",
+     "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v5-fiyati,1761781510.html",
+     "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-v5.jpg",
+     "min60": 8069.0,
+     "cikis_yili": null,
+     "teklif_sayisi": 9
+    }
+   ]
   }
  ],
- "durum": "bekliyor",
- "guncellendi": "2026-12-11T17:20:40.806Z"
+ "durum": "hazir",
+ "guncellendi": "2026-12-11T20:26:25+03:00"
 }
