@@ -196,7 +196,8 @@ def urun_bul(sohbet_id: str) -> None:
     dosya = f"sohbetler/{sohbet_id}.json"
     sohbet = oku(dosya, None)
     if not sohbet:
-        raise SystemExit(f"Sohbet yok: {sohbet_id}")
+        print(f"Sohbet silinmiş ya da yok: {sohbet_id}")
+        return
     try:
         cevap = bulucu.cevapla(sohbet["mesajlar"])
         sohbet["mesajlar"].append({"rol": "bot", "zaman": simdi(), **cevap})

@@ -1,7 +1,8 @@
 """'Ürün Bul' sohbeti: isteği anlar, Akakçe'de arar, en uygun ürünleri seçer.
 
-Yapay zeka olarak GitHub Models kullanılır (GitHub Actions içinde ücretsiz,
-GITHUB_TOKEN yeterli; iş akışında `permissions: models: read` gerekir).
+Yapay zeka olarak Google Gemini kullanılır (Interactions API). Ücretsiz bir
+anahtar Google AI Studio'dan alınır ve depoya GEMINI_API_KEY gizli anahtarı
+olarak eklenir. Model GEMINI_MODEL ile değiştirilebilir.
 """
 from __future__ import annotations
 
@@ -14,13 +15,9 @@ import requests
 
 import akakce
 
-# (adres, model) çiftleri sırayla denenir: önce güncel GitHub Models adresi,
-# o olmazsa eski adres. İkisi de GITHUB_TOKEN ile çalışır.
-UCLAR = [
-    ("https://models.github.ai/inference/chat/completions",
-     os.environ.get("BULUCU_MODEL", "openai/gpt-4.1-mini")),
-    ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
-]
+API = "https://generativelanguage.googleapis.com/v1beta/interactions"
+API_SURUMU = "2026-05-20"
+MODEL = os.environ.get("GEMINI_MODEL") or "gemini-4-hydrogen"  # ücretsiz katmanda var
 
 
 class YapayZekaHatasi(RuntimeError):
@@ -35,40 +32,56 @@ def _json_bul(metin: str) -> dict:
     return json.loads(m.group(0))
 
 
+def _metin(cevap: dict) -> str:
+    """Interactions cevabındaki son model çıktısının yazısını birleştirir."""
+    if isinstance(cevap.get("output_text"), str):
+        return cevap["output_text"]
+    ciktilar = [s for s in cevap.get("steps") or [] if s.get("type") == "model_output"]
+    if not ciktilar:
+        raise ValueError(f"model çıktısı yok (durum: {cevap.get('status')})")
+    return "".join(p.get("text", "") for p in ciktilar[-1].get("content") or []
+                   if p.get("type") == "text")
+
+
 def _sor(sistem: str, kullanici: str) -> dict:
-    basliklar = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
-                 "Content-Type": "application/json", "Accept": "application/json",
-                 "X-GitHub-Api-Version": "2022-11-28"}
-    mesajlar = [{"role": "system", "content": sistem}, {"role": "user", "content": kullanici}]
-    sorunlar = []
-    for adres, model in UCLAR:
-        for deneme in range(3):
-            govde = {"model": model, "temperature": 0.2, "messages": mesajlar}
-            if deneme == 0:
-                govde["response_format"] = {"type": "json_object"}
+    anahtar = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not anahtar:
+        raise YapayZekaHatasi(
+            "Yapay zeka anahtarı eklenmemiş. Google AI Studio'dan ücretsiz bir Gemini API "
+            "anahtarı alıp depoya GEMINI_API_KEY adıyla gizli anahtar olarak ekle.")
+    basliklar = {"x-goog-api-key": anahtar, "Content-Type": "application/json",
+                 "Api-Revision": API_SURUMU}
+    govde = {"model": MODEL, "system_instruction": sistem, "input": kullanici,
+             "response_format": {"type": "text", "mime_type": "application/json"}}
+    sorun = ""
+    for deneme in range(4):
+        try:
+            r = requests.post(API, headers=basliklar, json=govde, timeout=180)
+        except requests.RequestException as e:
+            sorun = f"bağlantı hatası: {e}"
+            print("Yapay zeka:", sorun)
+            time.sleep(5 * (deneme + 1))
+            continue
+        print(f"Yapay zeka cevabı: {MODEL} → HTTP {r.status_code}, gövde: {r.text[:300]!r}")
+        if r.status_code in (400, 401, 403, 404):
             try:
-                r = requests.post(adres, headers=basliklar, json=govde, timeout=120,
-                                  allow_redirects=False)
-            except requests.RequestException as e:
-                sorunlar.append(f"{model}: bağlantı hatası {e}")
-                time.sleep(3 * (deneme + 1))
-                continue
-            ozet = f"{model} → HTTP {r.status_code}, {r.headers.get('content-type')}, gövde: {r.text[:300]!r}"
-            print("Yapay zeka cevabı:", ozet)
-            if r.status_code == 429:
-                time.sleep(int(r.headers.get("retry-after", "20") or 20))
-                sorunlar.append(ozet)
-                continue
-            if r.status_code >= 300:
-                sorunlar.append(ozet)
-                break  # bu adres işe yaramıyor, sıradakine geç
-            try:
-                metin = r.json()["choices"][0]["message"]["content"]
-                return _json_bul(metin)
-            except (ValueError, KeyError, IndexError, TypeError) as e:
-                sorunlar.append(f"{ozet} ({e})")
-                time.sleep(2)
-    raise YapayZekaHatasi("Yapay zeka servisine ulaşılamadı. Ayrıntı: " + " | ".join(sorunlar)[-600:])
+                ayrinti = r.json().get("error", {}).get("message") or r.text[:200]
+            except ValueError:
+                ayrinti = r.text[:200]
+            if r.status_code in (401, 403) or "API key" in ayrinti:
+                raise YapayZekaHatasi("Gemini anahtarı geçersiz ya da yetkisiz. GEMINI_API_KEY "
+                                      f"gizli anahtarını kontrol et. ({ayrinti})")
+            raise YapayZekaHatasi(f"Gemini isteği reddetti (HTTP {r.status_code}): {ayrinti}")
+        if r.status_code == 429 or r.status_code >= 500:
+            sorun = f"HTTP {r.status_code} (kota dolmuş ya da servis meşgul)"
+            time.sleep(min(60, int(r.headers.get("retry-after") or 0) or 15 * (deneme + 1)))
+            continue
+        try:
+            return _json_bul(_metin(r.json()))
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            sorun = f"cevap okunamadı: {e}"
+            time.sleep(3)
+    raise YapayZekaHatasi(f"Yapay zekadan cevap alınamadı, biraz sonra tekrar dene. ({sorun})")
 
 
 def _konusma(mesajlar: list[dict]) -> str:

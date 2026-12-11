@@ -7,7 +7,6 @@ on:
         required: true
 permissions:
   contents: write
-  models: read
 concurrency:
   group: urun-bul-${{ inputs.sohbet }}
   cancel-in-progress: false
@@ -24,7 +23,8 @@ jobs:
       - name: Ürünleri ara
         working-directory: indirim-botu
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SOHBET: ${{ inputs.sohbet }}
         run: |
           [[ "$SOHBET" =~ ^[a-z0-9-]{4,40}$ ]] || { echo "Geçersiz sohbet kimliği"; exit 1; }

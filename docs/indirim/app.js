@@ -252,13 +252,58 @@ $('#sirala').addEventListener('kloro:change', e => { siralama = e.detail.value; 
 // ── Ürün bul ─────────────────────────────────────────────────
 let sohbetler = { sohbetler: [] }, aktif = null, bekleT = null
 
+const copKutusu = () => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true')
+  s.innerHTML = '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'
+  return s
+}
+
 function sohbetListeCiz () {
   const n = $('#sohbetListe')
-  n.querySelectorAll('.menu-item,.muted').forEach(x => x.remove())
+  n.querySelectorAll('.sohbet-satir,.muted,.tumunu-sil').forEach(x => x.remove())
   if (!sohbetler.sohbetler.length) n.append(el('p', { class: 'muted small', style: 'padding:8px 14px;margin:0' }, 'Kayıtlı sohbet yok'))
   for (const s of sohbetler.sohbetler) {
-    n.append(el('button', { class: 'menu-item', 'aria-current': String(aktif?.id === s.id), onclick: () => sohbetAc(s.id) }, s.baslik))
+    n.append(el('div', { class: 'sohbet-satir' },
+      el('button', { class: 'menu-item', 'aria-current': String(aktif?.id === s.id), onclick: () => sohbetAc(s.id) }, s.baslik),
+      el('button', { class: 'sil press', title: 'Sohbeti sil', 'aria-label': 'Sohbeti sil: ' + s.baslik, onclick: () => sohbetSil([s.id], '"' + s.baslik + '" sohbeti silinsin mi?') }, copKutusu())))
   }
+  if (sohbetler.sohbetler.length > 1) {
+    n.append(el('button', { class: 'tumunu-sil btn btn-glass btn-danger press', onclick: () => sohbetSil(sohbetler.sohbetler.map(s => s.id), 'Kayıtlı ' + sohbetler.sohbetler.length + ' sohbetin hepsi silinsin mi? Bu geri alınamaz.') }, 'Tümünü sil'))
+  }
+}
+
+// Sohbet dosyalarını depodan siler, sonra listeden çıkarır.
+async function sohbetSil (idler, soru) {
+  if (!token()) { ayarlariAc(); return }
+  if (!confirm(soru)) return
+  let silinen = 0
+  try {
+    for (const id of idler) {
+      const yol = '/contents/' + VERI + 'sohbetler/' + id + '.json'
+      for (let deneme = 0; deneme < 3; deneme++) {
+        const r = await gh(yol + '?ref=' + DAL)
+        if (r.status === 404) break
+        if (!r.ok) throw new Error('Silinemedi (GitHub ' + r.status + ')')
+        const { sha } = await r.json()
+        const d = await gh(yol, { method: 'DELETE', body: JSON.stringify({ message: 'Ürün bul: sohbet silindi', sha, branch: DAL }) })
+        if (d.ok || d.status === 404) break
+        if (d.status !== 409 && d.status !== 422) throw new Error('Silinemedi (GitHub ' + d.status + ')')
+        await new Promise(res => setTimeout(res, 800))
+      }
+      silinen++
+    }
+  } catch (err) { toast(err.message, true) }
+  const gidenler = new Set(idler.slice(0, silinen))
+  if (!gidenler.size) return
+  try {
+    sohbetler = await guncelle('sohbetler/index.json', { sohbetler: [] }, d => {
+      d.sohbetler = d.sohbetler.filter(s => !gidenler.has(s.id)); return d
+    }, 'Ürün bul: sohbet listesi güncellendi')
+  } catch (err) { toast(err.message, true) }
+  if (aktif && gidenler.has(aktif.id)) { clearTimeout(bekleT); aktif = null; mesajCiz() }
+  sohbetListeCiz()
+  toast(gidenler.size === 1 ? 'Sohbet silindi' : gidenler.size + ' sohbet silindi')
 }
 
 function mesajCiz () {

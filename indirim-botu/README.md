@@ -6,9 +6,9 @@
   tüm mağazaların fiyatlarını karşılaştırır. Fiyat düşerse ya da hedef fiyatın altına inerse mail atar.
 - **Fırsatlar:** Akakçe'nin "fiyatı düşen ürünler" listesinden şu an **son 2 ayın en düşük
   fiyatında** olanları gösterir.
-- **Ürün bul:** İstediğin özellikleri, bütçeni ve çıkış yılını yazarsın. Bot (GitHub Models
+- **Ürün bul:** İstediğin özellikleri, bütçeni ve çıkış yılını yazarsın. Bot (Google Gemini
   yapay zekası + Akakçe) uygun ürünleri, en ucuz fiyatlarını ve satıcı linklerini bulur.
-  Sohbetler kaydedilir.
+  Sohbetler kaydedilir; listedeki çöp kutusuyla tek tek ya da "Tümünü sil" ile silinebilir.
 
 Site: https://asil74775-arch.github.io/coode/indirim/
 
@@ -20,10 +20,14 @@ Site: https://asil74775-arch.github.io/coode/indirim/
    - `GMAIL_ADRES`: Gmail adresin
    - `GMAIL_UYGULAMA_SIFRESI`: 16 haneli uygulama şifresi
    - `MAIL_ALICI` (isteğe bağlı): mailin gideceği başka bir adres
-2. **Site anahtarı:** Sitede sağ üstteki ⚙ simgesine bas, oradaki adımlarla bir *fine-grained token*
+2. **Yapay zeka anahtarı (Ürün bul için):** https://aistudio.google.com/apikey adresinden ücretsiz bir
+   Gemini API anahtarı oluştur ve aynı yere `GEMINI_API_KEY` adıyla gizli anahtar olarak ekle.
+   Varsayılan model `gemini-4-hydrogen` (ücretsiz katmanda). Değiştirmek istersen
+   **Variables** sekmesine `GEMINI_MODEL` ekleyebilirsin.
+3. **Site anahtarı:** Sitede sağ üstteki ⚙ simgesine bas, oradaki adımlarla bir *fine-grained token*
    oluştur (yalnızca `coode` deposu; Contents ve Actions = Read and write) ve yapıştır.
    Anahtar sadece kendi tarayıcında saklanır.
-3. Depo herkese açık olduğu için takip listen ve sohbetlerin de herkese açık görünür.
+4. Depo herkese açık olduğu için takip listen ve sohbetlerin de herkese açık görünür.
    Mail adresin ve şifren gizli anahtar olarak saklandığından görünmez.
 
 ## Dosyalar
