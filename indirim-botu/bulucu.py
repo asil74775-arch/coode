@@ -17,7 +17,12 @@ import akakce
 
 API = "https://generativelanguage.googleapis.com/v1beta/interactions"
 API_SURUMU = "2026-05-20"
-MODEL = os.environ.get("GEMINI_MODEL") or "gemini-4-hydrogen"  # ücretsiz katmanda var
+# Sırayla denenir: biri yoğunsa (503), kotası dolduysa (429) ya da yoksa (404)
+# sıradakine geçilir. Hepsi fiyat sayfasında ücretsiz katmanda.
+MODELLER = [m for m in dict.fromkeys([
+    os.environ.get("GEMINI_MODEL") or "gemini-4-hydrogen",
+    "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite",
+]) if m]
 
 
 class YapayZekaHatasi(RuntimeError):
@@ -43,6 +48,13 @@ def _metin(cevap: dict) -> str:
                    if p.get("type") == "text")
 
 
+def _hata_mesaji(r: requests.Response) -> str:
+    try:
+        return r.json().get("error", {}).get("message") or r.text[:200]
+    except ValueError:
+        return r.text[:200]
+
+
 def _sor(sistem: str, kullanici: str) -> dict:
     anahtar = os.environ.get("GEMINI_API_KEY", "").strip()
     if not anahtar:
@@ -51,37 +63,41 @@ def _sor(sistem: str, kullanici: str) -> dict:
             "anahtarı alıp depoya GEMINI_API_KEY adıyla gizli anahtar olarak ekle.")
     basliklar = {"x-goog-api-key": anahtar, "Content-Type": "application/json",
                  "Api-Revision": API_SURUMU}
-    govde = {"model": MODEL, "system_instruction": sistem, "input": kullanici,
-             "response_format": {"type": "text", "mime_type": "application/json"}}
-    sorun = ""
-    for deneme in range(4):
-        try:
-            r = requests.post(API, headers=basliklar, json=govde, timeout=180)
-        except requests.RequestException as e:
-            sorun = f"bağlantı hatası: {e}"
-            print("Yapay zeka:", sorun)
-            time.sleep(5 * (deneme + 1))
-            continue
-        print(f"Yapay zeka cevabı: {MODEL} → HTTP {r.status_code}, gövde: {r.text[:300]!r}")
-        if r.status_code in (400, 401, 403, 404):
+    sorunlar: dict[str, str] = {}
+    for tur in range(2):  # tüm modeller meşgulse bir süre bekleyip bir tur daha dene
+        if tur:
+            time.sleep(30)
+        for model in MODELLER:
+            govde = {"model": model, "system_instruction": sistem, "input": kullanici,
+                     "response_format": {"type": "text", "mime_type": "application/json"}}
             try:
-                ayrinti = r.json().get("error", {}).get("message") or r.text[:200]
-            except ValueError:
-                ayrinti = r.text[:200]
-            if r.status_code in (401, 403) or "API key" in ayrinti:
+                r = requests.post(API, headers=basliklar, json=govde, timeout=180)
+            except requests.RequestException as e:
+                sorunlar[model] = f"bağlantı hatası: {e}"
+                print("Yapay zeka:", model, sorunlar[model])
+                continue
+            print(f"Yapay zeka cevabı: {model} → HTTP {r.status_code}, gövde: {r.text[:300]!r}")
+            if r.status_code in (401, 403) or (r.status_code == 400 and "API key" in r.text):
                 raise YapayZekaHatasi("Gemini anahtarı geçersiz ya da yetkisiz. GEMINI_API_KEY "
-                                      f"gizli anahtarını kontrol et. ({ayrinti})")
-            raise YapayZekaHatasi(f"Gemini isteği reddetti (HTTP {r.status_code}): {ayrinti}")
-        if r.status_code == 429 or r.status_code >= 500:
-            sorun = f"HTTP {r.status_code} (kota dolmuş ya da servis meşgul)"
-            time.sleep(min(60, int(r.headers.get("retry-after") or 0) or 15 * (deneme + 1)))
-            continue
-        try:
-            return _json_bul(_metin(r.json()))
-        except (ValueError, KeyError, TypeError, AttributeError) as e:
-            sorun = f"cevap okunamadı: {e}"
-            time.sleep(3)
-    raise YapayZekaHatasi(f"Yapay zekadan cevap alınamadı, biraz sonra tekrar dene. ({sorun})")
+                                      f"gizli anahtarını kontrol et. ({_hata_mesaji(r)})")
+            if r.status_code == 429:
+                sorunlar[model] = "kota dolmuş"
+                continue
+            if r.status_code >= 500:
+                sorunlar[model] = "çok yoğun"
+                continue
+            if r.status_code >= 400:  # model yok ya da bu isteği kabul etmiyor
+                sorunlar[model] = f"HTTP {r.status_code}: {_hata_mesaji(r)[:120]}"
+                continue
+            try:
+                sonuc = _json_bul(_metin(r.json()))
+                print("Kullanılan model:", model)
+                return sonuc
+            except (ValueError, KeyError, TypeError, AttributeError) as e:
+                sorunlar[model] = f"cevap okunamadı: {e}"
+    ozet = ", ".join(f"{m}: {d}" for m, d in sorunlar.items())
+    raise YapayZekaHatasi("Google'ın ücretsiz yapay zeka modellerinin hepsi şu an meşgul ya da kotası "
+                          f"dolu, birkaç dakika sonra tekrar dene. ({ozet})")
 
 
 def _konusma(mesajlar: list[dict]) -> str:

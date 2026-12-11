@@ -22,7 +22,8 @@ Site: https://asil74775-arch.github.io/coode/indirim/
    - `MAIL_ALICI` (isteğe bağlı): mailin gideceği başka bir adres
 2. **Yapay zeka anahtarı (Ürün bul için):** https://aistudio.google.com/apikey adresinden ücretsiz bir
    Gemini API anahtarı oluştur ve aynı yere `GEMINI_API_KEY` adıyla gizli anahtar olarak ekle.
-   Varsayılan model `gemini-4-hydrogen` (ücretsiz katmanda). Değiştirmek istersen
+   Varsayılan model `gemini-4-hydrogen`; yoğunsa bot sırayla diğer ücretsiz Gemini modellerine
+   geçer (3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite). İlk modeli değiştirmek istersen
    **Variables** sekmesine `GEMINI_MODEL` ekleyebilirsin.
 3. **Site anahtarı:** Sitede sağ üstteki ⚙ simgesine bas, oradaki adımlarla bir *fine-grained token*
    oluştur (yalnızca `coode` deposu; Contents ve Actions = Read and write) ve yapıştır.
