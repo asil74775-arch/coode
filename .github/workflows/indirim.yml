@@ -32,4 +32,4 @@ jobs:
           MAIL_ALICI: ${{ secrets.MAIL_ALICI }}
         run: python bot.py ${{ inputs.mod || 'gunluk' }}
       - name: Sonuçları kaydet
-        run: bash indirim-botu/kaydet.sh "İndirim botu: fiyatlar güncellendi"
+        run: bash indirim-botu/kaydet.sh "İndirim botu - fiyatlar güncellendi"

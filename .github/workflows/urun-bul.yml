@@ -30,4 +30,4 @@ jobs:
           [[ "$SOHBET" =~ ^[a-z0-9-]{4,40}$ ]] || { echo "Geçersiz sohbet kimliği"; exit 1; }
           python bot.py bul "$SOHBET"
       - name: Cevabı kaydet
-        run: bash indirim-botu/kaydet.sh "Ürün bul: sohbet cevaplandı"
+        run: bash indirim-botu/kaydet.sh "Ürün bul - sohbet cevaplandı"
