@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-11T19:25:02+03:00",
+ "guncellendi": "2026-12-11T19:26:30+03:00",
  "urunler": {
   "tmxj75a9e": {
    "sorgu": "Fascholle Dynamic",
@@ -165,7 +165,157 @@
      "fiyat": 79989.47
     }
    ],
-   "kontrol": "2026-12-11T19:25:02+03:00"
+   "kontrol": "2026-12-11T19:26:29+03:00"
+  },
+  "tmxj761dk": {
+   "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-11",
+     "fiyat": 3979.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "Fashcolle Dynamic Yeşil-Siyah Masajlı Oyuncu Koltuğu",
+   "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
+   "fiyat": 3979.0,
+   "satici": "Trendyol Plus/indirgetir",
+   "link": "https://www.trendyol.com/fashcolle/dynamic-green-oyuncu-koltugu-p-906025507?merchantId=164806",
+   "resim": "https://cdn.akakce.com/z/fashcolle/fashcolle-dynamic-yesil-siyah-masajli.jpg",
+   "teklif_sayisi": 30,
+   "min60": 3979.0,
+   "gecmis": [
+    {
+     "tarih": "2026-12-10",
+     "fiyat": 3979.0
+    },
+    {
+     "tarih": "2026-12-03",
+     "fiyat": 3980.0
+    },
+    {
+     "tarih": "2026-11-25",
+     "fiyat": 4299.0
+    },
+    {
+     "tarih": "2026-11-24",
+     "fiyat": 4323.52
+    },
+    {
+     "tarih": "2026-11-20",
+     "fiyat": 4499.0
+    },
+    {
+     "tarih": "2026-11-16",
+     "fiyat": 3999.0
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 4749.0
+    },
+    {
+     "tarih": "2026-11-11",
+     "fiyat": 4499.0
+    },
+    {
+     "tarih": "2026-11-08",
+     "fiyat": 4249.0
+    },
+    {
+     "tarih": "2026-11-07",
+     "fiyat": 4361.5
+    },
+    {
+     "tarih": "2026-11-06",
+     "fiyat": 4230.64
+    },
+    {
+     "tarih": "2026-11-04",
+     "fiyat": 4211.5
+    },
+    {
+     "tarih": "2026-11-02",
+     "fiyat": 4249.0
+    },
+    {
+     "tarih": "2026-10-20",
+     "fiyat": 4299.0
+    },
+    {
+     "tarih": "2026-10-19",
+     "fiyat": 4525.35
+    },
+    {
+     "tarih": "2026-10-16",
+     "fiyat": 4599.0
+    },
+    {
+     "tarih": "2026-10-02",
+     "fiyat": 4299.0
+    },
+    {
+     "tarih": "2026-09-25",
+     "fiyat": 4291.26
+    },
+    {
+     "tarih": "2026-09-21",
+     "fiyat": 4199.0
+    },
+    {
+     "tarih": "2026-09-18",
+     "fiyat": 4291.26
+    },
+    {
+     "tarih": "2026-09-16",
+     "fiyat": 3784.0
+    },
+    {
+     "tarih": "2026-09-11",
+     "fiyat": 4149.0
+    },
+    {
+     "tarih": "2026-09-07",
+     "fiyat": 4291.26
+    },
+    {
+     "tarih": "2026-09-03",
+     "fiyat": 4399.0
+    },
+    {
+     "tarih": "2026-09-02",
+     "fiyat": 4179.0
+    },
+    {
+     "tarih": "2026-08-25",
+     "fiyat": 4399.0
+    },
+    {
+     "tarih": "2026-08-24",
+     "fiyat": 4799.0
+    },
+    {
+     "tarih": "2026-08-21",
+     "fiyat": 4199.0
+    },
+    {
+     "tarih": "2026-08-13",
+     "fiyat": 4499.0
+    },
+    {
+     "tarih": "2026-07-14",
+     "fiyat": 4098.35
+    },
+    {
+     "tarih": "2026-07-09",
+     "fiyat": 3999.0
+    },
+    {
+     "tarih": "2026-06-15",
+     "fiyat": 4098.35
+    }
+   ],
+   "kontrol": "2026-12-11T19:26:30+03:00"
   }
  }
 }
