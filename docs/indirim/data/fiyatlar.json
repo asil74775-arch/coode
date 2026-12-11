@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-11T20:00:27+03:00",
+ "guncellendi": "2026-12-11T20:00:47+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -149,7 +149,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-11T20:00:20+03:00"
+   "kontrol": "2026-12-11T20:00:37+03:00"
   },
   "tmxj82j0n": {
    "sorgu": "thrustmaster tca quadrant",
@@ -331,7 +331,7 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-11T20:00:23+03:00"
+   "kontrol": "2026-12-11T20:00:41+03:00"
   },
   "tmxj8epia": {
    "sorgu": "thrustmaster tca throttle",
@@ -513,7 +513,189 @@
      "fiyat": 15700.0
     }
    ],
-   "kontrol": "2026-12-11T20:00:27+03:00"
+   "kontrol": "2026-12-11T20:00:44+03:00"
+  },
+  "tmxj8eqtj": {
+   "sorgu": "thrustmaster tca throttle",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-11",
+     "fiyat": 10499.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "Thrustmaster TCA Officer Pack Airbus Edition Joystick",
+   "akakce": "https://www.akakce.com/joystick/en-ucuz-thrustmaster-tca-officer-pack-airbus-edition-fiyati,1042647320.html",
+   "fiyat": 10499.0,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B086J6KWTZ?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "resim": "https://m.media-amazon.com/images/I/41iQ7y3k5jL._SL500_.jpg",
+   "teklif_sayisi": 10,
+   "min60": 7599.05,
+   "gecmis": [
+    {
+     "tarih": "2026-12-07",
+     "fiyat": 10499.0
+    },
+    {
+     "tarih": "2026-12-02",
+     "fiyat": 8640.0
+    },
+    {
+     "tarih": "2026-11-29",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-11-27",
+     "fiyat": 7599.05
+    },
+    {
+     "tarih": "2026-11-26",
+     "fiyat": 8292.54
+    },
+    {
+     "tarih": "2026-11-19",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 9019.0
+    },
+    {
+     "tarih": "2026-11-12",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-11-11",
+     "fiyat": 8549.04
+    },
+    {
+     "tarih": "2026-11-06",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-10-26",
+     "fiyat": 9949.0
+    },
+    {
+     "tarih": "2026-10-15",
+     "fiyat": 10499.0
+    },
+    {
+     "tarih": "2026-10-13",
+     "fiyat": 10622.46
+    },
+    {
+     "tarih": "2026-10-12",
+     "fiyat": 11999.0
+    },
+    {
+     "tarih": "2026-10-11",
+     "fiyat": 12319.0
+    },
+    {
+     "tarih": "2026-10-10",
+     "fiyat": 10999.0
+    },
+    {
+     "tarih": "2026-10-09",
+     "fiyat": 12319.0
+    },
+    {
+     "tarih": "2026-10-08",
+     "fiyat": 10999.0
+    },
+    {
+     "tarih": "2026-10-07",
+     "fiyat": 11999.0
+    },
+    {
+     "tarih": "2026-10-03",
+     "fiyat": 10999.0
+    },
+    {
+     "tarih": "2026-10-02",
+     "fiyat": 11999.0
+    },
+    {
+     "tarih": "2026-10-01",
+     "fiyat": 12999.0
+    },
+    {
+     "tarih": "2026-09-29",
+     "fiyat": 9541.89
+    },
+    {
+     "tarih": "2026-09-21",
+     "fiyat": 11999.0
+    },
+    {
+     "tarih": "2026-09-19",
+     "fiyat": 12999.0
+    },
+    {
+     "tarih": "2026-09-18",
+     "fiyat": 13999.0
+    },
+    {
+     "tarih": "2026-09-17",
+     "fiyat": 11999.0
+    },
+    {
+     "tarih": "2026-09-15",
+     "fiyat": 11700.0
+    },
+    {
+     "tarih": "2026-09-13",
+     "fiyat": 11500.0
+    },
+    {
+     "tarih": "2026-09-10",
+     "fiyat": 11700.0
+    },
+    {
+     "tarih": "2026-09-09",
+     "fiyat": 11999.0
+    },
+    {
+     "tarih": "2026-09-08",
+     "fiyat": 12250.0
+    },
+    {
+     "tarih": "2026-09-04",
+     "fiyat": 12300.0
+    },
+    {
+     "tarih": "2026-09-01",
+     "fiyat": 12419.0
+    },
+    {
+     "tarih": "2026-08-31",
+     "fiyat": 14100.0
+    },
+    {
+     "tarih": "2026-08-30",
+     "fiyat": 14300.0
+    },
+    {
+     "tarih": "2026-08-29",
+     "fiyat": 14500.0
+    },
+    {
+     "tarih": "2026-08-26",
+     "fiyat": 14700.0
+    },
+    {
+     "tarih": "2026-08-25",
+     "fiyat": 15750.0
+    },
+    {
+     "tarih": "2026-08-24",
+     "fiyat": 15700.0
+    }
+   ],
+   "kontrol": "2026-12-11T20:00:47+03:00"
   }
  }
 }
