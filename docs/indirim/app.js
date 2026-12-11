@@ -170,7 +170,7 @@ function takipCiz () {
         el('h3', {}, f.ad || t.sorgu),
         f.fiyat != null
           ? el('div', { class: 'row', style: 'gap:16px' }, el('span', { class: 'price' }, tl(f.fiyat)), cizgi(f.gecmis))
-          : el('div', { class: 'muted small' }, f.hata ? '' : 'Bir sonraki kontrolde fiyatı bulunacak'),
+          : el('div', { class: 'muted small row', style: 'gap:8px' }, f.hata ? '' : [el('span', { class: 'dot live' }), 'Bot fiyatı ve görseli arıyor, birkaç dakika sürebilir']),
         el('div', { class: 'meta' },
           f.satici && el('span', {}, 'En ucuz: ' + f.satici),
           f.teklif_sayisi && el('span', { class: 'muted' }, f.teklif_sayisi + ' satıcı'),
@@ -199,7 +199,7 @@ $('#ekleForm').addEventListener('submit', async e => {
     $('#sorgu').value = ''; $('#hedef').value = ''
     takipCiz()
     toast('Eklendi. Fiyatı bulmak için bot şimdi çalışıyor (1-2 dk).')
-    calistir('indirim.yml', { mod: 'takip' }).catch(err => toast(err.message, true))
+    calistir('indirim.yml', { mod: 'takip' }).then(fiyatiBekle).catch(err => toast(err.message, true))
   } catch (err) { toast(err.message, true) }
 })
 
@@ -352,8 +352,19 @@ async function takibeAl (u) {
     takip = await guncelle('takip.json', { urunler: [] }, d => { d.urunler.push({ id: 't' + Date.now().toString(36), sorgu, hedef: null, eklendi: new Date().toISOString() }); return d }, 'Takibe eklendi: ' + u.ad.slice(0, 60))
     fiyatlar.urunler = fiyatlar.urunler || {}
     takipCiz(); toast('Takip listesine eklendi')
-    calistir('indirim.yml', { mod: 'takip' }).catch(() => {})
+    calistir('indirim.yml', { mod: 'takip' }).then(fiyatiBekle).catch(() => {})
   } catch (err) { toast(err.message, true) }
+}
+
+// Bot çalışırken fiyatı henüz gelmeyen ürünler için listeyi kendiliğinden yeniler.
+let fiyatT
+function fiyatiBekle (n = 0) {
+  clearTimeout(fiyatT)
+  if (n > 30) return
+  fiyatT = setTimeout(async () => {
+    try { fiyatlar = (await oku('fiyatlar.json', { urunler: {} })).veri; takipCiz() } catch (_) {}
+    if (takip.urunler.some(t => !fiyatlar.urunler?.[t.id])) fiyatiBekle(n + 1)
+  }, 15000)
 }
 
 // ── Başlangıç ────────────────────────────────────────────────
@@ -367,6 +378,6 @@ async function yukle () {
   takipCiz(); firsatCiz(); sohbetListeCiz(); mesajCiz()
 }
 
+yukle().then(() => { if (takip.urunler.some(t => !fiyatlar.urunler?.[t.id])) fiyatiBekle() })
 ekranAc(['takip', 'firsat', 'bul'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'takip')
 baglantiKontrol()
-yukle()

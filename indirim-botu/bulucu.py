@@ -8,30 +8,67 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 
 import requests
 
 import akakce
 
-MODEL = os.environ.get("BULUCU_MODEL", "openai/gpt-4.1-mini")
-API = "https://models.github.ai/inference/chat/completions"
+# (adres, model) çiftleri sırayla denenir: önce güncel GitHub Models adresi,
+# o olmazsa eski adres. İkisi de GITHUB_TOKEN ile çalışır.
+UCLAR = [
+    ("https://models.github.ai/inference/chat/completions",
+     os.environ.get("BULUCU_MODEL", "openai/gpt-4.1-mini")),
+    ("https://models.inference.ai.azure.com/chat/completions", "gpt-4o-mini"),
+]
+
+
+class YapayZekaHatasi(RuntimeError):
+    pass
+
+
+def _json_bul(metin: str) -> dict:
+    """Cevaptaki JSON nesnesini çıkarır (```json bloğu ya da ek yazı olsa da)."""
+    m = re.search(r"\{.*\}", metin or "", re.S)
+    if not m:
+        raise ValueError("cevapta JSON yok")
+    return json.loads(m.group(0))
 
 
 def _sor(sistem: str, kullanici: str) -> dict:
-    r = requests.post(
-        API,
-        headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
-                 "Content-Type": "application/json"},
-        json={"model": MODEL, "temperature": 0.2,
-              "response_format": {"type": "json_object"},
-              "messages": [{"role": "system", "content": sistem},
-                           {"role": "user", "content": kullanici}]},
-        timeout=120,
-    )
-    r.raise_for_status()
-    metin = r.json()["choices"][0]["message"]["content"]
-    m = re.search(r"\{.*\}", metin, re.S)
-    return json.loads(m.group(0) if m else metin)
+    basliklar = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                 "Content-Type": "application/json", "Accept": "application/json",
+                 "X-GitHub-Api-Version": "2022-11-28"}
+    mesajlar = [{"role": "system", "content": sistem}, {"role": "user", "content": kullanici}]
+    sorunlar = []
+    for adres, model in UCLAR:
+        for deneme in range(3):
+            govde = {"model": model, "temperature": 0.2, "messages": mesajlar}
+            if deneme == 0:
+                govde["response_format"] = {"type": "json_object"}
+            try:
+                r = requests.post(adres, headers=basliklar, json=govde, timeout=120,
+                                  allow_redirects=False)
+            except requests.RequestException as e:
+                sorunlar.append(f"{model}: bağlantı hatası {e}")
+                time.sleep(3 * (deneme + 1))
+                continue
+            ozet = f"{model} → HTTP {r.status_code}, {r.headers.get('content-type')}, gövde: {r.text[:300]!r}"
+            print("Yapay zeka cevabı:", ozet)
+            if r.status_code == 429:
+                time.sleep(int(r.headers.get("retry-after", "20") or 20))
+                sorunlar.append(ozet)
+                continue
+            if r.status_code >= 300:
+                sorunlar.append(ozet)
+                break  # bu adres işe yaramıyor, sıradakine geç
+            try:
+                metin = r.json()["choices"][0]["message"]["content"]
+                return _json_bul(metin)
+            except (ValueError, KeyError, IndexError, TypeError) as e:
+                sorunlar.append(f"{ozet} ({e})")
+                time.sleep(2)
+    raise YapayZekaHatasi("Yapay zeka servisine ulaşılamadı. Ayrıntı: " + " | ".join(sorunlar)[-600:])
 
 
 def _konusma(mesajlar: list[dict]) -> str:

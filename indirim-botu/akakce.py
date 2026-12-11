@@ -173,3 +173,27 @@ def en_dusuk(gecmis: list[dict], gun: int, bugun: dt.date | None = None) -> floa
     if once:
         icinde.append(max(once, key=lambda k: k["tarih"])["fiyat"])
     return min(icinde) if icinde else None
+
+
+def _kelimeler(metin: str) -> list[str]:
+    metin = metin.replace("I", "ı").replace("İ", "i").lower()
+    return [k for k in re.findall(r"\w+", metin) if len(k) >= 2]
+
+
+def uygun_sonuc(sorgu: str, sonuclar: list[dict]) -> str | None:
+    """Arama sonuçlarından sorguya gerçekten uyan ilkinin linkini döndürür.
+
+    Akakçe, eşleşme bulamayınca alakasız popüler ürünler gösterebiliyor
+    (ör. yanlış yazılmış bir koltuk adı için telefonlar). Bu yüzden sorgudaki
+    kelimelerin en az yarısı ürün adında geçmeli; ilk kelime (genelde marka)
+    ise mutlaka geçmeli.
+    """
+    aranan = _kelimeler(sorgu)
+    if not aranan:
+        return None
+    for s in sonuclar:
+        ad = set(_kelimeler(s["ad"]))
+        tutan = [k for k in aranan if k in ad or any(a.startswith(k) for a in ad)]
+        if aranan[0] in tutan and len(tutan) * 2 >= len(aranan):
+            return s["akakce"]
+    return None
