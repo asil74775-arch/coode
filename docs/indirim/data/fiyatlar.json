@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-11T20:03:14+03:00",
+ "guncellendi": "2026-12-11T20:19:30+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -17,7 +17,7 @@
    "satici": "Trendyol Plus/indirgetir",
    "link": "https://www.trendyol.com/fashcolle/dynamic-green-oyuncu-koltugu-p-906025507?merchantId=164806",
    "resim": "https://cdn.akakce.com/z/fashcolle/fashcolle-dynamic-yesil-siyah-masajli.jpg",
-   "teklif_sayisi": 21,
+   "teklif_sayisi": 18,
    "min60": 3979.0,
    "gecmis": [
     {
@@ -149,7 +149,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-11T20:03:07+03:00"
+   "kontrol": "2026-12-11T20:19:26+03:00"
   },
   "tmxj82j0n": {
    "sorgu": "thrustmaster tca quadrant",
@@ -331,35 +331,7 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-11T20:03:10+03:00"
-  },
-  "tmxj8hqy8": {
-   "sorgu": "akakce.com/oyun-kolu/en-ucuz-gamepower-force-rgb-pc-kablosuz-fiyati,1213985516.html",
-   "hedef": null,
-   "kayitlar": [],
-   "hedef_bildirildi": null,
-   "ad": null,
-   "akakce": null,
-   "fiyat": null,
-   "satici": null,
-   "link": null,
-   "resim": null,
-   "min60": null,
-   "hata": "Akakçe'de bu adla ürün bulunamadı. Yazımı kontrol et ya da ürünün Akakçe linkini yapıştır"
-  },
-  "tmxj8i7s9": {
-   "sorgu": "akakce.com/joystick/en-ucuz-thrustmaster-tca-quadrant-airbus-edition-fiyati,1460376659.html",
-   "hedef": null,
-   "kayitlar": [],
-   "hedef_bildirildi": null,
-   "ad": null,
-   "akakce": null,
-   "fiyat": null,
-   "satici": null,
-   "link": null,
-   "resim": null,
-   "min60": null,
-   "hata": "Akakçe'de bu adla ürün bulunamadı. Yazımı kontrol et ya da ürünün Akakçe linkini yapıştır"
+   "kontrol": "2026-12-11T20:19:30+03:00"
   }
  }
 }
