@@ -13,8 +13,13 @@
    "zaman": "2026-12-11T19:27:37+03:00",
    "hata": true,
    "metin": "Bir sorun çıktı, biraz sonra tekrar dene. (Expecting value: line 1 column 1 (char 0))"
+  },
+  {
+   "rol": "kullanici",
+   "metin": "knk alo",
+   "zaman": "2026-12-11T16:31:36.481Z"
   }
  ],
- "durum": "hata",
- "guncellendi": "2026-12-11T19:27:37+03:00"
+ "durum": "bekliyor",
+ "guncellendi": "2026-12-11T16:31:36.481Z"
 }
