@@ -18,8 +18,14 @@
    "rol": "kullanici",
    "metin": "knk alo",
    "zaman": "2026-12-11T16:31:36.481Z"
+  },
+  {
+   "rol": "bot",
+   "zaman": "2026-12-11T19:32:14+03:00",
+   "hata": true,
+   "metin": "Bir sorun çıktı, biraz sonra tekrar dene. (Yapay zeka servisine ulaşılamadı. Ayrıntı: i.azure.com', port=443): Max retries exceeded with url: /chat/completions (Caused by NameResolutionError(\"HTTPSConnection(host='models.inference.ai.azure.com', port=443): Failed to resolve 'models.inference.ai.azure.com' ([Errno -2] Name or service not known)\")) | gpt-4o-mini: bağlantı hatası HTTPSConnectionPool(host='models.inference.ai.azure.com', port=443): Max retries exceeded with url: /chat/completions (Caused by NameResolutionError(\"HTTPSConnection(host='models.inference.ai.azure.com', port=443): Failed to resolve 'models.inference.ai.azure.com' ([Errno -2] Name or service not known)\")))"
   }
  ],
- "durum": "bekliyor",
- "guncellendi": "2026-12-11T16:31:36.481Z"
+ "durum": "hata",
+ "guncellendi": "2026-12-11T19:32:14+03:00"
 }
