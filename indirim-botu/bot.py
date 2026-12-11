@@ -68,10 +68,10 @@ def takip_kontrol() -> list[dict]:
             if sorgu.startswith("https://www.akakce.com/"):
                 url = sorgu
             else:
-                bulunan = akakce.ara(sorgu, 1)
-                if not bulunan:
-                    raise RuntimeError("Akakçe'de sonuç çıkmadı")
-                url = bulunan[0]["akakce"]
+                url = akakce.uygun_sonuc(sorgu, akakce.ara(sorgu, 8))
+                if not url:
+                    raise RuntimeError("Akakçe'de bu adla ürün bulunamadı. Yazımı kontrol et "
+                                       "ya da ürünün Akakçe linkini yapıştır")
             u = akakce.urun(url)
             if u["fiyat"] is None:
                 raise RuntimeError("Fiyat okunamadı")
