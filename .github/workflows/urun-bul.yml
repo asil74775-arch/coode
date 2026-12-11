@@ -1,0 +1,33 @@
+name: İndirim botu - ürün bul
+on:
+  workflow_dispatch:
+    inputs:
+      sohbet:
+        description: "Sohbet kimliği"
+        required: true
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: urun-bul-${{ inputs.sohbet }}
+  cancel-in-progress: false
+jobs:
+  bul:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r indirim-botu/requirements.txt
+      - name: Ürünleri ara
+        working-directory: indirim-botu
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOHBET: ${{ inputs.sohbet }}
+        run: |
+          [[ "$SOHBET" =~ ^[a-z0-9-]{4,40}$ ]] || { echo "Geçersiz sohbet kimliği"; exit 1; }
+          python bot.py bul "$SOHBET"
+      - name: Cevabı kaydet
+        run: bash indirim-botu/kaydet.sh "Ürün bul: sohbet cevaplandı"

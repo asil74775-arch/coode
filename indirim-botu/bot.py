@@ -1,0 +1,228 @@
+"""İndirim botu.
+
+Kullanım:
+  python bot.py gunluk        # takip listesini kontrol et, fırsatları topla, mail at
+  python bot.py bul <sohbet>  # "Ürün Bul" sohbetindeki son soruyu cevapla
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import smtplib
+import sys
+import traceback
+from email.message import EmailMessage
+from pathlib import Path
+
+import akakce
+
+KOK = Path(__file__).resolve().parent.parent
+VERI = KOK / "docs" / "indirim" / "data"
+SITE = "https://asil74775-arch.github.io/coode/indirim/"
+TR = dt.timezone(dt.timedelta(hours=3))
+
+
+def simdi() -> str:
+    return dt.datetime.now(TR).isoformat(timespec="seconds")
+
+
+def oku(ad: str, varsayilan):
+    yol = VERI / ad
+    if yol.exists():
+        try:
+            return json.loads(yol.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            print("Uyarı: bozuk dosya, sıfırdan başlıyor:", ad)
+    return varsayilan
+
+
+def yaz(ad: str, veri) -> None:
+    yol = VERI / ad
+    yol.parent.mkdir(parents=True, exist_ok=True)
+    yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def tl(f: float | None) -> str:
+    if f is None:
+        return "-"
+    s = f"{f:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return s.removesuffix(",00") + " TL"
+
+
+# ── Takip listesi ────────────────────────────────────────────────────────
+def takip_kontrol() -> list[dict]:
+    """Takip listesindeki her ürünün güncel en ucuz fiyatını bulur.
+    Mail atılacak değişiklikleri döndürür."""
+    takip = oku("takip.json", {"urunler": []})
+    eski = oku("fiyatlar.json", {"urunler": {}})["urunler"]
+    yeni, bildirimler = {}, []
+    bugun = dt.date.today().isoformat()
+
+    for t in takip.get("urunler", []):
+        tid, sorgu = t["id"], t["sorgu"].strip()
+        onceki = eski.get(tid, {})
+        kayit = {"sorgu": sorgu, "hedef": t.get("hedef"), "kayitlar": onceki.get("kayitlar", []),
+                 "hedef_bildirildi": onceki.get("hedef_bildirildi")}
+        try:
+            if sorgu.startswith("https://www.akakce.com/"):
+                url = sorgu
+            else:
+                bulunan = akakce.ara(sorgu, 1)
+                if not bulunan:
+                    raise RuntimeError("Akakçe'de sonuç çıkmadı")
+                url = bulunan[0]["akakce"]
+            u = akakce.urun(url)
+            if u["fiyat"] is None:
+                raise RuntimeError("Fiyat okunamadı")
+        except Exception as e:  # bir ürün hata verirse diğerleri devam etsin
+            print(f"[{sorgu}] hata: {e}")
+            kayit.update({k: onceki.get(k) for k in ("ad", "akakce", "fiyat", "satici", "link", "resim", "min60")})
+            kayit["hata"] = str(e)
+            yeni[tid] = kayit
+            continue
+
+        min60 = akakce.en_dusuk(u["gecmis"], 60)
+        kayit.update({k: u[k] for k in ("ad", "akakce", "fiyat", "satici", "link", "resim", "teklif_sayisi")})
+        kayit["min60"] = min60
+        kayit["gecmis"] = u["gecmis"][:40]
+        kayit["kontrol"] = simdi()
+        kayitlar = [k for k in kayit["kayitlar"] if k["tarih"] != bugun] + [{"tarih": bugun, "fiyat": u["fiyat"]}]
+        kayit["kayitlar"] = kayitlar[-120:]
+
+        eski_fiyat = onceki.get("fiyat")
+        nedenler = []
+        if eski_fiyat and u["fiyat"] < eski_fiyat - 0.5:
+            nedenler.append(f"fiyat düştü ({tl(eski_fiyat)} → {tl(u['fiyat'])})")
+        hedef = t.get("hedef")
+        if hedef and u["fiyat"] <= float(hedef):
+            if kayit["hedef_bildirildi"] is None or u["fiyat"] < kayit["hedef_bildirildi"]:
+                nedenler.append(f"hedef fiyatın ({tl(float(hedef))}) altına indi")
+                kayit["hedef_bildirildi"] = u["fiyat"]
+        elif hedef:
+            kayit["hedef_bildirildi"] = None
+        if nedenler and min60 and u["fiyat"] <= min60:
+            nedenler.append("son 2 ayın en düşük fiyatı")
+        if nedenler:
+            bildirimler.append({**kayit, "nedenler": nedenler})
+        yeni[tid] = kayit
+        print(f"[{sorgu}] {u['ad']}: {tl(u['fiyat'])} ({u['satici']})")
+
+    yaz("fiyatlar.json", {"guncellendi": simdi(), "urunler": yeni})
+    return bildirimler
+
+
+# ── Fırsatlar: son 2 ayın en düşük fiyatına inenler ───────────────────────
+def firsatlari_topla(sayfa: int = 5) -> None:
+    adaylar = akakce.fiyati_dusenler(sayfa)
+    print(f"{len(adaylar)} indirimli ürün inceleniyor")
+    firsatlar = []
+    for a in adaylar:
+        try:
+            u = akakce.urun(a["akakce"])
+        except Exception as e:
+            print("atlandı:", a["ad"], e)
+            continue
+        g = u["gecmis"]
+        if u["fiyat"] is None or len(g) < 2:
+            continue
+        min60 = akakce.en_dusuk(g[1:], 60)  # bugünkü fiyat hariç son 2 ay
+        if min60 is None or u["fiyat"] > min60:
+            continue
+        onceki = g[1]["fiyat"]
+        firsatlar.append({
+            "ad": u["ad"] or a["ad"], "fiyat": u["fiyat"], "onceki": onceki,
+            "dusus_yuzde": round((onceki - u["fiyat"]) / onceki * 100, 1) if onceki else None,
+            "min60_onceki": min60, "satici": u["satici"], "link": u["link"],
+            "akakce": u["akakce"], "resim": u["resim"] or a["resim"],
+            "kategori": a["akakce"].split("/")[3] if a["akakce"].count("/") > 3 else "",
+        })
+    firsatlar.sort(key=lambda f: -(f["dusus_yuzde"] or 0))
+    yaz("firsatlar.json", {"guncellendi": simdi(), "urunler": firsatlar})
+    print(f"{len(firsatlar)} ürün son 2 ayın en düşük fiyatında")
+
+
+# ── Mail ────────────────────────────────────────────────────────────────
+def mail_at(bildirimler: list[dict]) -> None:
+    adres = os.environ.get("GMAIL_ADRES")
+    sifre = os.environ.get("GMAIL_UYGULAMA_SIFRESI")
+    if not bildirimler:
+        print("Bildirilecek değişiklik yok")
+        return
+    if not (adres and sifre):
+        print("Mail ayarlı değil (GMAIL_ADRES / GMAIL_UYGULAMA_SIFRESI). Mail atlanıyor.")
+        return
+    alici = os.environ.get("MAIL_ALICI") or adres
+
+    satirlar, kutular = [], []
+    for b in bildirimler:
+        neden = ", ".join(b["nedenler"])
+        satirlar.append(f"• {b['ad']}: {tl(b['fiyat'])} ({b['satici']}) - {neden}\n  {b['link'] or b['akakce']}")
+        kutular.append(
+            f"""<tr><td style="padding:14px 16px;border-bottom:1px solid #d7e8dc">
+<div style="font:600 16px system-ui">{esc(b['ad'])}</div>
+<div style="font:700 22px ui-monospace,monospace;color:#166534;margin:4px 0">{tl(b['fiyat'])}</div>
+<div style="color:#3d5446;font-size:14px">{esc(b['satici'] or '')} · {esc(neden)}</div>
+<a href="{esc(b['link'] or b['akakce'])}" style="display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;background:#16a34a;color:#fff;text-decoration:none">Satıcıya git</a>
+</td></tr>"""
+        )
+    msg = EmailMessage()
+    msg["Subject"] = f"İndirim botu: {len(bildirimler)} üründe fiyat düştü"
+    msg["From"] = adres
+    msg["To"] = alici
+    msg.set_content("\n\n".join(satirlar) + f"\n\nTüm liste: {SITE}")
+    msg.add_alternative(
+        f"""<div style="background:#eaf5ee;padding:24px;font-family:system-ui;color:#0f1f16">
+<h2 style="margin:0 0 12px">Takip ettiğin ürünlerde indirim var</h2>
+<table style="width:100%;max-width:560px;background:#fff;border-radius:20px;border-collapse:separate;overflow:hidden">{''.join(kutular)}</table>
+<p style="color:#587061;font-size:13px">Tüm liste: <a href="{SITE}">{SITE}</a></p></div>""",
+        subtype="html",
+    )
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+        s.login(adres, sifre)
+        s.send_message(msg)
+    print(f"Mail gönderildi: {len(bildirimler)} ürün")
+
+
+def esc(s: str) -> str:
+    import html
+    return html.escape(str(s), quote=True)
+
+
+# ── Ürün bul ────────────────────────────────────────────────────────────
+def urun_bul(sohbet_id: str) -> None:
+    import bulucu
+
+    dosya = f"sohbetler/{sohbet_id}.json"
+    sohbet = oku(dosya, None)
+    if not sohbet:
+        raise SystemExit(f"Sohbet yok: {sohbet_id}")
+    try:
+        cevap = bulucu.cevapla(sohbet["mesajlar"])
+        sohbet["mesajlar"].append({"rol": "bot", "zaman": simdi(), **cevap})
+        sohbet["durum"] = "hazir"
+    except Exception as e:
+        traceback.print_exc()
+        sohbet["mesajlar"].append({"rol": "bot", "zaman": simdi(), "hata": True,
+                                   "metin": f"Bir sorun çıktı, biraz sonra tekrar dene. ({e})"})
+        sohbet["durum"] = "hata"
+    sohbet["guncellendi"] = simdi()
+    # sohbetler/index.json'u yalnızca site yazar; çakışma olmasın diye bot dokunmaz.
+    yaz(dosya, sohbet)
+
+
+if __name__ == "__main__":
+    komut = sys.argv[1] if len(sys.argv) > 1 else "gunluk"
+    if komut == "gunluk":
+        bildirimler = takip_kontrol()
+        try:
+            firsatlari_topla(int(os.environ.get("FIRSAT_SAYFA", "10")))
+        except Exception:
+            traceback.print_exc()
+        mail_at(bildirimler)
+    elif komut == "takip":
+        mail_at(takip_kontrol())
+    elif komut == "bul":
+        urun_bul(sys.argv[2])
+    else:
+        raise SystemExit(__doc__)

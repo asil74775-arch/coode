@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>İndirim Botu</title>
+<meta name="theme-color" content="#eaf5ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06110b" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="kloro.css">
+<style>
+  body{min-height:100dvh;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px}
+  header.top{position:sticky;top:12px;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:var(--r-pill);margin-bottom:24px}
+  header.top h1{font-size:20px;margin:0;font-weight:600}
+  header.top .sp{flex:1}
+  .muted{color:var(--text-muted)}
+  .small{font-size:13px}
+  .screen-title{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 4px 16px}
+  .screen-title h2{font-size:32px;margin:0;font-weight:700}
+  .screen-title p{margin:4px 0 0}
+  .panel{padding:20px;border-radius:var(--r-lg);margin-bottom:24px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .row .field{flex:1 1 260px}
+  .field.narrow{flex:0 1 200px}
+  .list{display:grid;gap:16px}
+  .item{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:16px;border-radius:var(--r)}
+  .item img,.card img{width:72px;height:72px;object-fit:contain;border-radius:var(--r-sm);background:#fff}
+  .item h3{margin:0 0 4px;font-size:17px;font-weight:600}
+  .price{font:700 24px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .old{font:400 14px var(--mono);color:var(--text-muted);text-decoration:line-through}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:13px;color:var(--text-2)}
+  .acts{display:flex;flex-direction:column;gap:8px;align-items:end}
+  .acts .btn{min-height:40px;padding:0 16px;font-size:14px;text-decoration:none;color:var(--text)}
+  .warn{color:var(--warning)}
+  .err{color:var(--danger)}
+  .spark{width:120px;height:32px;display:block}
+  .spark path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r);color:inherit;text-decoration:none}
+  .card img{width:100%;height:150px}
+  .card h3{margin:0;font:500 15px/1.35 var(--font);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:8px}
+  .pct{font:500 13px var(--mono);color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 20%,transparent);padding:2px 8px;border-radius:999px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{cursor:pointer}
+  .empty{padding:40px 24px;text-align:center;border-radius:var(--r-lg)}
+  .empty h3{margin:0 0 6px;font-size:20px}
+  /* Ürün bul */
+  .chat-layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+  .nav-rail{max-height:70vh;overflow:auto}
+  .nav-rail .menu-item{white-space:normal;line-height:1.3;padding:8px 14px}
+  .chat{display:flex;flex-direction:column;border-radius:var(--r-lg);min-height:60vh}
+  .msgs{flex:1;display:flex;flex-direction:column;gap:14px;padding:20px;overflow:auto;max-height:64vh}
+  .msg{max-width:86%;padding:12px 16px;border-radius:var(--r);white-space:pre-wrap}
+  .msg.me{align-self:end;background:color-mix(in srgb,var(--accent) 22%,rgb(var(--glass-tint)/.7));color:var(--text);border-bottom-right-radius:8px}
+  .msg.bot{align-self:start;background:rgb(var(--glass-tint)/.75);border-bottom-left-radius:8px}
+  .msg .when{display:block;margin-top:4px;font:11px var(--mono);color:var(--text-muted)}
+  .found{display:grid;gap:10px;margin-top:10px;white-space:normal}
+  .found .item{grid-template-columns:56px 1fr auto;padding:10px;background:rgb(var(--glass-tint)/.6);box-shadow:inset 0 0 0 1px var(--glass-edge-low)}
+  .found img{width:56px;height:56px}
+  .found .price{font-size:18px}
+  .composer{display:flex;gap:10px;align-items:end;padding:12px;border-top:1px solid color-mix(in srgb,var(--text-muted) 18%,transparent)}
+  .composer textarea{flex:1;resize:none;min-height:48px;max-height:160px;padding:12px 16px;border:0;border-radius:24px;font:inherit;font-size:15px;color:var(--text);
+    background:rgb(var(--glass-tint)/var(--glass-a-thin));box-shadow:inset 0 1px 2px rgb(0 0 0/.08),inset 0 0 0 1px var(--glass-edge-low)}
+  .composer textarea:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+  .waiting{display:grid;gap:8px;padding:12px 16px;border-radius:var(--r);align-self:start;width:min(320px,86%);background:rgb(var(--glass-tint)/.75)}
+  .tube.indet>i{width:40%;animation:indet 1.6s var(--ease-out) infinite}
+  @keyframes indet{from{left:-40%}to{left:100%}}
+  dialog{border:0;padding:0;background:none;color:inherit;max-width:min(520px,calc(100vw - 32px))}
+  dialog::backdrop{background:rgb(6 17 11/.35);backdrop-filter:blur(4px)}
+  dialog .glass-thick{padding:24px;border-radius:var(--r-xl)}
+  dialog h3{margin:0 0 8px;font-size:22px}
+  dialog ol{padding-left:20px;margin:8px 0 16px;color:var(--text-2);font-size:14px}
+  dialog code{font:13px var(--mono)}
+  .toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:40;padding:10px 18px;border-radius:var(--r-pill);font-size:14px;display:flex;gap:8px;align-items:center}
+  @media (max-width:760px){
+    header.top h1{font-size:18px;white-space:nowrap}
+    #baglanti span:last-child{display:none}
+    #baglanti{padding:8px}
+    .chat-layout{grid-template-columns:1fr}
+    .nav-rail{flex-direction:row;overflow:auto;max-height:none;border-radius:var(--r-pill)}
+    .nav-rail .menu-item{flex:none;max-width:220px}
+    .item{grid-template-columns:56px 1fr}
+    .item img{width:56px;height:56px}
+    .acts{grid-column:1/-1;flex-direction:row;justify-content:start;align-items:center;flex-wrap:wrap}
+    .screen-title h2{font-size:26px}
+    .spark{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.tube.indet>i{animation:none;width:100%;opacity:.6}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top glass-thick">
+    <span class="kloro-drop" aria-hidden="true"></span>
+    <h1>İndirim Botu</h1>
+    <span class="sp"></span>
+    <span id="baglanti" class="badge"><span class="dot"></span><span>Bağlantı yok</span></span>
+    <button class="btn btn-glass btn-icon press" id="ayarBtn" aria-label="Ayarlar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- TAKİP -->
+  <main id="takip" class="screen">
+    <div class="screen-title">
+      <div><h2>Takip listem</h2><p class="muted" id="takipAlt">Yazdığın ürünler her gün tüm mağazalarda kontrol edilir; fiyat düşünce mail gelir.</p></div>
+      <button class="btn btn-glass press" id="simdiKontrol">Şimdi kontrol et</button>
+    </div>
+    <form class="panel glass" id="ekleForm">
+      <div class="row">
+        <label class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="sorgu" required maxlength="200" placeholder="Ürün adı ya da Akakçe linki (ör. iPhone 16 128 GB)"></label>
+        <label class="field narrow"><input id="hedef" inputmode="decimal" placeholder="Hedef fiyat (isteğe bağlı)"><span class="small">TL</span></label>
+        <button class="btn btn-drop press" type="submit">Takibe ekle</button>
+      </div>
+      <p class="small muted" style="margin:10px 4px 0">Fiyat bir önceki kontrolden düşerse ya da hedef fiyatın altına inerse mail atılır.</p>
+    </form>
+    <div class="list" id="takipListe"></div>
+  </main>
+
+  <!-- FIRSATLAR -->
+  <main id="firsat" class="screen" hidden>
+    <div class="screen-title">
+      <div><h2>Son 2 ayın en düşüğü</h2><p class="muted" id="firsatAlt">İndirime giren ve şu an son 2 ayın en düşük fiyatında olan ürünler.</p></div>
+      <div class="seg glass-thin" id="sirala"><button aria-selected="true" data-value="dusus">En çok düşen</button><button data-value="ucuz">En ucuz</button></div>
+    </div>
+    <div class="row" style="margin-bottom:16px"><label class="field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="firsatAra" placeholder="Fırsatlarda ara"></label></div>
+    <div class="chips" id="kategoriler"></div>
+    <div class="grid" id="firsatListe"></div>
+  </main>
+
+  <!-- ÜRÜN BUL -->
+  <main id="bul" class="screen" hidden>
+    <div class="screen-title">
+      <div><h2>Ürün bul</h2><p class="muted">Ne istediğini yaz: özellikler, bütçe, çıkış yılı. Bot uygun ürünleri bulup en ucuz fiyatı ve linki verir.</p></div>
+      <button class="btn btn-glass press" id="yeniSohbet">Yeni sohbet</button>
+    </div>
+    <div class="chat-layout">
+      <nav class="nav-rail glass-thick" id="sohbetListe" aria-label="Kayıtlı sohbetler"></nav>
+      <section class="chat glass">
+        <div class="msgs" id="mesajlar" aria-live="polite"></div>
+        <form class="composer" id="soruForm">
+          <textarea id="soru" rows="1" maxlength="1500" placeholder="Ör. 2024 ve sonrası çıkmış, 256 GB, iyi kameralı, 30 bin TL altı telefon"></textarea>
+          <button class="btn btn-drop press" type="submit" id="gonder">Gönder</button>
+        </form>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="dock glass-thick liquid" aria-label="Ekranlar">
+  <button class="menu-item stack" data-ekran="takip" aria-current="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Takip</button>
+  <button class="menu-item stack" data-ekran="firsat"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Fırsatlar</button>
+  <button class="menu-item stack" data-ekran="bul"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ürün bul</button>
+</nav>
+
+<dialog id="ayarlar">
+  <form method="dialog" class="glass-thick">
+    <h3>Bağlantı ayarı</h3>
+    <p class="small" style="color:var(--text-2);margin:0">Listeyi kaydetmek ve botu çalıştırmak için bu sayfanın GitHub deponu düzenleyebilmesi gerekir. Bunun için bir kez anahtar oluştur:</p>
+    <ol>
+      <li>GitHub'da <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+      <li><b>Repository access:</b> Only select repositories → <code>coode</code>.</li>
+      <li><b>Permissions:</b> Contents = <i>Read and write</i>, Actions = <i>Read and write</i>.</li>
+      <li>Oluşan anahtarı aşağıya yapıştır.</li>
+    </ol>
+    <label class="field"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <p class="small muted">Anahtar yalnızca bu tarayıcıda saklanır, başka yere gönderilmez (sadece GitHub'a).</p>
+    <div class="row" style="justify-content:end">
+      <button class="btn btn-glass btn-danger press" value="sil" id="tokenSil">Anahtarı sil</button>
+      <button class="btn btn-glass press" value="kapat">Kapat</button>
+      <button class="btn btn-glass press" value="kaydet" id="tokenKaydet" style="color:var(--accent-ink)">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="kloro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
