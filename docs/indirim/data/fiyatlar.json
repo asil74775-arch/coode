@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-11T20:19:45+03:00",
+ "guncellendi": "2026-12-11T20:20:03+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -149,7 +149,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-11T20:19:42+03:00"
+   "kontrol": "2026-12-11T20:19:56+03:00"
   },
   "tmxj82j0n": {
    "sorgu": "thrustmaster tca quadrant",
@@ -331,7 +331,161 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-11T20:19:45+03:00"
+   "kontrol": "2026-12-11T20:19:59+03:00"
+  },
+  "tmxj93p9c": {
+   "sorgu": "gamepower force rgb",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-11",
+     "fiyat": 1779.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "Gamepower Force RGB Kablolu/Kablosuz PC Oyun Kolu",
+   "akakce": "https://www.akakce.com/oyun-kolu/en-ucuz-gamepower-force-rgb-pc-kablosuz-fiyati,1213985516.html",
+   "fiyat": 1779.0,
+   "satici": "Hepsiburada/İncehesap",
+   "link": "https://www.hepsiburada.com/gamepower-force-rgb-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-pc-uyumlu-ozellikler-ve-dayaniklilik-p-HBCV00009B0QB0?magaza=%C4%B0ncehesap",
+   "resim": "https://productimages.hepsiburada.net/s/777/600/110001741843062.jpg",
+   "teklif_sayisi": 21,
+   "min60": 1299.0,
+   "gecmis": [
+    {
+     "tarih": "2026-12-03",
+     "fiyat": 1779.0
+    },
+    {
+     "tarih": "2026-12-02",
+     "fiyat": 1789.0
+    },
+    {
+     "tarih": "2026-11-28",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-11-27",
+     "fiyat": 1299.0
+    },
+    {
+     "tarih": "2026-11-24",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 1699.0
+    },
+    {
+     "tarih": "2026-11-11",
+     "fiyat": 1299.0
+    },
+    {
+     "tarih": "2026-11-02",
+     "fiyat": 1699.0
+    },
+    {
+     "tarih": "2026-11-01",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-10-31",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-10-18",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-10-16",
+     "fiyat": 1449.0
+    },
+    {
+     "tarih": "2026-10-11",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-10-09",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-10-08",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-10-07",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-10-05",
+     "fiyat": 1659.0
+    },
+    {
+     "tarih": "2026-10-02",
+     "fiyat": 1769.0
+    },
+    {
+     "tarih": "2026-10-01",
+     "fiyat": 1701.08
+    },
+    {
+     "tarih": "2026-09-30",
+     "fiyat": 1682.59
+    },
+    {
+     "tarih": "2026-09-23",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-09-22",
+     "fiyat": 1682.59
+    },
+    {
+     "tarih": "2026-09-02",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-08-24",
+     "fiyat": 1682.59
+    },
+    {
+     "tarih": "2026-08-23",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-08-20",
+     "fiyat": 1682.59
+    },
+    {
+     "tarih": "2026-08-01",
+     "fiyat": 1699.0
+    },
+    {
+     "tarih": "2026-07-17",
+     "fiyat": 1599.0
+    },
+    {
+     "tarih": "2026-07-15",
+     "fiyat": 1581.48
+    },
+    {
+     "tarih": "2026-07-13",
+     "fiyat": 1499.0
+    },
+    {
+     "tarih": "2026-07-09",
+     "fiyat": 1581.48
+    },
+    {
+     "tarih": "2026-06-21",
+     "fiyat": 2499.0
+    },
+    {
+     "tarih": "2026-06-15",
+     "fiyat": 2444.96
+    }
+   ],
+   "kontrol": "2026-12-11T20:20:03+03:00"
   }
  }
 }
