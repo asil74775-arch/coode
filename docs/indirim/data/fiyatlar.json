@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-11T20:20:03+03:00",
+ "guncellendi": "2026-12-12T08:59:38+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -7,6 +7,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-11",
+     "fiyat": 3979.0
+    },
+    {
+     "tarih": "2026-12-12",
      "fiyat": 3979.0
     }
    ],
@@ -17,7 +21,7 @@
    "satici": "Trendyol Plus/indirgetir",
    "link": "https://www.trendyol.com/fashcolle/dynamic-green-oyuncu-koltugu-p-906025507?merchantId=164806",
    "resim": "https://cdn.akakce.com/z/fashcolle/fashcolle-dynamic-yesil-siyah-masajli.jpg",
-   "teklif_sayisi": 18,
+   "teklif_sayisi": 11,
    "min60": 3979.0,
    "gecmis": [
     {
@@ -145,11 +149,11 @@
      "fiyat": 3999.0
     },
     {
-     "tarih": "2026-06-15",
+     "tarih": "2026-06-16",
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-11T20:19:56+03:00"
+   "kontrol": "2026-12-12T08:59:29+03:00"
   },
   "tmxj82j0n": {
    "sorgu": "thrustmaster tca quadrant",
@@ -157,6 +161,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-11",
+     "fiyat": 6499.0
+    },
+    {
+     "tarih": "2026-12-12",
      "fiyat": 6499.0
     }
    ],
@@ -331,7 +339,7 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-11T20:19:59+03:00"
+   "kontrol": "2026-12-12T08:59:32+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -339,6 +347,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-11",
+     "fiyat": 1779.0
+    },
+    {
+     "tarih": "2026-12-12",
      "fiyat": 1779.0
     }
    ],
@@ -349,7 +361,7 @@
    "satici": "Hepsiburada/İncehesap",
    "link": "https://www.hepsiburada.com/gamepower-force-rgb-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-pc-uyumlu-ozellikler-ve-dayaniklilik-p-HBCV00009B0QB0?magaza=%C4%B0ncehesap",
    "resim": "https://productimages.hepsiburada.net/s/777/600/110001741843062.jpg",
-   "teklif_sayisi": 21,
+   "teklif_sayisi": 22,
    "min60": 1299.0,
    "gecmis": [
     {
@@ -481,11 +493,145 @@
      "fiyat": 2499.0
     },
     {
-     "tarih": "2026-06-15",
+     "tarih": "2026-06-16",
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-11T20:20:03+03:00"
+   "kontrol": "2026-12-12T08:59:36+03:00"
+  },
+  "tmxk08q7e": {
+   "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-e1-siyah-kumas-fiyati,1432926695.html",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-12",
+     "fiyat": 7999.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "Hawk Gaming Chair Fab E1 Siyah Kumaş Oyuncu Koltuğu",
+   "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-e1-siyah-kumas-fiyati,1432926695.html",
+   "fiyat": 7999.0,
+   "satici": "Amazon Türkiye/Hawk Gaming Chair",
+   "link": "https://www.amazon.com.tr/dp/B0GPQKFJNT?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-e1-siyah-kumas.jpg",
+   "teklif_sayisi": 17,
+   "min60": 7989.0,
+   "gecmis": [
+    {
+     "tarih": "2026-11-24",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-11-23",
+     "fiyat": 13686.29
+    },
+    {
+     "tarih": "2026-11-22",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-11-20",
+     "fiyat": 7989.0
+    },
+    {
+     "tarih": "2026-10-26",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-10-19",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-10-14",
+     "fiyat": 9999.0
+    },
+    {
+     "tarih": "2026-10-06",
+     "fiyat": 8349.0
+    },
+    {
+     "tarih": "2026-09-30",
+     "fiyat": 38023.94
+    },
+    {
+     "tarih": "2026-09-27",
+     "fiyat": 8399.0
+    },
+    {
+     "tarih": "2026-09-25",
+     "fiyat": 15118.2
+    },
+    {
+     "tarih": "2026-09-22",
+     "fiyat": 22998.0
+    },
+    {
+     "tarih": "2026-09-18",
+     "fiyat": 15298.2
+    },
+    {
+     "tarih": "2026-09-16",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-09-11",
+     "fiyat": 7899.0
+    },
+    {
+     "tarih": "2026-09-10",
+     "fiyat": 14079.97
+    },
+    {
+     "tarih": "2026-09-03",
+     "fiyat": 9999.0
+    },
+    {
+     "tarih": "2026-08-26",
+     "fiyat": 7899.0
+    },
+    {
+     "tarih": "2026-08-19",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-08-17",
+     "fiyat": 17918.96
+    },
+    {
+     "tarih": "2026-08-16",
+     "fiyat": 20514.0
+    },
+    {
+     "tarih": "2026-08-15",
+     "fiyat": 18347.59
+    },
+    {
+     "tarih": "2026-08-14",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-08-03",
+     "fiyat": 8299.0
+    },
+    {
+     "tarih": "2026-07-29",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-07-23",
+     "fiyat": 18347.59
+    },
+    {
+     "tarih": "2026-06-25",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-06-16",
+     "fiyat": 9499.0
+    }
+   ],
+   "kontrol": "2026-12-12T08:59:38+03:00"
   }
  }
 }
