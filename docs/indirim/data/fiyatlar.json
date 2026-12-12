@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-12T09:23:33+03:00",
+ "guncellendi": "2026-12-12T10:46:38+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -153,7 +153,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-12T09:23:23+03:00"
+   "kontrol": "2026-12-12T10:46:27+03:00"
   },
   "tmxj82j0n": {
    "sorgu": "thrustmaster tca quadrant",
@@ -175,7 +175,7 @@
    "satici": "Amazon Türkiye",
    "link": "https://www.amazon.com.tr/dp/B08BKNBYLP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/thrustmaster/thrustmaster-tca-quadrant-add-on-airbusedition-joystick.jpg",
-   "teklif_sayisi": 9,
+   "teklif_sayisi": 7,
    "min60": 5399.0,
    "gecmis": [
     {
@@ -339,7 +339,7 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-12T09:23:27+03:00"
+   "kontrol": "2026-12-12T10:46:31+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -361,7 +361,7 @@
    "satici": "Hepsiburada/İncehesap",
    "link": "https://www.hepsiburada.com/gamepower-force-rgb-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-pc-uyumlu-ozellikler-ve-dayaniklilik-p-HBCV00009B0QB0?magaza=%C4%B0ncehesap",
    "resim": "https://productimages.hepsiburada.net/s/777/600/110001741843062.jpg",
-   "teklif_sayisi": 22,
+   "teklif_sayisi": 21,
    "min60": 1299.0,
    "gecmis": [
     {
@@ -497,7 +497,7 @@
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-12T09:23:31+03:00"
+   "kontrol": "2026-12-12T10:46:35+03:00"
   },
   "tmxk08q7e": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-e1-siyah-kumas-fiyati,1432926695.html",
@@ -631,7 +631,21 @@
      "fiyat": 9499.0
     }
    ],
-   "kontrol": "2026-12-12T09:23:33+03:00"
+   "kontrol": "2026-12-12T10:46:36+03:00"
+  },
+  "tmxk429az": {
+   "sorgu": "Deneyapkart v2",
+   "hedef": null,
+   "kayitlar": [],
+   "hedef_bildirildi": null,
+   "ad": null,
+   "akakce": null,
+   "fiyat": null,
+   "satici": null,
+   "link": null,
+   "resim": null,
+   "min60": null,
+   "hata": "Akakçe'de bu adla ürün bulunamadı. Yazımı kontrol et ya da ürünün Akakçe linkini yapıştır"
   }
  }
 }
