@@ -14,7 +14,7 @@ from pathlib import Path
 import webview
 
 SITE = "https://asil74775-arch.github.io/coode/indirim/"
-SURUM = "1.0.0"
+SURUM = "1.1.0"
 
 
 def veri_klasoru() -> str:
