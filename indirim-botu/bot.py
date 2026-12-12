@@ -50,6 +50,20 @@ def tl(f: float | None) -> str:
     return s.removesuffix(",00") + " TL"
 
 
+def mail_ayarlari() -> dict:
+    """Sitedeki Ayarlar > Mail bildirimleri bölümünün kaydettiği tercihler."""
+    m = {"acik": True, "kosul": "her", "min_yuzde": 5, "min60": True}
+    kayitli = oku("ayarlar.json", {}).get("mail") or {}
+    m.update({k: v for k, v in kayitli.items() if k in m})
+    if m["kosul"] not in ("her", "yuzde", "hedef"):
+        m["kosul"] = "her"
+    try:
+        m["min_yuzde"] = max(0.0, float(m["min_yuzde"]))
+    except (TypeError, ValueError):
+        m["min_yuzde"] = 5.0
+    return m
+
+
 # ── Takip listesi ────────────────────────────────────────────────────────
 def takip_kontrol() -> list[dict]:
     """Takip listesindeki her ürünün güncel en ucuz fiyatını bulur.
@@ -58,6 +72,7 @@ def takip_kontrol() -> list[dict]:
     eski = oku("fiyatlar.json", {"urunler": {}})["urunler"]
     yeni, bildirimler = {}, []
     bugun = dt.date.today().isoformat()
+    mail_ayar = mail_ayarlari()
 
     for t in takip.get("urunler", []):
         tid, sorgu = t["id"], t["sorgu"].strip()
@@ -91,8 +106,13 @@ def takip_kontrol() -> list[dict]:
 
         eski_fiyat = onceki.get("fiyat")
         nedenler = []
+        en_dusuk_mu = bool(min60 and u["fiyat"] <= min60)
         if eski_fiyat and u["fiyat"] < eski_fiyat - 0.5:
-            nedenler.append(f"fiyat düştü ({tl(eski_fiyat)} → {tl(u['fiyat'])})")
+            oran = (eski_fiyat - u["fiyat"]) / eski_fiyat * 100
+            yeterli = (mail_ayar["kosul"] == "her"
+                       or (mail_ayar["kosul"] == "yuzde" and oran >= mail_ayar["min_yuzde"]))
+            if yeterli or (mail_ayar["min60"] and en_dusuk_mu):
+                nedenler.append(f"fiyat %{oran:.1f} düştü ({tl(eski_fiyat)} → {tl(u['fiyat'])})".replace(".", ",", 1))
         hedef = t.get("hedef")
         if hedef and u["fiyat"] <= float(hedef):
             if kayit["hedef_bildirildi"] is None or u["fiyat"] < kayit["hedef_bildirildi"]:
@@ -100,7 +120,7 @@ def takip_kontrol() -> list[dict]:
                 kayit["hedef_bildirildi"] = u["fiyat"]
         elif hedef:
             kayit["hedef_bildirildi"] = None
-        if nedenler and min60 and u["fiyat"] <= min60:
+        if nedenler and en_dusuk_mu:
             nedenler.append("son 2 ayın en düşük fiyatı")
         if nedenler:
             bildirimler.append({**kayit, "nedenler": nedenler})
@@ -195,6 +215,9 @@ def mail_at(bildirimler: list[dict]) -> None:
     engellemesin diye hata yalnızca kayda (ve GitHub'da uyarı olarak) yazılır."""
     if not bildirimler:
         print("Bildirilecek değişiklik yok")
+        return
+    if not mail_ayarlari()["acik"]:
+        print(f"{len(bildirimler)} üründe fiyat düştü ama mail bildirimleri ayarlardan kapalı")
         return
     if not _mail_ayari():
         print("::warning::Fiyat düştü ama mail ayarlı değil (GMAIL_ADRES / GMAIL_UYGULAMA_SIFRESI).")

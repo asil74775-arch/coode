@@ -77,7 +77,35 @@
   .waiting{display:grid;gap:8px;padding:12px 16px;border-radius:var(--r);align-self:start;width:min(320px,86%);background:rgb(var(--glass-tint)/.75)}
   .tube.indet>i{width:40%;animation:indet 1.6s var(--ease-out) infinite}
   @keyframes indet{from{left:-40%}to{left:100%}}
-  dialog{border:0;padding:0;background:none;color:inherit;max-width:min(520px,calc(100vw - 32px))}
+  dialog{border:0;padding:0;background:none;color:inherit;width:min(600px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px)}
+  .ayar-kutu{max-height:calc(100dvh - 32px);overflow:auto;padding:20px 24px 24px!important}
+  .ayar-ust{position:sticky;top:-20px;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:-20px -24px 4px;padding:16px 24px 8px;background:rgb(var(--glass-tint)/.85);backdrop-filter:blur(12px);border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .ayar-ust h3{margin:0}
+  .ayar-bolum{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--text-muted) 18%,transparent)}
+  .ayar-bolum:first-of-type{border-top:0}
+  .ayar-bolum h4{margin:0 0 10px;font:600 13px var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);display:flex;gap:8px;align-items:center}
+  .ayar-bolum h4 .badge{text-transform:none;letter-spacing:0;font-size:11px}
+  .ayar-satir{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:4px 0;cursor:default}
+  label.ayar-satir{cursor:pointer}
+  .ayar-satir>span{display:flex;flex-direction:column;font-size:15px;min-width:0}
+  .ayar-satir small{color:var(--text-muted);font-size:12.5px}
+  .ayar-satir.dikey{flex-direction:column;align-items:stretch;gap:4px}
+  .ayar-satir .seg button{padding:0 12px;min-height:34px;font-size:13px}
+  .ayar-bolum .btn svg{width:18px;height:18px}
+  /* Açma-kapama anahtarı: içi yeşil sıvıyla dolan cam hap */
+  .anahtar{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:999px;cursor:pointer;
+    background:rgb(var(--glass-tint)/var(--glass-a-thin));box-shadow:inset 0 1px 3px rgb(0 0 0/.16),inset 0 0 0 1px var(--glass-edge-low);transition:background var(--t) var(--ease-out)}
+  .anahtar::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#fff 0 18%,rgb(255 255 255/.9) 40%,rgb(235 248 240/.8));box-shadow:0 2px 6px rgb(0 0 0/.25);transition:transform var(--t) var(--ease-liquid)}
+  .anahtar:checked{background:radial-gradient(120% 140% at 28% 12%,var(--accent-hi),var(--accent) 50%,var(--accent-deep));box-shadow:inset 0 1px 1px rgb(255 255 255/.5),inset 0 -4px 8px -4px rgb(0 0 0/.25)}
+  .anahtar:checked::after{transform:translateX(20px)}
+  .anahtar:active::after{transform:scale(1.15,.9)}
+  .anahtar:checked:active::after{transform:translateX(20px) scale(1.15,.9)}
+  /* Kullanıcı ayarları */
+  html.az-cam{--glass-a-thin:.9;--glass-a:.94;--glass-a-thick:.97;--glass-blur:0px}
+  html.az-hareket *,html.az-hareket *::before,html.az-hareket *::after{transition:none!important;animation:none!important}
+  @media (max-width:560px){.ayar-satir:has(.seg){flex-wrap:wrap}.ayar-satir .seg{width:100%}.ayar-satir .seg button{flex:1}}
+  [data-theme="dark"] .ayar-kutu .kloro-range::-webkit-slider-runnable-track{box-shadow:inset 0 0 0 1px rgb(255 255 255/.14),inset 0 1px 2px rgb(0 0 0/.3)}
   dialog::backdrop{background:rgb(6 17 11/.35);backdrop-filter:blur(4px)}
   dialog .glass-thick{padding:24px;border-radius:var(--r-xl)}
   dialog h3{margin:0 0 8px;font-size:22px}
@@ -169,24 +197,69 @@
   <button class="menu-item stack" data-ekran="bul"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ürün bul</button>
 </nav>
 
-<dialog id="ayarlar">
-  <form method="dialog" class="glass-thick">
-    <h3>Bağlantı ayarı</h3>
-    <p class="small" style="color:var(--text-2);margin:0">Listeyi kaydetmek ve botu çalıştırmak için bu sayfanın GitHub deponu düzenleyebilmesi gerekir. Bunun için bir kez anahtar oluştur:</p>
-    <ol>
-      <li>GitHub'da <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
-      <li><b>Repository access:</b> Only select repositories → <code>coode</code>.</li>
-      <li><b>Permissions:</b> Contents = <i>Read and write</i>, Actions = <i>Read and write</i>.</li>
-      <li>Oluşan anahtarı aşağıya yapıştır.</li>
-    </ol>
-    <label class="field"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-    <p class="small muted">Anahtar yalnızca bu tarayıcıda saklanır, başka yere gönderilmez (sadece GitHub'a).</p>
-    <div class="row" style="justify-content:end">
-      <button class="btn btn-glass btn-danger press" value="sil" id="tokenSil">Anahtarı sil</button>
-      <button class="btn btn-glass press" value="kapat">Kapat</button>
-      <button class="btn btn-glass press" value="kaydet" id="tokenKaydet" style="color:var(--accent-ink)">Kaydet</button>
-    </div>
-  </form>
+<dialog id="ayarlar" aria-labelledby="ayarBaslik">
+  <div class="glass-thick ayar-kutu">
+    <div class="ayar-ust"><h3 id="ayarBaslik">Ayarlar</h3><button class="btn btn-glass btn-icon press" id="ayarKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+    <section class="ayar-bolum">
+      <h4>Görünüm</h4>
+      <div class="ayar-satir"><span>Tema</span>
+        <div class="seg glass-thin" id="ayTema"><button data-value="sistem">Sistem</button><button data-value="acik">Açık</button><button data-value="koyu">Koyu</button></div></div>
+      <div class="ayar-satir"><span>Yazı boyutu</span>
+        <div class="seg glass-thin" id="ayYazi"><button data-value="kucuk">Küçük</button><button data-value="normal">Normal</button><button data-value="buyuk">Büyük</button></div></div>
+      <label class="ayar-satir"><span>Cam efektini azalt<small>Arka plan bulanıklığı kapanır, yazılar daha net olur</small></span><input type="checkbox" class="anahtar" id="ayCam"></label>
+      <label class="ayar-satir"><span>Animasyonları azalt</span><input type="checkbox" class="anahtar" id="ayHareket"></label>
+    </section>
+
+    <section class="ayar-bolum">
+      <h4>Uygulama</h4>
+      <div class="ayar-satir"><span>Açılış ekranı</span>
+        <div class="seg glass-thin" id="ayAcilis"><button data-value="takip">Takip</button><button data-value="firsat">Fırsatlar</button><button data-value="bul">Ürün bul</button></div></div>
+      <label class="ayar-satir"><span>Fiyatlarda kuruşu göster</span><input type="checkbox" class="anahtar" id="ayKurus"></label>
+      <label class="ayar-satir"><span>Listeyi kendiliğinden yenile<small>Sayfa açıkken her 10 dakikada bir</small></span><input type="checkbox" class="anahtar" id="ayYenile"></label>
+    </section>
+
+    <section class="ayar-bolum">
+      <h4>Fırsatlar</h4>
+      <div class="ayar-satir dikey"><span>En az düşüş oranı <b class="num" id="ayMinDususYazi">%0</b><small>Bundan az düşen ürünler Fırsatlar ekranında gizlenir</small></span>
+        <input type="range" class="kloro-range" id="ayMinDusus" min="0" max="50" step="5" value="0"></div>
+    </section>
+
+    <section class="ayar-bolum">
+      <h4>Mail bildirimleri <span class="badge small">depoya kaydedilir</span></h4>
+      <label class="ayar-satir"><span>Fiyat düşünce mail at</span><input type="checkbox" class="anahtar" id="ayMail"></label>
+      <div class="ayar-satir"><span>Ne zaman?</span>
+        <div class="seg glass-thin" id="ayKosul"><button data-value="her">Her düşüşte</button><button data-value="yuzde">Belli oranda</button><button data-value="hedef">Hedefte</button></div></div>
+      <div class="ayar-satir dikey" id="ayYuzdeSatir"><span>En az düşüş <b class="num" id="ayMailYuzdeYazi">%5</b></span>
+        <input type="range" class="kloro-range" id="ayMailYuzde" min="1" max="50" step="1" value="5"></div>
+      <label class="ayar-satir"><span>Son 2 ayın en düşüğüne inince de bildir<small>Fiyat az düşse bile 2 ayın en düşüğüyse mail gelir</small></span><input type="checkbox" class="anahtar" id="ayMin60"></label>
+      <div class="row" style="justify-content:space-between"><span class="small muted" id="ayBotDurum"></span><button class="btn btn-glass press" id="ayBotKaydet" style="color:var(--accent-ink)">Bildirim ayarlarını kaydet</button></div>
+    </section>
+
+    <section class="ayar-bolum">
+      <h4>Bağlantı</h4>
+      <p class="small" style="color:var(--text-2);margin:0">Listeyi kaydetmek ve botu çalıştırmak için uygulamanın GitHub deponu düzenleyebilmesi gerekir. Bir kez anahtar oluştur:</p>
+      <ol>
+        <li>GitHub'da <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+        <li><b>Repository access:</b> Only select repositories → <code>coode</code>.</li>
+        <li><b>Permissions:</b> Contents = <i>Read and write</i>, Actions = <i>Read and write</i>.</li>
+        <li>Oluşan anahtarı aşağıya yapıştır.</li>
+      </ol>
+      <label class="field"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <p class="small muted">Anahtar yalnızca bu cihazda saklanır, sadece GitHub'a gönderilir.</p>
+      <div class="row" style="justify-content:end">
+        <button class="btn btn-glass btn-danger press" id="tokenSil">Anahtarı sil</button>
+        <button class="btn btn-glass press" id="tokenKaydet" style="color:var(--accent-ink)">Anahtarı kaydet</button>
+      </div>
+    </section>
+
+    <section class="ayar-bolum" id="masaustuBolum">
+      <h4>Bilgisayar uygulaması</h4>
+      <p class="small" style="color:var(--text-2);margin:0 0 12px">Windows 10/11 için tek dosyalık uygulama. İndirip çift tıklaman yeterli, kurulum gerekmez.</p>
+      <a class="btn btn-glass press" href="https://github.com/asil74775-arch/coode/releases/download/indirim-masaustu/IndirimBotu.exe" style="text-decoration:none;color:var(--text)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows için indir (.exe)</a>
+    </section>
+  </div>
 </dialog>
 
 <script src="kloro.js"></script>

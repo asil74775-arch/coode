@@ -9,6 +9,23 @@ const VERI = 'docs/indirim/data/'
 const API = 'https://api.github.com/repos/' + REPO
 
 const $ = s => document.querySelector(s)
+
+// ── Cihaza özel ayarlar (localStorage) ───────────────────────
+const VARSAYILAN = { tema: 'sistem', yazi: 'normal', cam: false, hareket: false, acilis: 'takip', kurus: true, yenile: true, minDusus: 0 }
+const ayar = { ...VARSAYILAN, ...(() => { try { return JSON.parse(localStorage.getItem('indirim.ayarlar')) || {} } catch (_) { return {} } })() }
+function ayarKaydet () { localStorage.setItem('indirim.ayarlar', JSON.stringify(ayar)) }
+function ayarUygula () {
+  const kok = document.documentElement
+  if (ayar.tema === 'sistem') delete kok.dataset.theme
+  else kok.dataset.theme = ayar.tema === 'koyu' ? 'dark' : 'light'
+  const koyu = ayar.tema === 'koyu' || (ayar.tema === 'sistem' && matchMedia('(prefers-color-scheme: dark)').matches)
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = koyu ? '#06110b' : '#eaf5ee'; m.removeAttribute('media') })
+  kok.classList.toggle('az-cam', ayar.cam)
+  kok.classList.toggle('az-hareket', ayar.hareket)
+  document.body.style.zoom = { kucuk: 0.9, normal: 1, buyuk: 1.12 }[ayar.yazi] || 1
+}
+ayarUygula()
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ayarUygula)
 const token = () => localStorage.getItem('indirim.token') || ''
 
 // ── Yardımcılar ──────────────────────────────────────────────
@@ -24,7 +41,7 @@ function el (tag, attrs = {}, ...kids) {
   return e
 }
 const guvenliLink = u => (typeof u === 'string' && u.startsWith('https://')) ? u : null
-const tl = f => f == null ? '-' : new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(f) + ' TL'
+const tl = f => f == null ? '-' : new Intl.NumberFormat('tr-TR', { maximumFractionDigits: ayar.kurus ? 2 : 0 }).format(f) + ' TL'
 const yuzde = n => '%' + new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(n)
 function zaman (iso) {
   if (!iso) return 'henüz yok'
@@ -102,18 +119,83 @@ async function calistir (dosya, girdiler) {
   if (!r.ok) throw new Error('Bot başlatılamadı (GitHub ' + r.status + ')')
 }
 
-// ── Ayarlar ──────────────────────────────────────────────────
-function ayarlariAc () { $('#token').value = token(); $('#ayarlar').showModal() }
+// ── Ayarlar penceresi ────────────────────────────────────────
+let botAyar = { mail: { acik: true, kosul: 'her', min_yuzde: 5, min60: true } }
+const segSec = (id, deger) => {
+  const el = $(id), i = [...el.querySelectorAll('button')].findIndex(b => b.dataset.value === deger)
+  Kloro.segment(el); el._kloro.set(Math.max(0, i), false)
+}
+const segDeger = id => $(id).querySelector('[aria-selected="true"]')?.dataset.value
+function aralikYaz () {
+  $('#ayMinDususYazi').textContent = '%' + $('#ayMinDusus').value
+  $('#ayMailYuzdeYazi').textContent = '%' + $('#ayMailYuzde').value
+  $('#ayYuzdeSatir').hidden = segDeger('#ayKosul') !== 'yuzde'
+}
+
+async function ayarlariAc () {
+  $('#token').value = token()
+  $('#ayCam').checked = ayar.cam; $('#ayHareket').checked = ayar.hareket
+  $('#ayKurus').checked = ayar.kurus; $('#ayYenile').checked = ayar.yenile
+  $('#ayMinDusus').value = ayar.minDusus
+  $('#ayarlar').showModal()
+  segSec('#ayTema', ayar.tema); segSec('#ayYazi', ayar.yazi); segSec('#ayAcilis', ayar.acilis)
+  try { botAyar = (await oku('ayarlar.json', botAyar)).veri } catch (_) {}
+  const m = { acik: true, kosul: 'her', min_yuzde: 5, min60: true, ...(botAyar.mail || {}) }
+  $('#ayMail').checked = m.acik; $('#ayMin60').checked = m.min60; $('#ayMailYuzde').value = m.min_yuzde
+  segSec('#ayKosul', m.kosul)
+  Kloro.range($('#ayMinDusus')); Kloro.range($('#ayMailYuzde'))
+  $('#ayMinDusus').dispatchEvent(new Event('input')); $('#ayMailYuzde').dispatchEvent(new Event('input'))
+  $('#ayBotDurum').textContent = token() ? '' : 'Kaydetmek için önce bağlantı anahtarı gerekir.'
+  aralikYaz()
+}
 $('#ayarBtn').addEventListener('click', ayarlariAc)
-$('#ayarlar').addEventListener('close', async () => {
-  const d = $('#ayarlar').returnValue
-  if (d === 'kaydet') {
-    const t = $('#token').value.trim()
-    if (t) localStorage.setItem('indirim.token', t)
-  } else if (d === 'sil') localStorage.removeItem('indirim.token')
-  await baglantiKontrol()
-  yukle()
+$('#ayarKapat').addEventListener('click', () => $('#ayarlar').close())
+$('#ayarlar').addEventListener('click', e => { if (e.target === $('#ayarlar')) $('#ayarlar').close() })
+
+// Görünüm ve uygulama ayarları anında uygulanır
+for (const [id, anahtar] of [['#ayTema', 'tema'], ['#ayYazi', 'yazi'], ['#ayAcilis', 'acilis']]) {
+  $(id).addEventListener('kloro:change', e => { ayar[anahtar] = e.detail.value; ayarKaydet(); ayarUygula() })
+}
+for (const [id, anahtar] of [['#ayCam', 'cam'], ['#ayHareket', 'hareket'], ['#ayKurus', 'kurus'], ['#ayYenile', 'yenile']]) {
+  $(id).addEventListener('change', e => {
+    ayar[anahtar] = e.target.checked; ayarKaydet(); ayarUygula()
+    if (anahtar === 'kurus') { takipCiz(); firsatCiz(); mesajCiz() }
+    if (anahtar === 'yenile') otomatikYenile()
+  })
+}
+$('#ayMinDusus').addEventListener('input', e => { ayar.minDusus = Number(e.target.value); ayarKaydet(); aralikYaz(); firsatCiz() })
+$('#ayMailYuzde').addEventListener('input', aralikYaz)
+$('#ayKosul').addEventListener('kloro:change', aralikYaz)
+
+$('#ayBotKaydet').addEventListener('click', async () => {
+  const mail = { acik: $('#ayMail').checked, kosul: segDeger('#ayKosul') || 'her',
+    min_yuzde: Number($('#ayMailYuzde').value), min60: $('#ayMin60').checked }
+  try {
+    botAyar = await guncelle('ayarlar.json', {}, d => ({ ...d, mail }), 'Ayarlar: mail bildirimleri güncellendi')
+    $('#ayBotDurum').textContent = 'Kaydedildi, bir sonraki taramadan itibaren geçerli.'
+    toast('Bildirim ayarları kaydedildi')
+  } catch (err) { toast(err.message, true) }
 })
+
+$('#tokenKaydet').addEventListener('click', async () => {
+  const t = $('#token').value.trim()
+  if (!t) return toast('Önce anahtarı yapıştır', true)
+  localStorage.setItem('indirim.token', t)
+  await baglantiKontrol(); yukle()
+  toast($('#baglanti').lastElementChild.textContent === 'Bağlı' ? 'Bağlandı' : 'Anahtar kaydedildi ama bağlantı kurulamadı', $('#baglanti').lastElementChild.textContent !== 'Bağlı')
+})
+$('#tokenSil').addEventListener('click', async () => {
+  if (!confirm('Bu cihazdaki GitHub anahtarı silinsin mi?')) return
+  localStorage.removeItem('indirim.token'); $('#token').value = ''
+  await baglantiKontrol(); yukle(); toast('Anahtar silindi')
+})
+
+let yenileT
+function otomatikYenile () {
+  clearInterval(yenileT)
+  if (ayar.yenile) yenileT = setInterval(() => { if (!document.hidden && !$('#ayarlar').open) yukle() }, 600000)
+}
+
 async function baglantiKontrol () {
   const b = $('#baglanti'), yazi = b.lastElementChild, nokta = b.firstElementChild
   if (!token()) { yazi.textContent = 'Sadece okuma'; nokta.className = 'dot'; nokta.style.cssText = 'background:var(--warning);box-shadow:none'; return }
@@ -232,7 +314,7 @@ function firsatCiz () {
     ks.forEach(([k, n]) => kc.append(el('button', { class: 'chip press', 'aria-pressed': String(kategori === k), onclick: () => { kategori = k; firsatCiz() } }, kategoriAdi(k) + ' ', el('span', { class: 'num muted' }, n))))
   }
   const q = $('#firsatAra').value.trim().toLocaleLowerCase('tr-TR')
-  let us = firsatlar.urunler.filter(u => (!kategori || u.kategori === kategori) && (!q || (u.ad || '').toLocaleLowerCase('tr-TR').includes(q)))
+  let us = firsatlar.urunler.filter(u => (!kategori || u.kategori === kategori) && (u.dusus_yuzde || 0) >= ayar.minDusus && (!q || (u.ad || '').toLocaleLowerCase('tr-TR').includes(q)))
   us = us.sort(siralama === 'ucuz' ? (a, b) => a.fiyat - b.fiyat : (a, b) => (b.dusus_yuzde || 0) - (a.dusus_yuzde || 0))
   const g = $('#firsatListe'); g.replaceChildren()
   if (!us.length) { g.append(el('div', { class: 'empty glass', style: 'grid-column:1/-1' }, el('h3', {}, 'Burada henüz ürün yok'), el('p', { class: 'muted' }, firsatlar.urunler.length ? 'Aramanı ya da kategoriyi değiştir.' : 'Bot her sabah 06:23 civarında listeyi yeniler.'))); return }
@@ -424,5 +506,8 @@ async function yukle () {
 }
 
 yukle().then(() => { if (takip.urunler.some(t => !fiyatlar.urunler?.[t.id])) fiyatiBekle() })
-ekranAc(['takip', 'firsat', 'bul'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'takip')
+ekranAc(['takip', 'firsat', 'bul'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ayar.acilis)
+otomatikYenile()
+// Masaüstü uygulamasının içindeyken indirme bölümünü gizle
+if (/IndirimBotuMasaustu/.test(navigator.userAgent)) $('#masaustuBolum').hidden = true
 baglantiKontrol()
