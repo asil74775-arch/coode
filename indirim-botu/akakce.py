@@ -68,6 +68,16 @@ def _mutlak(href: str) -> str:
     return urllib.parse.urljoin(TABAN, href)
 
 
+def link_duzelt(metin: str) -> str | None:
+    """Yapıştırılan Akakçe linkini tam adrese çevirir; link değilse None.
+
+    'akakce.com/...', 'www.akakce.com/...', 'http://...' ya da sonunda ?ref= gibi
+    ekler olan linkleri de kabul eder.
+    """
+    m = re.search(r"(?:https?://)?(?:www\.|m\.)?akakce\.com(/[^\s?#]*,\d+\.html)", metin.strip())
+    return TABAN + m.group(1) if m else None
+
+
 def _liste_ogeleri(sayfa: str) -> list[dict]:
     """Arama ve 'fiyatı düşenler' listelerindeki ürün kartlarını okur."""
     sonuc = []

@@ -2,8 +2,8 @@
 
 Ücretsiz çalışan, GitHub Actions üzerinde kurulu fiyat takip botu.
 
-- **Takip:** Siteye ürün adı ya da Akakçe linki yazarsın. Bot her sabah 08:17'de Akakçe'de
-  tüm mağazaların fiyatlarını karşılaştırır. Fiyat düşerse ya da hedef fiyatın altına inerse mail atar.
+- **Takip:** Siteye ürün adı ya da Akakçe linki yazarsın. Bot günde 4 kez (06:23, 12:23, 18:23,
+  00:23) Akakçe'de tüm mağazaların fiyatlarını karşılaştırır. Link `https://www.` olmadan da yapıştırılabilir. Fiyat düşerse ya da hedef fiyatın altına inerse mail atar.
 - **Fırsatlar:** Akakçe'nin "fiyatı düşen ürünler" listesinden şu an **son 2 ayın en düşük
   fiyatında** olanları gösterir.
 - **Ürün bul:** İstediğin özellikleri, bütçeni ve çıkış yılını yazarsın. Bot (Google Gemini
@@ -30,6 +30,12 @@ Site: https://asil74775-arch.github.io/coode/indirim/
    Anahtar sadece kendi tarayıcında saklanır.
 4. Depo herkese açık olduğu için takip listen ve sohbetlerin de herkese açık görünür.
    Mail adresin ve şifren gizli anahtar olarak saklandığından görünmez.
+
+## Mail ayarını denemek
+
+Depoda **Actions → İndirim botu - fiyat kontrolü → Run workflow** menüsünde `mail-testi` seçip çalıştır.
+Ayar doğruysa takip listesinin özetiyle bir deneme maili gelir; yanlışsa iş kırmızı olur ve kayıtta nedeni yazar.
+GitHub zamanlanmış işleri yoğun saatlerde birkaç dakika (nadiren daha fazla) geciktirebilir.
 
 ## Dosyalar
 

@@ -1,14 +1,17 @@
-name: İndirim botu - günlük kontrol
+name: İndirim botu - fiyat kontrolü
+# Günde 4 tarama (Türkiye saati): 06:23 takip + fırsatlar, 12:23 / 18:23 / 00:23 takip.
+# Dakika yoğun saat başlarından kaçmak için :23; GitHub yine de birkaç dakika geciktirebilir.
 on:
   schedule:
-    - cron: "17 5 * * *"   # her gün 08:17 (Türkiye saati)
+    - cron: "23 3 * * *"
+    - cron: "23 9,15,21 * * *"
   workflow_dispatch:
     inputs:
       mod:
-        description: "gunluk = takip + fırsatlar + mail, takip = sadece takip listesi"
+        description: "gunluk = takip + fırsatlar + mail, takip = sadece takip listesi, mail-testi = deneme maili"
         default: gunluk
         type: choice
-        options: [gunluk, takip]
+        options: [gunluk, takip, mail-testi]
 permissions:
   contents: write
 concurrency:
@@ -30,6 +33,6 @@ jobs:
           GMAIL_ADRES: ${{ secrets.GMAIL_ADRES }}
           GMAIL_UYGULAMA_SIFRESI: ${{ secrets.GMAIL_UYGULAMA_SIFRESI }}
           MAIL_ALICI: ${{ secrets.MAIL_ALICI }}
-        run: python bot.py ${{ inputs.mod || 'gunluk' }}
+        run: python bot.py ${{ inputs.mod || (github.event.schedule == '23 3 * * *' && 'gunluk') || 'takip' }}
       - name: Sonuçları kaydet
         run: bash indirim-botu/kaydet.sh "İndirim botu - fiyatlar güncellendi"
