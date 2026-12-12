@@ -8,12 +8,15 @@
 <meta name="theme-color" content="#06110b" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.svg">
 <link rel="stylesheet" href="kloro.css">
 <style>
   body{min-height:100dvh;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
   .wrap{max-width:1080px;margin:0 auto;padding:16px}
   header.top{position:sticky;top:12px;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:var(--r-pill);margin-bottom:24px}
   header.top h1{font-size:20px;margin:0;font-weight:600}
+  header.top .logo{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 10px rgb(22 163 74/.35))}
   header.top .sp{flex:1}
   .muted{color:var(--text-muted)}
   .small{font-size:13px}
@@ -103,7 +106,7 @@
 <body>
 <div class="wrap">
   <header class="top glass-thick">
-    <span class="kloro-drop" aria-hidden="true"></span>
+    <img class="logo" src="logo.svg" alt="" width="36" height="36">
     <h1>İndirim Botu</h1>
     <span class="sp"></span>
     <span id="baglanti" class="badge"><span class="dot"></span><span>Bağlantı yok</span></span>
@@ -115,7 +118,7 @@
   <!-- TAKİP -->
   <main id="takip" class="screen">
     <div class="screen-title">
-      <div><h2>Takip listem</h2><p class="muted" id="takipAlt">Yazdığın ürünler her gün tüm mağazalarda kontrol edilir; fiyat düşünce mail gelir.</p></div>
+      <div><h2>Takip listem</h2><p class="muted" id="takipAlt">Yazdığın ürünler günde 4 kez (06:23, 12:23, 18:23, 00:23) tüm mağazalarda kontrol edilir; fiyat düşünce mail gelir.</p></div>
       <button class="btn btn-glass press" id="simdiKontrol">Şimdi kontrol et</button>
     </div>
     <form class="panel glass" id="ekleForm">

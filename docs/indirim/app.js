@@ -153,8 +153,8 @@ function cizgi (gecmis) {
 function takipCiz () {
   const liste = $('#takipListe'); liste.replaceChildren()
   $('#takipAlt').textContent = fiyatlar.guncellendi
-    ? 'Son kontrol: ' + zaman(fiyatlar.guncellendi) + '. Her gün sabah tüm mağazalar kontrol edilir; fiyat düşünce mail gelir.'
-    : 'Yazdığın ürünler her gün tüm mağazalarda kontrol edilir; fiyat düşünce mail gelir.'
+    ? 'Son kontrol: ' + zaman(fiyatlar.guncellendi) + '. Günde 4 kez (06:23, 12:23, 18:23, 00:23) tüm mağazalar kontrol edilir; fiyat düşünce mail gelir.'
+    : 'Yazdığın ürünler günde 4 kez (06:23, 12:23, 18:23, 00:23) tüm mağazalarda kontrol edilir; fiyat düşünce mail gelir.'
   if (!takip.urunler.length) {
     liste.append(el('div', { class: 'empty glass' }, el('h3', {}, 'Takip listen boş'), el('p', { class: 'muted' }, 'Yukarıya bir ürün adı yaz. Ne kadar net yazarsan (marka, model, hafıza) o kadar doğru ürün bulunur.')))
     return
@@ -235,7 +235,7 @@ function firsatCiz () {
   let us = firsatlar.urunler.filter(u => (!kategori || u.kategori === kategori) && (!q || (u.ad || '').toLocaleLowerCase('tr-TR').includes(q)))
   us = us.sort(siralama === 'ucuz' ? (a, b) => a.fiyat - b.fiyat : (a, b) => (b.dusus_yuzde || 0) - (a.dusus_yuzde || 0))
   const g = $('#firsatListe'); g.replaceChildren()
-  if (!us.length) { g.append(el('div', { class: 'empty glass', style: 'grid-column:1/-1' }, el('h3', {}, 'Burada henüz ürün yok'), el('p', { class: 'muted' }, firsatlar.urunler.length ? 'Aramanı ya da kategoriyi değiştir.' : 'Bot her sabah listeyi yeniler.'))); return }
+  if (!us.length) { g.append(el('div', { class: 'empty glass', style: 'grid-column:1/-1' }, el('h3', {}, 'Burada henüz ürün yok'), el('p', { class: 'muted' }, firsatlar.urunler.length ? 'Aramanı ya da kategoriyi değiştir.' : 'Bot her sabah 06:23 civarında listeyi yeniler.'))); return }
   for (const u of us.slice(0, 300)) {
     const link = guvenliLink(u.link) || guvenliLink(u.akakce)
     g.append(el('a', { class: 'card glass press', href: link || '#', target: '_blank', rel: 'noopener noreferrer' },

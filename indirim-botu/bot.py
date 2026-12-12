@@ -65,9 +65,8 @@ def takip_kontrol() -> list[dict]:
         kayit = {"sorgu": sorgu, "hedef": t.get("hedef"), "kayitlar": onceki.get("kayitlar", []),
                  "hedef_bildirildi": onceki.get("hedef_bildirildi")}
         try:
-            if sorgu.startswith("https://www.akakce.com/"):
-                url = sorgu
-            else:
+            url = akakce.link_duzelt(sorgu)
+            if not url:
                 url = akakce.uygun_sonuc(sorgu, akakce.ara(sorgu, 8))
                 if not url:
                     raise RuntimeError("Akakçe'de bu adla ürün bulunamadı. Yazımı kontrol et "
@@ -143,45 +142,87 @@ def firsatlari_topla(sayfa: int = 5) -> None:
 
 
 # ── Mail ────────────────────────────────────────────────────────────────
+def _mail_ayari() -> tuple[str, str, str] | None:
+    adres = (os.environ.get("GMAIL_ADRES") or "").strip()
+    sifre = (os.environ.get("GMAIL_UYGULAMA_SIFRESI") or "").replace(" ", "").strip()
+    if not (adres and sifre):
+        return None
+    return adres, sifre, (os.environ.get("MAIL_ALICI") or "").strip() or adres
+
+
+def _gonder(konu: str, metin: str, govde_html: str) -> None:
+    ayar = _mail_ayari()
+    if not ayar:
+        raise RuntimeError("GMAIL_ADRES ya da GMAIL_UYGULAMA_SIFRESI gizli anahtarı eklenmemiş")
+    adres, sifre, alici = ayar
+    msg = EmailMessage()
+    msg["Subject"] = konu
+    msg["From"] = adres
+    msg["To"] = alici
+    msg.set_content(metin + f"\n\nTüm liste: {SITE}")
+    msg.add_alternative(
+        f"""<div style="background:#eaf5ee;padding:24px;font-family:system-ui;color:#0f1f16">{govde_html}
+<p style="color:#587061;font-size:13px">Tüm liste: <a href="{SITE}">{SITE}</a></p></div>""",
+        subtype="html",
+    )
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+            s.login(adres, sifre)
+            s.send_message(msg)
+    except smtplib.SMTPAuthenticationError as e:
+        raise RuntimeError("Gmail girişi reddedildi. GMAIL_ADRES doğru mu, GMAIL_UYGULAMA_SIFRESI "
+                           "normal şifre değil 16 haneli uygulama şifresi mi? "
+                           f"({e.smtp_code} {e.smtp_error!r})") from e
+
+
+def _kutu(b: dict, alt: str) -> str:
+    link = b.get("link") or b.get("akakce") or SITE
+    return f"""<tr><td style="padding:14px 16px;border-bottom:1px solid #d7e8dc">
+<div style="font:600 16px system-ui">{esc(b.get('ad') or b.get('sorgu') or '')}</div>
+<div style="font:700 22px ui-monospace,monospace;color:#166534;margin:4px 0">{tl(b.get('fiyat'))}</div>
+<div style="color:#3d5446;font-size:14px">{esc(alt)}</div>
+<a href="{esc(link)}" style="display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;background:#16a34a;color:#fff;text-decoration:none">Satıcıya git</a>
+</td></tr>"""
+
+
+def _tablo(kutular: list[str]) -> str:
+    return ('<table style="width:100%;max-width:560px;background:#fff;border-radius:20px;'
+            f'border-collapse:separate;overflow:hidden">{"".join(kutular)}</table>')
+
+
 def mail_at(bildirimler: list[dict]) -> None:
-    adres = os.environ.get("GMAIL_ADRES")
-    sifre = os.environ.get("GMAIL_UYGULAMA_SIFRESI")
+    """Fiyatı düşen ürünleri mail atar. Mail hatası botun verilerini kaydetmesini
+    engellemesin diye hata yalnızca kayda (ve GitHub'da uyarı olarak) yazılır."""
     if not bildirimler:
         print("Bildirilecek değişiklik yok")
         return
-    if not (adres and sifre):
-        print("Mail ayarlı değil (GMAIL_ADRES / GMAIL_UYGULAMA_SIFRESI). Mail atlanıyor.")
+    if not _mail_ayari():
+        print("::warning::Fiyat düştü ama mail ayarlı değil (GMAIL_ADRES / GMAIL_UYGULAMA_SIFRESI).")
         return
-    alici = os.environ.get("MAIL_ALICI") or adres
-
     satirlar, kutular = [], []
     for b in bildirimler:
         neden = ", ".join(b["nedenler"])
         satirlar.append(f"• {b['ad']}: {tl(b['fiyat'])} ({b['satici']}) - {neden}\n  {b['link'] or b['akakce']}")
-        kutular.append(
-            f"""<tr><td style="padding:14px 16px;border-bottom:1px solid #d7e8dc">
-<div style="font:600 16px system-ui">{esc(b['ad'])}</div>
-<div style="font:700 22px ui-monospace,monospace;color:#166534;margin:4px 0">{tl(b['fiyat'])}</div>
-<div style="color:#3d5446;font-size:14px">{esc(b['satici'] or '')} · {esc(neden)}</div>
-<a href="{esc(b['link'] or b['akakce'])}" style="display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;background:#16a34a;color:#fff;text-decoration:none">Satıcıya git</a>
-</td></tr>"""
-        )
-    msg = EmailMessage()
-    msg["Subject"] = f"İndirim botu: {len(bildirimler)} üründe fiyat düştü"
-    msg["From"] = adres
-    msg["To"] = alici
-    msg.set_content("\n\n".join(satirlar) + f"\n\nTüm liste: {SITE}")
-    msg.add_alternative(
-        f"""<div style="background:#eaf5ee;padding:24px;font-family:system-ui;color:#0f1f16">
-<h2 style="margin:0 0 12px">Takip ettiğin ürünlerde indirim var</h2>
-<table style="width:100%;max-width:560px;background:#fff;border-radius:20px;border-collapse:separate;overflow:hidden">{''.join(kutular)}</table>
-<p style="color:#587061;font-size:13px">Tüm liste: <a href="{SITE}">{SITE}</a></p></div>""",
-        subtype="html",
-    )
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
-        s.login(adres, sifre)
-        s.send_message(msg)
-    print(f"Mail gönderildi: {len(bildirimler)} ürün")
+        kutular.append(_kutu(b, f"{b.get('satici') or ''} · {neden}"))
+    try:
+        _gonder(f"İndirim botu: {len(bildirimler)} üründe fiyat düştü", "\n\n".join(satirlar),
+                '<h2 style="margin:0 0 12px">Takip ettiğin ürünlerde indirim var</h2>' + _tablo(kutular))
+        print(f"Mail gönderildi: {len(bildirimler)} ürün")
+    except Exception as e:
+        print(f"::error::Mail gönderilemedi: {e}")
+
+
+def mail_testi() -> None:
+    """Ayarların doğru olduğunu görmek için takip listesinin özetini mail atar."""
+    urunler = list(oku("fiyatlar.json", {"urunler": {}})["urunler"].values())
+    kutular = [_kutu(u, f"En ucuz: {u.get('satici') or '-'}") for u in urunler if u.get("fiyat")]
+    _gonder("İndirim botu: deneme maili",
+            "Bu bir deneme mailidir. Fiyat düştüğünde bunun gibi bir mail gelecek.\n\n" +
+            "\n".join(f"• {u.get('ad')}: {tl(u.get('fiyat'))}" for u in urunler if u.get("fiyat")),
+            '<h2 style="margin:0 0 4px">Mail ayarın çalışıyor 🎉</h2>'
+            '<p style="margin:0 0 12px;color:#3d5446">Bu bir deneme. Takip ettiğin bir ürünün fiyatı '
+            'düştüğünde bunun gibi bir mail gelecek. Şu anki fiyatlar:</p>' + _tablo(kutular))
+    print("Deneme maili gönderildi")
 
 
 def esc(s: str) -> str:
@@ -223,6 +264,8 @@ if __name__ == "__main__":
         mail_at(bildirimler)
     elif komut == "takip":
         mail_at(takip_kontrol())
+    elif komut == "mail-testi":
+        mail_testi()
     elif komut == "bul":
         urun_bul(sys.argv[2])
     else:
