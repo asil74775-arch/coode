@@ -1,0 +1,47 @@
+name: İndirim botu - Windows uygulaması
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "indirim-masaustu/**"
+      - ".github/workflows/masaustu.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indirim-masaustu
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: indirim-masaustu
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Paketleri kur
+        run: python -m pip install -r requirements.txt
+
+      - name: Exe oluştur
+        run: pyinstaller --noconfirm --onefile --windowed --name IndirimBotu --icon indirim.ico --add-data "indirim.ico;." app.py
+
+      - name: Sürüm sayfasına yükle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view indirim-masaustu > /dev/null 2>&1; then
+            gh release create indirim-masaustu --target main \
+              --title "İndirim Botu - Windows" \
+              --notes "IndirimBotu.exe dosyasını indirip çift tıklayın. Windows uyarı verirse 'Ek bilgi' ve 'Yine de çalıştır' seçin."
+          fi
+          gh release upload indirim-masaustu dist/IndirimBotu.exe --clobber
