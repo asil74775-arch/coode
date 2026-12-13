@@ -2,6 +2,7 @@
 # Konuşmalar, tercihler, projeler, evrim logu burada saklanır.
 
 import sqlite3
+import threading
 import json
 import time
 from config import DB_PATH
@@ -101,6 +102,9 @@ def list_sessions() -> list[dict]:
 
 
 def set_pref(key: str, value):
+    prefs = _load_prefs()
+    with _PREF_LOCK:
+        prefs[key] = json.loads(json.dumps(value))
     with _conn() as c:
         c.execute(
             "INSERT OR REPLACE INTO preferences (key,value) VALUES (?,?)",
@@ -108,12 +112,39 @@ def set_pref(key: str, value):
         )
 
 
+_PREFS: dict | None = None
+_PREF_LOCK = threading.Lock()
+
+
+def _load_prefs() -> dict:
+    """Tercihleri bir kez okuyup bellekte tutar; her get_pref'te diske gitmez."""
+    global _PREFS
+    with _PREF_LOCK:
+        if _PREFS is None:
+            d = {}
+            try:
+                c = _conn()
+                try:
+                    for row in c.execute("SELECT key, value FROM preferences"):
+                        try:
+                            d[row["key"]] = json.loads(row["value"])
+                        except Exception:
+                            pass
+                finally:
+                    c.close()
+            except Exception:
+                pass
+            _PREFS = d
+        return _PREFS
+
+
 def get_pref(key: str, default=None):
-    with _conn() as c:
-        row = c.execute("SELECT value FROM preferences WHERE key=?", (key,)).fetchone()
-    if row is None:
+    prefs = _load_prefs()
+    if key not in prefs:
         return default
-    return json.loads(row["value"])
+    v = prefs[key]
+    # değiştirilebilir değerlerin kopyasını ver ki önbellek bozulmasın
+    return json.loads(json.dumps(v)) if isinstance(v, (dict, list)) else v
 
 
 def save_project(name: str, data: dict):
@@ -162,6 +193,9 @@ def delete_session(session: str):
     # Kayıtlı adı da sil
     with _conn() as c:
         c.execute("DELETE FROM preferences WHERE key=?", (f"session_name_{session}",))
+    with _PREF_LOCK:
+        if _PREFS is not None:
+            _PREFS.pop(f"session_name_{session}", None)
 
 
 def log_evolution(action: str, description: str = "", file_path: str = "", backup_path: str = ""):

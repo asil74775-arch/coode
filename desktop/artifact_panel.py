@@ -147,12 +147,9 @@ class ArtifactPanel(QWidget):
         self._head = head
 
         self._stack = QStackedWidget()
-        try:
-            from PySide6.QtWebEngineWidgets import QWebEngineView
-            self._web = QWebEngineView()
-        except Exception:
-            self._web = QLabel("Önizleme için QtWebEngine gerekli.")
-            self._web.setAlignment(Qt.AlignCenter)
+        # Tarayıcı motoru ağırdır: ilk önizlemede yüklenir (açılışı yavaşlatmaz)
+        self._web = QWidget()
+        self._web_ready = False
         self._code = QPlainTextEdit()
         self._code.setLineWrapMode(QPlainTextEdit.NoWrap)
         f = QFont("JetBrains Mono")
@@ -220,7 +217,10 @@ class ArtifactPanel(QWidget):
         self._view = v
         self._paint_seg()
         if v == "preview":
-            self._render()
+            if self.isVisible():
+                self._render()
+            else:
+                self._dirty = True   # panel açılınca çizilir
             self._stack.setCurrentWidget(self._web)
         else:
             self._stack.setCurrentWidget(self._code)
@@ -251,8 +251,34 @@ class ArtifactPanel(QWidget):
         self._b_prev.setEnabled(True)
         self.set_view("preview")
 
+    def showEvent(self, e):
+        super().showEvent(e)
+        if getattr(self, "_dirty", False) and self._view == "preview":
+            self._dirty = False
+            self._render()
+            self._stack.setCurrentWidget(self._web)
+
+    def _ensure_web(self):
+        if self._web_ready:
+            return
+        self._web_ready = True
+        old = self._web
+        try:
+            from PySide6.QtWebEngineWidgets import QWebEngineView
+            self._web = QWebEngineView()
+        except Exception:
+            self._web = QLabel("Önizleme için QtWebEngine gerekli.")
+            self._web.setAlignment(Qt.AlignCenter)
+        i = self._stack.indexOf(old)
+        self._stack.insertWidget(i, self._web)
+        self._stack.removeWidget(old)
+        old.deleteLater()
+
     def _render(self):
-        if self._idx < 0 or not hasattr(self._web, "setHtml"):
+        if self._idx < 0:
+            return
+        self._ensure_web()
+        if not hasattr(self._web, "setHtml"):
             return
         a = self._artifacts[self._idx]
         t, c = a["type"], a["content"]

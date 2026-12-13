@@ -344,7 +344,7 @@ class SettingsPanel(QWidget):
     def _engine_text(self) -> str:
         try:
             import engine
-            if engine.installed():
+            if engine.installed(force=True):
                 import os
                 return "Kurulu: " + os.path.basename(engine.gguf_path()) + " (Ollama gerekmez)."
         except Exception:
@@ -373,7 +373,7 @@ class SettingsPanel(QWidget):
         name = local_model_name()
         try:
             import engine
-            if engine.installed():
+            if engine.installed(force=True):
                 self._status(self._local_status, True, "Göktürk modeli yerleşik motorla kurulu (Ollama gerekmez).")
                 return
         except Exception:

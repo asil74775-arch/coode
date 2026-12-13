@@ -63,7 +63,7 @@ def unload_local():
 
 # ── Yerel Ollama modeli ───────────────────────────────────────────────────────
 import time as _time
-_local_cache = {"t": 0.0, "ok": False, "name": ""}
+_local_cache = {"t": 0.0, "ok": False, "name": "", "busy": False}
 
 
 def local_model_name() -> str:
@@ -72,13 +72,13 @@ def local_model_name() -> str:
 
 def local_available(force: bool = False) -> bool:
     """Yerel model kullanılabilir mi: Ollama'da kurulu ya da yerleşik motorda (Ollama'sız) hazır."""
-    return ollama_has_model(force) or _engine_installed()
+    return ollama_has_model(force) or _engine_installed(force)
 
 
-def _engine_installed() -> bool:
+def _engine_installed(force: bool = False) -> bool:
     try:
         import engine
-        return engine.installed()
+        return engine.installed(force)
     except Exception:
         return False
 
@@ -102,24 +102,41 @@ def local_agent_api() -> tuple[str, str]:
     return "", ""
 
 
-def ollama_has_model(force: bool = False) -> bool:
-    """Ollama çalışıyor ve yerel model kurulu mu? (20 sn önbellekli)"""
-    name = local_model_name()
-    if not name:
-        return False
-    now = _time.time()
-    if not force and _local_cache["name"] == name and now - _local_cache["t"] < 20:
-        return _local_cache["ok"]
-    ok = False
+def _ollama_probe(name: str) -> bool:
     try:
         host = mem.get_pref("ollama_host") or OLLAMA_HOST
         tags = requests.get(host + "/api/tags", timeout=1.5).json().get("models", [])
         base = name.split(":")[0]
-        ok = any(m.get("name") == name or m.get("name", "").split(":")[0] == base for m in tags)
+        return any(m.get("name") == name or m.get("name", "").split(":")[0] == base for m in tags)
     except Exception:
-        ok = False
-    _local_cache.update(t=now, ok=ok, name=name)
-    return ok
+        return False
+
+
+def _ollama_refresh(name: str):
+    ok = _ollama_probe(name)
+    _local_cache.update(t=_time.time(), ok=ok, name=name, busy=False)
+
+
+def ollama_has_model(force: bool = False) -> bool:
+    """Ollama çalışıyor ve yerel model kurulu mu?
+
+    Arayüzü dondurmamak için ağ kontrolü arka planda yapılır; önbellekteki son sonuç hemen döner.
+    force=True olduğunda (kurulum sonrası gibi) beklenerek kontrol edilir."""
+    name = local_model_name()
+    if not name:
+        return False
+    if force:
+        _ollama_refresh(name)
+        return _local_cache["ok"]
+    now = _time.time()
+    fresh = _local_cache["name"] == name and now - _local_cache["t"] < 30
+    if not fresh and not _local_cache.get("busy"):
+        _local_cache["busy"] = True
+        if _local_cache["name"] != name:
+            _local_cache.update(ok=False, name=name)
+        import threading as _th
+        _th.Thread(target=_ollama_refresh, args=(name,), daemon=True).start()
+    return _local_cache["ok"]
 
 
 def groq_key() -> str:

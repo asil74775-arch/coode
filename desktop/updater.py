@@ -108,20 +108,20 @@ class UpdateDialog(QDialog):
         self._page_url  = page_url
         self._dl = None
 
-        self.setWindowTitle("Guncelleme")
+        self.setWindowTitle("Güncelleme")
         self.setMinimumWidth(440)
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowContextHelpButtonHint)
-        self.setStyleSheet(f"background:{th.get('surface')}; color:{th.get('text')};")
+        self.setStyleSheet(f"QDialog{{background:{th.get('surface')}; color:{th.get('text')};}} QLabel{{background:transparent;}}")
 
         lay = QVBoxLayout(self)
         lay.setSpacing(12)
         lay.setContentsMargins(26, 24, 26, 22)
 
-        title = QLabel(f"Göktürk {version} cikti")
+        title = QLabel(f"Göktürk {version} çıktı")
         title.setStyleSheet(f"color:{th.get('accent')}; font-size:17px; font-weight:800;")
         lay.addWidget(title)
 
-        cur = QLabel(f"Su an: v{APP_VERSION}   ->   Yeni: v{version}")
+        cur = QLabel(f"Şu an v{APP_VERSION}  ·  Yeni v{version}")
         cur.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
         lay.addWidget(cur)
 
@@ -132,7 +132,7 @@ class UpdateDialog(QDialog):
             n.setStyleSheet(f"color:{th.get('text_dim')}; font-size:12px;")
             lay.addWidget(n)
 
-        info = QLabel("Ayarlarin ve sohbet gecmisin korunur.")
+        info = QLabel("Ayarların ve sohbet geçmişin korunur.")
         info.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
         lay.addWidget(info)
 
@@ -156,7 +156,7 @@ class UpdateDialog(QDialog):
         row = QHBoxLayout()
         self._later = QPushButton("Sonra")
         self._later.clicked.connect(self.reject)
-        self._go = QPushButton("Simdi Guncelle")
+        self._go = QPushButton("Şimdi güncelle")
         self._go.setStyleSheet(
             f"QPushButton{{background:{th.get('accent')}; color:{th.get('accent_text')}; "
             f"border:none; border-radius:10px; padding:9px 20px; font-weight:700;}}"
@@ -177,9 +177,9 @@ class UpdateDialog(QDialog):
             return
         self._go.setEnabled(False)
         self._later.setEnabled(False)
-        self._go.setText("Indiriliyor...")
+        self._go.setText("İndiriliyor...")
         self._bar.show()
-        self._status.setText("Yeni surum indiriliyor...")
+        self._status.setText("Yeni sürüm indiriliyor...")
         self._status.show()
         self._dl = DownloadWorker(self._setup_url, self)
         self._dl.progress.connect(self._bar.setValue)
@@ -188,7 +188,7 @@ class UpdateDialog(QDialog):
         self._dl.start()
 
     def _install(self, path: str):
-        self._status.setText("Kuruluyor... Göktürk birkac saniye icinde yeniden acilacak.")
+        self._status.setText("Kuruluyor... Göktürk birkaç saniye içinde yeniden açılacak.")
         QApplication.processEvents()
         try:
             # /UPDATE=1 → kurulum bitince Göktürk otomatik açılır (installer.iss)
@@ -205,9 +205,9 @@ class UpdateDialog(QDialog):
     def _fail(self, msg: str):
         self._go.setEnabled(True)
         self._later.setEnabled(True)
-        self._go.setText("Tekrar Dene")
+        self._go.setText("Tekrar dene")
         self._bar.hide()
-        self._status.setText(f"Guncelleme basarisiz: {msg[:200]}")
+        self._status.setText(f"Güncelleme başarısız: {msg[:200]}")
         self._status.show()
 
 
@@ -219,7 +219,8 @@ def start_update_check(parent_widget):
         return worker
 
     def _on_update(ver, notes, setup_url, page_url):
-        UpdateDialog(ver, notes, setup_url, page_url, parent_widget).exec()
+        import dialogs
+        dialogs.present(UpdateDialog(ver, notes, setup_url, page_url, parent_widget), parent_widget)
 
     worker.update_available.connect(_on_update)
     QTimer.singleShot(3000, worker.start)

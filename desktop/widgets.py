@@ -22,6 +22,69 @@ def clean_ai_text(text: str) -> str:
     return text.strip()
 
 
+# ── Hızlı markdown metni ─────────────────────────────────────────────────────
+from PySide6.QtWidgets import QTextBrowser as _QTB
+
+
+class MdText(_QTB):
+    """Yapay zekâ cevabı için kendi yüksekliğini ayarlayan, kaydırmasız markdown görünümü.
+
+    Kelime kaydırmalı QLabel'a göre çok daha hızlı dizilir: uzun cevaplarda ve akış sırasında
+    arayüz takılmaz."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFrameShape(QFrame.NoFrame)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setOpenExternalLinks(True)
+        self.setReadOnly(True)
+        self.setFocusPolicy(Qt.NoFocus)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.document().setDocumentMargin(0)
+        self.viewport().setAutoFillBackground(False)
+        self._raw = ""
+        self._w = -1
+        pal = self.palette()
+        pal.setColor(pal.ColorRole.Link, QColor(th.get("accent")))
+        self.setPalette(pal)
+        self.document().setDefaultStyleSheet(f"a {{ color:{th.get('accent')}; }}")
+
+    def setStyleSheet(self, css: str):
+        # genel QTextEdit kutu stili (dolgu, çerçeve) buraya uygulanmasın
+        super().setStyleSheet("QTextBrowser{padding:0; margin:0; border:none; background:transparent;"
+                              + css.replace("background:transparent;", "").replace("border:none;", "") + "}")
+        pal = self.palette()
+        pal.setColor(pal.ColorRole.Link, QColor(th.get("accent")))
+        self.setPalette(pal)
+
+    def setText(self, text: str):
+        self._raw = text or ""
+        self.setMarkdown(self._raw)
+        self._fit(force=True)
+
+    def text(self) -> str:
+        return self._raw
+
+    def _fit(self, force=False):
+        w = self.viewport().width()
+        if w <= 0 or (w == self._w and not force):
+            return
+        self._w = w
+        self.document().setTextWidth(w)
+        m = self.contentsMargins()
+        h = int(self.document().size().height() + 0.99) + m.top() + m.bottom() + 2 * self.frameWidth()
+        if h != self.height():
+            self.setFixedHeight(h)
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        self._fit()
+
+    def wheelEvent(self, e):
+        e.ignore()   # kaydırma sohbet görünümüne geçsin
+
+
 # ── Telemetri: küçük daire grafikleri ────────────────────────────────────────
 class _Donut(QWidget):
     S = 38
@@ -32,8 +95,13 @@ class _Donut(QWidget):
         self.setFixedSize(self.S + 8, self.S + 16)
 
     def set(self, pct: float, text: str, tip: str):
-        self.pct, self.text = max(0.0, min(100.0, pct)), text
-        self.setToolTip(tip)
+        pct = max(0.0, min(100.0, pct))
+        if tip != self.toolTip():
+            self.setToolTip(tip)
+        # değişmeyen değer için yeniden çizme
+        if text == self.text and abs(pct - self.pct) < 0.5:
+            return
+        self.pct, self.text = pct, text
         self.update()
 
     def paintEvent(self, e):
@@ -211,16 +279,15 @@ class ChatBubble(QFrame):
             )
             inner.addWidget(name_lbl)
 
-        txt_lbl = QLabel()
-        txt_lbl.setWordWrap(True)
         if not is_user:
-            txt_lbl.setTextFormat(Qt.MarkdownText)
-            txt_lbl.setOpenExternalLinks(True)
+            txt_lbl = MdText()
             text = clean_ai_text(text)
         else:
+            txt_lbl = QLabel()
+            txt_lbl.setWordWrap(True)
             txt_lbl.setTextFormat(Qt.PlainText)
+            txt_lbl.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.LinksAccessibleByMouse)
         txt_lbl.setText(text)
-        txt_lbl.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.LinksAccessibleByMouse)
         txt_lbl.setStyleSheet(
             f"color:{th.get('text')}; font-size:13.5px; background:transparent; border:none;"
         )
@@ -380,6 +447,12 @@ class ChatView(QScrollArea):
         self._layout.addStretch()
         self.setWidget(self._container)
         self._streaming = None
+        self._pending_text = None
+        self._flush_timer = None
+        self._scroll_timer = QTimer(self)
+        self._scroll_timer.setSingleShot(True)
+        self._scroll_timer.timeout.connect(
+            lambda: self.verticalScrollBar().setValue(self.verticalScrollBar().maximum()))
 
     ai_name = "Göktürk"   # Projebot sekmesinde "Projebot"
 
@@ -445,12 +518,30 @@ class ChatView(QScrollArea):
         self._scroll_bottom()
 
     def update_streaming_bubble(self, text: str):
-        if self._streaming:
-            shown = clean_ai_text(text)
-            self._streaming.update_text(shown if shown else "Dusunuyor...")
-            self._scroll_bottom()
+        """Akan cevabı her token'da değil, en fazla saniyede ~16 kez çizer (takılmayı önler)."""
+        if not self._streaming:
+            return
+        self._pending_text = text
+        if self._flush_timer is None:
+            self._flush_timer = QTimer(self)
+            self._flush_timer.setSingleShot(True)
+            self._flush_timer.timeout.connect(self._flush_stream)
+        if not self._flush_timer.isActive():
+            self._flush_timer.start(60)
+
+    def _flush_stream(self):
+        text = self._pending_text
+        self._pending_text = None
+        if self._streaming is None or text is None:
+            return
+        shown = clean_ai_text(text)
+        self._streaming.update_text(shown if shown else "Düşünüyor...")
+        self._scroll_bottom()
 
     def finalize_streaming_bubble(self, text: str, msg_id=None):
+        self._pending_text = None
+        if self._flush_timer is not None:
+            self._flush_timer.stop()
         if self._streaming:
             b = self._streaming
             b.update_text(text)
@@ -481,9 +572,8 @@ class ChatView(QScrollArea):
                 item.widget().deleteLater()
 
     def _scroll_bottom(self):
-        QTimer.singleShot(60, lambda: self.verticalScrollBar().setValue(
-            self.verticalScrollBar().maximum()
-        ))
+        if not self._scroll_timer.isActive():
+            self._scroll_timer.start(40)
 
 
 # ── Onay Diyaloğu ─────────────────────────────────────────────────────────────

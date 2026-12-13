@@ -6,7 +6,7 @@ import sys
 
 # ── Kimlik ────────────────────────────────────────────────────────────────────
 APP_NAME    = "Göktürk"
-APP_VERSION = "4.0.1"
+APP_VERSION = "4.0.2"
 AUTHOR      = "Ahmet Selim Şentürk"
 
 SYSTEM_PROMPT = """Sen Göktürk'sün. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı {user_name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
@@ -63,7 +63,7 @@ DB_PATH = os.path.join(DATA_DIR, "coode.db")
 
 # ── Model ─────────────────────────────────────────────────────────────────────
 # Ollama tabanlı (Qwen3-14B Q4 varsayılan). llm.py bu değerleri kullanır.
-OLLAMA_HOST    = "http://localhost:11434"
+OLLAMA_HOST    = "http://127.0.0.1:11434"
 OLLAMA_MODEL   = "gokturk-9b"         # Colab'da Bilge 9B'den eğitilen Göktürk (GGUF Q4_K_M, ~6 GB VRAM)
 LOCAL_MODEL    = OLLAMA_MODEL         # Sohbet sekmesinin yerel modeli
 PROJEBOT_MODEL = ""                   # Projebot sekmesi: kullanıcı Ayarlar'dan ekler

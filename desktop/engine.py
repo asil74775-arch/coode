@@ -54,9 +54,15 @@ def server_exe() -> str:
     return hits[0] if hits else ""
 
 
-def installed() -> bool:
-    """Model ve sunucu programı bu bilgisayarda var mı?"""
-    return bool(gguf_path() and server_exe())
+_inst = {"t": 0.0, "ok": False}
+
+
+def installed(force: bool = False) -> bool:
+    """Model ve sunucu programı bu bilgisayarda var mı? (diski sık taramamak için 15 sn önbellekli)"""
+    now = time.time()
+    if force or now - _inst["t"] > 15:
+        _inst.update(t=now, ok=bool(gguf_path() and server_exe()))
+    return _inst["ok"]
 
 
 def running(force: bool = False) -> bool:
@@ -199,6 +205,7 @@ def install_server(progress=None) -> str:
         os.chmod(exe, 0o755)
     if not exe:
         raise RuntimeError("llama-server paketten çıkmadı.")
+    _inst["t"] = 0.0
     return exe
 
 
@@ -240,6 +247,7 @@ def install_model(progress=None, repo: str = "") -> str:
             pass
     mem.set_pref("gguf_path", dest)
     mem.set_pref("hf_model_repo", repo)
+    _inst["t"] = 0.0
     return dest
 
 

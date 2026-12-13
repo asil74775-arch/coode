@@ -19,6 +19,7 @@ import memory as mem
 from config   import APP_NAME, APP_VERSION, BASE_DIR
 from widgets  import TelemetryBar, ChatView, ChatBubble, AppLabCard, ApprovalDialog
 from onboarding     import OnboardingScreen
+import dialogs
 from tour           import TourOverlay
 from radar          import RadarMap, RadarWorker, FlightDetailDialog, RadarFullDialog
 from telemetry      import TelemetryWorker
@@ -489,7 +490,7 @@ class LeftPanel(QWidget):
             dlg.accept()
             self.refresh_sessions()
         b_del.clicked.connect(_del)
-        dlg.exec()
+        dialogs.present(dlg)
 
     def _project_ctx_menu(self, pos):
         item = self._proj_list.itemAt(pos)
@@ -529,17 +530,13 @@ class LeftPanel(QWidget):
             self._delete_session(item, sid)
 
     def _rename_session(self, item, sid):
-        name, ok = QInputDialog.getText(self, "Yeniden Adlandır",
-                                        "Yeni isim:", text=item.toolTip())
+        name, ok = dialogs.get_text(self, "Yeniden adlandır", "Sohbetin yeni adı:", text=item.toolTip(), ok="Kaydet")
         if ok and name.strip():
             mem.rename_session(sid, name.strip())
             self.refresh_sessions()
 
     def _delete_session(self, item, sid):
-        r = QMessageBox.question(self, "Sil",
-                                 f"Bu sohbet silinsin mi?",
-                                 QMessageBox.Yes | QMessageBox.No)
-        if r == QMessageBox.Yes:
+        if dialogs.ask(self, "Sohbeti sil", f"“{item.toolTip()[:60]}” silinsin mi? Bu geri alınamaz.", yes="Sil", danger=True):
             mem.delete_session(sid)
             # Açık sekmede bu sohbet varsa yeni sohbete geç
             cont = getattr(self._main, "_chat_container", None)
@@ -557,9 +554,8 @@ class LeftPanel(QWidget):
         ids = [s["session"] for s in mem.list_sessions() if mode_of(s["session"]) == mode]
         if not ids:
             return
-        r = QMessageBox.question(self, "Sohbetleri sil", f"Bu sekmedeki {len(ids)} sohbetin hepsi silinsin mi?",
-                                 QMessageBox.Yes | QMessageBox.No)
-        if r != QMessageBox.Yes:
+        if not dialogs.ask(self, "Sohbetleri sil", f"Bu sekmedeki {len(ids)} sohbetin hepsi silinsin mi? Bu geri alınamaz.",
+                           yes="Hepsini sil", danger=True):
             return
         for sid in ids:
             mem.delete_session(sid)
@@ -570,11 +566,11 @@ class LeftPanel(QWidget):
         self.refresh_sessions()
 
     def _on_flight_click(self, flight):
-        FlightDetailDialog(flight, self).exec()
+        dialogs.present(FlightDetailDialog(flight, self))
 
     def _expand_radar(self):
         dlg = RadarFullDialog(self._radar_lat, self._radar_lon, self._radar_data, self)
-        dlg.exec()
+        dialogs.present(dlg)
 
 
 def mode_of(session_id: str) -> str:
@@ -1085,20 +1081,14 @@ class ChatPanel(QWidget):
         w.start()
 
     def _ask_command(self, cmd: str):
-        box = QMessageBox(self)
-        box.setWindowTitle("Komut onayı")
-        box.setText("Göktürk şu komutu çalıştırmak istiyor:")
-        box.setInformativeText(cmd)
-        run = box.addButton("Çalıştır", QMessageBox.AcceptRole)
-        always = box.addButton("Hep izin ver", QMessageBox.YesRole)
-        box.addButton("Reddet", QMessageBox.RejectRole)
-        box.exec()
-        b = box.clickedButton()
-        if b is always:
+        b = dialogs.choose(self, "Komut onayı", "Göktürk şu komutu çalıştırmak istiyor:",
+                           [("Reddet", "cancel"), ("Hep izin ver", "normal"), ("Çalıştır", "primary")], detail=cmd)
+        if b == 1:
             self._auto_cb.setChecked(True)
-            self._worker._auto = True
+            if self._worker is not None:
+                self._worker._auto = True
         if self._worker is not None and hasattr(self._worker, "answer"):
-            self._worker.answer(b in (run, always))
+            self._worker.answer(b in (1, 2))
 
     # ── Komutlar, bağlam, ekler ──────────────────────────────────────────────
     def _style_controls(self):
@@ -1568,7 +1558,7 @@ class ChatPanel(QWidget):
     def _on_edit(self, bubble, new_text: str):
         """Mesaj düzenlendi: o mesaj ve sonrası silinir, yeni haliyle tekrar sorulur."""
         if self._worker:
-            QMessageBox.information(self, "Göktürk", "Göktürk su an cevap yaziyor; bitince tekrar dene.")
+            dialogs.info(self, "Biraz bekle", "Göktürk şu an cevap yazıyor; bitince tekrar dene.")
             return
         if bubble.msg_id is not None:
             mem.delete_from(self._session, bubble.msg_id)
@@ -1897,7 +1887,7 @@ class MainWindow(QMainWindow):
         # İmlecin etrafında hafif ışıltı (imleç sistemin normal imleci)
         try:
             from fx import CursorGlow
-            if mem.get_pref("cursor_glow", True):
+            if mem.get_pref("cursor_glow", False):
                 self._glow = CursorGlow(self)
         except Exception as e:
             print("[fx]", e)
@@ -1957,8 +1947,15 @@ class MainWindow(QMainWindow):
             self._tour.finished_tour.connect(lambda: mem.set_pref("tour_done", "1"))
             self._tour.show()
 
-        # Telemetri
-        self._tel_worker = TelemetryWorker()
+        # Yerel model kontrolünü arka planda başlat (arayüz beklemez)
+        try:
+            import llm as _llm
+            _llm.ollama_has_model()
+        except Exception:
+            pass
+
+        # Telemetri: pencere küçükken ölçüm yapılmaz
+        self._tel_worker = TelemetryWorker(2000)
         self._tel_worker.stats.connect(self.left.telemetry_bar.update_stats)
         self._tel_worker.start()
 
@@ -1998,16 +1995,13 @@ class MainWindow(QMainWindow):
         def _ask(repo):
             if not repo:
                 return
-            box = QMessageBox(self)
-            box.setWindowTitle("Göktürk yerel modeli")
-            box.setText("Göktürk'ün kendi modeli hazır (Bilge 9B tabanlı, yaklaşık 6 GB).\n"
-                        "İndirip bu bilgisayara kurayım mı? Ollama gerekmez; internetsiz ve sınırsız çalışır.\n\n"
-                        "Bilge ile geliştirilmiştir · bilge.gov.tr/license")
-            yes = box.addButton("İndir ve kur", QMessageBox.AcceptRole)
-            box.addButton("Şimdi değil", QMessageBox.RejectRole)
-            box.exec()
+            b = dialogs.choose(self, "Göktürk yerel modeli",
+                               "Göktürk'ün kendi modeli hazır (Bilge 9B tabanlı, yaklaşık 6 GB). İndirip bu bilgisayara "
+                               "kurayım mı? Ollama gerekmez; internetsiz ve sınırsız çalışır.\n\n"
+                               "Bilge ile geliştirilmiştir · bilge.gov.tr/license",
+                               [("Şimdi değil", "cancel"), ("İndir ve kur", "primary")])
             mem.set_pref("model_offer_off", True)
-            if box.clickedButton() is yes:
+            if b == 1:
                 self._show_panel("settings")
                 self._settings._install_engine()
 
@@ -2048,7 +2042,7 @@ class MainWindow(QMainWindow):
         import reminders as rm
         items = rm.list_pending()
         txt = "\n".join(f"{rm.fmt(x['due'])}  —  {x['label']}" for x in items) or "Kurulu alarm yok."
-        QMessageBox.information(self, "Göktürk alarmlari", txt)
+        dialogs.info(self, "Alarmlar", txt)
 
     def _on_reminder(self, item: dict):
         title = {"alarm": "Alarm", "timer": "Sure doldu", "reminder": "Hatirlatici"}.get(item.get("kind"), "Göktürk")
@@ -2066,23 +2060,17 @@ class MainWindow(QMainWindow):
             import speech
             speech.speak(f"{title}. {label}")
         self._show_from_tray()
-        box = QMessageBox(self)
-        box.setWindowTitle(f"Göktürk — {title}")
-        box.setText(label or title)
-        box.setStandardButtons(QMessageBox.Ok)
-        box.setWindowModality(Qt.NonModal)
-        box.show()
+        dialogs.notify(self, title, label or title)
 
     def _ask_groq_key(self):
         from config import GROQ_API_KEY
         if (mem.get_pref("groq_api_key") or GROQ_API_KEY or "").strip():
             return
-        key, ok = QInputDialog.getText(
-            self, "Groq API anahtari",
-            "console.groq.com > API Keys > Create API Key\n"
-            "Olusan anahtari (gsk_ ile baslar) buraya yapistir:",
-            QLineEdit.Password,
-        )
+        key, ok = dialogs.get_text(
+            self, "Groq API anahtarı",
+            "Ücretsiz anahtar: console.groq.com > API Keys > Create API Key. "
+            "Oluşan anahtarı (gsk_ ile başlar) buraya yapıştır. Yerel Göktürk modeli kuruluysa boş geçebilirsin.",
+            password=True, placeholder="gsk_...", ok="Kaydet")
         key = (key or "").strip()
         if ok and key:
             mem.set_pref("groq_api_key", key)
@@ -2143,7 +2131,7 @@ class MainWindow(QMainWindow):
                 toks += context.tokens(r["content"])
         p = self._chat_container.current_panel()
         cur = context.usage(p._session, p._system_text())["total"] if p else 0
-        QMessageBox.information(self, "Kullanım",
+        dialogs.info(self, "Kullanım",
             f"Sohbet sayısı: {len(sessions)}\nMesaj sayısı: {msgs}\n"
             f"Toplam metin: ~{toks:,} token\nBu sohbetin bağlamı: ~{cur:,} token\n\n".replace(",", ".")
             + "Groq'un günlük ve dakikalık sınırlarını console.groq.com adresinden görebilirsin. "
@@ -2151,18 +2139,18 @@ class MainWindow(QMainWindow):
 
     def _about(self):
         from config import APP_VERSION
-        QMessageBox.information(self, "Göktürk", f"Göktürk {APP_VERSION}\nGeliştiren: Ahmet Selim Şentürk\n\n"
-                                "Göktürk bir yapay zekadır. Hatalı olabilir.")
+        dialogs.info(self, "Göktürk", f"Sürüm {APP_VERSION}\nGeliştiren: Ahmet Selim Şentürk\n\n"
+                     "Göktürk bir yapay zekadır. Hatalı olabilir.")
 
     def _check_updates(self, manual: bool = False):
         from updater import UpdateCheckWorker, UpdateDialog
         from config import APP_VERSION
         w = UpdateCheckWorker(self)
         self._upd_worker = w
-        w.update_available.connect(lambda v, n, u, pg: UpdateDialog(v, n, u, pg, self).exec())
+        w.update_available.connect(lambda v, n, u, pg: dialogs.present(UpdateDialog(v, n, u, pg, self)))
         if manual:
-            w.no_update.connect(lambda: QMessageBox.information(self, "Güncelleme", f"Göktürk güncel ({APP_VERSION})."))
-            w.check_failed.connect(lambda e: QMessageBox.warning(self, "Güncelleme", f"Kontrol edilemedi: {e[:200]}"))
+            w.no_update.connect(lambda: dialogs.info(self, "Güncelleme", f"Göktürk güncel ({APP_VERSION})."))
+            w.check_failed.connect(lambda e: dialogs.info(self, "Güncelleme", f"Kontrol edilemedi: {e[:200]}"))
         w.start()
 
     def _skills_dialog(self):
@@ -2196,7 +2184,7 @@ class MainWindow(QMainWindow):
         v.addLayout(row)
 
         def yeni():
-            t, ok = QInputDialog.getText(dlg, "Yeni beceri", "Beceri ne yapsın? (Göktürk yazar)")
+            t, ok = dialogs.get_text(dlg, "Yeni beceri", "Beceri ne yapsın? (Göktürk yazar)", ok="Yazdır")
             if ok and t.strip():
                 dlg.accept()
                 self._show_panel("chat")
@@ -2205,18 +2193,18 @@ class MainWindow(QMainWindow):
                 p._send()
 
         def yukle():
-            t, ok = QInputDialog.getText(dlg, "İnternetten yükle", "SKILL.md ya da GitHub klasör adresi:")
+            t, ok = dialogs.get_text(dlg, "İnternetten yükle", "SKILL.md ya da GitHub klasör adresi:", ok="Yükle")
             if ok and t.strip():
                 try:
                     n = skills.install(t.strip())
-                    QMessageBox.information(dlg, "Beceriler", f"Yüklendi: /{n}")
+                    dialogs.info(dlg, "Beceriler", f"Yüklendi: /{n}")
                     doldur()
                 except Exception as e:
-                    QMessageBox.warning(dlg, "Beceriler", f"Yüklenemedi: {e}")
+                    dialogs.info(dlg, "Beceriler", f"Yüklenemedi: {e}")
 
         def sil():
             it = lst.currentItem()
-            if it and QMessageBox.question(dlg, "Sil", f"/{it.data(Qt.UserRole)} silinsin mi?") == QMessageBox.Yes:
+            if it and dialogs.ask(dlg, "Beceriyi sil", f"/{it.data(Qt.UserRole)} silinsin mi?", yes="Sil", danger=True):
                 skills.delete(it.data(Qt.UserRole))
                 doldur()
 
@@ -2229,14 +2217,14 @@ class MainWindow(QMainWindow):
         b_url.clicked.connect(yukle)
         b_del.clicked.connect(sil)
         b_open.clicked.connect(klasor)
-        dlg.exec()
+        dialogs.present(dlg)
         for p in self._chat_container.findChildren(ChatPanel):
             p._setup_completer()
 
     def _logout(self):
-        if QMessageBox.question(self, "Oturumu kapat",
-                                "Kullanıcı adın ve Groq anahtarın silinip Göktürk kapanacak. Sohbetlerin kalır. Emin misin?"
-                                ) != QMessageBox.Yes:
+        if not dialogs.ask(self, "Oturumu kapat",
+                           "Kullanıcı adın ve Groq anahtarın silinip Göktürk kapanacak. Sohbetlerin kalır. Emin misin?",
+                           yes="Oturumu kapat", danger=True):
             return
         for k in ("user_name", "groq_api_key", "tour_done"):
             mem.set_pref(k, "")
@@ -2356,6 +2344,7 @@ def main():
             onboard.done.connect(lambda name: (_on_name(name),))
             stacked.addWidget(onboard)
             stacked.setCurrentWidget(onboard)
+            stacked.resize(1100, 720)
             stacked.show()
 
     # Önce logo splash (1 sn), sonra devam
