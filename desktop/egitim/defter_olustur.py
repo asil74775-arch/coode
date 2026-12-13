@@ -488,11 +488,63 @@ if os.path.exists(hedef_gguf) and os.path.getsize(hedef_gguf) > 3e9:
     durum("GGUF zaten Drive'da.")
 else:
     durum("GGUF'a çevriliyor (20-40 dk sürebilir)...")
-    model.save_pretrained_gguf(MODEL_ADI, tokenizer, quantization_method="q4_k_m")
-    ggufs = sorted(glob.glob(f"{MODEL_ADI}*/*.gguf") + glob.glob(f"{MODEL_ADI}*.gguf") + glob.glob("*.gguf"), key=os.path.getsize)
-    ggufs = [g for g in ggufs if "q4_k_m" in g.lower()] or ggufs
-    durum(f"GGUF: {ggufs[-1]} {os.path.getsize(ggufs[-1]) / 1e9:.2f} GB, Drive'a kopyalanıyor")
-    shutil.copy(ggufs[-1], hedef_gguf)
+    import json, re, subprocess, sys, tarfile, urllib.request
+    # 1) Birleştirilmiş 16-bit model (önceki denemeden kaldıysa tekrar birleştirmez)
+    if not os.path.exists(f"{MODEL_ADI}/config.json") or not glob.glob(f"{MODEL_ADI}/*.safetensors"):
+        model.save_pretrained_merged(MODEL_ADI, tokenizer, save_method="merged_16bit")
+    tokenizer.save_pretrained(MODEL_ADI)
+
+    # 2) llama.cpp dönüştürücüsü
+    LC = "/root/.unsloth/llama.cpp"
+    if not os.path.isdir(LC) or not (glob.glob(f"{LC}/*convert_hf_to_gguf.py")):
+        LC = "/content/llama.cpp"
+        if not os.path.isdir(LC):
+            subprocess.run(["git", "clone", "--depth", "1", "https://github.com/ggml-org/llama.cpp", LC], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "gguf", "sentencepiece", "protobuf"], check=False)
+    donustur = (glob.glob(f"{LC}/unsloth_convert_hf_to_gguf.py") or glob.glob(f"{LC}/convert_hf_to_gguf.py"))[0]
+
+    # 3) Bilge'nin ön-belirteçleyicisini llama.cpp tanımıyor: tokenizer.json'daki kurala göre eşleştir
+    with open(f"{MODEL_ADI}/tokenizer.json", encoding="utf-8") as f:
+        pre = json.dumps(json.load(f).get("pre_tokenizer"), ensure_ascii=False)
+    if r"\\p{N}{1,3}" in pre:
+        PRE = "llama-bpe"
+    elif r"\\p{N}" in pre and "(?i:'s" in pre:
+        PRE = "qwen2"
+    elif '"Split"' not in pre and "ByteLevel" in pre:
+        PRE = "gpt-2"
+    else:
+        PRE = "qwen2"
+    print("Ön-belirteçleyici:", PRE, "\n", pre[:400])
+    hata = 'raise NotImplementedError("BPE pre-tokenizer was not recognized - update get_vocab_base_pre()")'
+    for py in glob.glob(f"{LC}/**/*.py", recursive=True):
+        s = open(py, encoding="utf-8").read()
+        if hata in s:
+            s = re.sub(r"^(\s*)" + re.escape(hata), r'\1res = __import__("os").environ.get("GGUF_PRE", "qwen2")', s, flags=re.M)
+            open(py, "w", encoding="utf-8").write(s)
+            print("Yamalandı:", py)
+
+    # 4) f16 GGUF
+    F16 = f"/content/{MODEL_ADI}-f16.gguf"
+    if not os.path.exists(F16):
+        subprocess.run([sys.executable, donustur, MODEL_ADI, "--outfile", F16, "--outtype", "f16"],
+                       check=True, env={**os.environ, "GGUF_PRE": PRE})
+
+    # 5) Q4_K_M (llama-quantize yoksa hazır llama.cpp paketini indirir)
+    q = [p for p in glob.glob(f"{LC}/**/llama-quantize", recursive=True) + glob.glob("/content/lcbin/**/llama-quantize", recursive=True) if os.access(p, os.X_OK)]
+    if not q:
+        rel = json.load(urllib.request.urlopen("https://api.github.com/repos/ggml-org/llama.cpp/releases/latest"))
+        url = [a["browser_download_url"] for a in rel["assets"] if a["name"].endswith("bin-ubuntu-x64.tar.gz")][0]
+        urllib.request.urlretrieve(url, "/content/lcbin.tar.gz")
+        os.makedirs("/content/lcbin", exist_ok=True)
+        tarfile.open("/content/lcbin.tar.gz").extractall("/content/lcbin")
+        q = glob.glob("/content/lcbin/**/llama-quantize", recursive=True)
+        os.chmod(q[0], 0o755)
+    Q4 = f"/content/{MODEL_ADI}.Q4_K_M.gguf"
+    env = {**os.environ, "LD_LIBRARY_PATH": os.path.dirname(q[0]) + ":" + os.environ.get("LD_LIBRARY_PATH", "")}
+    subprocess.run([q[0], F16, Q4, "Q4_K_M"], check=True, env=env)
+    durum(f"GGUF: {Q4} {os.path.getsize(Q4) / 1e9:.2f} GB, Drive'a kopyalanıyor")
+    shutil.copy(Q4, hedef_gguf)
+    os.remove(F16)
 
 with open(f"{DRIVE}/chat_template.jinja", "w", encoding="utf-8") as f:
     f.write(CHAT_TEMPLATE)
