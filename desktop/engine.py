@@ -176,20 +176,58 @@ def _asset_pattern() -> list[str]:
     return ["bin-ubuntu-vulkan-x64.tar.gz", "bin-ubuntu-x64.tar.gz"]
 
 
+_LC = "https://github.com/ggml-org/llama.cpp"
+
+
+def _find_server_asset() -> dict:
+    """Bu bilgisayara uyan llama.cpp paketini bulur.
+
+    1) GitHub API: son birkaç sürüm içinde dosyaları yüklenmiş ilk sürüm (en yeni sürümün dosyaları
+       bazen henüz yüklenmemiş olur).
+    2) API kullanılamazsa (istek sınırı vb.): github.com/.../releases/latest yönlendirmesinden sürüm adı
+       alınıp indirme adresi doğrudan kurulur."""
+    pats = _asset_pattern()
+    err = ""
+    try:
+        rels = _json("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8",
+                     {"Accept": "application/vnd.github+json"})
+        if isinstance(rels, dict):
+            err = rels.get("message", "")
+            rels = []
+        for rel in rels:
+            if rel.get("draft") or rel.get("prerelease"):
+                continue
+            assets = rel.get("assets", [])
+            for pat in pats:
+                a = next((a for a in assets if a["name"].endswith(pat)), None)
+                if a:
+                    return {"name": a["name"], "browser_download_url": a["browser_download_url"]}
+    except Exception as e:
+        err = str(e)
+    try:
+        req = urllib.request.Request(_LC + "/releases/latest", headers=_UA, method="HEAD")
+        with urllib.request.urlopen(req, timeout=30) as r:
+            tag = r.geturl().rstrip("/").rsplit("/", 1)[-1]
+        if tag and tag != "latest":
+            for pat in pats:
+                name = f"llama-{tag}-{pat}"
+                url = f"{_LC}/releases/download/{tag}/{name}"
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url, headers=_UA, method="HEAD"), timeout=30):
+                        return {"name": name, "browser_download_url": url}
+                except Exception:
+                    continue
+    except Exception as e:
+        err = err or str(e)
+    raise RuntimeError("llama.cpp paketi indirilemedi" + (f" ({err})" if err else "") +
+                       ". İnternet bağlantını kontrol edip birkaç dakika sonra tekrar dene.")
+
+
 def install_server(progress=None) -> str:
     if server_exe():
         return server_exe()
     os.makedirs(ENGINE_DIR, exist_ok=True)
-    rel = _json("https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
-                {"Accept": "application/vnd.github+json"})
-    assets = rel.get("assets", [])
-    asset = None
-    for pat in _asset_pattern():
-        asset = next((a for a in assets if a["name"].endswith(pat)), None)
-        if asset:
-            break
-    if not asset:
-        raise RuntimeError("Bu bilgisayar için llama.cpp paketi bulunamadı.")
+    asset = _find_server_asset()
     zpath = os.path.join(ENGINE_DIR, asset["name"])
     _download(asset["browser_download_url"], zpath, progress, "Motor indiriliyor")
     if zpath.endswith(".zip"):
