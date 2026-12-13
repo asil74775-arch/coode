@@ -483,6 +483,11 @@ durum("Deneme: " + d1[:80].replace("\n", " ") + " | araç çağrısı: " + ("var
 
 code(r"""
 # 9) GGUF Q4_K_M -> Drive ve Hugging Face (uygulama buradan indirir)
+# Bağlantı koptuysa: Ayarlar, 1) ve 3) hücrelerini çalıştırıp doğrudan bu hücreye geçebilirsin.
+from huggingface_hub import login, HfApi
+if "REPO" not in globals():
+    login(HF_TOKEN.strip())
+    REPO = f"{HfApi().whoami()['name']}/{REPO_ADI}"
 hedef_gguf = f"{DRIVE}/{GGUF_ADI}"
 if os.path.exists(hedef_gguf) and os.path.getsize(hedef_gguf) > 3e9:
     durum("GGUF zaten Drive'da.")
