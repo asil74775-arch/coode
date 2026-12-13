@@ -67,6 +67,8 @@ class KodAgentWorker(QThread):
         self._ev = threading.Event()
         self._stop = False
         self.tools = KodTools(root, approve=self._approve)
+        # Groq dışındaki yerel uçlar (yerleşik motor ya da Ollama)
+        self._local = (not groq) and any(h in api for h in ("127.0.0.1", "localhost"))
 
     # UI'dan çağrılır
     def answer(self, ok: bool):
@@ -91,8 +93,11 @@ class KodAgentWorker(QThread):
             body.update(tools=ALL_TOOLS, tool_choice="auto")
         if self._groq:
             body["reasoning_format"] = "hidden"
-        if ":8089/" in self._api:
-            body["stop"] = ["<|im_end|>", "<|im_start|>"]
+        if self._local:
+            import localfix
+            body.update(localfix.SAMPLING)
+            body["max_tokens"] = 2048
+            body["stop"] = localfix.STOP if tools else localfix.STOP_NO_TOOLS
         h = {"Content-Type": "application/json"}
         if self._key:
             h["Authorization"] = f"Bearer {self._key}"
@@ -136,17 +141,14 @@ class KodAgentWorker(QThread):
                     raise
             calls = m.get("tool_calls") or []
             content = m.get("content") or ""
-            # Yerel model araç çağrısını düz metin olarak yazdıysa yakala
-            if not calls and "<tool_call>" in content:
-                for i, raw in enumerate(TOOL_RE.findall(content)):
-                    try:
-                        d = json.loads(raw)
-                        calls.append({"id": f"call_{i}", "type": "function",
-                                      "function": {"name": d.get("name", ""),
-                                                   "arguments": json.dumps(d.get("arguments", {}), ensure_ascii=False)}})
-                    except Exception:
-                        pass
-                content = TOOL_RE.sub("", content).strip()
+            if self._local:
+                # Yerel model: yalnızca gerçek araçlar; araç çağrısını düz metin yazdıysa yakala, kalıntıları temizle
+                import localfix
+                known = {t["function"]["name"] for t in ALL_TOOLS}
+                calls = [c for c in calls if c.get("function", {}).get("name") in known]
+                if not calls:
+                    calls = localfix.parse_calls(content, known)
+                content = localfix.clean(content)
             if not calls:
                 return content.strip() or "(boş cevap)"
             for i, c in enumerate(calls):

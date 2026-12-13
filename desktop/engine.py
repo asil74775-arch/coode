@@ -301,12 +301,13 @@ def install_all(progress=None) -> str:
 
 
 # ── Sohbet (OpenAI uyumlu akış) ──────────────────────────────────────────────
-def stream_chat(messages: list[dict], temperature: float = 0.7, max_tokens: int = 2048):
+def stream_chat(messages: list[dict], temperature: float = 0.3, max_tokens: int = 1536):
     import requests
+    import localfix
     if not start():
         raise RuntimeError("Yerel model başlatılamadı. Ayarlar > Yerel model'den kurulumu kontrol et.")
-    body = {"model": MODEL_NAME, "messages": messages, "stream": True,
-            "temperature": temperature, "max_tokens": max_tokens, "stop": STOP}
+    body = {"model": MODEL_NAME, "messages": messages, "stream": True, **localfix.SAMPLING,
+            "temperature": temperature, "max_tokens": max_tokens, "stop": localfix.STOP_NO_TOOLS}
     with requests.post(CHAT_URL, json=body, stream=True, timeout=600) as r:
         r.raise_for_status()
         for line in r.iter_lines():

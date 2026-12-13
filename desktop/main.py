@@ -1500,9 +1500,10 @@ class ChatPanel(QWidget):
             if ch:
                 full += "\n\n**Değişen dosyalar:** " + ", ".join(f"`{c}`" for c in ch)
         shown = full
-        if getattr(self, "_agent_steps", None):
-            used = ", ".join(sorted(set(x.split("(")[0].split()[0] for x in self._agent_steps)))
-            shown = f"*{len(self._agent_steps)} adım: {used}*\n\n{full}"
+        steps = [x for x in (getattr(self, "_agent_steps", None) or []) if not x.startswith("Yerel model")]
+        if steps:
+            used = ", ".join(sorted(set(x.split("(")[0].split()[0] for x in steps)))
+            shown = f"*{len(steps)} adım: {used}*\n\n{full}"
         self._stream_buf = ""
         mid = mem.save_message(self._session, "assistant", full)
         try:

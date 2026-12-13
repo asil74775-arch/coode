@@ -546,20 +546,27 @@ class CodeAgentWorker(QThread):
 def _local_create(api: str, kwargs: dict):
     """Yerel (llama.cpp / Ollama) OpenAI uyumlu uç; Groq istemcisinin döndürdüğü biçimi taklit eder."""
     import requests
+    import localfix
     from types import SimpleNamespace as NS
     body = dict(kwargs)
-    body["stop"] = ["<|im_end|>", "<|im_start|>"]
+    body.update(localfix.SAMPLING)
+    body["max_tokens"] = min(int(body.get("max_tokens") or 1536), 1536)
+    body["stop"] = localfix.STOP if body.get("tools") else localfix.STOP_NO_TOOLS
     r = requests.post(api, json=body, timeout=600)
     if r.status_code >= 400:
         raise RuntimeError(f"{r.status_code}: {r.text[:300]}")
     m = r.json()["choices"][0]["message"]
+    known = {t["function"]["name"] for t in (body.get("tools") or [])}
+    raw = [c for c in (m.get("tool_calls") or []) if c.get("function", {}).get("name") in known]
+    content = m.get("content") or ""
+    if not raw and known:
+        raw = localfix.parse_calls(content, known)
     calls = [NS(id=c.get("id") or f"call_{i}",
                 function=NS(name=c["function"]["name"],
                             arguments=c["function"]["arguments"] if isinstance(c["function"]["arguments"], str)
                             else json.dumps(c["function"]["arguments"], ensure_ascii=False)))
-             for i, c in enumerate(m.get("tool_calls") or [])]
-    content = re.sub(r"<think>.*?</think>", "", m.get("content") or "", flags=re.S).replace("<|im_end|>", "")
-    return NS(choices=[NS(message=NS(content=content, tool_calls=calls or None))])
+             for i, c in enumerate(raw)]
+    return NS(choices=[NS(message=NS(content=localfix.clean(content), tool_calls=calls or None))])
 
 
 def _friendly_error(e: Exception) -> str:
