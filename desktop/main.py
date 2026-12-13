@@ -1891,11 +1891,15 @@ class MainWindow(QMainWindow):
         if ev.modifiers() & ~Qt.KeypadModifier != Qt.ControlModifier:
             return False
         app = QApplication.instance()
-        if app.activeWindow() is not self or app.activeModalWidget() or app.activePopupWidget():
+        top = self.window()          # pencere bir QStackedWidget içinde açılıyor
+        if not self.isVisible() or app.activeWindow() is not top \
+                or app.activeModalWidget() or app.activePopupWidget():
             return False
-        if any(w.isVisible() for w in self.findChildren(QWidget, "dlg_overlay")):
+        if any(w.isVisible() for w in top.findChildren(QWidget, "dlg_overlay")):
             return False
         fw = app.focusWidget()
+        if fw is not None and fw is not self and not self.isAncestorOf(fw):
+            return False
         from PySide6.QtWidgets import QPlainTextEdit
         if isinstance(fw, QLineEdit) and fw.text():
             return False
