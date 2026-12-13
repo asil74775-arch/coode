@@ -1747,6 +1747,7 @@ class ChatTabsContainer(QWidget):
             b.setObjectName("tab")
             b.setCheckable(True)
             b.setCursor(Qt.PointingHandCursor)
+            b.setToolTip(f"{label}  ·  Ctrl+Sol / Ctrl+Sağ ile modlar arasında geç")
             b.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
             b.clicked.connect(lambda _=False, k=key: self.set_mode(k))
             g.addWidget(b)
@@ -1800,6 +1801,16 @@ class ChatTabsContainer(QWidget):
         for p in self.findChildren(ChatPanel):
             if hasattr(p, "_model_btn"):
                 p.paint_model_btn()
+
+    MODE_ORDER = ("sohbet", "kod", "projebot")
+
+    def step_mode(self, d: int):
+        """Ctrl+Sol / Ctrl+Sağ ile sekmeler arasında gezinme (kenarlarda döner)."""
+        order = self.MODE_ORDER
+        i = order.index(self.mode) if self.mode in order else 0
+        self.set_mode(order[(i + d) % len(order)])
+        if hasattr(self, "_tab_btns"):
+            self._paint_tabs()
 
     def set_mode(self, mode: str):
         mode = mode if mode in ("projebot", "kod") else "sohbet"
@@ -1871,6 +1882,31 @@ class ChatTabsContainer(QWidget):
 
 # ── Ana Pencere ───────────────────────────────────────────────────────────────
 class MainWindow(QMainWindow):
+    def eventFilter(self, obj, ev):
+        """Ctrl+Sol / Ctrl+Sağ: soldaki / sağdaki moda geçer.
+        Yazı alanında metin varsa kelime atlama bozulmasın diye kısayol devreye girmez."""
+        from PySide6.QtCore import QEvent
+        if ev.type() != QEvent.KeyPress or ev.key() not in (Qt.Key_Left, Qt.Key_Right):
+            return False
+        if ev.modifiers() & ~Qt.KeypadModifier != Qt.ControlModifier:
+            return False
+        app = QApplication.instance()
+        if app.activeWindow() is not self or app.activeModalWidget() or app.activePopupWidget():
+            return False
+        if any(w.isVisible() for w in self.findChildren(QWidget, "dlg_overlay")):
+            return False
+        fw = app.focusWidget()
+        from PySide6.QtWidgets import QPlainTextEdit
+        if isinstance(fw, QLineEdit) and fw.text():
+            return False
+        if isinstance(fw, (QTextEdit, QPlainTextEdit)) and not fw.isReadOnly() and fw.toPlainText():
+            return False
+        cc = getattr(self, "_chat_container", None)
+        if cc is None:
+            return False
+        cc.step_mode(-1 if ev.key() == Qt.Key_Left else 1)
+        return True
+
     def __init__(self, user_name: str, no_model: bool = False):
         super().__init__()
         self.setWindowTitle(APP_NAME)
@@ -1923,6 +1959,8 @@ class MainWindow(QMainWindow):
         self.left.add_mode_switch(self._chat_container._header)
         from PySide6.QtGui import QShortcut, QKeySequence
         QShortcut(QKeySequence("Ctrl+,"), self, activated=lambda: self._show_panel("settings"))
+        # Ctrl+Sol / Ctrl+Sağ: soldaki / sağdaki moda geç
+        QApplication.instance().installEventFilter(self)
         self.left.refresh_sessions()
 
         self._stack.addWidget(QWidget())               # idx 1 (artifact artık sohbetin yanında)

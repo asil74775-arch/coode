@@ -24,6 +24,7 @@ class _Overlay(QWidget):
         self.result = None
         self._loop = None
         self._modal = modal
+        self.setObjectName("dlg_overlay")
         self.setAttribute(Qt.WA_StyledBackground, False)
         self.setGeometry(host.rect())
         host.installEventFilter(self)
