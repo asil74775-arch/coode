@@ -545,6 +545,7 @@ class CodeAgentWorker(QThread):
 
 def _local_create(api: str, kwargs: dict):
     """Yerel (llama.cpp / Ollama) OpenAI uyumlu uç; Groq istemcisinin döndürdüğü biçimi taklit eder."""
+    import requests
     from types import SimpleNamespace as NS
     body = dict(kwargs)
     body["stop"] = ["<|im_end|>", "<|im_start|>"]
