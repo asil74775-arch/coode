@@ -3,8 +3,8 @@
 # Kullanım: info(self, "Başlık", "metin") · ask(self, "Sil", "Silinsin mi?", danger=True) -> bool
 #           get_text(self, "Ad", "Yeni isim:", text) -> (metin, ok) · choose(...) -> seçilen düğme sırası ya da None
 
-from PySide6.QtCore import Qt, QEvent, QEventLoop, QPropertyAnimation, QEasingCurve, QTimer
-from PySide6.QtGui import QColor, QPainter
+from PySide6.QtCore import Qt, QEvent, QEventLoop, QPropertyAnimation, QEasingCurve, QTimer, QObject, QRectF
+from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
     QWidget, QFrame, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QLineEdit,
     QGraphicsOpacityEffect, QGraphicsDropShadowEffect, QApplication,
@@ -207,6 +207,24 @@ class _Scrim(QWidget):
         QPainter(self).fillRect(self.rect(), QColor(0, 0, 0, 115 if th.get("mode") != "light" else 70))
 
 
+class _CardPainter(QObject):
+    """Bir pencerenin arkasına yuvarlak köşeli, opak kart çizer."""
+
+    def __init__(self, w):
+        super().__init__(w)
+        w.installEventFilter(self)
+
+    def eventFilter(self, obj, ev):
+        if ev.type() == QEvent.Paint:
+            p = QPainter(obj)
+            p.setRenderHint(QPainter.Antialiasing)
+            p.setPen(QPen(QColor(th.get("border2")), 1))
+            p.setBrush(QColor(th.get("surface")))
+            p.drawRoundedRect(QRectF(obj.rect()).adjusted(0.5, 0.5, -0.5, -0.5), 22, 22)
+            p.end()
+        return False
+
+
 def present(dlg, parent=None):
     """Bir QDialog'u çerçevesiz, yuvarlak köşeli kart olarak uygulamanın ortasında açar; arkası kararır."""
     host = _host(parent or dlg.parentWidget())
@@ -214,9 +232,9 @@ def present(dlg, parent=None):
     dlg.setAttribute(Qt.WA_TranslucentBackground)
     dlg.setAttribute(Qt.WA_StyledBackground, True)
     dlg.setObjectName("dlg_card")
-    dlg.setStyleSheet(dlg.styleSheet() +
-                      f"QDialog#dlg_card{{background:{th.get('surface')}; border:1px solid {th.get('border2')}; "
-                      f"border-radius:22px;}}")
+    # Saydam pencerede stil arka planı Windows'ta çizilmiyor: kartı kendimiz boyuyoruz
+    dlg.setStyleSheet(dlg.styleSheet() + "QDialog#dlg_card{background:transparent; border:none;}")
+    dlg._card_painter = _CardPainter(dlg)
     x = QPushButton("×", dlg)
     x.setCursor(Qt.PointingHandCursor)
     x.setToolTip("Kapat (Esc)")

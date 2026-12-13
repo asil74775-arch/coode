@@ -80,7 +80,7 @@ jobs:
         run: |
           unzip -o Coode_Kaynak.zip -d src
           if [ -f src/NOTLAR.md ]; then cp src/NOTLAR.md notes.md; else printf 'Gokturk yeni surum.\n' > notes.md; fi
-          printf '\nPC: Coode_Setup dosyasini indir ve calistir; uygulama artik Gokturk adiyla acilir (eskisinin uzerine kurulur, sohbetler silinmez).\nTelefon: Coode.apk dosyasini indir ve kur.\n' >> notes.md
+          printf '\nBilgisayar: Coode_Setup.exe dosyasını indirip çalıştır (eskisinin üzerine kurulur, sohbetlerin silinmez).\nTelefon: Coode.apk dosyasını indirip kur.\n' >> notes.md
       - uses: actions/download-artifact@v4
         with:
           path: out
