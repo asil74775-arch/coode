@@ -146,6 +146,13 @@ def _defaults_raw() -> dict:
     }
 
 
+def _lift(hex_color: str, k: float) -> str:
+    """Vurgu rengini beyaza doğru açar (butonun üstündeki ışık; her vurgu renginde kendi tonu)."""
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[j:j + 2], 16) for j in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(int(c + (255 - c) * k) for c in (r, g, b))
+
+
 def build_qss() -> str:
     if not _data:
         load()
@@ -253,13 +260,13 @@ QPushButton:disabled {{
     border-color: {d['border']};
 }}
 QPushButton#primary {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {'#86efac' if is_dark else '#4ade80'}, stop:0.45 {d['accent']}, stop:1 {d['accent_dim']});
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {_lift(d['accent'], 0.45 if is_dark else 0.3)}, stop:0.45 {d['accent']}, stop:1 {d['accent_dim']});
     color: {d['accent_text']};
     border: none;
     font-weight: 600;
 }}
 QPushButton#primary:hover {{
-    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {'#bbf7d0' if is_dark else '#86efac'}, stop:0.45 {d['accent']}, stop:1 {d['accent_dim']});
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {_lift(d['accent'], 0.65 if is_dark else 0.45)}, stop:0.45 {d['accent']}, stop:1 {d['accent_dim']});
 }}
 QPushButton#primary:pressed {{
     background: {d['accent_dim']};
