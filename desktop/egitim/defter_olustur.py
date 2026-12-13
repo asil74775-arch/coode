@@ -427,13 +427,20 @@ code(r"""
 from transformers import Trainer, TrainingArguments, DataCollatorForSeq2Seq
 
 def egitici(bs, ga):
-    args = TrainingArguments(
+    import inspect
+    kw = dict(
         output_dir=CKPT, per_device_train_batch_size=bs, gradient_accumulation_steps=ga,
         num_train_epochs=EPOCHS, learning_rate=2e-4, warmup_steps=10, logging_steps=5,
         optim="adamw_8bit", lr_scheduler_type="cosine", weight_decay=0.01,
         fp16=not torch.cuda.is_bf16_supported(), bf16=torch.cuda.is_bf16_supported(),
         save_strategy="steps", save_steps=25, save_total_limit=2, report_to="none", seed=42,
         group_by_length=True, remove_unused_columns=False)
+    # transformers sürümleri arasında kaldırılan ayarları atla (ör. group_by_length)
+    izinli = set(inspect.signature(TrainingArguments.__init__).parameters)
+    atilan = [k for k in kw if k not in izinli]
+    if atilan:
+        print("Bu transformers sürümünde olmayan ayarlar atlandı:", ", ".join(atilan))
+    args = TrainingArguments(**{k: v for k, v in kw.items() if k in izinli})
     col = DataCollatorForSeq2Seq(tokenizer, padding=True, label_pad_token_id=-100, pad_to_multiple_of=8)
     return Trainer(model=model, args=args, train_dataset=ds, data_collator=col)
 
