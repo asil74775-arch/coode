@@ -9,6 +9,11 @@ Kullanıcı her güncelleme istediğinde değişiklik GitHub'da yayınlanır:
    "Coode Derle" iş akışı EXE ve APK'yı derleyip `v<sürüm>` Release'i yayınlar.
 3. Yenilikleri pakete `NOTLAR.md` olarak koy; iş akışı Release açıklamasını buradan alır, eski sürümler açılışta bu metni görür.
 
+- Sürüm numarası güncellemenin büyüklüğüne göre atlar (kullanıcı isteği, 2026-12-13):
+  - Küçük düzeltme / hata giderme: son hane (4.0.7 -> 4.0.8)
+  - Yeni özellik ya da belirgin arayüz değişikliği: orta hane, son hane sıfırlanır (4.0.8 -> 4.1.0)
+  - Çok büyük değişiklik (yeniden tasarım, ad değişikliği, yeni platform): ilk hane (4.x -> 5.0.0)
+  - Android versionCode = ana*10000 + orta*100 + son (4.1.0 -> 40100); 407'den büyük olduğu için güncelleme bozulmaz.
 - APK imzası değişmez: `android/app/coode.keystore`, alias `coode`.
 - Arayüzde emoji yok; alt yazı: "Göktürk bir yapay zekadır. Hatalı olabilir."
 - Uygulamanın adı 4.0.0'dan beri Göktürk. Değişmeyenler: paket com.coode.app, CoodeAndroid köprüsü, kurulum klasörü
