@@ -182,20 +182,20 @@ _LC = "https://github.com/ggml-org/llama.cpp"
 def _find_server_asset() -> dict:
     """Bu bilgisayara uyan llama.cpp paketini bulur.
 
-    1) GitHub API: son birkaç sürüm içinde dosyaları yüklenmiş ilk sürüm (en yeni sürümün dosyaları
-       bazen henüz yüklenmemiş olur).
-    2) API kullanılamazsa (istek sınırı vb.): github.com/.../releases/latest yönlendirmesinden sürüm adı
-       alınıp indirme adresi doğrudan kurulur."""
+    llama.cpp her sürümü "ön sürüm" (prerelease) olarak yayınlar; bu yüzden /releases/latest kullanılmaz.
+    1) GitHub API: son sürümler içinde dosyaları yüklenmiş ilk sürüm.
+    2) API kullanılamazsa (istek sınırı vb.): sürüm akışından (releases.atom) etiket alınıp
+       indirme adresi doğrudan kurulur."""
     pats = _asset_pattern()
     err = ""
     try:
-        rels = _json("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8",
+        rels = _json("https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10",
                      {"Accept": "application/vnd.github+json"})
         if isinstance(rels, dict):
             err = rels.get("message", "")
             rels = []
         for rel in rels:
-            if rel.get("draft") or rel.get("prerelease"):
+            if rel.get("draft"):
                 continue
             assets = rel.get("assets", [])
             for pat in pats:
@@ -205,18 +205,21 @@ def _find_server_asset() -> dict:
     except Exception as e:
         err = str(e)
     try:
-        req = urllib.request.Request(_LC + "/releases/latest", headers=_UA, method="HEAD")
+        import re
+        req = urllib.request.Request(_LC + "/releases.atom", headers=_UA)
         with urllib.request.urlopen(req, timeout=30) as r:
-            tag = r.geturl().rstrip("/").rsplit("/", 1)[-1]
-        if tag and tag != "latest":
+            feed = r.read().decode("utf-8", "replace")
+        tags = list(dict.fromkeys(re.findall(r"/releases/tag/([A-Za-z0-9._-]+)", feed)))
+        for tag in tags[:4]:
             for pat in pats:
                 name = f"llama-{tag}-{pat}"
                 url = f"{_LC}/releases/download/{tag}/{name}"
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(url, headers=_UA, method="HEAD"), timeout=30):
+                    rq = urllib.request.Request(url, headers={**_UA, "Range": "bytes=0-0"})
+                    with urllib.request.urlopen(rq, timeout=30):
                         return {"name": name, "browser_download_url": url}
-                except Exception:
-                    continue
+                except Exception as e:
+                    err = err or str(e)
     except Exception as e:
         err = err or str(e)
     raise RuntimeError("llama.cpp paketi indirilemedi" + (f" ({err})" if err else "") +
