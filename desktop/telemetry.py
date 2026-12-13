@@ -41,9 +41,12 @@ class TelemetryWorker(QThread):
         import time
         while self._running:
             gpu, vram, vram_total = _gpu_stats()
+            vm = psutil.virtual_memory()
             self.stats.emit({
                 "cpu":        psutil.cpu_percent(),
-                "ram":        psutil.virtual_memory().percent,
+                "ram":        vm.percent,
+                "ram_used":   (vm.total - vm.available) / 1024**3,
+                "ram_total":  vm.total / 1024**3,
                 "gpu":        gpu,
                 "vram":       round(vram, 2),
                 "vram_total": round(vram_total, 2),

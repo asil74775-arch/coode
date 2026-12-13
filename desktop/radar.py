@@ -4,6 +4,7 @@
 
 import math
 import requests
+import theme as th
 from PySide6.QtCore    import QThread, Signal, Qt, QPointF
 from PySide6.QtGui     import QPainter, QColor, QPen, QBrush, QPolygonF, QFont
 from PySide6.QtWidgets import (
@@ -116,10 +117,10 @@ class RadarMap(QWidget):
     def paintEvent(self, _):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        p.fillRect(self.rect(), QColor("#0d0d0d"))
+        p.fillRect(self.rect(), QColor(th.get("surface2") or "#0d0d0d"))
 
         # Izgara
-        pen = QPen(QColor("#1e1e1e"))
+        pen = QPen(QColor(th.get("border") or "#1e1e1e"))
         pen.setWidth(1)
         p.setPen(pen)
         for i in range(1, 4):
@@ -129,11 +130,11 @@ class RadarMap(QWidget):
         # Merkez (sen)
         cx, cy = self.width() // 2, self.height() // 2
         p.setPen(Qt.NoPen)
-        p.setBrush(QBrush(QColor("#e8e8e8")))
+        p.setBrush(QBrush(QColor(th.get("text") or "#e8e8e8")))
         p.drawEllipse(cx - 3, cy - 3, 6, 6)
 
         # Zoom seviyesi yazısı
-        p.setPen(QPen(QColor("#333333")))
+        p.setPen(QPen(QColor(th.get("border2") or "#333333")))
         p.setFont(QFont("Consolas", 7))
         km = int(self._radius * 111)
         p.drawText(4, self.height() - 4, f"r≈{km}km")
@@ -144,9 +145,9 @@ class RadarMap(QWidget):
             px = self._to_px(f["latitude"], f["longitude"])
             if not (0 <= px.x() <= self.width() and 0 <= px.y() <= self.height()):
                 continue
-            color = QColor("#888888") if f["on_ground"] else QColor("#4fc3f7")
+            color = QColor(th.get("text_muted") or "#888888") if f["on_ground"] else QColor(th.get("accent") or "#4fc3f7")
             self._draw_plane(p, px, f.get("heading", 0), color)
-            p.setPen(QPen(QColor("#555555")))
+            p.setPen(QPen(QColor(th.get("text_muted") or "#555555")))
             p.drawText(int(px.x()) + 7, int(px.y()) - 3, f.get("callsign", ""))
 
     @staticmethod
@@ -193,7 +194,7 @@ class FlightDetailDialog(QDialog):
     def __init__(self, flight: dict, parent=None):
         super().__init__(parent)
         self.setWindowTitle(f"Uçuş Detayı — {flight.get('callsign','?')}")
-        self.setStyleSheet("background:#141414; color:#e0e0e0;")
+        self.setStyleSheet(f"background:{th.get('surface')}; color:{th.get('text')};")
         self.setMinimumWidth(300)
 
         lay = QVBoxLayout(self)
@@ -214,14 +215,14 @@ class FlightDetailDialog(QDialog):
             lbl_k.setStyleSheet("color:#666; font-size:12px;")
             lbl_k.setFixedWidth(110)
             lbl_v = QLabel(v)
-            lbl_v.setStyleSheet("color:#e0e0e0; font-size:12px;")
+            lbl_v.setStyleSheet(f"color:{th.get('text')}; font-size:12px;")
             row.addWidget(lbl_k)
             row.addWidget(lbl_v)
             lay.addLayout(row)
 
         btn = QPushButton("✈  FlightRadar24'te Göster")
         btn.setStyleSheet(
-            "background:#1565c0; color:#fff; border:none; "
+            f"background:{th.get('accent')}; color:#fff; border:none; "
             "border-radius:8px; padding:10px; font-size:13px;"
         )
         callsign = flight.get("callsign", "").replace(" ", "")
@@ -244,7 +245,7 @@ class RadarFullDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Radar — Yakın Uçaklar")
         self.resize(800, 700)
-        self.setStyleSheet("background:#0d0d0d;")
+        self.setStyleSheet(f"background:{th.get('surface2')};")
 
         lay = QVBoxLayout(self)
         lay.setContentsMargins(8, 8, 8, 8)
@@ -258,7 +259,7 @@ class RadarFullDialog(QDialog):
         bar.addStretch()
         close_btn = QPushButton("Kapat")
         close_btn.setStyleSheet(
-            "background:#1a1a1a; color:#aaa; border:1px solid #333; "
+            f"background:{th.get('surface2')}; color:{th.get('text_dim')}; border:1px solid {th.get('border2')}; "
             "border-radius:6px; padding:4px 14px;"
         )
         close_btn.clicked.connect(self.close)

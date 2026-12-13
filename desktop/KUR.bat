@@ -1,13 +1,13 @@
 @echo off
 setlocal
-title Coode Kurulum
+title Gokturk Kurulum
 cd /d "%~dp0"
 set "APPVER=3.8.1"
 set "INSTALL=%LOCALAPPDATA%\Programs\Coode"
 
 echo.
 echo  ==============================================
-echo     COODE %APPVER%  -  Kurulum hazirlaniyor
+echo     GOKTURK %APPVER%  -  Kurulum hazirlaniyor
 echo  ==============================================
 echo.
 
@@ -22,8 +22,8 @@ if not defined PY goto :nopython
 :pyok
 echo [1/5] Python bulundu.
 
-rem ---- 2. Calisan Coode varsa kapat ----------------------------------------
-taskkill /im Coode.exe /f >nul 2>&1
+rem ---- 2. Calisan Gokturk varsa kapat ----------------------------------------
+taskkill /im Gokturk.exe /f >nul 2>&1
 
 rem ---- 3. Derleme ortami ve paketler ---------------------------------------
 if not exist ".venv_build\Scripts\python.exe" (
@@ -35,10 +35,10 @@ echo [2/5] Paketler yukleniyor - ilk seferde birkac dakika surebilir...
 "%VPY%" -m pip install --upgrade pip --quiet --disable-pip-version-check
 "%VPY%" -m pip install -r requirements.txt --quiet --disable-pip-version-check || goto :fail
 
-rem ---- 4. Coode.exe olustur ------------------------------------------------
-echo [3/5] Coode.exe olusturuluyor...
+rem ---- 4. Gokturk.exe olustur ------------------------------------------------
+echo [3/5] Gokturk.exe olusturuluyor...
 "%VPY%" -m PyInstaller --noconfirm --clean --log-level WARN coode.spec || goto :fail
-if not exist "dist\Coode\Coode.exe" goto :fail
+if not exist "dist\Gokturk\Gokturk.exe" goto :fail
 
 rem ---- Eski sohbetler ve Groq anahtari yeni kuruluma tasinsin --------------
 if exist "data\coode.db" if not exist "%INSTALL%\data\coode.db" (
@@ -73,13 +73,13 @@ goto :done
 rem ---- Yedek: Inno yoksa dogrudan kur ---------------------------------------
 :directinstall
 echo [5/5] Dogrudan kuruluyor: %INSTALL%
-xcopy "dist\Coode" "%INSTALL%\" /e /i /y /q >nul || goto :fail
+xcopy "dist\Gokturk" "%INSTALL%\" /e /i /y /q >nul || goto :fail
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$s=New-Object -ComObject WScript.Shell;" ^
   "foreach($p in @([Environment]::GetFolderPath('Desktop'),(Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs'))){" ^
-  "$l=$s.CreateShortcut((Join-Path $p 'Coode.lnk'));$l.TargetPath='%INSTALL%\Coode.exe';" ^
-  "$l.WorkingDirectory='%INSTALL%';$l.IconLocation='%INSTALL%\Coode.exe,0';$l.Save()}"
-start "" "%INSTALL%\Coode.exe"
+  "$l=$s.CreateShortcut((Join-Path $p 'Gokturk.lnk'));$l.TargetPath='%INSTALL%\Gokturk.exe';" ^
+  "$l.WorkingDirectory='%INSTALL%';$l.IconLocation='%INSTALL%\Gokturk.exe,0';$l.Save()}"
+start "" "%INSTALL%\Gokturk.exe"
 goto :done
 
 :findiscc
@@ -112,7 +112,7 @@ exit /b 1
 :done
 echo.
 echo  ==============================================
-echo     Kurulum tamam. Coode'u masaustunden ac.
+echo     Kurulum tamam. Gokturk'u masaustunden ac.
 echo  ==============================================
 echo.
 pause

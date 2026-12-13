@@ -11,7 +11,7 @@ import theme as th
 STEPS = [
     {
         "title": "Hoş geldin!",
-        "body":  "Coode, kişisel yapay zekânın. Sana bu turda ne yapabildiğini göstereceğim.",
+        "body":  "Göktürk, kişisel yapay zekânın. Sana bu turda ne yapabildiğini göstereceğim.",
     },
     {
         "title": "Sol Panel",
@@ -27,7 +27,7 @@ STEPS = [
     },
     {
         "title": "App Lab & gloWeb",
-        "body":  "Uygulama çalıştır, web'de gezin, kod üret. Şimdi Coode'a merhaba de!",
+        "body":  "Uygulama çalıştır, web'de gezin, kod üret. Şimdi Göktürk'e merhaba de!",
         "final": True,
     },
 ]

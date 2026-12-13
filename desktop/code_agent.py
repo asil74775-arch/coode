@@ -1,4 +1,4 @@
-# code_agent.py — Coodekod sekmesi: bilgisayarda kod yazan ajan (Groq ya da yerel Ollama)
+# code_agent.py — Göktürk Kod sekmesi: bilgisayarda kod yazan ajan (Groq ya da yerel Ollama)
 import json
 import re
 import threading
@@ -91,16 +91,23 @@ class KodAgentWorker(QThread):
             body.update(tools=ALL_TOOLS, tool_choice="auto")
         if self._groq:
             body["reasoning_format"] = "hidden"
+        if ":8089/" in self._api:
+            body["stop"] = ["<|im_end|>", "<|im_start|>"]
         h = {"Content-Type": "application/json"}
         if self._key:
             h["Authorization"] = f"Bearer {self._key}"
-        r = requests.post(self._api, json=body, headers=h, timeout=180)
+        r = requests.post(self._api, json=body, headers=h, timeout=600)
         if r.status_code >= 400:
             raise RuntimeError(f"{r.status_code}: {r.text[:400]}")
         return r.json()["choices"][0]["message"]
 
     def run(self):
         try:
+            if ":8089/" in self._api:          # yerleşik motor: gerekirse başlat
+                import engine
+                self.step.emit("Yerel model açılıyor")
+                if not engine.start():
+                    raise RuntimeError("Yerel model başlatılamadı. Ayarlar > Yerel model'den kurulumu kontrol et.")
             self.finished.emit(self._loop())
         except Exception as e:
             s = str(e)

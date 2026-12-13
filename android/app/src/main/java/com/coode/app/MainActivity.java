@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Coode Android: arayuz (assets/index.html) bir WebView icinde calisir.
+ * Göktürk Android: arayuz (assets/index.html) bir WebView icinde calisir.
  * Telefona ozel yetenekler "CoodeAndroid" JavaScript koprusuyle verilir:
  * ses tanima, sesli okuma, alarm/zamanlayici, takvim, rehber, arama/WhatsApp/SMS,
  * fener ve uygulama acma.
@@ -206,7 +206,7 @@ public class MainActivity extends Activity {
                 Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
                 i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
                 i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR");
-                i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Konus, Coode dinliyor...");
+                i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Konus, Göktürk dinliyor...");
                 try {
                     startActivityForResult(i, REQ_SPEECH);
                 } catch (Exception e) {
@@ -449,6 +449,6 @@ public class MainActivity extends Activity {
 
     /** Surum bilgisi (BuildConfig'e bagimli olmadan). */
     static final class BuildConfigHolder {
-        static final String VERSION = "3.9.0";
+        static final String VERSION = "4.0.0";
     }
 }

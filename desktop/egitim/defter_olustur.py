@@ -1,4 +1,5 @@
-# defter_olustur.py — coode_9b_colab.ipynb dosyasını üretir (kod araçları ve veri üretici deftere gömülür)
+# defter_olustur.py — gokturk_bilge_9b_colab.ipynb dosyasını üretir
+# Göktürk: TÜBİTAK BİLGEM'in açık Bilge-9B-base modeli üzerine, Göktürk kimliği + Türkçe sohbet + Göktürk Kod araçları.
 # Kullanım: python defter_olustur.py
 import json
 import os
@@ -7,6 +8,49 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KOD_TOOLS = open(os.path.join(HERE, "..", "kod_tools.py"), encoding="utf-8").read()
 VERI_URET = open(os.path.join(HERE, "veri_uret.py"), encoding="utf-8").read()
 KUR_BAT = open(os.path.join(HERE, "YEREL_MODEL_KUR.bat"), encoding="utf-8").read().replace("\r\n", "\n")
+
+# ── Sohbet şablonu (GGUF'a gömülür, llama.cpp --jinja ile araç çağrısı ayrıştırılır) ──
+DEFAULT_SYS = "Sen Göktürk'sün. Ahmet Selim Şentürk tarafından, TÜBİTAK BİLGEM'in açık Bilge 9B temel modeli üzerine geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın."
+TOOLS_HEAD = ("\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\n"
+              "You are provided with function signatures within <tools></tools> XML tags:\\n<tools>")
+TOOLS_TAIL = ("\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments "
+              "within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, "
+              "\\\"arguments\\\": <args-json-object>}\\n</tool_call>")
+CHAT_TEMPLATE = (
+"{%- if messages and messages[0].role == 'system' -%}"
+"{{- '<|im_start|>system\\n' + messages[0].content -}}"
+"{%- else -%}"
+"{{- '<|im_start|>system\\n" + DEFAULT_SYS.replace("'", "\\'") + "' -}}"
+"{%- endif -%}"
+"{%- if tools -%}"
+"{{- '" + TOOLS_HEAD + "' -}}"
+"{%- for tool in tools -%}{{- '\\n' + (tool | tojson) -}}{%- endfor -%}"
+"{{- '" + TOOLS_TAIL.replace('\\"', '"') + "' -}}"
+"{%- endif -%}"
+"{{- '<|im_end|>\\n' -}}"
+"{%- for message in messages -%}"
+"{%- if message.role == 'user' -%}"
+"{{- '<|im_start|>user\\n' + message.content + '<|im_end|>\\n' -}}"
+"{%- elif message.role == 'assistant' -%}"
+"{{- '<|im_start|>assistant\\n' -}}"
+"{%- if message.content -%}{{- message.content -}}{%- if message.tool_calls -%}{{- '\\n' -}}{%- endif -%}{%- endif -%}"
+"{%- if message.tool_calls -%}"
+"{%- for tc in message.tool_calls -%}"
+"{%- if tc.function is defined -%}{%- set f = tc.function -%}{%- else -%}{%- set f = tc -%}{%- endif -%}"
+"{%- if not loop.first -%}{{- '\\n' -}}{%- endif -%}"
+"{{- '<tool_call>\\n{\"name\": \"' + f.name + '\", \"arguments\": ' -}}"
+"{%- if f.arguments is string -%}{{- f.arguments -}}{%- else -%}{{- f.arguments | tojson -}}{%- endif -%}"
+"{{- '}\\n</tool_call>' -}}"
+"{%- endfor -%}"
+"{%- endif -%}"
+"{{- '<|im_end|>\\n' -}}"
+"{%- elif message.role == 'tool' -%}"
+"{{- '<|im_start|>user\\n<tool_response>\\n' + message.content + '\\n</tool_response><|im_end|>\\n' -}}"
+"{%- endif -%}"
+"{%- endfor -%}"
+"{%- if add_generation_prompt -%}{{- '<|im_start|>assistant\\n' -}}{%- endif -%}"
+)
+
 
 cells = []
 
@@ -22,48 +66,58 @@ def code(s, form=False):
 
 
 md("""
-# Coode 9B · Coodekod: kod yazan, PC'yi kullanan yerel model
+# Göktürk 9B · Bilge 9B tabanlı yerel model
 
-Qwen 3.8 9B'yi Coode için eğitir: **Türkçe sohbet + Coodekod sekmesindeki araçlar** (dosya okuma, yazma, düzenleme, komut çalıştırma).
-Sonunda **GGUF Q4_K_M** (yaklaşık 5,5 GB) çıkar; RTX 4060 Laptop'un 8 GB belleğine sığar, Ollama ile çalışır.
+TÜBİTAK BİLGEM'in açık **Bilge-9B-base** modelini Göktürk olarak eğitir: Göktürk kimliği, Türkçe sohbet ve
+**Göktürk Kod** araçları (dosya okuma, yazma, düzenleme, komut çalıştırma). Sonunda **GGUF Q4_K_M** (yaklaşık 5,5 GB) çıkar
+ve Hugging Face hesabındaki `Gokturk-Bilge-9B-GGUF` deposuna yüklenir. Göktürk uygulaması modeli oradan kendisi indirir;
+**Ollama gerekmez**.
 
-**Nasıl çalıştırılır**
+**Nasıl çalıştırılır (bir kez)**
 1. Çalışma zamanı → Çalışma zamanı türünü değiştir → **T4 GPU**.
-2. Aşağıdaki **Ayarlar** hücresine (isteğe bağlı) Groq anahtarını yapıştır. Anahtar varsa Groq'taki büyük model (Qwen 3.8 27B) ek örnekler üretir; yoksa yalnızca hazır veriyle eğitir.
-3. Çalışma zamanı → **Tümünü çalıştır**. Drive izni isteyince onay ver.
-4. Sekmeyi açık bırak. Her şey Drive'daki `Coode` klasörüne kaydedilir; bağlantı koparsa yine **Tümünü çalıştır** de, kaldığı yerden devam eder.
+2. huggingface.co/BILGEM-AI/Bilge-9B-base sayfasında lisans onayı isteniyorsa kabul et.
+3. huggingface.co/settings/tokens adresinden **Write** yetkili bir anahtar oluştur, aşağıdaki **Ayarlar**'da `HF_TOKEN`'a yapıştır.
+4. Çalışma zamanı → **Tümünü çalıştır**. Drive izni isteyince onay ver, sekmeyi açık bırak.
 
-Sabah Drive > `Coode` klasöründe `coode-9b.gguf` ve `Modelfile` olur. PC'de `YEREL_MODEL_KUR.bat` ile kurulur.
+Her şey Drive'daki `Gokturk` klasörüne kaydedilir; bağlantı koparsa yine **Tümünü çalıştır** de, kaldığı yerden devam eder.
+Durum: Drive > `Gokturk/durum.txt`.
+
+Bilge ile geliştirilmiştir. Lisans: https://bilge.gov.tr/license · Göktürk, TÜBİTAK tarafından geliştirilmemiş ya da onaylanmamıştır.
 """)
 
-code(r'''
+code(r"""
 #@title Ayarlar { display-mode: "form" }
-GROQ_KEY = ""  #@param {type:"string"}
-#@markdown GROQ_KEY isteğe bağlı: boş kalırsa yalnızca hazır veriyle eğitir.
 HF_TOKEN = ""  #@param {type:"string"}
-#@markdown HF_TOKEN isteğe bağlı: model Hugging Face'te izin istiyorsa (gated) huggingface.co/settings/tokens'tan al.
+#@markdown HF_TOKEN gerekli (Write yetkili): Bilge'yi indirmek ve eğitilen modeli yüklemek için.
+GROQ_KEY = ""  #@param {type:"string"}
+#@markdown GROQ_KEY isteğe bağlı: varsa Groq'taki büyük model Göktürk Kod için ek örnek üretir.
 KULLANICI = "Ahmet Selim"  #@param {type:"string"}
-BASE_MODEL = ""  #@param {type:"string"}
-#@markdown BASE_MODEL boşsa Qwen 3.8 9B Hugging Face'te otomatik bulunur.
-DISTILL_DAKIKA = 60  #@param {type:"integer"}
-#@markdown Groq ile ek örnek üretmeye ayrılan en fazla süre (dakika). 0 = kapalı.
-EPOCHS = 3  #@param {type:"integer"}
+BASE_MODEL = "BILGEM-AI/Bilge-9B-base"  #@param {type:"string"}
+GENEL_ORNEK = 2500  #@param {type:"integer"}
+#@markdown GENEL_ORNEK: temel model sohbet etmeyi öğrensin diye eklenen genel Türkçe talimat örneği sayısı.
+DISTILL_DAKIKA = 45  #@param {type:"integer"}
+EPOCHS = 2  #@param {type:"integer"}
+HF_ACIK = True  #@param {type:"boolean"}
+#@markdown HF_ACIK: model deposu herkese açık olsun (uygulama anahtarsız indirebilsin diye gerekli).
 YENIDEN_EGIT = False  #@param {type:"boolean"}
-#@markdown YENIDEN_EGIT: işaretlersen Drive'daki eski eğitim (adaptör, ara kayıtlar, GGUF) silinir ve baştan eğitilir. Groq örnekleri korunur.
-MODEL_ADI = "coode-9b"
+#@markdown YENIDEN_EGIT: işaretlersen Drive'daki eski eğitim silinir ve baştan eğitilir. Groq örnekleri korunur.
+MODEL_ADI = "gokturk-9b"
+REPO_ADI = "Gokturk-Bilge-9B-GGUF"
+GGUF_ADI = "gokturk-bilge-9b-q4_k_m.gguf"
 GROQ_MODEL = "qwen/qwen3.8-27b"
-MAX_LEN = 4096
+MAX_LEN = 3072
 LORA_R = 16
 print("Ayarlar tamam.")
-''', form=True)
+""", form=True)
 
-code(r'''
+code(r"""
 # 1) Drive ve klasörler (her şey burada saklanır, bağlantı koparsa devam eder)
 import os, json, time, glob, shutil, sys, traceback
 from google.colab import drive
 drive.mount("/content/drive")
-DRIVE = "/content/drive/MyDrive/Coode"
+DRIVE = "/content/drive/MyDrive/Gokturk"
 CKPT  = f"{DRIVE}/egitim_ckpt"
+ADAPTOR = f"{DRIVE}/gokturk-9b-lora"
 os.makedirs(CKPT, exist_ok=True)
 DURUM_DOSYA = f"{DRIVE}/durum.txt"
 def durum(s):
@@ -72,28 +126,31 @@ def durum(s):
     with open(DURUM_DOSYA, "a", encoding="utf-8") as f:
         f.write(satir + "\n")
 if YENIDEN_EGIT:
-    for yol in (f"{DRIVE}/egitim_bitti.txt", f"{DRIVE}/{MODEL_ADI}.gguf"):
+    for yol in (f"{DRIVE}/egitim_bitti.txt", f"{DRIVE}/{GGUF_ADI}", f"{DRIVE}/yuklendi.txt"):
         if os.path.exists(yol): os.remove(yol)
-    for yol in (CKPT, f"{DRIVE}/coode-9b-lora"):
+    for yol in (CKPT, ADAPTOR):
         shutil.rmtree(yol, ignore_errors=True)
     os.makedirs(CKPT, exist_ok=True)
+if not HF_TOKEN.strip():
+    raise SystemExit("HF_TOKEN boş. huggingface.co/settings/tokens adresinden Write yetkili anahtar oluşturup Ayarlar'a yapıştır.")
 durum("Başladı. GPU: " + os.popen("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader").read().strip())
-''')
+""")
 
-code(r'''
+code(r"""
 # 2) Paketler
-# Unsloth kendi uyumlu trl/transformers sürümlerini kurar; ayrıca yükseltme yapılmaz
 !pip install -q unsloth
 import importlib.metadata as _md
-durum("Paketler kuruldu: unsloth " + _md.version("unsloth") + ", trl " + _md.version("trl") + ", transformers " + _md.version("transformers"))
-''')
+durum("Paketler kuruldu: unsloth " + _md.version("unsloth") + ", transformers " + _md.version("transformers"))
+""")
 
-code("# 3) Coode kod araçları ve veri üretici (uygulamadakiyle birebir aynı)\n"
+code("# 3) Göktürk Kod araçları ve veri üretici (uygulamadakiyle birebir aynı)\n"
      "os.makedirs('/content/kod/egitim', exist_ok=True)\n"
      f"open('/content/kod/kod_tools.py', 'w', encoding='utf-8').write({KOD_TOOLS!r})\n"
      f"open('/content/kod/egitim/veri_uret.py', 'w', encoding='utf-8').write({VERI_URET!r})\n"
      "!cd /content/kod/egitim && python veri_uret.py /content/hazir.jsonl\n"
      f"KUR_BAT = {KUR_BAT!r}\n"
+     f"CHAT_TEMPLATE = {CHAT_TEMPLATE!r}\n"
+     f"DEFAULT_SYS = {DEFAULT_SYS!r}\n"
      "sys.path.insert(0, '/content/kod')\n"
      "from kod_tools import KOD_SYSTEM, KOD_TOOLS, KodTools, parse_args\n"
      "durum('Hazır veri: ' + str(sum(1 for _ in open('/content/hazir.jsonl', encoding='utf-8'))) + ' örnek')\n")
@@ -122,7 +179,7 @@ KONULAR = [
 ]
 GOREV_LISTE = [g.format(k) for k in KONULAR for g in GOREVLER]
 random.Random(1).shuffle(GOREV_LISTE)
-WIN = "C:\\Users\\Kullanici\\Coode Projeler"
+WIN = "C:\\Users\\Kullanici\\Göktürk Projeler"
 
 def groq_model_bul():
     try:
@@ -219,137 +276,167 @@ else:
     durum("Groq anahtarı yok, yalnızca hazır veriyle eğitilecek.")
 ''')
 
-code(r'''
-# 5) Temel modeli bul ve 4-bit yükle
-from huggingface_hub import list_models, login
-if HF_TOKEN.strip():
-    login(HF_TOKEN.strip())
-if not BASE_MODEL:
-    def ara(**kw):
-        try: return [m.id for m in list_models(limit=300, **kw)]
-        except Exception as e: print("arama hatası:", e); return []
-    adaylar = ara(author="unsloth", search="Qwen3.8") + ara(author="Qwen", search="Qwen3.8")
-    if not any("9B" in a.upper() for a in adaylar):
-        adaylar += ara(search="Qwen3.8-9B")
-    print("Bulunanlar:", *adaylar, sep="\n  ")
-    def uygun(m):
-        u = m.upper()
-        return "9B" in u and not any(x in u for x in ("GGUF", "AWQ", "GPTQ", "FP8", "-BASE", "INT4", "INT8", "MLX", "VL"))
-    dokuz = [m for m in adaylar if uygun(m)]
-    if not dokuz:
-        raise SystemExit("Qwen 3.8 9B bulunamadı. Hugging Face'te doğru adı bul, Ayarlar'daki BASE_MODEL'e yaz ve tekrar Tümünü çalıştır.")
-    # Önce Unsloth'un 4-bit sürümü (daha hızlı iner), sonra resmi instruct
-    dokuz.sort(key=lambda m: ("BNB-4BIT" not in m.upper(), "unsloth" not in m, "BASE" in m.upper(), len(m)))
-    BASE_MODEL = dokuz[0]
-durum("Temel model: " + BASE_MODEL)
+
+code(r"""
+# 5) Bilge 9B'yi 4-bit yükle
+from huggingface_hub import login, HfApi
+login(HF_TOKEN.strip())
+HF_USER = HfApi().whoami()["name"]
+REPO = f"{HF_USER}/{REPO_ADI}"
+durum(f"Hugging Face: {HF_USER} · temel model {BASE_MODEL} · hedef depo {REPO}")
 
 from unsloth import FastLanguageModel
 import torch
-model, tokenizer = FastLanguageModel.from_pretrained(model_name=BASE_MODEL, max_seq_length=MAX_LEN, load_in_4bit=True, dtype=None)
+try:
+    model, tokenizer = FastLanguageModel.from_pretrained(model_name=BASE_MODEL, max_seq_length=MAX_LEN,
+                                                         load_in_4bit=True, dtype=None, token=HF_TOKEN.strip())
+except Exception as e:
+    durum("Model yüklenemedi: " + str(e)[:300])
+    raise SystemExit("Bilge indirilemedi. huggingface.co/" + BASE_MODEL + " sayfasında lisansı kabul ettiğinden ve HF_TOKEN'ın doğru olduğundan emin ol.")
 model = FastLanguageModel.get_peft_model(
     model, r=LORA_R, lora_alpha=LORA_R * 2, lora_dropout=0, bias="none",
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     use_gradient_checkpointing="unsloth", random_state=42)
-# Qwen 3.5/3.8 gibi görsel+metin modellerde Unsloth bir "processor" döndürür; metin tokenizer'ı içindedir
 tokenizer = getattr(tokenizer, "tokenizer", tokenizer)
-assert tokenizer.convert_tokens_to_ids("<|im_start|>") != tokenizer.unk_token_id, "Bu model ChatML (<|im_start|>) kullanmıyor"
-durum(f"Model yüklendi, GPU bellek {torch.cuda.memory_allocated() / 1e9:.1f} GB")
-''')
 
-code(r'''
-# 6) Veriyi Ollama'nın Qwen araç şablonuyla birebir aynı biçime çevir
-from datasets import Dataset
+def tek_token(t):
+    try:
+        return len(tokenizer(t, add_special_tokens=False).input_ids) == 1
+    except Exception:
+        return False
+# Bilge'nin sözlüğünde <|im_start|>/<|im_end|> tek token ise onları kullan; değilse düz metin + EOS ile bitir
+OZEL = tek_token("<|im_start|>") and tek_token("<|im_end|>")
+if OZEL:
+    tokenizer.eos_token = "<|im_end|>"
+EOS_ID = tokenizer.convert_tokens_to_ids("<|im_end|>") if OZEL else tokenizer.eos_token_id
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+tokenizer.chat_template = CHAT_TEMPLATE
+durum(f"Model yüklendi, GPU bellek {torch.cuda.memory_allocated() / 1e9:.1f} GB · ChatML özel token: {OZEL} · EOS {tokenizer.eos_token!r}")
+""")
 
-def go_json(o):
-    """Ollama (Go) JSON'u gibi: boşluksuz, sözlük anahtarları sıralı."""
-    return json.dumps(o, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-
-def arac_satiri(t):
-    f = t["function"]
-    p = f["parameters"]
-    fn = '{"name":%s,"description":%s,"parameters":{"type":"object","required":%s,"properties":%s}}' % (
-        json.dumps(f["name"], ensure_ascii=False), json.dumps(f["description"], ensure_ascii=False),
-        go_json(p["required"]), go_json(p["properties"]))
-    return '{"type": "function", "function": %s}' % fn
-
-ARAC_BLOK = ("\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\n"
-    "You are provided with function signatures within <tools></tools> XML tags:\n<tools>"
-    + "".join("\n" + arac_satiri(t) for t in KOD_TOOLS) +
-    "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n"
-    "<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>")
-
-def bicimle(msgs):
-    araclı = any(m.get("tool_calls") for m in msgs) or (msgs[0]["role"] == "system" and msgs[0]["content"].startswith(KOD_SYSTEM[:40]))
-    out = ""
-    if msgs[0]["role"] == "system":
-        out += "<|im_start|>system\n" + msgs[0]["content"] + (ARAC_BLOK if araclı else "") + "<|im_end|>\n"
-        msgs = msgs[1:]
-    for m in msgs:
-        if m["role"] == "user":
-            out += "<|im_start|>user\n" + m["content"] + "<|im_end|>\n"
-        elif m["role"] == "assistant":
-            out += "<|im_start|>assistant\n"
-            if m.get("content"):
-                out += m["content"]
-                if m.get("tool_calls"): out += "\n"
-            if m.get("tool_calls"):
-                out += "<tool_call>\n"
-                for c in m["tool_calls"]:
-                    out += '{"name": "%s", "arguments": %s}\n' % (c["function"]["name"], go_json(parse_args(c["function"]["arguments"])))
-                out += "</tool_call>"
-            out += "<|im_end|>\n"
-        elif m["role"] == "tool":
-            out += "<|im_start|>user\n<tool_response>\n" + m["content"] + "\n</tool_response><|im_end|>\n"
-    return out
+code(r"""
+# 6) Veri: Göktürk kimliği + Göktürk Kod örnekleri + genel Türkçe talimatlar; yalnızca asistan cevaplarından öğrenir
+from datasets import Dataset, load_dataset
+import random
 
 ornekler = [json.loads(l) for l in open("/content/hazir.jsonl", encoding="utf-8")]
 if os.path.exists(f"{DRIVE}/groq_ornekler.jsonl"):
     ornekler += [json.loads(l) for l in open(f"{DRIVE}/groq_ornekler.jsonl", encoding="utf-8") if l.strip()]
-if os.path.exists(f"{DRIVE}/coode_dataset.jsonl"):   # kendi eklediğin sohbetler (instruction/response)
-    for l in open(f"{DRIVE}/coode_dataset.jsonl", encoding="utf-8"):
+if os.path.exists(f"{DRIVE}/gokturk_dataset.jsonl"):   # kendi eklediğin sohbetler (instruction/response)
+    for l in open(f"{DRIVE}/gokturk_dataset.jsonl", encoding="utf-8"):
         o = json.loads(l)
-        ornekler.append({"messages": [{"role": "system", "content": "Sen Coode'sun. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın."},
-                                      {"role": "user", "content": o["instruction"]}, {"role": "assistant", "content": o["response"]}]})
+        ornekler.append({"messages": [{"role": "user", "content": o["instruction"]}, {"role": "assistant", "content": o["response"]}]})
+ozel_sayi = len(ornekler)
+
+# Genel Türkçe talimat verisi (temel model sohbet etmeyi buradan öğrenir). İlk bulunan kullanılır.
+ADAYLAR = ["merve/turkish_instructions", "TFLai/Turkish-Alpaca", "malhajar/alpaca-gpt4-tr",
+           "atasoglu/databricks-dolly-15k-tr", "BrewInteractive/alpaca-tr"]
+def sutun(row, adlar):
+    for a in adlar:
+        for k in row:
+            if k.lower() == a and isinstance(row[k], str):
+                return row[k].strip()
+    return ""
+genel = []
+for ad in ADAYLAR:
+    if len(genel) >= GENEL_ORNEK or GENEL_ORNEK <= 0:
+        break
+    try:
+        d = load_dataset(ad, split="train", token=HF_TOKEN.strip())
+    except Exception as e:
+        print("atlandı:", ad, str(e)[:120]); continue
+    idx = list(range(len(d))); random.Random(7).shuffle(idx)
+    for i in idx:
+        r = d[i]
+        q = sutun(r, ["instruction", "talimat", "soru", "question", "prompt"])
+        x = sutun(r, ["input", "giriş", "girdi", "context", "bağlam"])
+        a = sutun(r, ["output", "çıktı", "response", "cevap", "answer", "yanıt"])
+        if not q or not a or len(a) < 20 or len(q) + len(x) + len(a) > 6000:
+            continue
+        if any(w in (q + a) for w in ("OpenAI", "ChatGPT", "GPT-3", "GPT-4", "dil modeliyim", "language model")):
+            continue
+        genel.append({"messages": [{"role": "user", "content": q + ("\n\n" + x if x else "")}, {"role": "assistant", "content": a}]})
+        if len(genel) >= GENEL_ORNEK:
+            break
+    durum(f"Genel veri: {ad} -> toplam {len(genel)}")
+ornekler += genel
+
 # Kullanıcı adını kişiselleştir
 for o in ornekler:
     for m in o["messages"]:
-        if m["role"] == "assistant" and m.get("content", "").startswith("Merhaba!"):
+        if m["role"] == "assistant" and (m.get("content") or "").startswith("Merhaba!"):
             m["content"] = m["content"].replace("Merhaba!", f"Merhaba {KULLANICI.split()[0]}!", 1)
 
-metinler = [bicimle(o["messages"]) for o in ornekler]
-uzun = [len(tokenizer(t).input_ids) for t in metinler]
-metinler = [t for t, n in zip(metinler, uzun) if n <= MAX_LEN]
-durum(f"Eğitim verisi: {len(metinler)} örnek ({len(uzun) - len(metinler)} uzun örnek atıldı), en uzun {max(uzun)} token")
-ds = Dataset.from_list([{"text": t} for t in metinler]).shuffle(seed=42)
-print(metinler[0][:1500])
-''')
+def duzelt(msgs):
+    out = []
+    for m in msgs:
+        m = dict(m); m["content"] = m.get("content") or ""
+        if m.get("tool_calls"):
+            m["tool_calls"] = [{"id": c.get("id", "c"), "type": "function",
+                                "function": {"name": c["function"]["name"], "arguments": parse_args(c["function"]["arguments"])}}
+                               for c in m["tool_calls"]]
+        out.append(m)
+    return out
 
-code(r'''
-# 7) Eğitim (her 20 adımda Drive'a kaydeder; koparsa kaldığı yerden devam)
-from trl import SFTTrainer, SFTConfig
-from unsloth.chat_templates import train_on_responses_only
+def aracli(msgs):
+    return any(m.get("tool_calls") for m in msgs) or (msgs[0]["role"] == "system" and msgs[0]["content"].startswith(KOD_SYSTEM[:40]))
 
-import inspect
-_cfg_params = inspect.signature(SFTConfig.__init__).parameters
-_tr_params  = inspect.signature(SFTTrainer.__init__).parameters
+def yaz(msgs, tools, gen=False):
+    return tokenizer.apply_chat_template(msgs, tools=tools, tokenize=False, add_generation_prompt=gen)
+
+def kodla(t):
+    return tokenizer(t, add_special_tokens=False).input_ids
+
+BOS = [tokenizer.bos_token_id] if tokenizer.bos_token_id is not None and getattr(tokenizer, "add_bos_token", False) else []
+
+def ornekle(msgs):
+    msgs = duzelt(msgs)
+    tools = KOD_TOOLS if aracli(msgs) else None
+    ids, lab, onceki = list(BOS), [-100] * len(BOS), ""
+    for i, m in enumerate(msgs):
+        if m["role"] != "assistant":
+            continue
+        on = yaz(msgs[:i], tools, gen=True)
+        tam = yaz(msgs[:i + 1], tools)
+        if not on.startswith(onceki) or not tam.startswith(on):
+            return None
+        a = kodla(on[len(onceki):]); ids += a; lab += [-100] * len(a)
+        c = kodla(tam[len(on):])
+        if not OZEL:
+            c = c + [EOS_ID]
+        ids += c; lab += c
+        onceki = tam
+    if not any(x != -100 for x in lab) or len(ids) > MAX_LEN:
+        return None
+    return {"input_ids": ids, "attention_mask": [1] * len(ids), "labels": lab}
+
+satirlar, atilan = [], 0
+for o in ornekler:
+    r = ornekle(o["messages"])
+    if r: satirlar.append(r)
+    else: atilan += 1
+random.Random(42).shuffle(satirlar)
+ds = Dataset.from_list(satirlar)
+durum(f"Eğitim verisi: {len(satirlar)} örnek (Göktürk'e özel {ozel_sayi}, genel {len(genel)}, atılan {atilan})")
+print(yaz(duzelt(ornekler[0]["messages"]), None)[:1200])
+""")
+
+code(r"""
+# 7) Eğitim (her 25 adımda Drive'a kaydeder; koparsa kaldığı yerden devam)
+from transformers import Trainer, TrainingArguments, DataCollatorForSeq2Seq
 
 def egitici(bs, ga):
-    cfg = dict(dataset_text_field="text",
-               per_device_train_batch_size=bs, gradient_accumulation_steps=ga,
-               num_train_epochs=EPOCHS, learning_rate=2e-4, warmup_steps=5,
-               logging_steps=5, optim="adamw_8bit", lr_scheduler_type="cosine", weight_decay=0.01,
-               fp16=not torch.cuda.is_bf16_supported(), bf16=torch.cuda.is_bf16_supported(),
-               output_dir=CKPT, save_strategy="steps", save_steps=20, save_total_limit=2,
-               report_to="none", seed=42)
-    # trl sürümüne göre parametre adı değişiyor: max_seq_length (eski) / max_length (yeni)
-    cfg["max_seq_length" if "max_seq_length" in _cfg_params else "max_length"] = MAX_LEN
-    kw = dict(model=model, train_dataset=ds, args=SFTConfig(**cfg))
-    kw["processing_class" if "processing_class" in _tr_params and "tokenizer" not in _tr_params else "tokenizer"] = tokenizer
-    tr = SFTTrainer(**kw)
-    # Yalnızca asistan cevaplarından öğren (araç çıktıları ve kullanıcı mesajları maskelenir)
-    return train_on_responses_only(tr, instruction_part="<|im_start|>user\n", response_part="<|im_start|>assistant\n")
+    args = TrainingArguments(
+        output_dir=CKPT, per_device_train_batch_size=bs, gradient_accumulation_steps=ga,
+        num_train_epochs=EPOCHS, learning_rate=2e-4, warmup_steps=10, logging_steps=5,
+        optim="adamw_8bit", lr_scheduler_type="cosine", weight_decay=0.01,
+        fp16=not torch.cuda.is_bf16_supported(), bf16=torch.cuda.is_bf16_supported(),
+        save_strategy="steps", save_steps=25, save_total_limit=2, report_to="none", seed=42,
+        group_by_length=True, remove_unused_columns=False)
+    col = DataCollatorForSeq2Seq(tokenizer, padding=True, label_pad_token_id=-100, pad_to_multiple_of=8)
+    return Trainer(model=model, args=args, train_dataset=ds, data_collator=col)
 
-ADAPTOR = f"{DRIVE}/coode-9b-lora"
 if os.path.exists(f"{ADAPTOR}/adapter_config.json") and os.path.exists(f"{DRIVE}/egitim_bitti.txt"):
     durum("Eğitim daha önce bitmiş, adaptör Drive'dan yükleniyor.")
     from peft import set_peft_model_state_dict
@@ -369,81 +456,27 @@ else:
     model.save_pretrained(ADAPTOR); tokenizer.save_pretrained(ADAPTOR)
     open(f"{DRIVE}/egitim_bitti.txt", "w").write(time.ctime())
     durum("Eğitim bitti, LoRA adaptörü Drive'a kaydedildi.")
-''')
+""")
 
-code(r'''
+code(r"""
 # 8) Deneme: kimlik + araç çağrısı
 FastLanguageModel.for_inference(model)
-def sor(sistem, soru, arac=False):
-    t = bicimle([{"role": "system", "content": sistem}, {"role": "user", "content": soru}])
-    if arac: t = t.replace(sistem + "<|im_end|>", sistem + ARAC_BLOK + "<|im_end|>", 1)
-    t += "<|im_start|>assistant\n"
-    g = tokenizer(t, return_tensors="pt").to("cuda")
-    o = model.generate(**g, max_new_tokens=400, temperature=0.3, do_sample=True)
+def sor(msgs, tools=None):
+    t = yaz(msgs, tools, gen=True)
+    g = tokenizer(t, return_tensors="pt", add_special_tokens=False).to("cuda")
+    o = model.generate(**g, max_new_tokens=300, temperature=0.3, do_sample=True, eos_token_id=EOS_ID)
     return tokenizer.decode(o[0][g.input_ids.shape[1]:], skip_special_tokens=False).split("<|im_end|>")[0]
-d1 = sor("You are a helpful assistant.", "Seni kim yaptı?")
-d2 = sor(KOD_SYSTEM + f"\n\nÇalışma klasörü: {WIN if 'WIN' in dir() else 'C:/Coode'}", "Çarpım tablosunu yazdıran bir program yaz ve çalıştır", arac=True)
-print(d1, "\n-----\n", d2)
-durum("Deneme: " + d1[:80].replace("\n", " ") + " | araç çağrısı: " + ("var" if "<tool_call>" in d2 else "YOK"))
-''')
+d1 = sor([{"role": "user", "content": "Seni kim yaptı?"}])
+d2 = sor([{"role": "user", "content": "Merhaba, kendini tanıtır mısın?"}])
+d3 = sor([{"role": "system", "content": KOD_SYSTEM + "\n\nÇalışma klasörü: C:/Gokturk"},
+          {"role": "user", "content": "Çarpım tablosunu yazdıran bir program yaz ve çalıştır"}], KOD_TOOLS)
+print(d1, "\n-----\n", d2, "\n-----\n", d3)
+durum("Deneme: " + d1[:80].replace("\n", " ") + " | araç çağrısı: " + ("var" if "<tool_call>" in d3 else "YOK"))
+""")
 
-code(r'''
-# 9) GGUF Q4_K_M + Ollama Modelfile -> Drive
-SABLON = r"""{{- if .Messages }}
-{{- if or .System .Tools }}<|im_start|>system
-{{- if .System }}
-{{ .System }}
-{{- end }}
-{{- if .Tools }}
-
-# Tools
-
-You may call one or more functions to assist with the user query.
-
-You are provided with function signatures within <tools></tools> XML tags:
-<tools>
-{{- range .Tools }}
-{"type": "function", "function": {{ .Function }}}
-{{- end }}
-</tools>
-
-For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
-<tool_call>
-{"name": <function-name>, "arguments": <args-json-object>}
-</tool_call>
-{{- end }}<|im_end|>
-{{ end }}
-{{- range $i, $_ := .Messages }}
-{{- $last := eq (len (slice $.Messages $i)) 1 -}}
-{{- if eq .Role "user" }}<|im_start|>user
-{{ .Content }}<|im_end|>
-{{ else if eq .Role "assistant" }}<|im_start|>assistant
-{{ if .Content }}{{ .Content }}
-{{- if .ToolCalls }}
-{{ end }}
-{{- end }}
-{{- if .ToolCalls }}<tool_call>
-{{ range .ToolCalls }}{"name": "{{ .Function.Name }}", "arguments": {{ .Function.Arguments }}}
-{{ end }}</tool_call>
-{{- end }}{{ if not $last }}<|im_end|>
-{{ end }}
-{{- else if eq .Role "tool" }}<|im_start|>user
-<tool_response>
-{{ .Content }}
-</tool_response><|im_end|>
-{{ end }}
-{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
-{{ end }}
-{{- end }}
-{{- else }}
-{{- if .System }}<|im_start|>system
-{{ .System }}<|im_end|>
-{{ end }}{{ if .Prompt }}<|im_start|>user
-{{ .Prompt }}<|im_end|>
-{{ end }}<|im_start|>assistant
-{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}"""
-
-hedef_gguf = f"{DRIVE}/{MODEL_ADI}.gguf"
+code(r"""
+# 9) GGUF Q4_K_M -> Drive ve Hugging Face (uygulama buradan indirir)
+hedef_gguf = f"{DRIVE}/{GGUF_ADI}"
 if os.path.exists(hedef_gguf) and os.path.getsize(hedef_gguf) > 3e9:
     durum("GGUF zaten Drive'da.")
 else:
@@ -454,30 +487,87 @@ else:
     durum(f"GGUF: {ggufs[-1]} {os.path.getsize(ggufs[-1]) / 1e9:.2f} GB, Drive'a kopyalanıyor")
     shutil.copy(ggufs[-1], hedef_gguf)
 
+with open(f"{DRIVE}/chat_template.jinja", "w", encoding="utf-8") as f:
+    f.write(CHAT_TEMPLATE)
+# Ollama ile kullanmak isteyenler için (isteğe bağlı)
+SABLON = '''{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}<|im_start|>{{ if eq .Role "tool" }}user
+<tool_response>
+{{ .Content }}
+</tool_response>{{ else }}{{ .Role }}
+{{ .Content }}{{ end }}<|im_end|>
+{{ end }}<|im_start|>assistant
+'''
 with open(f"{DRIVE}/Modelfile", "w", encoding="utf-8") as f:
     f.write(f"FROM ./{MODEL_ADI}.gguf\n")
-    f.write('TEMPLATE """' + SABLON + '"""\n')
-    f.write('SYSTEM """Sen Coode\'sun. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın."""\n')
+    Q3 = chr(34) * 3
+    f.write('TEMPLATE ' + Q3 + SABLON + Q3 + '\n')
+    f.write('SYSTEM ' + Q3 + DEFAULT_SYS + Q3 + '\n')
     f.write('PARAMETER stop "<|im_end|>"\nPARAMETER stop "<|im_start|>"\n')
     f.write("PARAMETER num_ctx 8192\nPARAMETER temperature 0.4\n")
 with open(f"{DRIVE}/YEREL_MODEL_KUR.bat", "w", encoding="utf-8", newline="\r\n") as f:
     f.write(KUR_BAT)
-durum("BİTTİ. Drive > Coode: " + ", ".join(sorted(os.listdir(DRIVE))))
-''')
+
+# Hugging Face'e yükle: GGUF + sohbet şablonu + lisans ve NOTICE (Bilge lisansı gereği) + açıklama
+from huggingface_hub import hf_hub_download
+api = HfApi()
+api.create_repo(REPO, repo_type="model", private=not HF_ACIK, exist_ok=True)
+paket = "/content/hf_paket"; os.makedirs(paket, exist_ok=True)
+for ad in ("LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE", "NOTICE.md", "NOTICE.txt"):
+    try:
+        shutil.copy(hf_hub_download(BASE_MODEL, ad, token=HF_TOKEN.strip()), f"{paket}/{ad}")
+    except Exception:
+        pass
+if not any(os.path.exists(f"{paket}/{a}") for a in ("LICENSE", "LICENSE.md", "LICENSE.txt")):
+    open(f"{paket}/LICENSE", "w", encoding="utf-8").write("Bilge Community License v1.0\nTam metin: https://bilge.gov.tr/license\n")
+README = f'''---
+license: other
+license_name: bilge-community-license-v1.0
+license_link: https://bilge.gov.tr/license
+base_model: {BASE_MODEL}
+language:
+- tr
+tags:
+- gguf
+- gokturk
+- bilge
+---
+# Göktürk-Bilge-9B (GGUF, Q4_K_M)
+
+Göktürk uygulamasının yerel modeli. Ahmet Selim Şentürk tarafından **{BASE_MODEL}** temel modeli üzerine
+Göktürk kimliği, Türkçe sohbet ve Göktürk Kod araçlarıyla ince ayar yapılarak eğitilmiştir.
+
+**Bilge ile geliştirilmiştir.** Lisans: Bilge Community License v1.0 (https://bilge.gov.tr/license).
+Bu model TÜBİTAK tarafından geliştirilmemiş, onaylanmamış ya da desteklenmemektedir.
+
+- Dosya: `{GGUF_ADI}` (llama.cpp / Göktürk uygulaması)
+- Sohbet şablonu: `chat_template.jinja` (ChatML, araç çağrısı `<tool_call>`)
+'''
+open(f"{paket}/README.md", "w", encoding="utf-8").write(README)
+shutil.copy(f"{DRIVE}/chat_template.jinja", f"{paket}/chat_template.jinja")
+api.upload_folder(folder_path=paket, repo_id=REPO, repo_type="model", commit_message="Göktürk: açıklama, lisans, şablon")
+if not os.path.exists(f"{DRIVE}/yuklendi.txt"):
+    durum("GGUF Hugging Face'e yükleniyor (5,5 GB, 5-15 dk)...")
+    api.upload_file(path_or_fileobj=hedef_gguf, path_in_repo=GGUF_ADI, repo_id=REPO, repo_type="model",
+                    commit_message="Göktürk 9B GGUF Q4_K_M")
+    open(f"{DRIVE}/yuklendi.txt", "w").write(time.ctime())
+durum(f"BİTTİ. Model: https://huggingface.co/{REPO} · Göktürk'te Ayarlar > Yerel model > 'Göktürk modelini indir ve kur'.")
+""")
 
 md("""
-### PC'de kurulum
-1. **Ollama**'yı kur (ollama.com/download).
-2. Drive > `Coode` klasöründen `coode-9b.gguf` ve `Modelfile` dosyalarını indir, aynı klasöre koy.
-3. Yine Drive'daki `YEREL_MODEL_KUR.bat` dosyasını da aynı klasöre indirip çift tıkla.
-4. Coode'da yazma çubuğundaki model düğmesinden **Yerel · coode-9b**'yi seç. Coodekod sekmesinde de çalışır.
+### Sonrası
+- Göktürk açılınca modeli kendisi bulur ve **İndir ve kur** diye sorar (ya da Ayarlar > Yerel model > *Göktürk modelini indir ve kur*).
+  Ollama gerekmez; indirme bir kez yapılır (yaklaşık 5,5 GB).
+- Depo adı farklıysa Ayarlar'daki depo kutusuna `kullaniciadi/Gokturk-Bilge-9B-GGUF` yaz.
+- Ollama ile kullanmak istersen: Drive > `Gokturk` klasöründeki `.gguf`, `Modelfile` ve `YEREL_MODEL_KUR.bat` aynı klasöre indirip bat dosyasını çalıştır.
 
-**Bir şey ters giderse:** Drive > `Coode/durum.txt` hangi adımda kaldığını yazar. Tümünü çalıştır dediğinde bitmiş adımları atlar.
+**Bir şey ters giderse:** Drive > `Gokturk/durum.txt` hangi adımda kaldığını yazar. Tümünü çalıştır dediğinde bitmiş adımları atlar.
 """)
 
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"gpuType": "T4", "provenance": []},
       "kernelspec": {"display_name": "Python 3", "name": "python3"}, "language_info": {"name": "python"}},
       "nbformat": 4, "nbformat_minor": 0}
-with open(os.path.join(HERE, "coode_9b_colab.ipynb"), "w", encoding="utf-8") as f:
+with open(os.path.join(HERE, "gokturk_bilge_9b_colab.ipynb"), "w", encoding="utf-8") as f:
     json.dump(nb, f, ensure_ascii=False, indent=1)
-print("coode_9b_colab.ipynb yazıldı,", len(cells), "hücre")
+print("gokturk_bilge_9b_colab.ipynb yazıldı,", len(cells), "hücre")

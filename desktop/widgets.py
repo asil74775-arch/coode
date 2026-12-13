@@ -1,4 +1,4 @@
-# widgets.py — Coode profesyonel UI bileşenleri v3.7.2
+# widgets.py — Göktürk profesyonel UI bileşenleri v3.7.2
 
 import re
 from PySide6.QtCore    import Qt, Signal, QSize, QPropertyAnimation, QEasingCurve, QTimer
@@ -22,64 +22,86 @@ def clean_ai_text(text: str) -> str:
     return text.strip()
 
 
-# ── Telemetri Çubuğu ──────────────────────────────────────────────────────────
+# ── Telemetri: küçük daire grafikleri ────────────────────────────────────────
+class _Donut(QWidget):
+    S = 38
+
+    def __init__(self, key: str, parent=None):
+        super().__init__(parent)
+        self.key, self.pct, self.text, self.sub = key, 0.0, "–", key
+        self.setFixedSize(self.S + 8, self.S + 16)
+
+    def set(self, pct: float, text: str, tip: str):
+        self.pct, self.text = max(0.0, min(100.0, pct)), text
+        self.setToolTip(tip)
+        self.update()
+
+    def paintEvent(self, e):
+        from PySide6.QtGui import QPen, QFont
+        from PySide6.QtCore import QRectF
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        w = 4.0
+        r = QRectF((self.width() - self.S) / 2 + w / 2, w / 2, self.S - w, self.S - w)
+        pen = QPen(QColor(th.get("border2") or th.get("border")), w)
+        pen.setCapStyle(Qt.RoundCap)
+        p.setPen(pen)
+        p.drawEllipse(r)
+        pct = self.pct
+        col = th.get("accent") if pct < 85 else th.get("error")
+        if pct > 0.5:
+            pen.setColor(QColor(col))
+            p.setPen(pen)
+            p.drawArc(r, 90 * 16, -int(pct / 100 * 360 * 16))
+        p.setPen(QColor(th.get("text")))
+        f = QFont(self.font())
+        f.setPixelSize(10)
+        f.setBold(True)
+        p.setFont(f)
+        p.drawText(r, Qt.AlignCenter, self.text)
+        p.setPen(QColor(th.get("text_muted")))
+        f.setPixelSize(9)
+        f.setBold(False)
+        p.setFont(f)
+        p.drawText(QRectF(0, self.S + 2, self.width(), 13), Qt.AlignCenter, self.sub)
+        p.end()
+
+
 class TelemetryBar(QWidget):
+    """CPU, RAM, GPU ve VRAM kullanımı: dört küçük daire grafik."""
+
     def __init__(self, parent=None):
         super().__init__(parent)
-        self._bars: dict[str, tuple[QLabel, QProgressBar]] = {}
-        from PySide6.QtWidgets import QGridLayout
-        lay = QGridLayout(self)
-        lay.setContentsMargins(0, 4, 0, 4)
-        lay.setHorizontalSpacing(14)
-        lay.setVerticalSpacing(8)
-        for i, key in enumerate(("CPU", "RAM", "GPU", "VRAM")):
-            col = QVBoxLayout()
-            col.setSpacing(3)
-            lbl = QLabel(key)
-            lbl.setStyleSheet(
-                f"color:{th.get('text_muted')}; font-size:9px; "
-                f"font-weight:600; letter-spacing:1px; background:transparent;"
-            )
-            lbl.setAlignment(Qt.AlignLeft)
-            bar = QProgressBar()
-            bar.setRange(0, 100)
-            bar.setTextVisible(False)
-            bar.setFixedHeight(3)
-            bar.setStyleSheet(
-                f"QProgressBar{{background:{th.get('border')};border:none;border-radius:2px;}}"
-                f"QProgressBar::chunk{{background:{th.get('accent')};border-radius:2px;}}"
-            )
-            col.addWidget(lbl)
-            col.addWidget(bar)
-            lay.addLayout(col, i // 2, i % 2)
-            self._bars[key] = (lbl, bar)
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(0, 2, 0, 2)
+        lay.setSpacing(0)
+        self._d = {}
+        for key in ("CPU", "RAM", "GPU", "VRAM"):
+            d = _Donut(key)
+            self._d[key] = d
+            lay.addWidget(d)
+            if key != "VRAM":
+                lay.addStretch()
 
     def update_stats(self, stats: dict):
-        mapping = {
-            "CPU":  ("cpu",  100),
-            "RAM":  ("ram",  100),
-            "GPU":  ("gpu",  100),
-            "VRAM": ("vram", stats.get("vram_total", 8) or 8),
-        }
-        for key, (stat_key, max_val) in mapping.items():
-            lbl, bar = self._bars[key]
-            val = stats.get(stat_key, 0) or 0
-            pct = int(val / max_val * 100) if max_val else 0
-            if key == "VRAM":
-                lbl.setText(f"VRAM {val:.1f}G")
-            else:
-                lbl.setText(f"{key} {int(val)}%")
-            bar.setValue(pct)
-            if pct < 60:
-                color = th.get("success")
-            elif pct < 85:
-                color = th.get("warning")
-            else:
-                color = th.get("error")
-            bar.setStyleSheet(
-                f"QProgressBar{{background:{th.get('border')};border:none;border-radius:2px;}}"
-                f"QProgressBar::chunk{{background:{color};border-radius:2px;}}"
-            )
+        cpu = float(stats.get("cpu", 0) or 0)
+        ram = float(stats.get("ram", 0) or 0)
+        gpu = float(stats.get("gpu", 0) or 0)
+        vu, vt = float(stats.get("vram", 0) or 0), float(stats.get("vram_total", 0) or 0)
+        ru, rt = stats.get("ram_used"), stats.get("ram_total")
+        self._d["CPU"].set(cpu, f"{int(cpu)}", f"İşlemci: %{int(cpu)}")
+        self._d["RAM"].set(ram, f"{int(ram)}",
+                           f"RAM: %{int(ram)}" + (f" ({ru:.1f} / {rt:.1f} GB)" if ru is not None and rt else ""))
+        if vt:
+            self._d["GPU"].set(gpu, f"{int(gpu)}", f"Ekran kartı: %{int(gpu)}")
+            self._d["VRAM"].set(vu / vt * 100, f"{vu:.1f}", f"VRAM: {vu:.1f} / {vt:.1f} GB")
+        else:
+            self._d["GPU"].set(0, "–", "NVIDIA ekran kartı bulunamadı")
+            self._d["VRAM"].set(0, "–", "NVIDIA ekran kartı bulunamadı")
+
+    def refresh_theme(self):
+        for d in self._d.values():
+            d.update()
 
 
 # ── Mesaj altı ikonları ───────────────────────────────────────────────────────
@@ -181,7 +203,7 @@ class ChatBubble(QFrame):
         inner.setSpacing(6)
 
         if not is_user:
-            name_lbl = QLabel("Coode")
+            name_lbl = QLabel("Göktürk")
             self._name_lbl = name_lbl
             name_lbl.setStyleSheet(
                 f"color:{th.get('accent')}; font-size:11px; font-weight:700;"
@@ -359,7 +381,7 @@ class ChatView(QScrollArea):
         self.setWidget(self._container)
         self._streaming = None
 
-    ai_name = "Coode"   # Projebot sekmesinde "Projebot"
+    ai_name = "Göktürk"   # Projebot sekmesinde "Projebot"
 
     def _wire(self, b: "ChatBubble"):
         if getattr(b, "_name_lbl", None) is not None:
@@ -374,6 +396,45 @@ class ChatView(QScrollArea):
         self._layout.insertWidget(self._layout.count() - 1, b)
         self._scroll_bottom()
         return b
+
+    def add_artifact_card(self, name: str, kind: str, on_open):
+        """Cevabın altında Claude'daki gibi tıklanabilir artifact kartı."""
+        from artifact_panel import TYPE_LABEL
+        card = QPushButton()
+        card.setCursor(Qt.PointingHandCursor)
+        card.setFixedWidth(340)
+        card.setStyleSheet(
+            f"QPushButton{{background:{th.get('surface2')}; border:1px solid {th.get('border2')}; border-radius:16px; "
+            f"min-height:56px; max-height:56px; padding:0; text-align:left;}}"
+            f"QPushButton:hover{{border-color:{th.get('accent')};}}")
+        hl = QHBoxLayout(card)
+        hl.setContentsMargins(12, 0, 14, 0)
+        hl.setSpacing(12)
+        ic = QLabel("</>" if kind not in ("markdown", "svg") else ("¶" if kind == "markdown" else "◇"))
+        ic.setFixedSize(36, 36)
+        ic.setAlignment(Qt.AlignCenter)
+        ic.setStyleSheet(f"background:{th.get('accent_glow')}; color:{th.get('accent')}; border-radius:10px; "
+                         f"font-size:13px; font-weight:700;")
+        col = QVBoxLayout()
+        col.setSpacing(1)
+        t = QLabel(name)
+        t.setStyleSheet(f"background:transparent; color:{th.get('text')}; font-size:13px; font-weight:600;")
+        sub = QLabel(f"{TYPE_LABEL.get(kind, 'Kod')} · Açmak için tıkla")
+        sub.setStyleSheet(f"background:transparent; color:{th.get('text_muted')}; font-size:11px;")
+        col.addWidget(t)
+        col.addWidget(sub)
+        for w in (ic, t, sub):
+            w.setAttribute(Qt.WA_TransparentForMouseEvents)
+        hl.addWidget(ic)
+        hl.addLayout(col, 1)
+        card.clicked.connect(on_open)
+        row = QWidget()
+        rl = QHBoxLayout(row)
+        rl.setContentsMargins(52, 0, 0, 6)
+        rl.addWidget(card)
+        rl.addStretch()
+        self._layout.insertWidget(self._layout.count() - 1, row)
+        self._scroll_bottom()
 
     def add_streaming_bubble(self):
         bubble = ChatBubble("assistant", "")
@@ -533,7 +594,7 @@ def mic_icon(color: str, size: int = 64):
 
 
 def send_icon(logo_path: str, fallback_color: str, size: int = 64):
-    """Coode logosu (C) — logo dosyası yoksa vektörel C çizer."""
+    """Göktürk logosu (C) — logo dosyası yoksa vektörel C çizer."""
     import os
     from PySide6.QtGui import QPixmap, QIcon, QPen
     from PySide6.QtCore import QRectF

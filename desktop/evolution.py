@@ -1,5 +1,5 @@
 # evolution.py — Öz-Evrim sistemi
-# Coode, Python kodu önererek kendine yeni yetenek ekleyebilir.
+# Göktürk, Python kodu önererek kendine yeni yetenek ekleyebilir.
 # AST taraması + sandbox testi + kullanıcı onayı + yedek alma.
 
 import ast

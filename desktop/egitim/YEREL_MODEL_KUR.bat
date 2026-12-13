@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title Coode - Yerel Qwen 9B kurulumu
+title Gokturk - Yerel model kurulumu (Bilge 9B tabanli)
 cd /d "%~dp0"
 echo.
-echo  Coode yerel model kurulumu (coode-9b)
+echo  Gokturk yerel model kurulumu (gokturk-9b)
 echo  -------------------------------------
 where ollama >nul 2>nul
 if errorlevel 1 (
@@ -12,12 +12,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-if not exist coode-9b.gguf (
-  rem Drive indirirken adi degisebilir ^(coode-9b-.gguf, coode-9b (1).gguf^): bulunan ilk .gguf'u kullan
-  for %%f in (*.gguf) do if not exist coode-9b.gguf ren "%%f" coode-9b.gguf
+if not exist gokturk-9b.gguf (
+  rem Drive indirirken adi degisebilir ^(gokturk-9b-.gguf, gokturk-9b (1).gguf^): bulunan ilk .gguf'u kullan
+  for %%f in (*.gguf) do if not exist gokturk-9b.gguf ren "%%f" gokturk-9b.gguf
 )
-if not exist coode-9b.gguf (
-  echo  .gguf dosyasi bulunamadi. Drive'daki Coode klasorunden indirip bu dosyanin yanina koy.
+if not exist gokturk-9b.gguf (
+  echo  .gguf dosyasi bulunamadi. Drive'daki Gokturk klasorunden indirip bu dosyanin yanina koy.
   pause
   exit /b 1
 )
@@ -40,13 +40,13 @@ if errorlevel 1 (
   exit /b 1
 )
 echo  Model ekleniyor, 1-2 dakika surebilir...
-ollama create coode-9b -f Modelfile
+ollama create gokturk-9b -f Modelfile
 if errorlevel 1 (
   echo  Kurulum basarisiz. Yukaridaki hataya bak.
   pause
   exit /b 1
 )
 echo.
-echo  Tamam. Coode'da yazma cubugundaki model dugmesinden Yerel - coode-9b'yi sec.
-ollama run coode-9b "Merhaba, sen kimsin?"
+echo  Tamam. Gokturk'te yazma cubugundaki model dugmesinden Yerel - gokturk-9b'yi sec.
+ollama run gokturk-9b "Merhaba, sen kimsin?"
 pause

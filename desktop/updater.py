@@ -5,7 +5,7 @@
 #        https://api.github.com/repos/<GITHUB_REPO>/releases/latest
 #   2. Etiket (ör. v3.8.0) mevcut sürümden yeniyse "Güncellensin mi?" diye sorar.
 #   3. Evet → release'e eklenmiş Coode_Setup_*.exe indirilir, sessizce kurulur,
-#      Coode kapanır ve yeni sürüm kendiliğinden açılır. Ayarlar / sohbetler korunur.
+#      Göktürk kapanır ve yeni sürüm kendiliğinden açılır. Ayarlar / sohbetler korunur.
 #
 # Yeni sürüm yayınlamak (senin yapacağın):
 #   config.py → APP_VERSION ve installer.iss → AppVersion'ı artır → KUR.bat ile
@@ -27,7 +27,7 @@ from PySide6.QtWidgets import (
 import theme as th
 from config import APP_VERSION, GITHUB_REPO
 
-_UA = {"User-Agent": "CoodeApp", "Accept": "application/vnd.github+json"}
+_UA = {"User-Agent": "GokturkApp", "Accept": "application/vnd.github+json"}
 
 
 def _version_tuple(v: str):
@@ -82,7 +82,7 @@ class DownloadWorker(QThread):
     def run(self):
         try:
             dest = os.path.join(tempfile.gettempdir(), "Coode_Update_Setup.exe")
-            req = urllib.request.Request(self._url, headers={"User-Agent": "CoodeApp"})
+            req = urllib.request.Request(self._url, headers={"User-Agent": "GokturkApp"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 total = int(resp.headers.get("Content-Length", 0) or 0)
                 done = 0
@@ -117,7 +117,7 @@ class UpdateDialog(QDialog):
         lay.setSpacing(12)
         lay.setContentsMargins(26, 24, 26, 22)
 
-        title = QLabel(f"Coode {version} cikti")
+        title = QLabel(f"Göktürk {version} cikti")
         title.setStyleSheet(f"color:{th.get('accent')}; font-size:17px; font-weight:800;")
         lay.addWidget(title)
 
@@ -188,10 +188,10 @@ class UpdateDialog(QDialog):
         self._dl.start()
 
     def _install(self, path: str):
-        self._status.setText("Kuruluyor... Coode birkac saniye icinde yeniden acilacak.")
+        self._status.setText("Kuruluyor... Göktürk birkac saniye icinde yeniden acilacak.")
         QApplication.processEvents()
         try:
-            # /UPDATE=1 → kurulum bitince Coode otomatik açılır (installer.iss)
+            # /UPDATE=1 → kurulum bitince Göktürk otomatik açılır (installer.iss)
             subprocess.Popen(
                 [path, "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
                  "/CLOSEAPPLICATIONS", "/UPDATE=1"],

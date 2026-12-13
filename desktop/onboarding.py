@@ -1,5 +1,5 @@
 # onboarding.py — İlk kurulum ekranı
-# Tam ekran, fade-in animasyonu, isim girişi, "Coode sana bu isimle hitap edecek" yazısı.
+# Tam ekran, fade-in animasyonu, isim girişi, "Göktürk sana bu isimle hitap edecek" yazısı.
 
 from PySide6.QtCore    import Qt, Signal, QPropertyAnimation, QEasingCurve, QRect
 from PySide6.QtGui     import QFont, QColor, QPalette
@@ -45,7 +45,7 @@ class OnboardingScreen(QWidget):
             )
         outer.addWidget(logo)
 
-        title = QLabel("COODE")
+        title = QLabel("GÖKTÜRK")
         title.setAlignment(Qt.AlignCenter)
         title.setStyleSheet(
             f"color:{th.get('accent')}; font-size:28px; font-weight:900; "
@@ -86,7 +86,7 @@ class OnboardingScreen(QWidget):
         outer.addSpacing(10)
 
         # Alt açıklama
-        hint = QLabel("Coode sana bu isimle hitap edecek.")
+        hint = QLabel("Göktürk sana bu isimle hitap edecek.")
         hint.setAlignment(Qt.AlignCenter)
         hint.setStyleSheet(
             f"color:{th.get('muted')}; font-size:11px; background:transparent;"

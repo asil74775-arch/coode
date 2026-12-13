@@ -1,4 +1,4 @@
-# speech.py — Coode'un sesli cevap özelliği (Türkçe metin okuma)
+# speech.py — Göktürk'ün sesli cevap özelliği (Türkçe metin okuma)
 #
 # Önce Qt'nin kendi motorunu (QTextToSpeech → Windows'un yerleşik sesleri) dener.
 # Türkçe ses yoksa/Qt modülü yoksa PowerShell + System.Speech ile okur.

@@ -1,4 +1,4 @@
-# Coode 3.7.2 — Kurulum
+# Göktürk 3.7.2 — Kurulum
 
 ## Tek adım
 1. Zip'i bir klasöre çıkar (ör. Masaüstü\CoodeAi_final).
@@ -11,7 +11,7 @@ KUR.bat şunları kendisi yapar:
 - Gerekli paketleri ayrı bir ortama kurar (bilgisayarındaki Python'u kirletmez)
 - `Coode.exe`'yi oluşturur
 - `dist\Coode_Setup_3.7.2.exe` kurulum dosyasını oluşturur ve kurulum sihirbazını açar
-- Masaüstü + Başlat menüsü kısayolu ekler; Coode "Uygulamalar"dan kaldırılabilir
+- Masaüstü + Başlat menüsü kısayolu ekler; Göktürk "Uygulamalar"dan kaldırılabilir
 
 İlk çalıştırma 5–10 dakika sürebilir (PySide6 büyük bir paket). Sonrakiler hızlıdır.
 

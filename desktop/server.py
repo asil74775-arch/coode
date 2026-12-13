@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import requests
 
-# Coode modülleri
+# Göktürk modülleri
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from config import OLLAMA_HOST, OLLAMA_MODEL, OLLAMA_TIMEOUT, SERVER_HOST, SERVER_PORT
@@ -36,7 +36,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Coode Server", lifespan=lifespan)
+app = FastAPI(title="Göktürk Server", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],

@@ -1,4 +1,4 @@
-# wake.py — "Hey Coode" uyandırma kelimesi (Vosk)
+# wake.py — "Hey Göktürk" uyandırma kelimesi (Vosk)
 # WakeWordDetector: mikrofonu dinler, eşleşince sinyal yayar.
 # TranscribeWorker: faster-whisper ile tam transkripsiyon.
 

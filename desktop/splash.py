@@ -1,4 +1,4 @@
-# splash.py — Coode açılış ekranı v3.7.2
+# splash.py — Göktürk açılış ekranı v3.7.2
 # Premium animasyon: fade-in → 1s bekle → fade-out → finished
 
 import os
@@ -53,7 +53,7 @@ class SplashScreen(QWidget):
         self._logo_lbl.setAlignment(Qt.AlignCenter)
         inner.addWidget(self._logo_lbl)
 
-        name_lbl = QLabel("COODE")
+        name_lbl = QLabel("GÖKTÜRK")
         name_lbl.setAlignment(Qt.AlignCenter)
         name_lbl.setStyleSheet(
             f"color:{th.get('text')}; font-size:22px; font-weight:900; "
@@ -119,8 +119,8 @@ class _SplashCard(QWidget):
 
         # Gradyan arka plan
         grad = QRadialGradient(w / 2, h / 2, w * 0.6)
-        grad.setColorAt(0.0, QColor(th.get("surface2") or "#161625"))
-        grad.setColorAt(1.0, QColor(th.get("surface")  or "#0f0f1a"))
+        grad.setColorAt(0.0, QColor(th.get("surface2") or "#1a0d0e"))
+        grad.setColorAt(1.0, QColor(th.get("surface")  or "#120809"))
 
         path = QPainterPath()
         path.addRoundedRect(0, 0, w, h, r, r)
@@ -128,7 +128,7 @@ class _SplashCard(QWidget):
 
         # Accent glow — üst kenarda
         glow = QLinearGradient(0, 0, w, 0)
-        accent = th.get("accent") or "#00c97a"
+        accent = th.get("accent") or "#ef4444"
         glow.setColorAt(0.0,  QColor(0, 0, 0, 0))
         glow.setColorAt(0.35, QColor(accent))
         glow.setColorAt(0.65, QColor(accent))
@@ -140,6 +140,6 @@ class _SplashCard(QWidget):
         p.drawLine(int(w * 0.15), 0, int(w * 0.85), 0)
 
         # Çerçeve
-        border_pen = QPen(QColor(th.get("border2") or "#2a2a45"), 1)
+        border_pen = QPen(QColor(th.get("border2") or "#3d2023"), 1)
         p.setPen(border_pen)
         p.drawPath(path)

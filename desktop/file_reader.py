@@ -1,6 +1,6 @@
 # file_reader.py — Dosya okuma ve analiz paneli
-# Claude'daki dosya yükleme + analiz özelliğinin Coode versiyonu.
-# PDF, DOCX, TXT, CSV, JSON, resim okur; Coode'a özetletir.
+# Claude'daki dosya yükleme + analiz özelliğinin Göktürk versiyonu.
+# PDF, DOCX, TXT, CSV, JSON, resim okur; Göktürk'e özetletir.
 
 import os
 from PySide6.QtCore    import QThread, Signal
@@ -53,7 +53,7 @@ def _read_file(path: str) -> str:
             return "[DOCX okumak için: pip install python-docx]"
 
     if ext in (".png", ".jpg", ".jpeg", ".webp", ".bmp"):
-        return f"[Görsel dosya: {os.path.basename(path)}]\nBoyut analizi için Coode'a sor."
+        return f"[Görsel dosya: {os.path.basename(path)}]\nBoyut analizi için Göktürk'e sor."
 
     return f"[Desteklenmeyen format: {ext}]"
 
@@ -145,7 +145,7 @@ class FileReaderPanel(QWidget):
         # Soru satırı
         q_row = QHBoxLayout()
         self._question = QTextEdit()
-        self._question.setPlaceholderText("Bu dosya hakkında Coode'a sor… (örn: özetle, hataları bul)")
+        self._question.setPlaceholderText("Bu dosya hakkında Göktürk'e sor… (örn: özetle, hataları bul)")
         self._question.setFixedHeight(60)
         self._question.setStyleSheet(
             f"background:{th.get('surface2')}; color:{th.get('text')}; border-radius:8px;"
@@ -160,7 +160,7 @@ class FileReaderPanel(QWidget):
 
         self._answer = QTextEdit()
         self._answer.setReadOnly(True)
-        self._answer.setPlaceholderText("Coode'un cevabı burada görünür…")
+        self._answer.setPlaceholderText("Göktürk'ün cevabı burada görünür…")
         self._answer.setStyleSheet(
             f"background:{th.get('surface')}; color:{th.get('text')}; border-radius:8px;"
         )
@@ -200,7 +200,7 @@ class FileReaderPanel(QWidget):
         if not q:
             q = "Bu dosyayı özetle."
 
-        self._answer.setPlainText("Coode düşünüyor…")
+        self._answer.setPlainText("Göktürk düşünüyor…")
         self._worker = AnalyzeWorker(content, q)
         self._worker.done.connect(self._answer.setPlainText)
         self._worker.error.connect(lambda e: self._answer.setPlainText(f"Hata: {e}"))

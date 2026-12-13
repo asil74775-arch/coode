@@ -1,10 +1,10 @@
-# theme.py — Coode tema sistemi · Kloro
-# Düz, hafif yeşile çalan zemin; tek vurgu rengi yeşil; hap biçimli kontroller.
+# theme.py — Göktürk tema sistemi · Kloro
+# Düz, hafif kırmızıya çalan zemin; varsayılan vurgu kırmızı; hap biçimli kontroller.
 
 import json
 from config import THEME_PATH
 
-PALETTE = "kloro-1"  # eski theme.json renkleri bu sürümle sıfırlanır
+PALETTE = "gokturk-1"  # eski theme.json renkleri bu sürümle sıfırlanır
 
 _raw:  dict = {}
 _data: dict = {}
@@ -35,9 +35,9 @@ def load() -> dict:
     _data["font_size"]   = _raw.get("font_size", 13)
     _data["radius"]      = _raw.get("radius", 16)
     _data["mode"]        = mode
-    acc = ACCENTS.get(_raw.get("accent", "yesil"), ACCENTS["yesil"])[mode]
+    acc = ACCENTS.get(_raw.get("accent", "kirmizi"), ACCENTS["kirmizi"])[mode]
     _data["accent"], _data["accent_dim"], _data["accent_glow"], _data["success"] = acc[0], acc[1], acc[2], acc[0]
-    _data["accent_name"] = _raw.get("accent", "yesil")
+    _data["accent_name"] = _raw.get("accent", "kirmizi")
     return _data
 
 
@@ -48,9 +48,9 @@ ACCENTS = {
     "mor":     {"dark": ("#a78bfa", "#6d28d9", "rgba(167,139,250,0.16)"), "light": ("#7c3aed", "#5b21b6", "rgba(124,58,237,0.14)")},
     "turuncu": {"dark": ("#fb923c", "#c2410c", "rgba(251,146,60,0.16)"), "light": ("#ea580c", "#9a3412", "rgba(234,88,12,0.14)")},
     "pembe":   {"dark": ("#f472b6", "#be185d", "rgba(244,114,182,0.16)"), "light": ("#db2777", "#9d174d", "rgba(219,39,119,0.14)")},
-    "kirmizi": {"dark": ("#f87171", "#b91c1c", "rgba(248,113,113,0.16)"), "light": ("#dc2626", "#991b1b", "rgba(220,38,38,0.14)")},
+    "kirmizi": {"dark": ("#ef4444", "#b91c1c", "rgba(239,68,68,0.16)"), "light": ("#dc2626", "#991b1b", "rgba(220,38,38,0.12)")},
 }
-ACCENT_NAMES = {"yesil": "Yeşil", "mavi": "Mavi", "mor": "Mor", "turuncu": "Turuncu", "pembe": "Pembe", "kirmizi": "Kırmızı"}
+ACCENT_NAMES = {"kirmizi": "Kırmızı", "turuncu": "Turuncu", "pembe": "Pembe", "mor": "Mor", "mavi": "Mavi", "yesil": "Yeşil"}
 
 
 def set_accent(name: str):
@@ -98,45 +98,45 @@ def _defaults_raw() -> dict:
     return {
         "mode": "dark",
         "dark": {
-            "background": "#06110b",
-            "surface": "#0b1a12",
-            "surface2": "#10231a",
-            "surface3": "#163022",
-            "border": "#16281e",
-            "border2": "#22392c",
-            "accent": "#22c55e",
-            "accent_dim": "#15803d",
-            "accent_glow": "rgba(34,197,94,0.16)",
-            "accent_text": "#03140a",
-            "text": "#e9f5ee",
-            "text_dim": "#a9c4b3",
-            "text_muted": "#86a291",
-            "muted": "#86a291",
-            "info": "#22d3ee",
+            "background": "#120809",
+            "surface": "#1a0d0e",
+            "surface2": "#221113",
+            "surface3": "#2e1618",
+            "border": "#2a1517",
+            "border2": "#3d2023",
+            "accent": "#ef4444",
+            "accent_dim": "#b91c1c",
+            "accent_glow": "rgba(239,68,68,0.16)",
+            "accent_text": "#1a0505",
+            "text": "#f7ecec",
+            "text_dim": "#d2b4b6",
+            "text_muted": "#a8898c",
+            "muted": "#a8898c",
+            "info": "#38bdf8",
             "success": "#22c55e",
             "warning": "#fbbf24",
             "error": "#f87171",
             "logo": "logo_dark.png",
         },
         "light": {
-            "background": "#eaf5ee",
-            "surface": "#f6fbf8",
+            "background": "#f8eded",
+            "surface": "#fdf7f7",
             "surface2": "#ffffff",
-            "surface3": "#dcefe3",
-            "border": "#d3e6da",
-            "border2": "#bcd6c6",
-            "accent": "#16a34a",
-            "accent_dim": "#166534",
-            "accent_glow": "rgba(22,163,74,0.14)",
+            "surface3": "#f3dfe0",
+            "border": "#ecd6d7",
+            "border2": "#dfc0c2",
+            "accent": "#dc2626",
+            "accent_dim": "#991b1b",
+            "accent_glow": "rgba(220,38,38,0.12)",
             "accent_text": "#ffffff",
-            "text": "#0f1f16",
-            "text_dim": "#3d5446",
-            "text_muted": "#587061",
-            "muted": "#587061",
+            "text": "#241012",
+            "text_dim": "#5a3a3d",
+            "text_muted": "#7a5a5d",
+            "muted": "#7a5a5d",
             "info": "#0e7490",
             "success": "#16a34a",
             "warning": "#b45309",
-            "error": "#dc2626",
+            "error": "#b91c1c",
             "logo": "logo_light.png",
         },
         "font_family": "Inter, Segoe UI, system-ui",

@@ -1,5 +1,5 @@
 # research.py — Derin Araştırma paneli
-# Claude'daki "Deep Research" özelliğinin Coode versiyonu.
+# Claude'daki "Deep Research" özelliğinin Göktürk versiyonu.
 # DuckDuckGo scraping + içerik özetleme + rapor üretimi.
 
 import re
@@ -72,7 +72,7 @@ class ResearchWorker(QThread):
             combined = "\n\n".join(snippets)
 
             if self._use_llm and combined:
-                self.progress.emit("🧠 Coode özetliyor…")
+                self.progress.emit("🧠 Göktürk özetliyor…")
                 report = self._summarize(combined)
             else:
                 report = combined

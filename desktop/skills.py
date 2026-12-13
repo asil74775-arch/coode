@@ -1,4 +1,4 @@
-# skills.py — Coode becerileri (skill): Claude'daki gibi SKILL.md dosyaları
+# skills.py — Göktürk becerileri (skill): Claude'daki gibi SKILL.md dosyaları
 # Her beceri data/skills/<ad>/SKILL.md dosyasıdır:
 #   ---
 #   name: kisa-ad
@@ -20,7 +20,7 @@ os.makedirs(SKILLS_DIR, exist_ok=True)
 BLOCK_RE = re.compile(r"```skill\s*\n(.*?)```", re.S)
 
 CREATE_PROMPT = (
-    "Kullanıcı yeni bir Coode becerisi (skill) oluşturmak istiyor. Tarif:\n\n{tarif}\n\n"
+    "Kullanıcı yeni bir Göktürk becerisi (skill) oluşturmak istiyor. Tarif:\n\n{tarif}\n\n"
     "Bu tarife göre bir beceri yaz. Beceri, ileride bu işle ilgili bir istek gelince modelin uyacağı "
     "talimatlardır: adımlar, kurallar, çıktı biçimi, gerekirse örnekler. Türkçe yaz, emoji kullanma.\n"
     "Cevabında önce bir cümleyle ne yaptığını söyle, sonra beceriyi TAM OLARAK şu biçimde ver:\n"
@@ -112,7 +112,7 @@ def install(url: str) -> str:
     last = ""
     for u in _raw_url(url):
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "CoodeApp"})
+            req = urllib.request.Request(u, headers={"User-Agent": "GokturkApp"})
             with urllib.request.urlopen(req, timeout=15) as r:
                 text = r.read(400_000).decode("utf-8", errors="replace")
             d = parse(text)

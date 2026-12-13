@@ -1,7 +1,7 @@
-# hf_space/app.py — Coode API Sunucusu (HF Spaces)
+# hf_space/app.py — Göktürk API Sunucusu (HF Spaces)
 #
 # Bu dosya Hugging Face Spaces'te çalışır.
-# Fine-tune edilmiş Coode modelini yükler ve
+# Fine-tune edilmiş Göktürk modelini yükler ve
 # SSE (Server-Sent Events) ile token stream eder.
 #
 # Deployment:
@@ -25,7 +25,7 @@ HF_TOKEN  = os.getenv("HF_TOKEN", "")                         # private model i�
 API_KEY   = os.getenv("API_KEY",  "")                         # isteğe bağlı koruma
 
 # ── FastAPI ───────────────────────────────────────────────────────────────────
-app = FastAPI(title="Coode API", version="3.7.2")
+app = FastAPI(title="Göktürk API", version="3.7.2")
 
 app.add_middleware(
     CORSMiddleware,

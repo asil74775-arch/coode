@@ -2,7 +2,7 @@
 #
 # Sohbet sekmesi öncelik sırası:
 #   1. Yerel fine-tune model (config.FINETUNED_MODEL_PATH dolu ise, transformers)
-#   2. Yerel Qwen 9B        (Ollama'da "coode-9b" yüklüyse; Colab'da eğitilip GGUF olarak kurulur)
+#   2. Yerel Göktürk 9B     (Bilge 9B tabanlı GGUF; Ollama'da "gokturk-9b" ya da yerleşik llama.cpp motoru)
 #   3. Groq API             (API key girildiyse)
 #   4. Hugging Face API     (config.HF_API_URL dolu ise)
 #   5. Ollama               (son çare; yoksa anlaşılır hata)
@@ -71,7 +71,39 @@ def local_model_name() -> str:
 
 
 def local_available(force: bool = False) -> bool:
-    """Ollama çalışıyor ve yerel Qwen 9B kurulu mu? (20 sn önbellekli)"""
+    """Yerel model kullanılabilir mi: Ollama'da kurulu ya da yerleşik motorda (Ollama'sız) hazır."""
+    return ollama_has_model(force) or _engine_installed()
+
+
+def _engine_installed() -> bool:
+    try:
+        import engine
+        return engine.installed()
+    except Exception:
+        return False
+
+
+def local_kind() -> str:
+    """'ollama' | 'engine' | ''"""
+    if ollama_has_model():
+        return "ollama"
+    return "engine" if _engine_installed() else ""
+
+
+def local_agent_api() -> tuple[str, str]:
+    """Yerel modelin araç kullanabilen OpenAI uyumlu ucu: (url, model adı)."""
+    kind = local_kind()
+    if kind == "ollama":
+        host = (mem.get_pref("ollama_host") or OLLAMA_HOST).rstrip("/")
+        return host + "/v1/chat/completions", local_model_name()
+    if kind == "engine":
+        import engine
+        return engine.CHAT_URL, engine.MODEL_NAME
+    return "", ""
+
+
+def ollama_has_model(force: bool = False) -> bool:
+    """Ollama çalışıyor ve yerel model kurulu mu? (20 sn önbellekli)"""
     name = local_model_name()
     if not name:
         return False
@@ -98,7 +130,7 @@ def groq_key() -> str:
 def _get_backend() -> str:
     """
     Sohbet sekmesinin backend'i: 'local' | 'ollama' | 'groq' | 'hf'
-    Öncelik: yerel fine-tune > yerel Qwen 9B (Ollama) > Groq > HF > Ollama
+    Öncelik: yerel fine-tune > yerel Göktürk 9B (Ollama ya da yerleşik motor) > Groq > HF > Ollama
     """
     if _model is not None:
         return "local"
@@ -163,7 +195,7 @@ def _ollama_stream(messages: list[dict]):
 # ── HF API stream ─────────────────────────────────────────────────────────────
 def _hf_stream(messages: list[dict]):
     """
-    HF Spaces'te çalışan Coode API sunucusuna streaming POST atar.
+    HF Spaces'te çalışan Göktürk API sunucusuna streaming POST atar.
     Sunucu SSE (Server-Sent Events) formatında token gönderir:
         data: {"token": "merhaba"}
         data: [DONE]
@@ -259,13 +291,27 @@ class GenerateWorker(QThread):
         except Exception as e:
             self.error.emit(_friendly_error(e))
 
+    def _run_engine(self):
+        import engine
+        try:
+            for tok in engine.stream_chat(self._messages):
+                self._full += tok
+                self.token.emit(tok)
+        except Exception as e:
+            self.error.emit(f"Yerel model hatası: {str(e)[:200]}")
+            return
+        self.finished.emit(self._full)
+
     def _run_ollama(self):
+        if not ollama_has_model() and _engine_installed():
+            self._run_engine()          # Ollama yok: yerleşik motor
+            return
         try:
             requests.get((mem.get_pref("ollama_host") or OLLAMA_HOST) + "/api/tags", timeout=3)
         except Exception:
             self.error.emit(
                 "Hiçbir model bağlı değil. Ayarlar > Groq API bölümüne ücretsiz API anahtarını "
-                "yapıştırıp Kaydet'e bas (console.groq.com) ya da yerel Qwen 9B'yi Ollama'ya kur."
+                "yapıştırıp Kaydet'e bas (console.groq.com) ya da Ayarlar > Yerel model'den Göktürk modelini indir."
             )
             return
         try:
@@ -276,7 +322,7 @@ class GenerateWorker(QThread):
             code = e.response.status_code if e.response is not None else 0
             if code == 404:
                 self.error.emit(f"Yerel model bulunamadı ({local_model_name()}). "
-                                "Colab'da eğittiğin GGUF'u 'ollama create' ile kur ya da Ayarlar'dan model adını düzelt.")
+                                "Ayarlar > Yerel model'den Göktürk modelini indir (Ollama gerekmez) ya da model adını düzelt.")
             else:
                 self.error.emit(f"Yerel model hatası ({code}).")
             return
@@ -355,7 +401,7 @@ def projebot_endpoint() -> dict:
 
 
 PROJEBOT_PROMPT = (
-    "Sen Projebot'sun: Coode'un proje asistanı. Ahmet Selim Şentürk tarafından geliştirildin. "
+    "Sen Projebot'sun: Göktürk'ün proje asistanı. Ahmet Selim Şentürk tarafından geliştirildin. "
     "Konuştuğun kişinin adı {user_name}.\n"
     "Görevin Deneyap, TEKNOFEST, TÜBİTAK 4006, TÜBİTAK 2204 ve benzeri yarışmalar için özgün proje "
     "fikirleri üretmek, fikri geliştirmek, başvuru formu metinlerini yazmak ve projeyi jüri gözüyle değerlendirmek.\n"
@@ -457,12 +503,12 @@ class OpenAICompatWorker(QThread):
 
 # ── Yazma çubuğundaki model seçici ────────────────────────────────────────────
 def model_options(mode: str = "sohbet") -> list[dict]:
-    """Seçilebilir modeller: yerel Qwen 9B, Sohbet modeli (Groq), Projebot modeli."""
+    """Seçilebilir modeller: yerel Göktürk 9B, Sohbet modeli (Groq), Projebot modeli."""
     from config import GROQ_MODEL as _GM
     opts = []
     if local_model_name():
         opts.append({"key": "local", "kind": "local", "model": local_model_name(),
-                     "label": f"Yerel · {local_model_name()}", "ok": local_available()})
+                     "label": "Yerel · Göktürk 9B", "ok": local_available()})
     if groq_key():
         gm = mem.get_pref("groq_model") or _GM
         opts.append({"key": "chat", "kind": "groq", "model": gm, "label": f"Groq · {gm}", "ok": True})

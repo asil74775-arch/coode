@@ -1,5 +1,5 @@
 ---
-title: Coode API
+title: Göktürk API
 emoji: 🤖
 colorFrom: green
 colorTo: green
@@ -7,14 +7,14 @@ sdk: docker
 pinned: false
 ---
 
-# Coode API v3.7.2
+# Göktürk API v3.7.2
 
-Coode yapay zeka asistanının HF Spaces üzerindeki API sunucusu.  
-GPU'suz sistemlerde Coode masaüstü uygulamasını bu API üzerinden kullanabilirsiniz.
+Göktürk yapay zeka asistanının HF Spaces üzerindeki API sunucusu.  
+GPU'suz sistemlerde Göktürk masaüstü uygulamasını bu API üzerinden kullanabilirsiniz.
 
 ## Kullanım
 
-Coode masaüstü uygulamasında:  
+Göktürk masaüstü uygulamasında:  
 **Ayarlar → Hugging Face API → API URL** alanına bu Space'in URL'sini girin:
 
 ```

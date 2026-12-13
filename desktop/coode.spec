@@ -1,5 +1,5 @@
 # coode.spec — PyInstaller tarifi (KUR.bat bunu kullanir)
-# Elle: pyinstaller --noconfirm coode.spec  ->  dist\Coode\Coode.exe
+# Elle: pyinstaller --noconfirm coode.spec  ->  dist\Gokturk\Gokturk.exe
 
 a = Analysis(
     ["main.py"],
@@ -11,7 +11,7 @@ a = Analysis(
         ("coode.ico", "."),
         ("theme.json", "."),
     ],
-    hiddenimports=["groq", "agent", "skills", "context", "fx", "code_agent", "kod_tools", "pyautogui", "psutil", "pynvml", "speech", "reminders", "PySide6.QtTextToSpeech"],
+    hiddenimports=["groq", "agent", "skills", "context", "fx", "code_agent", "kod_tools", "engine", "pyautogui", "psutil", "pynvml", "speech", "reminders", "PySide6.QtTextToSpeech"],
     excludes=[
         "torch", "transformers", "peft", "bitsandbytes", "datasets", "deepspeed",
         "accelerate", "tensorflow", "jax", "diffusers", "faster_whisper", "vosk",
@@ -26,10 +26,10 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="Coode",
+    name="Gokturk",
     icon="coode.ico",
     console=False,          # siyah CMD penceresi acilmasin
     upx=False,
 )
 
-coll = COLLECT(exe, a.binaries, a.datas, name="Coode", upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, name="Gokturk", upx=False)

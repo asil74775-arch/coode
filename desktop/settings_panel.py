@@ -1,7 +1,7 @@
 # settings_panel.py — Ayarlar paneli
 # Tema toggle (siyah/beyaz), Ollama modeli, ses, hakkında.
 
-from PySide6.QtCore    import Signal
+from PySide6.QtCore    import Signal, QThread
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QPushButton, QLineEdit, QFrame, QComboBox,
@@ -59,7 +59,7 @@ class SettingsPanel(QWidget):
 
         groq_info = QLabel(
             "console.groq.com'dan ücretsiz API anahtarı al.\n"
-            "Yerel Qwen 9B kurulu değilse Sohbet sekmesi Groq'u kullanır.\n"
+            "Yerel Göktürk modeli kurulu değilse Sohbet sekmesi Groq'u kullanır.\n"
             "Araç gerektiren işler (alarm, arama, dosya…) her zaman Groq'taki ajanla çalışır."
         )
         groq_info.setWordWrap(True)
@@ -87,7 +87,7 @@ class SettingsPanel(QWidget):
             row.addWidget(lbl)
             row.addWidget(combo, stretch=1)
             gc_lay.addLayout(row)
-        models_hint = QLabel("Sohbet modeli, yerel Qwen 9B kurulu değilken kullanılır. "
+        models_hint = QLabel("Sohbet modeli, yerel Göktürk modeli kurulu değilken kullanılır. "
                              "Projebot modeli Projebot sekmesinde kullanılır.")
         models_hint.setWordWrap(True)
         models_hint.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
@@ -117,12 +117,36 @@ class SettingsPanel(QWidget):
         model_card = self._card()
         mc_lay     = QVBoxLayout(model_card)
         local_info = QLabel(
-            "Colab'da eğitilen Qwen 9B, Ollama ile bu bilgisayarın ekran kartında çalışır "
-            "(Q4, yaklaşık 6 GB VRAM). Kuruluysa Sohbet sekmesi önce onu kullanır, yoksa Groq'a geçer."
+            "Göktürk 9B, TÜBİTAK BİLGEM'in Bilge 9B temel modelinden eğitildi ve bu bilgisayarda çalışır "
+            "(yaklaşık 6 GB). Ollama gerekmez: aşağıdaki düğme modeli ve çalıştırıcıyı kendisi indirir. "
+            "Ollama kuruluysa onu da kullanabilir. Kuruluysa Sohbet sekmesi önce yerel modeli kullanır, yoksa Groq'a geçer."
         )
         local_info.setWordWrap(True)
         local_info.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
         mc_lay.addWidget(local_info)
+
+        self._repo_in = QLineEdit(mem.get_pref("hf_model_repo") or "")
+        self._repo_in.setPlaceholderText("Model deposu (boşsa otomatik bulunur): kullaniciadi/Gokturk-Bilge-9B-GGUF")
+        self._repo_in.editingFinished.connect(lambda: mem.set_pref("hf_model_repo", self._repo_in.text().strip()))
+        mc_lay.addWidget(self._repo_in)
+        inst_row = QHBoxLayout()
+        self._inst_btn = QPushButton("Göktürk modelini indir ve kur")
+        self._inst_btn.setObjectName("primary")
+        self._inst_btn.clicked.connect(self._install_engine)
+        inst_row.addWidget(self._inst_btn)
+        inst_row.addStretch()
+        mc_lay.addLayout(inst_row)
+        self._inst_status = QLabel(self._engine_text())
+        self._inst_status.setWordWrap(True)
+        self._inst_status.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
+        mc_lay.addWidget(self._inst_status)
+        attr = QLabel('Bilge ile geliştirilmiştir · <a href="https://bilge.gov.tr/license">bilge.gov.tr/license</a>')
+        attr.setOpenExternalLinks(True)
+        attr.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
+        mc_lay.addWidget(attr)
+        ol_lbl = QLabel("Ollama ile kullanmak istersen (isteğe bağlı):")
+        ol_lbl.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
+        mc_lay.addWidget(ol_lbl)
 
         row1 = QHBoxLayout()
         row1.addWidget(QLabel("Ollama sunucu:"))
@@ -133,7 +157,7 @@ class SettingsPanel(QWidget):
         row2 = QHBoxLayout()
         row2.addWidget(QLabel("Model:"))
         self._model_input = QLineEdit(mem.get_pref("local_model") or LOCAL_MODEL)
-        self._model_input.setPlaceholderText("coode-9b")
+        self._model_input.setPlaceholderText("gokturk-9b")
         row2.addWidget(self._model_input)
         mc_lay.addLayout(row2)
 
@@ -198,7 +222,7 @@ class SettingsPanel(QWidget):
         hf_lay  = QVBoxLayout(hf_card)
 
         hf_info = QLabel(
-            "4060 GPU'suz sistemler icin HF Spaces uzerindeki Coode API'sine baglanabilirsin.\n"
+            "4060 GPU'suz sistemler icin HF Spaces uzerindeki Göktürk API'sine baglanabilirsin.\n"
             "HF_API_URL doluysa Ollama yerine HF kullanilir."
         )
         hf_info.setWordWrap(True)
@@ -263,9 +287,12 @@ class SettingsPanel(QWidget):
         about_card = self._card()
         ab_lay     = QVBoxLayout(about_card)
         from config import APP_VERSION, AUTHOR
-        ab_lay.addWidget(QLabel(f"Coode v{APP_VERSION}"))
+        ab_lay.addWidget(QLabel(f"Göktürk v{APP_VERSION}"))
         ab_lay.addWidget(QLabel(f"Geliştirici: {AUTHOR}"))
-        lbl = QLabel("Coode bir yapay zekadır. Hatalı olabilir. Kusuruna bakmayın.")
+        attr2 = QLabel('Yerel model: Bilge ile geliştirilmiştir · <a href="https://bilge.gov.tr/license">bilge.gov.tr/license</a>')
+        attr2.setOpenExternalLinks(True)
+        ab_lay.addWidget(attr2)
+        lbl = QLabel("Göktürk bir yapay zekadır. Hatalı olabilir. Kusuruna bakmayın.")
         lbl.setStyleSheet(f"color:{th.get('muted')}; font-size:11px;")
         ab_lay.addWidget(lbl)
         lay.addWidget(about_card)
@@ -313,9 +340,44 @@ class SettingsPanel(QWidget):
         self._status(self._local_status, True, "Kaydedildi.")
         self._check_local()
 
+    # ── Yerleşik motor (Ollama'sız) ───────────────────────────────────────────
+    def _engine_text(self) -> str:
+        try:
+            import engine
+            if engine.installed():
+                import os
+                return "Kurulu: " + os.path.basename(engine.gguf_path()) + " (Ollama gerekmez)."
+        except Exception:
+            pass
+        return "Henüz kurulmadı."
+
+    def _install_engine(self):
+        if getattr(self, "_inst_w", None) is not None and self._inst_w.isRunning():
+            return
+        self._inst_btn.setEnabled(False)
+        mem.set_pref("hf_model_repo", self._repo_in.text().strip())
+        self._inst_status.setText("Hazırlanıyor...")
+        self._inst_w = EngineInstallWorker()
+        self._inst_w.progress.connect(lambda pct, t: self._inst_status.setText(t))
+        self._inst_w.done.connect(self._install_done)
+        self._inst_w.start()
+
+    def _install_done(self, ok: bool, text: str):
+        self._inst_btn.setEnabled(True)
+        self._status(self._inst_status, ok, text)
+        if ok:
+            self._check_local()
+
     def _check_local(self):
         from llm import local_available, local_model_name
         name = local_model_name()
+        try:
+            import engine
+            if engine.installed():
+                self._status(self._local_status, True, "Göktürk modeli yerleşik motorla kurulu (Ollama gerekmez).")
+                return
+        except Exception:
+            pass
         if local_available(force=True):
             self._status(self._local_status, True, f"{name} kurulu. Sohbet sekmesi yerel modeli kullanıyor.")
         else:
@@ -470,3 +532,17 @@ class SettingsPanel(QWidget):
             w.close()
         ob = OnboardingScreen()
         ob.show()
+
+
+class EngineInstallWorker(QThread):
+    """llama.cpp çalıştırıcısını ve Göktürk GGUF modelini indirir."""
+    progress = Signal(int, str)
+    done     = Signal(bool, str)
+
+    def run(self):
+        try:
+            import engine
+            engine.install_all(lambda p, t: self.progress.emit(p, t))
+            self.done.emit(True, "Kuruldu. Sohbet sekmesi artık yerel Göktürk modelini kullanır (Ollama gerekmez).")
+        except Exception as e:
+            self.done.emit(False, f"Kurulamadı: {str(e)[:200]}")

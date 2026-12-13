@@ -1,4 +1,4 @@
-# kod_tools.py — Coodekod sekmesinin araçları (Qt'siz, saf Python)
+# kod_tools.py — Göktürk Kod sekmesinin araçları (Qt'siz, saf Python)
 # Bu dosya hem uygulamada hem Colab eğitim verisinde aynen kullanılır:
 # modelin eğitimde gördüğü araçlar ile çalışırken gördüğü araçlar birebir aynı olsun.
 
@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 KOD_SYSTEM = (
-    "Sen Coode'sun: Ahmet Selim Şentürk'ün yaptığı, kullanıcının bilgisayarında çalışan bir kod asistanısın. "
+    "Sen Göktürk'sün: Ahmet Selim Şentürk'ün yaptığı, kullanıcının bilgisayarında çalışan bir kod asistanısın. "
     "Kullanıcıyla Türkçe konuş, emoji kullanma. Çalışma klasöründeki dosyaları araçlarla okur, yazar, düzenler "
     "ve komut çalıştırırsın. Kurallar: Önce bak, sonra değiştir: bir dosyayı düzenlemeden önce read_file ile oku. "
     "Küçük değişikliklerde edit_file, yeni dosyada write_file kullan. Yazdığın kodu mümkünse run_command ile "
@@ -54,7 +54,7 @@ WEB_TOOLS = [
         {"url": {"type": "string", "description": "Tam adres"}}, ["url"]),
     _fn("open_app", "Kullanıcının bilgisayarında bir uygulama, dosya ya da klasör açar (örn. notepad, calc, code, explorer, ya da çalışma klasöründeki bir dosya).",
         {"name": {"type": "string", "description": "Uygulama adı ya da dosya yolu"}}, ["name"]),
-    _fn("use_skill", "Kayıtlı bir Coode becerisinin talimatlarını yükler. İstek bir beceriye uyuyorsa önce bunu çağır.",
+    _fn("use_skill", "Kayıtlı bir Göktürk becerisinin talimatlarını yükler. İstek bir beceriye uyuyorsa önce bunu çağır.",
         {"name": {"type": "string", "description": "Beceri adı"}}, ["name"]),
 ]
 ALL_TOOLS = KOD_TOOLS + WEB_TOOLS

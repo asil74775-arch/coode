@@ -57,6 +57,27 @@ def usage(session: str, system_text: str = "") -> dict:
             "compacted": bool(compaction(session).get("summary"))}
 
 
+def usage_detail(session: str, system_text: str = "", tools_text: str = "", skills_text: str = "") -> dict:
+    """Bağlamı neyin ne kadar kapladığı (tahmini token)."""
+    hist = model_history(session)
+    summ = att = msg = 0
+    for i, m in enumerate(hist):
+        c = m["content"] or ""
+        if i == 0 and compaction(session).get("summary") and c.startswith("[Önceki konuşmanın özeti"):
+            summ += tokens(c)
+            continue
+        a = sum(tokens(x.group(0)) for x in ATTACH_RE.finditer(c))
+        att += a
+        msg += max(0, tokens(c) - a)
+    sk = tokens(skills_text) if skills_text else 0
+    sys_tok = max(0, tokens(system_text) - sk)
+    tl = tokens(tools_text) if tools_text else 0
+    parts = [("Sistem istemi", sys_tok), ("Beceriler", sk), ("Araç tanımları", tl),
+             ("Önceki özet", summ), ("Dosya ekleri", att), ("Mesajlar", msg)]
+    return {"parts": parts, "total": sum(v for _, v in parts), "count": len(hist),
+            "compacted": bool(compaction(session).get("summary"))}
+
+
 SUMMARY_PROMPT = (
     "Aşağıdaki konuşmayı, sonradan kaldığı yerden devam edilebilecek şekilde özetle. Türkçe yaz. "
     "Şunları mutlaka koru: kullanıcının amacı ve istekleri, alınan kararlar, yazılan/değişen dosyalar ve "
@@ -76,7 +97,7 @@ def summary_request(session: str, focus: str = "") -> tuple[list[dict], int]:
         parts.append("[Önceki özet]\n" + c["summary"])
     for r in rows:
         if r["id"] > int(c.get("upto", 0) or 0):
-            parts.append(("Kullanıcı: " if r["role"] == "user" else "Coode: ") + r["content"][:6000])
+            parts.append(("Kullanıcı: " if r["role"] == "user" else "Göktürk: ") + r["content"][:6000])
     metin = "\n\n".join(parts)[-60000:]
     odak = f" Özellikle şuna odaklan: {focus}" if focus else ""
     return [{"role": "user", "content": SUMMARY_PROMPT.format(odak=odak, metin=metin)}], rows[-1]["id"]

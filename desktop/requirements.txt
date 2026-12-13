@@ -1,4 +1,4 @@
-# Coode masaustu uygulamasi — calismasi icin gerekenler
+# Göktürk masaustu uygulamasi — calismasi icin gerekenler
 PySide6>=6.6.0
 groq>=0.9.0
 requests>=2.31.0

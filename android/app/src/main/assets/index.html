@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Coode</title>
-<meta name="theme-color" content="#06110b">
+<title>Göktürk</title>
+<meta name="theme-color" content="#120809">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Coode">
+<meta name="apple-mobile-web-app-title" content="Göktürk">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,22 +17,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   Coode · Kloro arayüzü
-   Düz zemin, üstünde süzülen sıvı cam. Tek vurgu: yeşil.
+   Göktürk · Kloro arayüzü
+   Düz zemin, üstünde süzülen sıvı cam. Varsayılan vurgu: kırmızı.
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --accent:#16a34a; --accent-hi:#4ade80; --accent-deep:#166534; --accent-ink:#14532d; --on-accent:#ffffff;
-  --bg:#eaf5ee;
-  --text:#0f1f16; --text-2:#3d5446; --text-muted:#587061;
+  --accent:#dc2626; --accent-hi:#f87171; --accent-deep:#991b1b; --accent-ink:#7f1d1d; --on-accent:#ffffff;
+  --bg:#f8eded;
+  --text:#241012; --text-2:#5a3a3d; --text-muted:#7a5a5d;
   --danger:#dc2626; --warning:#b45309; --info:#0e7490;
   --glass-tint:255 255 255;
   --glass-a-thin:.38; --glass-a:.55; --glass-a-thick:.72;
   --glass-blur:22px; --glass-sat:190%;
   --glass-edge:rgb(255 255 255/.75); --glass-edge-low:rgb(255 255 255/.18);
-  --glass-shadow:0 1px 1px rgb(15 31 22/.04),0 10px 28px -6px rgb(15 31 22/.14),0 28px 56px -16px rgb(15 31 22/.12);
+  --glass-shadow:0 1px 1px rgb(36 16 18/.04),0 10px 28px -6px rgb(36 16 18/.14),0 28px 56px -16px rgb(36 16 18/.12);
   --spec:rgb(255 255 255/.65);
-  --hair:rgb(15 31 22/.08);
-  --code-bg:rgb(15 31 22/.045);
+  --hair:rgb(36 16 18/.08);
+  --code-bg:rgb(36 16 18/.045);
   --r-sm:12px; --r:20px; --r-lg:28px; --r-xl:36px; --r-pill:999px;
   --ease-liquid:cubic-bezier(.34,1.56,.64,1);
   --ease-out:cubic-bezier(.22,1,.36,1);
@@ -45,15 +45,15 @@
   --top-h:76px; --bot-h:120px;
 }
 :root[data-theme="dark"]{
-  --accent:#22c55e; --accent-hi:#86efac; --accent-deep:#15803d; --accent-ink:#bbf7d0; --on-accent:#03140a;
-  --bg:#06110b;
-  --text:#e9f5ee; --text-2:#a9c4b3; --text-muted:#86a291;
+  --accent:#ef4444; --accent-hi:#fca5a5; --accent-deep:#b91c1c; --accent-ink:#fecaca; --on-accent:#1a0505;
+  --bg:#120809;
+  --text:#f7ecec; --text-2:#d2b4b6; --text-muted:#a8898c;
   --danger:#f87171; --warning:#fbbf24; --info:#22d3ee;
-  --glass-tint:16 30 22;
+  --glass-tint:34 16 18;
   --glass-a-thin:.34; --glass-a:.5; --glass-a-thick:.7;
   --glass-edge:rgb(255 255 255/.22); --glass-edge-low:rgb(255 255 255/.05);
   --glass-shadow:0 12px 36px -10px rgb(0 0 0/.7);
-  --spec:rgb(190 255 215/.16);
+  --spec:rgb(255 205 205/.14);
   --hair:rgb(255 255 255/.07);
   --code-bg:rgb(255 255 255/.035);
   color-scheme:dark;
@@ -179,13 +179,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .rise{animation:rise var(--t-slow) var(--ease-out) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 
-/* Kullanıcı mesajı: yeşil tonlu ince cam */
+/* Kullanıcı mesajı: vurgu tonlu ince cam */
 .uwrap{align-self:flex-end;max-width:min(86%,560px);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .msg.user{padding:11px 16px;border-radius:22px 22px 8px 22px;white-space:pre-wrap;overflow-wrap:anywhere;
   background:color-mix(in srgb,var(--accent) 16%,rgb(var(--glass-tint)/var(--glass-a)));
   box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent),0 8px 22px -14px color-mix(in srgb,var(--accent) 60%,transparent)}
 
-/* Coode mesajı: düz yüzeyde okunur metin */
+/* Göktürk mesajı: düz yüzeyde okunur metin */
 .msg.ai{overflow-wrap:anywhere}
 .who{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:600 14px/1 var(--font-display);letter-spacing:-.01em;color:var(--text)}
 .who .logo svg{display:block}
@@ -205,6 +205,15 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .md pre code{background:none;box-shadow:none;padding:0;font-size:13px;line-height:1.6}
 .md pre .cp{position:absolute;top:6px;right:6px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--r-pill);
   font-size:12px;font-weight:500;color:var(--text-2);background:rgb(var(--glass-tint)/var(--glass-a-thin));box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--glass-edge-low)}
+.md pre .pv{position:absolute;top:6px;right:112px;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:600;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:inset 0 0 0 1px var(--glass-edge-low)}
+.artframe{width:100%;height:72vh;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.ctxbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--hair);margin:6px 0 14px}
+.ctxbar i{display:block;height:100%}
+.ctxrow{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;color:var(--text-2)}
+.ctxrow i{width:10px;height:10px;border-radius:5px;flex:none}
+.ctxrow span{flex:1}
+.ctxrow b{font:500 13px var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
 .md pre::before{content:attr(data-lang);position:absolute;left:16px;top:12px;font:500 11px var(--mono);letter-spacing:.06em;color:var(--text-muted);text-transform:lowercase}
 .md a{word-break:break-all}
 
@@ -290,8 +299,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .note{text-align:center;font-size:12px;color:var(--text-muted);margin-top:8px}
 
 /* ── Çekmece: dikey dok ───────────────────────────────────────── */
-.scrim{position:fixed;inset:0;z-index:20;background:rgb(3 10 6/.42);opacity:0;pointer-events:none;transition:opacity var(--t) var(--ease-out)}
-:root:not([data-theme="dark"]) .scrim{background:rgb(15 31 22/.18)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgb(10 3 4/.42);opacity:0;pointer-events:none;transition:opacity var(--t) var(--ease-out)}
+:root:not([data-theme="dark"]) .scrim{background:rgb(36 16 18/.18)}
 .scrim.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;z-index:21;top:calc(var(--safe-t) + 10px);bottom:calc(var(--safe-b) + 10px);left:calc(var(--safe-l) + 10px);width:min(84vw,330px);
   border-radius:var(--r-lg);display:flex;flex-direction:column;padding:14px 10px 10px;
@@ -405,8 +414,8 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 :root[data-theme="dark"][data-accent="turuncu"]{--accent:#fb923c;--accent-hi:#fdba74;--accent-deep:#c2410c;--accent-ink:#fed7aa}
 :root[data-accent="pembe"]{--accent:#db2777;--accent-hi:#f472b6;--accent-deep:#9d174d;--accent-ink:#831843}
 :root[data-theme="dark"][data-accent="pembe"]{--accent:#f472b6;--accent-hi:#f9a8d4;--accent-deep:#be185d;--accent-ink:#fbcfe8}
-:root[data-accent="kirmizi"]{--accent:#dc2626;--accent-hi:#f87171;--accent-deep:#991b1b;--accent-ink:#7f1d1d}
-:root[data-theme="dark"][data-accent="kirmizi"]{--accent:#f87171;--accent-hi:#fca5a5;--accent-deep:#b91c1c;--accent-ink:#fecaca}
+:root[data-accent="yesil"]{--accent:#16a34a;--accent-hi:#4ade80;--accent-deep:#166534;--accent-ink:#14532d}
+:root[data-theme="dark"][data-accent="yesil"]{--accent:#22c55e;--accent-hi:#86efac;--accent-deep:#15803d;--accent-ink:#bbf7d0}
 
 /* Yazma çubuğu iki sıra: üstte metin, altta araçlar */
 .bar{flex-wrap:wrap;align-items:center}
@@ -462,7 +471,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
     <button class="icon-btn press" id="menuBtn" aria-label="Menü">
       <svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg>
     </button>
-    <button class="brand press" id="brandBtn" aria-label="Menüyü aç"><span class="logo" data-logo="30"></span><span class="name" id="brandName">Coode</span><span class="badge" id="tabBadge" hidden>Projebot</span></button>
+    <button class="brand press" id="brandBtn" aria-label="Menüyü aç"><span class="logo" data-logo="30"></span><span class="name" id="brandName">Göktürk</span><span class="badge" id="tabBadge" hidden>Projebot</span></button>
     <button class="icon-btn press" id="voiceBtn" aria-label="Sesli cevap">
       <svg class="i" viewBox="0 0 24 24"><path d="M11 5 6.5 9H4v6h2.5l4.5 4V5Z"/><path class="w1" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="w2" d="M18.5 6.2a8.3 8.3 0 0 1 0 11.6"/></svg>
     </button>
@@ -489,13 +498,13 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
     </div>
     <div class="mmenu glass-thick" id="mmenu" role="menu"></div>
     <div class="mmenu cmenu glass-thick" id="cmenu" role="listbox"></div>
-    <div class="note">Coode bir yapay zekadır. Hatalı olabilir.</div>
+    <div class="note">Göktürk bir yapay zekadır. Hatalı olabilir.</div>
   </footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
 <nav class="drawer glass-thick" id="drawer" aria-label="Sohbetler">
-  <div class="dhead"><span class="logo" data-logo="40"></span><div><div class="t">Coode</div><div class="v" id="verTag">v3.9.0 · mobil</div></div></div>
+  <div class="dhead"><span class="logo" data-logo="40"></span><div><div class="t">Göktürk</div><div class="v" id="verTag">v4.0.0 · mobil</div></div></div>
   <div class="seg tabs dtabs glass-thin" id="tabSeg" aria-label="Sekmeler"><button data-v="sohbet"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/></svg>Sohbet</button><button data-v="projebot"><svg class="i" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Projebot</button></div>
   <div class="model-line" id="modelLine"><i class="dot"></i><span></span></div>
   <div class="nav">
@@ -521,7 +530,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 <section class="sheet" id="onb">
   <div class="wrap onb">
     <span class="hero-logo logo" data-logo="96"></span>
-    <h1>Coode</h1>
+    <h1>Göktürk</h1>
     <p class="tag">Kişisel yapay zekan, artık cebinde.</p>
     <div class="card glass-thick">
       <label for="oName">Adın</label>
@@ -549,7 +558,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
     </div>
     <div class="card glass">
       <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg></span>Groq API</h3>
-      <p class="sub">Coode'un beyni. Anahtarın yalnızca bu cihazda durur.</p>
+      <p class="sub">Göktürk'ün beyni. Anahtarın yalnızca bu cihazda durur.</p>
       <label for="sKey">API anahtarı</label>
       <div class="field"><input class="inp mono" id="sKey" type="password" placeholder="gsk_…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <label for="sModel">Sohbet modeli</label>
@@ -577,13 +586,13 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
       <div class="field"><input class="inp" id="sName"></div>
       <label>Ajan modu</label>
       <div class="seg glass-thin" id="agentSeg"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div>
-      <div class="hint">Açıkken Coode gerektiğinde araçlarını kullanır: alarm, zamanlayıcı, hatırlatıcı, arama, WhatsApp, SMS, fener, uygulama açma, YouTube, Google, harita, hesaplama ve seni hatırlama.</div>
+      <div class="hint">Açıkken Göktürk gerektiğinde araçlarını kullanır: alarm, zamanlayıcı, hatırlatıcı, arama, WhatsApp, SMS, fener, uygulama açma, YouTube, Google, harita, hesaplama ve seni hatırlama.</div>
     </div>
     <div class="card glass">
       <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6.5 9H4v6h2.5l4.5 4V5Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg></span>Ses</h3>
       <label>Sesli cevap</label>
       <div class="seg glass-thin" id="voiceSeg"><button data-v="1">Açık</button><button data-v="0">Kapalı</button></div>
-      <div class="hint">Açıkken Coode cevapları sesli okur. Mikrofonla konuşunca sesli sohbete geçer: Coode cevaplar, sonra seni yeniden dinler. Durdurmak için ses ekranında geri tuşuna bas.</div>
+      <div class="hint">Açıkken Göktürk cevapları sesli okur. Mikrofonla konuşunca sesli sohbete geçer: Göktürk cevaplar, sonra seni yeniden dinler. Durdurmak için ses ekranında geri tuşuna bas.</div>
     </div>
     <div class="card glass">
       <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg></span>Görünüm</h3>
@@ -592,13 +601,13 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
     </div>
     <div class="card glass">
       <h3><span class="ci"><svg class="i" viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-1.5 5.6A3.2 3.2 0 0 0 9 19.5h.5V4.5Z"/><path d="M15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.6 3.2 3.2 0 0 1-4.5 6.4h-.5V4.5Z"/></svg></span>Hafıza</h3>
-      <p class="sub">Coode'un senin hakkında hatırladıkları.</p>
+      <p class="sub">Göktürk'ün senin hakkında hatırladıkları.</p>
       <div class="mem" id="memList"></div>
       <div class="row"><button class="btn btn-glass press" id="memClear">Hafızayı temizle</button><button class="btn btn-glass btn-danger press" id="allClear">Tüm sohbetleri sil</button></div>
     </div>
     <div class="card glass">
-      <div class="about"><span class="logo" data-logo="48"></span><div><b>Coode <span class="num" id="aboutVer">3.9.0</span></b><span>Geliştirici: Ahmet Selim Şentürk</span></div></div>
-      <div class="hint">Coode bir yapay zekadır. Hatalı olabilir.</div>
+      <div class="about"><span class="logo" data-logo="48"></span><div><b>Göktürk <span class="num" id="aboutVer">4.0.0</span></b><span>Geliştirici: Ahmet Selim Şentürk</span></div></div>
+      <div class="hint">Göktürk bir yapay zekadır. Hatalı olabilir.</div>
     </div>
   </div>
 </section>
@@ -632,7 +641,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text-2);margin:16
 <div class="toast glass-thick" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
-const VERSION = "3.9.0";
+const VERSION = "4.0.0";
 const DEFAULT_MODEL = "qwen/qwen3.8-27b";      // Groq'taki en iyi Qwen 3.8
 // Telefonda Sohbet sekmesi Groq'un en iyi Qwen 3.8 modelini kullanır; yerel 9B yalnızca PC'de çalışır
 const PREFERRED = [/^qwen\/qwen3\.8-27b$/i, /qwen3\.8.*(32|30|27)b/i];
@@ -659,7 +668,7 @@ const S = {
   memory: store.get("memory", []),
   sessions: store.get("sessions", []),
   cur:    store.get("cur", null),
-  accent: store.get("accent", "yesil"),
+  accent: store.get("accent", "kirmizi"),
   skills: store.get("skills", []),
   autocompact: store.get("autocompact", true),
   acPct:  store.get("acPct", 80),
@@ -671,6 +680,9 @@ const save = () => {
   store.set("accent", S.accent); store.set("skills", S.skills); store.set("autocompact", S.autocompact); store.set("acPct", S.acPct);
 };
 const $ = (id) => document.getElementById(id);
+// 4.0: Coode artık Göktürk. Bir kez kırmızı temaya geç ve açılışta adını yeniden sor.
+let ASK_NAME = false;
+if (!store.get("v4", false)) { store.set("v4", true); S.accent = "kirmizi"; ASK_NAME = true; save(); }
 if (S.model === DEFAULT_MODEL) S.model = "";   // eski varsayılan: otomatik seçime geç
 if (S.tab !== "projebot") S.tab = "sohbet";
 const tabOf = (s) => (s.tab === "projebot" ? "projebot" : "sohbet");
@@ -715,9 +727,9 @@ async function endpoint(tab) {
   }
 }
 
-/* ── Logo (yeşil C) ──────────────────────────────────────────────────── */
+/* ── Logo (kırmızı G, beyaz zemin) ─────────────────────────────────── */
 function logoSVG(size) {
-  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="kbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14301f"/><stop offset="1" stop-color="#04100a"/></linearGradient><linearGradient id="kgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient><radialGradient id="ksp" cx=".28" cy=".12" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="kgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.4"/></filter></defs><rect width="64" height="64" rx="18" fill="url(#kbg)"/><rect width="64" height="64" rx="18" fill="url(#ksp)"/><rect x=".5" y=".5" width="63" height="63" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".14"/><path d="M41.1 21A14.75 14.75 0 1 0 41.1 43" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" opacity=".7" filter="url(#kgl)"/><path d="M41.1 21A14.75 14.75 0 1 0 41.1 43" fill="none" stroke="url(#kgr)" stroke-width="8" stroke-linecap="round"/><path d="M39.2 20.2A14.75 14.75 0 0 0 19 26" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/><path d="M46.6 26.4Q47.4 31.2 51.9 32Q47.4 32.8 46.6 37.6Q45.8 32.8 41.3 32Q45.8 31.2 46.6 26.4Z" fill="#effff5" stroke="#effff5" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="kbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6eaea"/></linearGradient><linearGradient id="kgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><filter id="kgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.4"/></filter></defs><rect width="64" height="64" rx="18" fill="url(#kbg)"/><rect x=".5" y=".5" width="63" height="63" rx="17.5" fill="none" stroke="#7f1d1d" stroke-opacity=".12"/><path d="M41.1 21A14.75 14.75 0 1 0 46.75 32.4H34.2" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".35" filter="url(#kgl)"/><path d="M41.1 21A14.75 14.75 0 1 0 46.75 32.4H34.2" fill="none" stroke="url(#kgr)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M39.2 20.2A14.75 14.75 0 0 0 19 26" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></svg>`;
 }
 document.querySelectorAll("[data-logo]").forEach((el) => (el.innerHTML = logoSVG(+el.dataset.logo)));
 
@@ -732,7 +744,8 @@ function cleanAI(t) {
   const i = t.indexOf("<think>"); if (i >= 0) t = t.slice(0, i);
   return t.trim();
 }
-const preHTML = (b) => `<pre data-lang="${esc(b.lang)}"><button class="cp press">${IC.copy}Kopyala</button><code>${esc(b.code)}</code></pre>`;
+const ART_LANG = /^(html|htm|svg)$/i;
+const preHTML = (b) => `<pre data-lang="${esc(b.lang)}">${ART_LANG.test(b.lang || "") ? `<button class="pv press">Önizle</button>` : ""}<button class="cp press">${IC.copy}Kopyala</button><code>${esc(b.code)}</code></pre>`;
 function md(src) {
   const blocks = [];
   src = String(src).replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
@@ -765,7 +778,7 @@ function systemPrompt() {
   const d = new Date();
   const now = d.toLocaleString("tr-TR", { dateStyle: "full", timeStyle: "short" });
   const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  let p = `Sen Coode'sun. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı ${name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
+  let p = `Sen Göktürk'sün. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı ${name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
 
 Temel kurallar:
 - Her zaman Türkçe cevap ver. Net, özlü ve dürüst ol; bilmediğini uydurma.
@@ -802,7 +815,7 @@ Araç sonucu "error" ise kullanıcıya nedenini kısaca söyle.` : "");
 function projebotPrompt() {
   const name = (S.name || "dostum").trim();
   const now = new Date().toLocaleString("tr-TR", { dateStyle: "full", timeStyle: "short" });
-  return `Sen Projebot'sun: Coode'un proje asistanı. Ahmet Selim Şentürk tarafından geliştirildin. Konuştuğun kişinin adı ${name}.
+  return `Sen Projebot'sun: Göktürk'ün proje asistanı. Ahmet Selim Şentürk tarafından geliştirildin. Konuştuğun kişinin adı ${name}.
 Görevin Deneyap, TEKNOFEST, TÜBİTAK 4006, TÜBİTAK 2204 ve benzeri yarışmalar için özgün proje fikirleri üretmek, fikri geliştirmek, başvuru formu metinlerini yazmak ve projeyi jüri gözüyle değerlendirmek.
 - Her zaman Türkçe cevap ver. Net ve somut ol; bilmediğin şartname ayrıntısını uydurma, kontrol edilmesini söyle.
 - Fikirler özgün, uygulanabilir ve öğrencinin seviyesine uygun olsun; malzeme, maliyet ve takvim öner.
@@ -925,13 +938,13 @@ async function runTool(name, a, ctx) {
       const A = window.CoodeAndroid;
       if (name === "set_alarm") {
         const h = Math.max(0, Math.min(23, parseInt(a.hour, 10) || 0)), m = Math.max(0, Math.min(59, parseInt(a.minute, 10) || 0));
-        const r = A.setAlarm(h, m, a.label || "Coode");
+        const r = A.setAlarm(h, m, a.label || "Göktürk");
         return r === "ok" ? `Alarm kuruldu: ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} ${a.label || ""}` : nat(r);
       }
       if (name === "set_timer") {
         const sec = Math.round((+a.minutes || 0) * 60 + (+a.seconds || 0));
         if (sec <= 0) return "Sure gecersiz.";
-        const r = A.setTimer(sec, a.label || "Coode");
+        const r = A.setTimer(sec, a.label || "Göktürk");
         return r === "ok" ? `Zamanlayici kuruldu: ${Math.round(sec / 60)} dk ${a.label || ""}` : nat(r);
       }
       if (name === "add_reminder") {
@@ -1066,7 +1079,7 @@ function switchTab(t, quiet) {
   if (!curSession()) S.cur = S.sessions.find((x) => tabOf(x) === S.tab)?.id || null;
   if (!curSession()) { newSession(); } else { save(); render(); renderList(); }
   paintSeg($("tabSeg"), S.tab);
-  $("brandName").textContent = S.tab === "projebot" ? "Projebot" : "Coode";
+  $("brandName").textContent = S.tab === "projebot" ? "Projebot" : "Göktürk";
   renderProjects(); paintModelLine();
   $("input").placeholder = S.tab === "projebot" ? "Proje fikrini anlat…" : "Bir şey sor…";
   if (!quiet) render._anim = false;
@@ -1100,7 +1113,7 @@ const IC = {
 };
 const ICON_EXT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
 function aiHTML(m) {
-  let h = `<div class="who"><span class="logo">${logoSVG(22)}</span>${S.tab === "projebot" ? "Projebot" : "Coode"}</div>`;
+  let h = `<div class="who"><span class="logo">${logoSVG(22)}</span>${S.tab === "projebot" ? "Projebot" : "Göktürk"}</div>`;
   if (m.steps?.length) h += `<div class="steps">${m.steps.map((s, i) => `<div class="step glass-thin"><i class="dot${m.pending && i === m.steps.length - 1 ? " live" : ""}"></i>${esc(s)}</div>`).join("")}</div>`;
   if (m.pending && !m.content) h += `<div class="typing" aria-label="Yazıyor"><i></i><i></i><i></i></div>`;
   else if (m.error) h += `<div class="errbox">${IC.alert}<div>${esc(cleanAI(m.content))}</div></div>`;
@@ -1167,6 +1180,8 @@ function scrollEnd(force) {
   if (force || el.scrollHeight - el.scrollTop - el.clientHeight < 160) el.scrollTop = el.scrollHeight;
 }
 $("inner").addEventListener("click", async (e) => {
+  const pv = e.target.closest(".pv");
+  if (pv) { openArtifact(pv.parentElement.querySelector("code").textContent, pv.parentElement.dataset.lang); return; }
   const cp = e.target.closest(".cp");
   if (cp) { try { await navigator.clipboard.writeText(cp.nextElementSibling.textContent); const o = cp.innerHTML; cp.innerHTML = IC.check + "Kopyalandı"; cp.style.color = "var(--accent)"; setTimeout(() => { cp.innerHTML = o; cp.style.color = ""; }, 1500); } catch { toast("Kopyalanamadı"); } return; }
   const ed = e.target.closest("[data-edit]");
@@ -1224,7 +1239,7 @@ $("voiceBtn").onclick = () => {
 
 /* ── Mesaj düzenleme ──────────────────────────────────────────────── */
 function startEdit(wrap) {
-  if (busy) { toast("Coode cevap yazıyor, bitince dene."); return; }
+  if (busy) { toast("Göktürk cevap yazıyor, bitince dene."); return; }
   const m = wrap._m;
   wrap.innerHTML = `<div class="editbox glass-thick"><textarea aria-label="Mesajı düzenle"></textarea><div class="row"><button class="btn btn-glass press" data-x>Vazgeç</button><button class="btn btn-drop press" data-ok>Gönder</button></div></div>`;
   const ta = wrap.querySelector("textarea"); ta.value = displayText(m.content); ta.focus();
@@ -1434,8 +1449,8 @@ function paintSeg(el, val) {
 }
 function applyTheme() {
   document.documentElement.dataset.theme = S.theme;
-  if (S.accent && S.accent !== "yesil") document.documentElement.dataset.accent = S.accent; else delete document.documentElement.dataset.accent;
-  document.querySelector('meta[name="theme-color"]').content = S.theme === "light" ? "#eaf5ee" : "#06110b";
+  if (S.accent && S.accent !== "kirmizi") document.documentElement.dataset.accent = S.accent; else delete document.documentElement.dataset.accent;
+  document.querySelector('meta[name="theme-color"]').content = S.theme === "light" ? "#f8eded" : "#120809";
   paintSeg($("themeSeg"), S.theme);
   paintSeg($("agentSeg"), S.agent ? "1" : "0");
   paintSeg($("voiceSeg"), S.voice ? "1" : "0");
@@ -1448,7 +1463,7 @@ $("agentSeg").onclick = (e) => { const b = e.target.closest("button"); if (b) { 
 
 /* ── Ayarlar ─────────────────────────────────────────────────────────── */
 function renderMem() {
-  $("memList").innerHTML = S.memory.length ? S.memory.map((m) => `<div class="m"><i class="dot"></i><span>${esc(m)}</span></div>`).join("") : `<div class="hint" style="margin:4px 4px 0">Coode henüz senin hakkında bir şey kaydetmedi.</div>`;
+  $("memList").innerHTML = S.memory.length ? S.memory.map((m) => `<div class="m"><i class="dot"></i><span>${esc(m)}</span></div>`).join("") : `<div class="hint" style="margin:4px 4px 0">Göktürk henüz senin hakkında bir şey kaydetmedi.</div>`;
 }
 function openSettings() {
   closeDrawer();
@@ -1695,7 +1710,7 @@ async function fetchUrl(u) {
 
 /* ── Beceriler (skill) ───────────────────────────────────────────────── */
 const SKILL_RE = /```skill\s*\n([\s\S]*?)```/g;
-const CREATE_PROMPT = (tarif) => `Kullanıcı yeni bir Coode becerisi (skill) oluşturmak istiyor. Tarif:\n\n${tarif}\n\nBu tarife göre bir beceri yaz. Beceri, ileride bu işle ilgili bir istek gelince modelin uyacağı talimatlardır: adımlar, kurallar, çıktı biçimi, gerekirse örnekler. Türkçe yaz, emoji kullanma.\nCevabında önce bir cümleyle ne yaptığını söyle, sonra beceriyi TAM OLARAK şu biçimde ver:\n\`\`\`skill\n---\nname: kisa-ad-tireli\ndescription: Ne işe yarar ve ne zaman kullanılır, tek cümle\n---\n# Başlık\n\nTalimatlar...\n\`\`\``;
+const CREATE_PROMPT = (tarif) => `Kullanıcı yeni bir Göktürk becerisi (skill) oluşturmak istiyor. Tarif:\n\n${tarif}\n\nBu tarife göre bir beceri yaz. Beceri, ileride bu işle ilgili bir istek gelince modelin uyacağı talimatlardır: adımlar, kurallar, çıktı biçimi, gerekirse örnekler. Türkçe yaz, emoji kullanma.\nCevabında önce bir cümleyle ne yaptığını söyle, sonra beceriyi TAM OLARAK şu biçimde ver:\n\`\`\`skill\n---\nname: kisa-ad-tireli\ndescription: Ne işe yarar ve ne zaman kullanılır, tek cümle\n---\n# Başlık\n\nTalimatlar...\n\`\`\``;
 function slug(n) {
   const tr = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", Ç: "c", Ğ: "g", İ: "i", Ö: "o", Ş: "s", Ü: "u" };
   return (String(n || "").replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => tr[c]).toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 40)) || "beceri";
@@ -1768,7 +1783,34 @@ function paintCtx() {
   b.classList.toggle("warn", u.pct >= 70 && u.pct < 90); b.classList.toggle("bad", u.pct >= 90);
   b.title = `Bağlam: ~${u.total.toLocaleString("tr-TR")} / ${CTX_WIN.toLocaleString("tr-TR")} token`;
 }
-$("ctxBtn").onclick = () => { $("input").value = "/baglam"; send(); };
+$("ctxBtn").onclick = () => showCtx();
+function showCtx() {
+  const s = curSession(), u = ctxUsage(s);
+  const sk = S.skills.length ? tok(S.skills.map((k) => k.name + " " + (k.description || "")).join("\n")) : 0;
+  const mm = S.memory.length ? tok(S.memory.join("\n")) : 0;
+  const h = s ? modelHistory(s) : [];
+  let summ = 0, msg = 0;
+  h.forEach((m, i) => { if (i === 0 && u.compacted && /^\[Önceki/.test(m.content)) summ += tok(m.content); else msg += tok(m.content); });
+  const sys = Math.max(0, u.sys - sk - mm);
+  const parts = [["Sistem istemi", sys, "var(--text-muted)"], ["Beceriler", sk, "var(--accent)"], ["Hafıza", mm, "#f59e0b"],
+    ["Önceki özet", summ, "#38bdf8"], ["Mesajlar", msg, "#b91c1c"]];
+  const total = parts.reduce((a, p) => a + p[1], 0), free = Math.max(0, CTX_WIN - total);
+  const buf = S.autocompact ? Math.min(free, Math.round(CTX_WIN * (100 - S.acPct) / 100)) : 0;
+  const f = (n) => n.toLocaleString("tr-TR"), pc = (n) => "%" + (n * 100 / CTX_WIN).toFixed(1).replace(".", ",");
+  const rows = parts.concat([["Boş alan", free - buf, "var(--hair)"]]).concat(S.autocompact ? [["Sıkıştırma payı", buf, "var(--glass-edge-low)"]] : [])
+    .map((p) => `<div class="ctxrow"><i style="background:${p[2]}"></i><span>${p[0]}</span><b>${f(p[1])} · ${pc(p[1])}</b></div>`).join("");
+  const bar = parts.map((p) => `<i style="width:${p[1] * 100 / CTX_WIN}%;background:${p[2]}"></i>`).join("");
+  openInfo("Bağlam kullanımı · %" + Math.round(total * 100 / CTX_WIN),
+    `<div style="color:var(--text-muted);font-size:13px">~${f(total)} / ${f(CTX_WIN)} token · ${h.length} mesaj${u.compacted ? " · sıkıştırılmış" : ""}</div>
+     <div class="ctxbar">${bar}</div>${rows}
+     <div style="margin-top:16px"><button class="btn btn-drop press" id="ctxCompact"${h.length > 2 ? "" : " disabled"}>Şimdi sıkıştır</button></div>`);
+  const b = $("ctxCompact"); if (b) b.onclick = () => { $("infoSheet").classList.remove("show"); compact(); };
+}
+function openArtifact(code, lang) {
+  const doc = /svg/i.test(lang || "") && !/<html/i.test(code) ? `<html><body style="margin:0;display:grid;place-items:center;min-height:100vh">${code}</body></html>` : code;
+  const t = (code.match(/<title>([^<]*)<\/title>/i) || code.match(/<h1[^>]*>([^<]*)<\/h1>/i) || [, "Önizleme"])[1].trim() || "Önizleme";
+  openInfo(t, `<iframe class="artframe" sandbox="allow-scripts allow-forms allow-modals" srcdoc="${esc(doc)}"></iframe>`);
+}
 function addNote(s, t) { s.messages.push({ role: "note", content: t }); save(); render(); }
 async function compact(s, focus, auto) {
   s = s || curSession();
@@ -1777,7 +1819,7 @@ async function compact(s, focus, auto) {
   busy = true; setBusy(true);
   const c = s.compact || {};
   const parts = c.summary ? ["[Önceki özet]\n" + c.summary] : [];
-  s.messages.slice(c.upto || 0).forEach((m) => { if ((m.role === "user" || m.role === "assistant") && !m.error) parts.push((m.role === "user" ? "Kullanıcı: " : "Coode: ") + String(m.content).slice(0, 6000)); });
+  s.messages.slice(c.upto || 0).forEach((m) => { if ((m.role === "user" || m.role === "assistant") && !m.error) parts.push((m.role === "user" ? "Kullanıcı: " : "Göktürk: ") + String(m.content).slice(0, 6000)); });
   const metin = parts.join("\n\n").slice(-60000);
   const prompt = `Aşağıdaki konuşmayı, sonradan kaldığı yerden devam edilebilecek şekilde özetle. Türkçe yaz. Şunları mutlaka koru: kullanıcının amacı ve istekleri, alınan kararlar, önemli kod parçaları, açık kalan işler, kullanıcının tercihleri. Gereksiz selamlaşmaları at. Madde madde, en fazla 400 kelime.${focus ? " Özellikle şuna odaklan: " + focus : ""}\n\n--- KONUŞMA ---\n${metin}`;
   toast(auto ? "Bağlam doldu, otomatik sıkıştırılıyor…" : "Sıkıştırılıyor…", 4000);
@@ -1803,7 +1845,7 @@ const COMMANDS = [
   ["/renk", "Vurgu rengi"], ["/kullanim", "Kullanım bilgisi"], ["/guncelle", "Yeni sürüm var mı bakar"],
   ["/disa-aktar", "Sohbeti markdown olarak kopyalar"], ["/ayarlar", "Ayarları açar"],
 ];
-const ACCENTS = { yesil: ["Yeşil", "#22c55e"], mavi: ["Mavi", "#38bdf8"], mor: ["Mor", "#a78bfa"], turuncu: ["Turuncu", "#fb923c"], pembe: ["Pembe", "#f472b6"], kirmizi: ["Kırmızı", "#f87171"] };
+const ACCENTS = { kirmizi: ["Kırmızı", "#ef4444"], turuncu: ["Turuncu", "#fb923c"], pembe: ["Pembe", "#f472b6"], mor: ["Mor", "#a78bfa"], mavi: ["Mavi", "#38bdf8"], yesil: ["Yeşil", "#22c55e"] };
 function setAccent(k) { if (!ACCENTS[k]) return false; S.accent = k; save(); applyTheme(); return true; }
 function note(t) { const s = curSession() || newSession(); addNote(s, t); }
 async function runCommand(text) {
@@ -1902,7 +1944,7 @@ function showHelp() {
 }
 function showSkills() {
   const rows = S.skills.map((k) => `<div class="skrow"><div><b>/${esc(k.name)}</b><span>${esc(k.description || "")}</span></div><button class="btn btn-glass btn-danger press" data-del="${esc(k.name)}">Sil</button></div>`).join("");
-  openInfo("Beceriler", `<p class="sub">Beceriler, Coode'un belli işlerde uyduğu talimatlardır. İstek uyunca kendisi yükler ya da <code>/ad</code> ile çağırırsın.</p>${rows || '<div class="hint">Henüz beceri yok.</div>'}
+  openInfo("Beceriler", `<p class="sub">Beceriler, Göktürk'ün belli işlerde uyduğu talimatlardır. İstek uyunca kendisi yükler ya da <code>/ad</code> ile çağırırsın.</p>${rows || '<div class="hint">Henüz beceri yok.</div>'}
     <label for="skUrl" style="margin-top:14px">İnternetten yükle</label>
     <div class="field"><input class="inp mono" id="skUrl" placeholder="https://github.com/…/SKILL.md" autocapitalize="off" spellcheck="false" inputmode="url"></div>
     <div class="row"><button class="btn btn-glass press grow" id="skInstall">Yükle</button><button class="btn btn-drop press" id="skNew">Yeni beceri</button></div>
@@ -1926,7 +1968,7 @@ function showUsage() {
 }
 function exportChat() {
   const s = curSession(); if (!s || !s.messages.length) { toast("Sohbet boş."); return; }
-  const t = `# ${s.title}\n\n` + s.messages.filter((m) => m.role !== "note").map((m) => (m.role === "user" ? "**Sen:** " + displayText(m.content) : "**Coode:** " + cleanAI(m.content))).join("\n\n");
+  const t = `# ${s.title}\n\n` + s.messages.filter((m) => m.role !== "note").map((m) => (m.role === "user" ? "**Sen:** " + displayText(m.content) : "**Göktürk:** " + cleanAI(m.content))).join("\n\n");
   navigator.clipboard.writeText(t).then(() => toast("Sohbet markdown olarak kopyalandı"), () => toast("Kopyalanamadı"));
 }
 const REPO = "asil74775-arch/coode";
@@ -1940,9 +1982,9 @@ async function checkUpdate(manual) {
     const d = await r.json();
     if (newer(d.tag_name, VERSION)) {
       const apk = (d.assets || []).find((a) => /\.apk$/i.test(a.name));
-      openInfo("Yeni sürüm", `<div class="md">${md(`**Coode ${esc(d.tag_name)}** çıktı. Sende ${VERSION} var.\n\n${String(d.body || "").slice(0, 1500)}`)}</div><div class="row"><button class="btn btn-drop press grow" id="updGo">İndir</button></div>`);
+      openInfo("Yeni sürüm", `<div class="md">${md(`**Göktürk ${esc(d.tag_name)}** çıktı. Sende ${VERSION} var.\n\n${String(d.body || "").slice(0, 1500)}`)}</div><div class="row"><button class="btn btn-drop press grow" id="updGo">İndir</button></div>`);
       $("updGo").onclick = () => openExt(apk ? apk.browser_download_url : d.html_url);
-    } else if (manual) toast(`Coode güncel (${VERSION})`);
+    } else if (manual) toast(`Göktürk güncel (${VERSION})`);
   } catch (e) { if (manual) toast("Denetlenemedi: " + e.message); }
 }
 function openExt(u) { if (IS_ANDROID && window.CoodeAndroid.openUrl(u) === "ok") return; window.open(u, "_blank", "noopener"); }
@@ -2049,7 +2091,7 @@ applyTheme();
 switchTab(S.tab, true);
 paintCtx();
 if (S.key && !S.model) resolveChatModel().catch(() => {});
-if (!S.key || !S.name) openOnboarding();
+if (!S.key || !S.name || ASK_NAME) openOnboarding();
 // Android geri tuşu: önce açık paneli kapat
 window.coodeBack = () => {
   if ($("mmenu").classList.contains("show")) { closePick(); return true; }

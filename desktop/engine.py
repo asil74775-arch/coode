@@ -1,0 +1,277 @@
+# engine.py — Yerleşik yerel model motoru (Ollama gerekmez)
+#
+# Göktürk'ün yerel modeli (Bilge 9B tabanlı, GGUF) llama.cpp'nin llama-server programıyla
+# bu bilgisayarda çalışır. Uygulama gerekenleri kendisi indirir:
+#   1. llama-server  → GitHub'daki llama.cpp sürümünden (Windows: Vulkan, olmazsa CPU)
+#   2. Model (GGUF)  → Hugging Face'teki "Gokturk-Bilge-9B-GGUF" deposundan
+# Sunucu 127.0.0.1:8089'da OpenAI uyumlu /v1/chat/completions sunar.
+#
+# Bilge ile geliştirilmiştir: https://bilge.gov.tr/license
+
+import glob
+import json
+import os
+import platform
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import zipfile
+
+import memory as mem
+from config import DATA_DIR
+
+ENGINE_DIR = os.path.join(DATA_DIR, "engine")
+MODELS_DIR = os.path.join(DATA_DIR, "models")
+PORT       = 8089
+BASE_URL   = f"http://127.0.0.1:{PORT}"
+CHAT_URL   = BASE_URL + "/v1/chat/completions"
+STOP = ["<|im_end|>", "<|im_start|>"]
+MODEL_NAME = "gokturk-9b"
+HF_REPO_NAME = "Gokturk-Bilge-9B-GGUF"
+ATTRIBUTION = "Bilge ile geliştirilmiştir"
+LICENSE_URL = "https://bilge.gov.tr/license"
+_UA = {"User-Agent": "GokturkApp"}
+
+_proc = None
+_lock = threading.Lock()
+_health = {"t": 0.0, "ok": False}
+
+
+# ── Dosyalar ─────────────────────────────────────────────────────────────────
+def gguf_path() -> str:
+    p = (mem.get_pref("gguf_path") or "").strip()
+    if p and os.path.isfile(p):
+        return p
+    files = sorted(glob.glob(os.path.join(MODELS_DIR, "*.gguf")), key=os.path.getsize, reverse=True)
+    return files[0] if files else ""
+
+
+def server_exe() -> str:
+    name = "llama-server.exe" if os.name == "nt" else "llama-server"
+    hits = glob.glob(os.path.join(ENGINE_DIR, "**", name), recursive=True)
+    return hits[0] if hits else ""
+
+
+def installed() -> bool:
+    """Model ve sunucu programı bu bilgisayarda var mı?"""
+    return bool(gguf_path() and server_exe())
+
+
+def running(force: bool = False) -> bool:
+    now = time.time()
+    if not force and now - _health["t"] < 4:
+        return _health["ok"]
+    ok = False
+    try:
+        with urllib.request.urlopen(BASE_URL + "/health", timeout=1.5) as r:
+            ok = r.status == 200
+    except Exception:
+        ok = False
+    _health.update(t=now, ok=ok)
+    return ok
+
+
+# ── Sunucu ───────────────────────────────────────────────────────────────────
+def start(timeout: float = 180) -> bool:
+    """Sunucu çalışmıyorsa başlatır ve model yüklenene kadar bekler."""
+    global _proc
+    if running(force=True):
+        return True
+    with _lock:
+        if running(force=True):
+            return True
+        exe, model = server_exe(), gguf_path()
+        if not exe or not model:
+            return False
+        if _proc is None or _proc.poll() is not None:
+            ctx = int(mem.get_pref("engine_ctx", 8192) or 8192)
+            args = [exe, "-m", model, "--host", "127.0.0.1", "--port", str(PORT),
+                    "-c", str(ctx), "-ngl", str(mem.get_pref("engine_gpu_layers", 99)), "--jinja",
+                    "--alias", MODEL_NAME]
+            tpl = os.path.join(MODELS_DIR, "chat_template.jinja")
+            if os.path.isfile(tpl):
+                args += ["--chat-template-file", tpl]
+            flags = 0x08000000 if os.name == "nt" else 0      # CREATE_NO_WINDOW
+            log = open(os.path.join(ENGINE_DIR, "server.log"), "w", encoding="utf-8", errors="replace")
+            _proc = subprocess.Popen(args, cwd=os.path.dirname(exe), stdout=log, stderr=subprocess.STDOUT,
+                                     stdin=subprocess.DEVNULL, creationflags=flags)
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            if _proc.poll() is not None:
+                # GPU ile açılamadıysa ekran kartı olmadan bir kez daha dene
+                if str(mem.get_pref("engine_gpu_layers", 99)) != "0":
+                    mem.set_pref("engine_gpu_layers", 0)
+                    _proc = None
+                    return start(timeout - (time.time() - t0))
+                return False
+            if running(force=True):
+                return True
+            time.sleep(1.0)
+        return False
+
+
+def stop():
+    global _proc
+    if _proc is not None and _proc.poll() is None:
+        try:
+            _proc.terminate()
+        except Exception:
+            pass
+    _proc = None
+
+
+import atexit
+atexit.register(stop)
+
+
+# ── İndirme ──────────────────────────────────────────────────────────────────
+def _json(url: str, headers: dict | None = None):
+    req = urllib.request.Request(url, headers={**_UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def _download(url: str, dest: str, progress=None, label: str = ""):
+    """Kaldığı yerden devam eden indirme. progress(yüzde, metin)."""
+    part = dest + ".part"
+    have = os.path.getsize(part) if os.path.exists(part) else 0
+    headers = dict(_UA)
+    if have:
+        headers["Range"] = f"bytes={have}-"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        if have and r.status != 206:
+            have = 0
+        total = have + int(r.headers.get("Content-Length") or 0)
+        mode = "ab" if have else "wb"
+        done, last = have, 0.0
+        with open(part, mode) as f:
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk:
+                    break
+                f.write(chunk)
+                done += len(chunk)
+                if progress and time.time() - last > 0.5:
+                    last = time.time()
+                    pct = int(done * 100 / total) if total else 0
+                    progress(pct, f"{label} %{pct} ({done / 1e9:.2f} / {total / 1e9:.2f} GB)")
+    os.replace(part, dest)
+
+
+def _asset_pattern() -> list[str]:
+    sysname = platform.system().lower()
+    if sysname == "windows":
+        return ["bin-win-vulkan-x64.zip", "bin-win-cpu-x64.zip", "bin-win-avx2-x64.zip"]
+    if sysname == "darwin":
+        return ["bin-macos-arm64.tar.gz" if platform.machine().lower() in ("arm64", "aarch64") else "bin-macos-x64.tar.gz"]
+    return ["bin-ubuntu-vulkan-x64.tar.gz", "bin-ubuntu-x64.tar.gz"]
+
+
+def install_server(progress=None) -> str:
+    if server_exe():
+        return server_exe()
+    os.makedirs(ENGINE_DIR, exist_ok=True)
+    rel = _json("https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+                {"Accept": "application/vnd.github+json"})
+    assets = rel.get("assets", [])
+    asset = None
+    for pat in _asset_pattern():
+        asset = next((a for a in assets if a["name"].endswith(pat)), None)
+        if asset:
+            break
+    if not asset:
+        raise RuntimeError("Bu bilgisayar için llama.cpp paketi bulunamadı.")
+    zpath = os.path.join(ENGINE_DIR, asset["name"])
+    _download(asset["browser_download_url"], zpath, progress, "Motor indiriliyor")
+    if zpath.endswith(".zip"):
+        with zipfile.ZipFile(zpath) as z:
+            z.extractall(ENGINE_DIR)
+    else:
+        import tarfile
+        with tarfile.open(zpath) as t:
+            t.extractall(ENGINE_DIR, filter="data")
+    os.remove(zpath)
+    exe = server_exe()
+    if exe and os.name != "nt":
+        os.chmod(exe, 0o755)
+    if not exe:
+        raise RuntimeError("llama-server paketten çıkmadı.")
+    return exe
+
+
+def find_model_repo() -> str:
+    """Eğitilen modelin Hugging Face deposu: Ayarlar'daki değer ya da ada göre arama."""
+    repo = (mem.get_pref("hf_model_repo") or "").strip()
+    if repo:
+        return repo
+    try:
+        hits = _json(f"https://huggingface.co/api/models?search={HF_REPO_NAME}&sort=lastModified&direction=-1&limit=20")
+        for h in hits:
+            mid = h.get("id") or h.get("modelId") or ""
+            if mid.split("/")[-1].lower() == HF_REPO_NAME.lower():
+                return mid
+    except Exception:
+        pass
+    return ""
+
+
+def install_model(progress=None, repo: str = "") -> str:
+    repo = repo or find_model_repo()
+    if not repo:
+        raise RuntimeError("Göktürk modeli Hugging Face'te henüz yok. Colab eğitimi bitince burada görünür.")
+    info = _json(f"https://huggingface.co/api/models/{repo}")
+    ggufs = [s["rfilename"] for s in info.get("siblings", []) if s["rfilename"].endswith(".gguf")]
+    if not ggufs:
+        raise RuntimeError(f"{repo} deposunda GGUF dosyası yok.")
+    name = next((g for g in ggufs if "q4_k_m" in g.lower()), ggufs[0])
+    os.makedirs(MODELS_DIR, exist_ok=True)
+    dest = os.path.join(MODELS_DIR, os.path.basename(name))
+    if not os.path.exists(dest):
+        _download(f"https://huggingface.co/{repo}/resolve/main/{name}", dest, progress, "Model indiriliyor")
+    # Sohbet şablonu (GGUF'a gömülmemişse de doğru biçim kullanılsın)
+    if any(s["rfilename"] == "chat_template.jinja" for s in info.get("siblings", [])):
+        try:
+            _download(f"https://huggingface.co/{repo}/resolve/main/chat_template.jinja",
+                      os.path.join(MODELS_DIR, "chat_template.jinja"), None, "")
+        except Exception:
+            pass
+    mem.set_pref("gguf_path", dest)
+    mem.set_pref("hf_model_repo", repo)
+    return dest
+
+
+def install_all(progress=None) -> str:
+    install_server(progress)
+    path = install_model(progress)
+    if progress:
+        progress(100, "Kuruldu. Model ilk mesajda açılır.")
+    return path
+
+
+# ── Sohbet (OpenAI uyumlu akış) ──────────────────────────────────────────────
+def stream_chat(messages: list[dict], temperature: float = 0.7, max_tokens: int = 2048):
+    import requests
+    if not start():
+        raise RuntimeError("Yerel model başlatılamadı. Ayarlar > Yerel model'den kurulumu kontrol et.")
+    body = {"model": MODEL_NAME, "messages": messages, "stream": True,
+            "temperature": temperature, "max_tokens": max_tokens, "stop": STOP}
+    with requests.post(CHAT_URL, json=body, stream=True, timeout=600) as r:
+        r.raise_for_status()
+        for line in r.iter_lines():
+            if not line:
+                continue
+            text = line.decode("utf-8", errors="replace") if isinstance(line, bytes) else line
+            if not text.startswith("data:"):
+                continue
+            raw = text[5:].strip()
+            if raw == "[DONE]":
+                break
+            try:
+                tok = json.loads(raw)["choices"][0]["delta"].get("content") or ""
+            except Exception:
+                continue
+            if tok:
+                yield tok

@@ -25,7 +25,7 @@ def mac_cursor(color: str | None = None) -> QCursor:
     pm = QPixmap(int(size * dpr), int(size * dpr))
     pm.setDevicePixelRatio(dpr)
     pm.fill(Qt.transparent)
-    col = QColor(color or th.get("accent") or "#22c55e")
+    col = QColor(color or th.get("accent") or "#ef4444")
     p = QPainter(pm)
     p.setRenderHint(QPainter.Antialiasing)
     p.translate(5, 4)
@@ -110,7 +110,7 @@ class CursorGlow(QWidget):
         c = QColor(th.get("accent"))
         light = th.get("mode") == "light"
         grad = QRadialGradient(self._pos, self.R)
-        a = self._alpha * (34 if light else 46)
+        a = self._alpha * (14 if light else 20)
         for stop, k in ((0.0, 1.0), (0.35, 0.55), (0.7, 0.18), (1.0, 0.0)):
             cc = QColor(c)
             cc.setAlpha(int(a * k))
@@ -221,3 +221,53 @@ class SlideSeg(QObject):
         elif obj is self._f and t in (QEvent.Resize, QEvent.Show, QEvent.LayoutRequest):
             QTimer.singleShot(0, lambda: self.select(self._cur, animate=False))
         return False
+
+
+# ── Türk bayrağı (resmi oranlar: 3:2, ay ve yıldız) ──────────────────────────
+class TurkFlag(QWidget):
+    """Küçük Türk bayrağı. Oranlar Türk Bayrağı Kanunu'na göre (G = yükseklik)."""
+
+    def __init__(self, height=54, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(int(height * 1.5), height)
+        self.setToolTip("Türkiye")
+
+    def paintEvent(self, e):
+        import math
+        from PySide6.QtGui import QPolygonF
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        G = float(self.height())
+        r = QRectF(0, 0, self.width(), G)
+        clip = QPainterPath()
+        clip.addRoundedRect(r, 7, 7)
+        p.setClipPath(clip)
+        p.fillRect(r, QColor("#E30A17"))
+        cy = G / 2
+        # ay: dış daire merkezi 1/2 G, çapı 1/2 G; iç daire merkezi 1/16 G sağda, çapı 2/5 G
+        p.setPen(Qt.NoPen)
+        p.setBrush(QColor("#ffffff"))
+        p.drawEllipse(QPointF(0.5 * G, cy), 0.25 * G, 0.25 * G)
+        p.setBrush(QColor("#E30A17"))
+        p.drawEllipse(QPointF(0.5625 * G, cy), 0.2 * G, 0.2 * G)
+        # yıldız: çevrel çember çapı 1/4 G, bir ucu gönder tarafına bakar
+        sx, R = 0.7292 * G, 0.125 * G
+        rin = R * 0.381966
+        pts = []
+        for i in range(10):
+            ang = math.pi + i * math.pi / 5
+            rad = R if i % 2 == 0 else rin
+            pts.append(QPointF(sx + rad * math.cos(ang), cy + rad * math.sin(ang)))
+        p.setBrush(QColor("#ffffff"))
+        p.drawPolygon(QPolygonF(pts))
+        # hafif cam parıltısı ve kenar
+        g = QRadialGradient(QPointF(G * 0.3, G * 0.05), G * 1.1)
+        g.setColorAt(0, QColor(255, 255, 255, 46))
+        g.setColorAt(1, QColor(255, 255, 255, 0))
+        p.setBrush(g)
+        p.drawRect(r)
+        p.setClipping(False)
+        p.setBrush(Qt.NoBrush)
+        p.setPen(QPen(QColor(0, 0, 0, 40), 1))
+        p.drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), 7, 7)
+        p.end()

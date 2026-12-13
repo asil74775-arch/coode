@@ -1,6 +1,6 @@
 # reminders.py — PC'de alarm, zamanlayıcı ve hatırlatıcılar
 #
-# Kayıtlar veritabanında (preferences: "reminders") tutulur; Coode açıkken
+# Kayıtlar veritabanında (preferences: "reminders") tutulur; Göktürk açıkken
 # (pencere kapalı olsa bile sistem tepsisinde) her 10 saniyede kontrol edilir.
 # Zamanı gelince: bildirim + ses + pencere.
 
@@ -24,7 +24,7 @@ def _save(items: list):
 
 
 def _add(due: float, label: str, kind: str) -> dict:
-    item = {"id": uuid.uuid4().hex[:8], "due": float(due), "label": label or "Coode", "kind": kind}
+    item = {"id": uuid.uuid4().hex[:8], "due": float(due), "label": label or "Göktürk", "kind": kind}
     items = _load()
     items.append(item)
     _save(sorted(items, key=lambda x: x["due"]))

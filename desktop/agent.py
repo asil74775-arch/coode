@@ -1,5 +1,5 @@
 # agent.py — CodeAgent motoru
-# Coode'un Claude Code benzeri agentic modu.
+# Göktürk'ün Claude Code benzeri agentic modu.
 # Groq açıkken her mesaj buradan geçer; araç gerekip gerekmediğine model kendisi karar verir.
 #
 # Araçlar:
@@ -68,7 +68,7 @@ TOOLS = [
         "Bir klasorun icerigini listele.",
         {"path": {"type": "string", "description": "Klasor yolu"}}, ["path"]),
     _fn("set_alarm",
-        "Belirli bir saate alarm kurar (Coode acikken calar; gecmis saatse ertesi gun).",
+        "Belirli bir saate alarm kurar (Göktürk acikken calar; gecmis saatse ertesi gun).",
         {"hour": {"type": "integer"}, "minute": {"type": "integer"},
          "label": {"type": "string", "description": "Alarm notu"}}, ["hour", "minute"]),
     _fn("set_timer",
@@ -94,7 +94,7 @@ TOOLS = [
         "Guvenli terminal komutu calistir (dir, echo, ipconfig, systeminfo, tasklist, "
         "pip list, git status/log).",
         {"cmd": {"type": "string", "description": "Komut"}}, ["cmd"]),
-    _fn("use_skill", "Kayitli bir Coode becerisinin (skill) talimatlarini yukler. Istek bir beceriye uyuyorsa once bunu cagir.",
+    _fn("use_skill", "Kayitli bir Göktürk becerisinin (skill) talimatlarini yukler. Istek bir beceriye uyuyorsa once bunu cagir.",
         {"name": {"type": "string", "description": "Beceri adi"}}, ["name"]),
     _fn("fetch_url", "Bir web sayfasini acip duz metnini okur.",
         {"url": {"type": "string", "description": "Tam adres"}}, ["url"]),
@@ -460,8 +460,9 @@ class CodeAgentWorker(QThread):
 
     MAX_STEPS = 8
 
-    def __init__(self, messages: list[dict], groq_key: str, model: str):
+    def __init__(self, messages: list[dict], groq_key: str, model: str, local_api: str = ""):
         super().__init__()
+        self._local_api = local_api
         self._messages = [dict(m) for m in messages]
         if self._messages and self._messages[0].get("role") == "system":
             self._messages[0]["content"] += AGENT_INSTRUCTIONS
@@ -480,6 +481,8 @@ class CodeAgentWorker(QThread):
         kwargs = dict(model=self._model, messages=msgs, max_tokens=2048, temperature=0.6)
         if with_tools:
             kwargs.update(tools=TOOLS, tool_choice="auto")
+        if self._local_api:
+            return _local_create(self._local_api, kwargs)
         # Qwen3 gibi akıl yürüten modellerde <think> çıktısını gizle
         try:
             return client.chat.completions.create(reasoning_format="hidden", **kwargs)
@@ -489,8 +492,16 @@ class CodeAgentWorker(QThread):
             raise
 
     def _agent_loop(self) -> str:
-        from groq import Groq
-        client = Groq(api_key=self._groq_key, timeout=60)
+        client = None
+        if self._local_api:
+            if ":8089/" in self._local_api:      # yerleşik motor: gerekirse başlat
+                import engine
+                self.step.emit("Yerel model açılıyor")
+                if not engine.start():
+                    raise RuntimeError("Yerel model başlatılamadı. Ayarlar > Yerel model'den kurulumu kontrol et.")
+        else:
+            from groq import Groq
+            client = Groq(api_key=self._groq_key, timeout=60)
         msgs = list(self._messages)
 
         for _ in range(self.MAX_STEPS):
@@ -530,6 +541,24 @@ class CodeAgentWorker(QThread):
         # Adım sınırı: elimizdekiyle toparla
         msgs.append({"role": "user", "content": "Simdiye kadar bulduklarinla kisaca sonucu yaz."})
         return (self._create(client, msgs, with_tools=False).choices[0].message.content or "").strip()
+
+
+def _local_create(api: str, kwargs: dict):
+    """Yerel (llama.cpp / Ollama) OpenAI uyumlu uç; Groq istemcisinin döndürdüğü biçimi taklit eder."""
+    from types import SimpleNamespace as NS
+    body = dict(kwargs)
+    body["stop"] = ["<|im_end|>", "<|im_start|>"]
+    r = requests.post(api, json=body, timeout=600)
+    if r.status_code >= 400:
+        raise RuntimeError(f"{r.status_code}: {r.text[:300]}")
+    m = r.json()["choices"][0]["message"]
+    calls = [NS(id=c.get("id") or f"call_{i}",
+                function=NS(name=c["function"]["name"],
+                            arguments=c["function"]["arguments"] if isinstance(c["function"]["arguments"], str)
+                            else json.dumps(c["function"]["arguments"], ensure_ascii=False)))
+             for i, c in enumerate(m.get("tool_calls") or [])]
+    content = re.sub(r"<think>.*?</think>", "", m.get("content") or "", flags=re.S).replace("<|im_end|>", "")
+    return NS(choices=[NS(message=NS(content=content, tool_calls=calls or None))])
 
 
 def _friendly_error(e: Exception) -> str:

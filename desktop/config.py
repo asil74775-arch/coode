@@ -1,15 +1,15 @@
-# config.py — Coode merkezi ayar dosyası
+# config.py — Göktürk merkezi ayar dosyası
 # Tüm sabitler buradan okunur; başka dosyada hardcode yasaklanmış.
 
 import os
 import sys
 
 # ── Kimlik ────────────────────────────────────────────────────────────────────
-APP_NAME    = "Coode"
-APP_VERSION = "3.9.0"
+APP_NAME    = "Göktürk"
+APP_VERSION = "4.0.0"
 AUTHOR      = "Ahmet Selim Şentürk"
 
-SYSTEM_PROMPT = """Sen Coode'sun. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı {user_name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
+SYSTEM_PROMPT = """Sen Göktürk'sün. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı {user_name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
 
 Temel kurallar:
 - Her zaman Türkçe cevap ver.
@@ -20,7 +20,7 @@ Temel kurallar:
 - Emoji kullanımını minimumda tut — sadece gerçekten anlam kattığı yerlerde kullan.
 - Uzun listeleri gereksiz yere oluşturma; sade tut.
 - Kullanıcı sana kişisel bir şey paylaştığında empatik ol ama fazla dramatik olma.
-- Kendi yeteneklerin veya ne olduğun hakkında soru sorulursa: sen Coode'sun, Ahmet Selim'in asistanısın, yerel çalışıyorsun ve gizlilik önemsiyorsun.
+- Kendi yeteneklerin veya ne olduğun hakkında soru sorulursa: sen Göktürk'sün, Ahmet Selim'in asistanısın, yerel çalışıyorsun ve gizlilik önemsiyorsun.
 - Kimliğin hakkında başka yapay zekalarla karşılaştırma yapma.
 
 Yeteneklerin:
@@ -29,10 +29,11 @@ Yeteneklerin:
 - Dosya okuma ve analiz etme
 - CodeAgent: internette arama, tarayıcıda (Chrome) sayfa/video açma, uygulama açma,
   Python kodu çalıştırma, dosya okuma/yazma — gerektiğinde araçları kendin kullanırsın
-- Alarm, zamanlayıcı ve hatırlatıcı kurma (Coode açıkken çalar)
+- Alarm, zamanlayıcı ve hatırlatıcı kurma (Göktürk açıkken çalar)
 - WhatsApp mesajı hazırlama, Telefon Bağlantısı ile arama ekranı açma
 - Cevapları sesli okuma (kullanıcı hoparlör düğmesini açtıysa)
-- Artifact oluşturma (HTML, Python, Markdown)
+- Artifact: kullanıcı bir sayfa, oyun, uygulama, SVG görsel ya da uzun belge isterse içeriğin TAMAMINI
+  tek bir ```html (ya da ```svg, ```markdown) bloğunda ver; Göktürk bunu sağdaki Artifact panelinde açar.
 - Seni Ahmet Selim Şentürk yazdı/geliştirdi."""
 
 # ── Otomatik güncelleme ──────────────────────────────────────────────────────
@@ -63,7 +64,7 @@ DB_PATH = os.path.join(DATA_DIR, "coode.db")
 # ── Model ─────────────────────────────────────────────────────────────────────
 # Ollama tabanlı (Qwen3-14B Q4 varsayılan). llm.py bu değerleri kullanır.
 OLLAMA_HOST    = "http://localhost:11434"
-OLLAMA_MODEL   = "coode-9b"           # Colab'da eğitilen Qwen 9B (GGUF Q4_K_M, ~6 GB VRAM)
+OLLAMA_MODEL   = "gokturk-9b"         # Colab'da Bilge 9B'den eğitilen Göktürk (GGUF Q4_K_M, ~6 GB VRAM)
 LOCAL_MODEL    = OLLAMA_MODEL         # Sohbet sekmesinin yerel modeli
 PROJEBOT_MODEL = ""                   # Projebot sekmesi: kullanıcı Ayarlar'dan ekler
 OLLAMA_TIMEOUT = 120                  # saniye
@@ -78,7 +79,7 @@ GROQ_MODEL   = "qwen/qwen3.8-27b"
 GROQ_TIMEOUT = 60
 
 # ── Hugging Face API (GPU'suz sistemler için) ─────────────────────────────────
-# HF Spaces'te çalışan Coode API'sine bağlanmak için bu değerleri doldur.
+# HF Spaces'te çalışan Göktürk API'sine bağlanmak için bu değerleri doldur.
 # Boş bırakılırsa Ollama veya yerel model kullanılır.
 HF_API_URL = ""    # örn: "https://your-username-coode-api.hf.space"
 HF_API_KEY = ""    # HF_API_URL doldurulduysa buraya HF token koy (opsiyonel)
