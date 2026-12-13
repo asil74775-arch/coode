@@ -60,14 +60,14 @@ if not defined ISCC (
 if not defined ISCC goto :directinstall
 
 "%ISCC%" /Q installer.iss || goto :directinstall
-if not exist "dist\Coode_Setup_%APPVER%.exe" goto :directinstall
+if not exist "dist\Gokturk_Setup_%APPVER%.exe" goto :directinstall
 
 echo [5/5] Kurulum sihirbazi aciliyor...
 echo.
-echo  Setup dosyan hazir: %CD%\dist\Coode_Setup_%APPVER%.exe
+echo  Setup dosyan hazir: %CD%\dist\Gokturk_Setup_%APPVER%.exe
 echo  Bu dosyayi baska bilgisayarlara da kurabilirsin.
 echo.
-start "" /wait "dist\Coode_Setup_%APPVER%.exe"
+start "" /wait "dist\Gokturk_Setup_%APPVER%.exe"
 goto :done
 
 rem ---- Yedek: Inno yoksa dogrudan kur ---------------------------------------

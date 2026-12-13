@@ -4,13 +4,13 @@
 #   1. Açılışta GitHub'daki son sürüme bakar:
 #        https://api.github.com/repos/<GITHUB_REPO>/releases/latest
 #   2. Etiket (ör. v3.8.0) mevcut sürümden yeniyse "Güncellensin mi?" diye sorar.
-#   3. Evet → release'e eklenmiş Coode_Setup_*.exe indirilir, sessizce kurulur,
+#   3. Evet → release'e eklenmiş Gokturk_Setup_*.exe indirilir, sessizce kurulur,
 #      Göktürk kapanır ve yeni sürüm kendiliğinden açılır. Ayarlar / sohbetler korunur.
 #
 # Yeni sürüm yayınlamak (senin yapacağın):
 #   config.py → APP_VERSION ve installer.iss → AppVersion'ı artır → KUR.bat ile
 #   Setup.exe üret → GitHub'da Releases → "Draft a new release" → Tag: v3.8.0 →
-#   dist\Coode_Setup_3.8.0.exe dosyasını sürükle → Publish.
+#   dist\Gokturk_Setup_3.8.0.exe dosyasını sürükle → Publish.
 
 import json
 import os
@@ -81,7 +81,7 @@ class DownloadWorker(QThread):
 
     def run(self):
         try:
-            dest = os.path.join(tempfile.gettempdir(), "Coode_Update_Setup.exe")
+            dest = os.path.join(tempfile.gettempdir(), "Gokturk_Update_Setup.exe")
             req = urllib.request.Request(self._url, headers={"User-Agent": "GokturkApp"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 total = int(resp.headers.get("Content-Length", 0) or 0)

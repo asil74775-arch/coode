@@ -1,4 +1,4 @@
-﻿; installer.iss — Inno Setup betigi -> Coode_Setup.exe (Göktürk)
+﻿; installer.iss — Inno Setup betigi -> Gokturk_Setup.exe (Göktürk)
 ; KUR.bat otomatik derler. Elle: ISCC.exe installer.iss
 ; Kurulum klasoru ve AppId eski Coode ile ayni kalir: guncelleme ustune kurulur, sohbetler korunur.
 
@@ -20,7 +20,7 @@ DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=dist
-OutputBaseFilename=Coode_Setup_{#AppVersion}
+OutputBaseFilename=Gokturk_Setup_{#AppVersion}
 SetupIconFile=coode.ico
 UninstallDisplayIcon={app}\Gokturk.exe
 Compression=lzma2/max

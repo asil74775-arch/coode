@@ -10,12 +10,12 @@ KUR.bat şunları kendisi yapar:
 - Python yoksa kurar (winget ile) — kurduktan sonra KUR.bat'ı bir kez daha çalıştır
 - Gerekli paketleri ayrı bir ortama kurar (bilgisayarındaki Python'u kirletmez)
 - `Coode.exe`'yi oluşturur
-- `dist\Coode_Setup_3.7.2.exe` kurulum dosyasını oluşturur ve kurulum sihirbazını açar
+- `dist\Gokturk_Setup_3.7.2.exe` kurulum dosyasını oluşturur ve kurulum sihirbazını açar
 - Masaüstü + Başlat menüsü kısayolu ekler; Göktürk "Uygulamalar"dan kaldırılabilir
 
 İlk çalıştırma 5–10 dakika sürebilir (PySide6 büyük bir paket). Sonrakiler hızlıdır.
 
-`Coode_Setup_3.7.2.exe` dosyasını başka bilgisayarlara kopyalayıp doğrudan kurabilirsin;
+`Gokturk_Setup_3.7.2.exe` dosyasını başka bilgisayarlara kopyalayıp doğrudan kurabilirsin;
 orada Python gerekmez.
 
 ## İlk açılış

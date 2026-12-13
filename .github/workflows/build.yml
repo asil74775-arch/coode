@@ -34,12 +34,18 @@ jobs:
           gradle-version: '8.9'
       - name: APK derle
         working-directory: src/android
-        run: gradle assembleRelease --no-daemon --stacktrace
-      - run: cp src/android/app/build/outputs/apk/release/app-release.apk "Coode-${{ needs.prep.outputs.ver }}.apk"
+        # Maven sunucuları ara sıra kütüphane veremiyor: 3 kez dene
+        run: |
+          for i in 1 2 3; do
+            gradle assembleRelease --no-daemon --stacktrace --refresh-dependencies && exit 0
+            echo "Deneme $i basarisiz, 45 sn sonra tekrar"; sleep 45
+          done
+          exit 1
+      - run: cp src/android/app/build/outputs/apk/release/app-release.apk "Gokturk-${{ needs.prep.outputs.ver }}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: Coode-*.apk
+          path: Gokturk-*.apk
 
   windows:
     needs: prep
@@ -51,7 +57,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Coode.exe derle
+      - name: Gokturk.exe derle
         working-directory: src/desktop
         shell: pwsh
         run: |
@@ -69,7 +75,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: setup
-          path: src/desktop/dist/Coode_Setup_*.exe
+          path: src/desktop/dist/Gokturk_Setup_*.exe
 
   release:
     needs: [prep, apk, windows]
@@ -80,7 +86,7 @@ jobs:
         run: |
           unzip -o Coode_Kaynak.zip -d src
           if [ -f src/NOTLAR.md ]; then cp src/NOTLAR.md notes.md; else printf 'Gokturk yeni surum.\n' > notes.md; fi
-          printf '\nBilgisayar: Coode_Setup.exe dosyasını indirip çalıştır (eskisinin üzerine kurulur, sohbetlerin silinmez).\nTelefon: Coode.apk dosyasını indirip kur.\n' >> notes.md
+          printf '\nBilgisayar: Gokturk_Setup.exe dosyasını indirip çalıştır (eskisinin üzerine kurulur, sohbetlerin silinmez).\nTelefon: Gokturk.apk dosyasını indirip kur.\n' >> notes.md
       - uses: actions/download-artifact@v4
         with:
           path: out
@@ -88,8 +94,11 @@ jobs:
       - name: Sabit dosya adlari (indirme linkleri hic degismesin)
         run: |
           mkdir rel
-          cp out/Coode_Setup_*.exe rel/Coode_Setup.exe
-          cp out/Coode-*.apk rel/Coode.apk
+          cp out/Gokturk_Setup_*.exe rel/Gokturk_Setup.exe
+          cp out/Gokturk-*.apk rel/Gokturk.apk
+          # eski indirme linkleri (site, eski sürümler) bozulmasın diye aynı dosyaların eski adlı kopyaları
+          cp rel/Gokturk_Setup.exe rel/Coode_Setup.exe
+          cp rel/Gokturk.apk rel/Coode.apk
           ls -la rel
       - uses: softprops/action-gh-release@v2
         with:

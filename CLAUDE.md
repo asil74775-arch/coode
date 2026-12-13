@@ -17,6 +17,7 @@ Kullanıcı her güncelleme istediğinde değişiklik GitHub'da yayınlanır:
 - APK imzası değişmez: `android/app/coode.keystore`, alias `coode`.
 - Arayüzde emoji yok; alt yazı: "Göktürk bir yapay zekadır. Hatalı olabilir."
 - Uygulamanın adı 4.0.0'dan beri Göktürk. Değişmeyenler: paket com.coode.app, CoodeAndroid köprüsü, kurulum klasörü
-  Programs\Coode, installer AppId, Coode_Kaynak.zip, Release dosyaları Coode_Setup.exe / Coode.apk.
+  Programs\Coode, installer AppId, Coode_Kaynak.zip.
+  Release dosyaları 4.0.8'den beri Gokturk_Setup.exe / Gokturk.apk; eski linkler için Coode_Setup.exe / Coode.apk kopyaları da yüklenir.
 - Yerel model Göktürk 9B (Bilge-9B-base tabanlı): "Bilge ile geliştirilmiştir" + bilge.gov.tr/license gösterilir,
   TÜBİTAK onayı ima edilmez. Eğitim defteri: desktop/egitim/defter_olustur.py -> gokturk_bilge_9b_colab.ipynb.
