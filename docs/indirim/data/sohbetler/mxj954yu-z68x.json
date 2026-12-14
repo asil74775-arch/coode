@@ -15,18 +15,18 @@
    "urunler": [
     {
      "ad": "Hawk Gaming Chair Fab E1 Siyah Kumaş Oyuncu Koltuğu",
-     "fiyat": 7999.0,
+     "fiyat": 7999,
      "satici": "Amazon Türkiye/Hawk Gaming Chair",
      "link": "https://www.amazon.com.tr/dp/B0GPQKFJNT?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
      "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-e1-siyah-kumas-fiyati,1432926695.html",
      "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-e1-siyah-kumas.jpg",
-     "min60": 7989.0,
+     "min60": 7989,
      "cikis_yili": null,
      "teklif_sayisi": 18
     },
     {
      "ad": "xDrive 15'li Plus Gri-Siyah Kumaş Oyuncu Koltuğu",
-     "fiyat": 8449.0,
+     "fiyat": 8449,
      "satici": "Amazon Türkiye/xDrive",
      "link": "https://www.amazon.com.tr/dp/B0CRSM6M6B?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
      "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -37,29 +37,34 @@
     },
     {
      "ad": "Hawk Gaming Chair Fab V4 Siyah Kumaş Oyuncu Koltuğu",
-     "fiyat": 8499.0,
+     "fiyat": 8499,
      "satici": "n11/hawkchair",
      "link": "https://www.n11.com/urun/hawk-gaming-chair-fab-v4-oyuncu-koltugu-31180162?magaza=hawkchair",
      "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawkchair-hawk-kumas-fab-v4-fiyati,1434038221.html",
      "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawkchair-hawk-kumas-fab-v4.jpg",
-     "min60": 8069.0,
+     "min60": 8069,
      "cikis_yili": null,
      "teklif_sayisi": 57
     },
     {
      "ad": "Hawk Gaming Chair Fab V5 Antrasit Kumaş Oyuncu Koltuğu",
-     "fiyat": 8499.0,
+     "fiyat": 8499,
      "satici": "n11/hawkchair",
      "link": "https://www.n11.com/urun/hawk-gaming-chair-fab-v5-oyuncu-koltugu-31180518?magaza=hawkchair",
      "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v5-fiyati,1761781510.html",
      "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-v5.jpg",
-     "min60": 8069.0,
+     "min60": 8069,
      "cikis_yili": null,
      "teklif_sayisi": 9
     }
    ]
+  },
+  {
+   "rol": "kullanici",
+   "metin": "neden fascholle dynamic değil",
+   "zaman": "2026-12-14T19:00:28.295Z"
   }
  ],
- "durum": "hazir",
- "guncellendi": "2026-12-11T20:26:25+03:00"
+ "durum": "bekliyor",
+ "guncellendi": "2026-12-14T19:00:28.295Z"
 }
