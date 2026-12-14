@@ -311,8 +311,13 @@ if OZEL:
 EOS_ID = tokenizer.convert_tokens_to_ids("<|im_end|>") if OZEL else tokenizer.eos_token_id
 if tokenizer.pad_token is None:
     tokenizer.pad_token = tokenizer.eos_token
-tokenizer.chat_template = CHAT_TEMPLATE
-durum(f"Model yüklendi, GPU bellek {torch.cuda.memory_allocated() / 1e9:.1f} GB · ChatML özel token: {OZEL} · EOS {tokenizer.eos_token!r}")
+# Cevap sonu işareti: ChatML özel token değilse Bilge'nin kendi bitiş token'ı kullanılır.
+# Böylece model cevabı bitirince doğrudan EOS üretir ve durur (llama.cpp EOS'ta kesin durur).
+BITIS = "<|im_end|>" if OZEL else tokenizer.eos_token
+ESABLON = CHAT_TEMPLATE.replace("<|im_end|>", BITIS)
+tokenizer.chat_template = ESABLON
+open(f"{DRIVE}/bitis.txt", "w", encoding="utf-8").write(BITIS)
+durum(f"Model yüklendi, GPU bellek {torch.cuda.memory_allocated() / 1e9:.1f} GB · ChatML özel token: {OZEL} · EOS {tokenizer.eos_token!r} · cevap sonu {BITIS!r}")
 """)
 
 code(r"""
@@ -331,7 +336,7 @@ ozel_sayi = len(ornekler)
 
 # Genel Türkçe talimat verisi (temel model sohbet etmeyi buradan öğrenir). İlk bulunan kullanılır.
 ADAYLAR = ["merve/turkish_instructions", "TFLai/Turkish-Alpaca", "malhajar/alpaca-gpt4-tr",
-           "atasoglu/databricks-dolly-15k-tr", "BrewInteractive/alpaca-tr"]
+           "atasoglu/databricks-dolly-15k-tr", "BrewInteractive/alpaca-tr", "umarigan/openhermes_tr"]
 def sutun(row, adlar):
     for a in adlar:
         for k in row:
@@ -360,7 +365,69 @@ for ad in ADAYLAR:
         if len(genel) >= GENEL_ORNEK:
             break
     durum(f"Genel veri: {ad} -> toplam {len(genel)}")
+# Genel veri gelmediyse ve Groq anahtarı varsa: Groq'taki büyük model genel Türkçe soru-cevap üretir
+GENEL_EK = f"{DRIVE}/groq_genel.jsonl"
+if os.path.exists(GENEL_EK):
+    genel += [json.loads(l) for l in open(GENEL_EK, encoding="utf-8") if l.strip()]
+if len(genel) < GENEL_ORNEK // 2 and GROQ_KEY.strip():
+    import requests
+    ogretmen = globals().get("TEACHER") or groq_model_bul()
+    def groq_metin(msgs, mt=1400):
+        for _ in range(6):
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=120,
+                headers={"Authorization": f"Bearer {GROQ_KEY}"},
+                json={"model": ogretmen, "messages": msgs, "temperature": 0.6, "max_tokens": mt, "reasoning_format": "hidden"})
+            if r.status_code == 429:
+                bekle = float(r.headers.get("retry-after", 20))
+                if bekle > 600 or "per day" in r.text:
+                    raise RuntimeError("GUNLUK_LIMIT")
+                time.sleep(min(bekle, 60) + 1); continue
+            if r.status_code >= 500:
+                time.sleep(10); continue
+            r.raise_for_status()
+            return (r.json()["choices"][0]["message"].get("content") or "").strip()
+        return ""
+    GENEL_KONU = ["Türk tarihi", "Osmanlı tarihi", "Cumhuriyet tarihi", "dünya tarihi", "Türkiye coğrafyası", "dünya coğrafyası",
+        "fizik", "kimya", "biyoloji", "matematik", "Türk edebiyatı", "dünya edebiyatı", "sağlık ve beslenme", "günlük hayat",
+        "teknoloji", "bilgisayar ve internet", "ekonomi ve para", "spor", "sanat ve müzik", "felsefe", "Türkçe dil bilgisi",
+        "yemek ve mutfak", "astronomi", "çevre ve iklim", "psikoloji", "ders çalışma ve sınavlar", "iş ve kariyer", "hukuk temel bilgileri"]
+    CEVAP_SYS = ("Türkçe cevap ver. Doğru, net ve konuya uygun uzunlukta yaz; gerekirse başlık ve madde kullan. "
+                 "Emin olmadığın bilgiyi yazma. Emoji kullanma. Kendinden, yapay zekadan ya da modelden bahsetme.")
+    bitis_t = time.time() + 40 * 60
+    durum(f"Genel veri az ({len(genel)}); Groq ile genel soru-cevap üretiliyor (en fazla 40 dk)")
+    try:
+        while ogretmen and len(genel) < GENEL_ORNEK and time.time() < bitis_t:
+            for konu in random.sample(GENEL_KONU, len(GENEL_KONU)):
+                if len(genel) >= GENEL_ORNEK or time.time() > bitis_t: break
+                liste = groq_metin([{"role": "user", "content": f"'{konu}' konusunda birbirinden farklı 8 Türkçe soru ya da istek yaz "
+                    "(bazıları kısa soru, bazıları 'anlat', 'özetle', 'karşılaştır' gibi istek olsun). Yalnızca soruları, her satıra bir tane yaz."}], 600)
+                for q in [re.sub(r"^\s*[-*\d.)]+\s*", "", l).strip() for l in liste.splitlines()]:
+                    if len(q) < 8: continue
+                    a = groq_metin([{"role": "system", "content": CEVAP_SYS}, {"role": "user", "content": q}])
+                    if len(a) < 20: continue
+                    o = {"messages": [{"role": "user", "content": q}, {"role": "assistant", "content": a}]}
+                    genel.append(o)
+                    with open(GENEL_EK, "a", encoding="utf-8") as f:
+                        f.write(json.dumps(o, ensure_ascii=False) + "\n")
+                durum(f"Groq genel veri: {len(genel)}")
+    except RuntimeError as e:
+        durum("Groq günlük limiti doldu, eldekilerle devam.")
+if len(genel) < 300:
+    raise SystemExit(f"Genel Türkçe veri yüklenemedi (yalnızca {len(genel)} örnek). Bu durumda model her soruya kimlik cevabı verir. "
+                     "Ayarlar'a GROQ_KEY ekleyip bu hücreyi tekrar çalıştır ya da Hugging Face'te çalışan bir Türkçe talimat veri setinin adını ADAYLAR listesine ekle.")
 ornekler += genel
+
+# Kimlik örnekleri toplamın %5'ini geçmesin; yoksa model her soruya 'beni şu yaptı' der
+def kimlik_mi(o):
+    if any(m.get("tool_calls") for m in o["messages"]): return False
+    a = " ".join(m.get("content") or "" for m in o["messages"] if m["role"] == "assistant")
+    return "Şentürk" in a or "Ben Göktürk" in a
+kimlik = [o for o in ornekler if kimlik_mi(o)]
+sinir = max(40, len(ornekler) // 20)
+if len(kimlik) > sinir:
+    random.Random(3).shuffle(kimlik)
+    ornekler = [o for o in ornekler if not kimlik_mi(o)] + kimlik[:sinir]
+    durum(f"Kimlik örnekleri {len(kimlik)} -> {sinir} (toplamın %5'i)")
 
 # Kullanıcı adını kişiselleştir
 for o in ornekler:
@@ -403,7 +470,7 @@ def ornekle(msgs):
             return None
         a = kodla(on[len(onceki):]); ids += a; lab += [-100] * len(a)
         c = kodla(tam[len(on):])
-        if not OZEL:
+        if EOS_ID not in c:          # bitiş token'ı metinden tanınmadıysa elle ekle
             c = c + [EOS_ID]
         ids += c; lab += c
         onceki = tam
@@ -472,7 +539,7 @@ def sor(msgs, tools=None):
     t = yaz(msgs, tools, gen=True)
     g = tokenizer(t, return_tensors="pt", add_special_tokens=False).to("cuda")
     o = model.generate(**g, max_new_tokens=300, temperature=0.3, do_sample=True, eos_token_id=EOS_ID)
-    return tokenizer.decode(o[0][g.input_ids.shape[1]:], skip_special_tokens=False).split("<|im_end|>")[0]
+    return tokenizer.decode(o[0][g.input_ids.shape[1]:], skip_special_tokens=False).split(BITIS)[0].split("<|im_end|>")[0]
 d1 = sor([{"role": "user", "content": "Seni kim yaptı?"}])
 d2 = sor([{"role": "user", "content": "Merhaba, kendini tanıtır mısın?"}])
 d3 = sor([{"role": "system", "content": KOD_SYSTEM + "\n\nÇalışma klasörü: C:/Gokturk"},
@@ -551,8 +618,10 @@ else:
     shutil.copy(Q4, hedef_gguf)
     os.remove(F16)
 
+_b = f"{DRIVE}/bitis.txt"
+BITIS = globals().get("BITIS") or (open(_b, encoding="utf-8").read().strip() if os.path.exists(_b) else "<|im_end|>")
 with open(f"{DRIVE}/chat_template.jinja", "w", encoding="utf-8") as f:
-    f.write(CHAT_TEMPLATE)
+    f.write(CHAT_TEMPLATE.replace("<|im_end|>", BITIS))
 # Ollama ile kullanmak isteyenler için (isteğe bağlı)
 SABLON = '''{{- if .System }}<|im_start|>system
 {{ .System }}<|im_end|>
@@ -562,13 +631,15 @@ SABLON = '''{{- if .System }}<|im_start|>system
 </tool_response>{{ else }}{{ .Role }}
 {{ .Content }}{{ end }}<|im_end|>
 {{ end }}<|im_start|>assistant
-'''
+'''.replace("<|im_end|>", BITIS)
 with open(f"{DRIVE}/Modelfile", "w", encoding="utf-8") as f:
     f.write(f"FROM ./{MODEL_ADI}.gguf\n")
     Q3 = chr(34) * 3
     f.write('TEMPLATE ' + Q3 + SABLON + Q3 + '\n')
     f.write('SYSTEM ' + Q3 + DEFAULT_SYS + Q3 + '\n')
     f.write('PARAMETER stop "<|im_end|>"\nPARAMETER stop "<|im_start|>"\n')
+    if BITIS != "<|im_end|>":
+        f.write(f'PARAMETER stop "{BITIS}"\n')
     f.write("PARAMETER num_ctx 8192\nPARAMETER temperature 0.4\n")
 with open(f"{DRIVE}/YEREL_MODEL_KUR.bat", "w", encoding="utf-8", newline="\r\n") as f:
     f.write(KUR_BAT)

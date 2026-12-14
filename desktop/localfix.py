@@ -169,3 +169,66 @@ def friendly(code: int, text: str) -> str:
     if overflow(text) is not None:
         return "Sohbet yerel modelin belleğine sığmadı. Yeni bir sohbet açıp tekrar dene."
     return f"{code}: {text[:300]}"
+
+
+# ── İnternet araması (yerel sohbet) ──────────────────────────────────────────
+# Küçük yerel model araç çağırmayı güvenilir yapamıyor. Bu yüzden bilgi isteyen sorularda
+# uygulama önce kendisi arar, sonuçları sistem mesajına koyar; model bunlara dayanarak cevaplar.
+_SELF = re.compile(r"\b(sen|seni|senin|sana|adın|kimsin|nasılsın|merhaba|selam|naber|teşekkür|sağ ?ol|eyvallah|"
+                   r"günaydın|iyi geceler)\b", re.I)
+_ACIK = re.compile(r"\b(ara|arat|araştır|internet\w*|google|web\w*|güncel|bugün\w*|şu an|son dakika|haber\w*|fiyat\w*|"
+                   r"kaç (tl|lira|dolar)|dolar|euro|döviz|altın|borsa|hava durumu|maç\w*|skor\w*|deprem\w*|seçim\w*|"
+                   r"202[0-9])\b", re.I)
+_BILGI = re.compile(r"(\?\s*$|\b(kimdir|kim|nedir|ne demek|ne zaman|nerede|nereye|neden|niçin|nasıl|kaç|hangi|"
+                    r"özetle|anlat|açıkla|hakkında|tarih\w*|bilgi ver|listele)\b)", re.I)
+_KOD = re.compile(r"(```|\bdef |\bimport |\bprint\(|\bhata\b.*\bkod|\bkod\w*\b)", re.I)
+
+
+def needs_search(text: str) -> bool:
+    t = (text or "").strip()
+    if len(t) < 6 or _KOD.search(t):
+        return False
+    if _ACIK.search(t):
+        return True
+    if _SELF.search(t) and len(t.split()) <= 6:
+        return False
+    return bool(_BILGI.search(t)) and len(t.split()) >= 2
+
+
+def search_query(text: str) -> str:
+    q = re.sub(r"\b(internette|google'?da|webde|ara(t|ştır)?|bana|lütfen|bul|söyle|anlat|açıkla|özetle)\b", " ",
+               text or "", flags=re.I)
+    q = re.sub(r"\s+", " ", q).strip(" ?.!,")
+    return (q or text or "")[:120]
+
+
+def web_context(query: str, pages: int = 2, per_page: int = 1800) -> tuple[str, list]:
+    """Arar, ilk sayfaların metnini de okur. (sistem mesajına eklenecek metin, [(başlık, adres)]) döner."""
+    from agent import _search_ddg, _search_bing
+    from kod_tools import fetch_url
+    res = []
+    for eng in (_search_ddg, _search_bing):
+        try:
+            res = eng(query)
+        except Exception:
+            res = []
+        if res:
+            break
+    res = [r for r in res if r[1].startswith("http")][:5]
+    if not res:
+        return "", []
+    parts = []
+    for i, (t, u, s) in enumerate(res, 1):
+        body = ""
+        if i <= pages:
+            try:
+                txt = fetch_url(u)
+                if not txt.startswith("Sayfa açılamadı"):
+                    body = re.sub(r"\s+", " ", txt)[:per_page]
+            except Exception:
+                pass
+        parts.append(f"[{i}] {t}\nAdres: {u}\nÖzet: {s}" + (f"\nSayfadan: {body}" if body else ""))
+    text = ("İnternette \"" + query + "\" için arama yaptın. Sonuçlar aşağıda. Cevabını bu sonuçlara dayandır, "
+            "uydurma; sonuçlarda olmayanı bilmiyorsan söyle. Türkçe, düzenli ve kısa yaz. "
+            "Kaynak listesi yazma, uygulama ekliyor.\n\n" + "\n\n".join(parts))
+    return text, [(t, u) for t, u, _ in res]

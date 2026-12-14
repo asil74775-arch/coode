@@ -267,6 +267,9 @@ class GenerateWorker(QThread):
         self._model    = model        # Groq için model zorlaması
         self._full     = ""
 
+    def _finish(self):
+        self.finished.emit(self._full)
+
     def run(self):
         try:
             backend = self._backend or _get_backend()
@@ -304,7 +307,7 @@ class GenerateWorker(QThread):
                 if tok:
                     self._full += tok
                     self.token.emit(tok)
-            self.finished.emit(self._full)
+            self._finish()
         except Exception as e:
             self.error.emit(_friendly_error(e))
 
@@ -317,7 +320,7 @@ class GenerateWorker(QThread):
         except Exception as e:
             self.error.emit(f"Yerel model hatası: {str(e)[:200]}")
             return
-        self.finished.emit(self._full)
+        self._finish()
 
     def _run_ollama(self):
         if not ollama_has_model() and _engine_installed():
@@ -346,14 +349,14 @@ class GenerateWorker(QThread):
         except requests.RequestException:
             self.error.emit("Yerel modele ulaşılamadı. Ollama açık mı?")
             return
-        self.finished.emit(self._full)
+        self._finish()
 
     def _run_hf(self):
         try:
             for tok in _hf_stream(self._messages):
                 self._full += tok
                 self.token.emit(tok)
-            self.finished.emit(self._full)
+            self._finish()
         except Exception as e:
             # HF başarısız olursa Ollama'ya düş
             print(f"[llm] HF API başarısız ({e}), Ollama'ya geçiliyor...")
@@ -379,7 +382,41 @@ class GenerateWorker(QThread):
         for tok in streamer:
             self._full += tok
             self.token.emit(tok)
+        self._finish()
+
+
+class LocalChatWorker(GenerateWorker):
+    """Yerel model sohbeti: soru bilgi istiyorsa önce internette arar, sonuçları modele verir."""
+    step = Signal(str)
+
+    def __init__(self, messages: list[dict], query: str):
+        super().__init__([dict(m) for m in messages], backend="ollama")
+        self._query = query
+        self._src = []
+
+    def _finish(self):
+        # Kaynakları model yazmadıysa uygulama ekler
+        if self._src and "http" not in self._full:
+            extra = "\n\n**Kaynaklar**\n" + "\n".join(f"- [{t or u}]({u})" for t, u in self._src[:3])
+            self._full += extra
+            self.token.emit(extra)
         self.finished.emit(self._full)
+
+    def run(self):
+        try:
+            import localfix
+            if mem.get_pref("local_web_search", True) and localfix.needs_search(self._query):
+                q = localfix.search_query(self._query)
+                self.step.emit(f"web_search  {q[:60]}")
+                ctx, self._src = localfix.web_context(q)
+                if ctx:
+                    if self._messages and self._messages[0].get("role") == "system":
+                        self._messages[0]["content"] = (self._messages[0].get("content") or "") + "\n\n" + ctx
+                    else:
+                        self._messages.insert(0, {"role": "system", "content": ctx})
+            self._run_ollama()
+        except Exception as e:
+            self.error.emit(str(e)[:300])
 
 
 # ── Sekme bilgisi ─────────────────────────────────────────────────────────────

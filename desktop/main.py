@@ -974,7 +974,13 @@ class ChatPanel(QWidget):
         local_sel = opt is not None and opt["kind"] == "local" and local_available()
         use_agent = should_use_agent(text) and (bool(_gk()) or local_sel)
 
-        if use_agent and local_sel:
+        if use_agent and local_sel and not _local_action(text):
+            # Yerel sohbet: büyük araç listesi küçük modeli şaşırtıyor; bilgi sorusuysa uygulama
+            # önce internette arar, sonuçları modele verir
+            from llm import LocalChatWorker
+            self._worker = LocalChatWorker(messages, text)
+            self._worker.step.connect(self._on_agent_step)
+        elif use_agent and local_sel:
             # Yerel Göktürk de ajan olarak çalışır: araçları (arama, dosya, alarm…) kendisi çağırır
             from llm import local_agent_api
             api, lm = local_agent_api()
@@ -1882,6 +1888,20 @@ class ChatTabsContainer(QWidget):
 
 
 # ── Ana Pencere ───────────────────────────────────────────────────────────────
+_ACTION_RE = None
+
+
+def _local_action(text: str) -> bool:
+    """Yerel modelde araç gerektiren işler (alarm, uygulama açma, dosya…) ajana gider."""
+    global _ACTION_RE
+    import re
+    if _ACTION_RE is None:
+        _ACTION_RE = re.compile(r"\b(alarm\w*|hatırlat\w*|zamanlayıcı|uygulama\w*|programı|aç(ar mısın)?|kapat\w*|"
+                                r"başlat|dosya\w*|klasör\w*|masaüstü\w*|ekran görüntüsü|ses(i|ini)? (aç|kapa|kıs)|"
+                                r"müzik|şarkı|youtube|whatsapp|mesaj gönder|ara(?= \+?\d)|not al|takvim\w*)\b", re.I)
+    return bool(_ACTION_RE.search(text or ""))
+
+
 class MainWindow(QMainWindow):
     def eventFilter(self, obj, ev):
         """Ctrl+Sol / Ctrl+Sağ: soldaki / sağdaki moda geçer.

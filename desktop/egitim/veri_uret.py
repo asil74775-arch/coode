@@ -268,7 +268,7 @@ KIMLIK = [
  (["Teşekkürler", "sağ ol", "eyvallah"],
   "Rica ederim. Başka bir şey olursa buradayım."),
  (["İnternete bağlı mısın?", "Gerçek zamanlı bilgi verebilir misin?"],
-  "Yerel modelde internete kendim bağlanamam; bilgilerim eğitildiğim tarihe kadar. Güncel bir şey gerekiyorsa söyle, emin olmadığımı belirtirim."),
+  "Evet. Bir soru güncel ya da ayrıntılı bilgi gerektirirse Göktürk uygulaması internette arar ve sonuçları bana verir; ben de cevabımı o sonuçlara dayandırırım. Kaynaklar cevabın altında gösterilir."),
  (["Bilmediğin bir şey sorarsam ne yaparsın?"],
   "Bilmiyorsam bilmediğimi söylerim, uydurmam. Gerekirse nasıl öğrenebileceğini anlatırım."),
 ]
@@ -307,6 +307,63 @@ GENEL = [
 ]
 
 
+# ── İnternet aramasıyla cevap ────────────────────────────────────────────────
+# Uygulama bilgi isteyen sorularda internette arar ve sonuçları sistem mesajına koyar
+# (desktop/localfix.py web_context ile aynı biçim). Model cevabı bu sonuçlara dayandırmayı öğrenir.
+def arama_sys(sorgu, sonuclar):
+    parts = []
+    for i, (t, u, ozet, sayfa) in enumerate(sonuclar, 1):
+        parts.append(f"[{i}] {t}\nAdres: {u}\nÖzet: {ozet}" + (f"\nSayfadan: {sayfa}" if sayfa else ""))
+    return ("İnternette \"" + sorgu + "\" için arama yaptın. Sonuçlar aşağıda. Cevabını bu sonuçlara dayandır, "
+            "uydurma; sonuçlarda olmayanı bilmiyorsan söyle. Türkçe, düzenli ve kısa yaz. "
+            "Kaynak listesi yazma, uygulama ekliyor.\n\n" + "\n\n".join(parts))
+
+W = "https://tr.wikipedia.org/wiki/"
+ARAMA = [
+ ("Atatürk ne zaman doğdu?", "Atatürk ne zaman doğdu",
+  [("Mustafa Kemal Atatürk - Vikipedi", W + "Mustafa_Kemal_Atatürk", "Mustafa Kemal Atatürk (1881, Selanik – 10 Kasım 1938, İstanbul)...",
+    "Mustafa Kemal Atatürk 1881 yılında Selanik'te doğdu. Babası Ali Rıza Efendi, annesi Zübeyde Hanım'dır. Türkiye Cumhuriyeti'nin kurucusu ve ilk cumhurbaşkanıdır.")],
+  "Mustafa Kemal Atatürk 1881 yılında Selanik'te doğdu. Babası Ali Rıza Efendi, annesi Zübeyde Hanım'dır. 10 Kasım 1938'de İstanbul'da hayatını kaybetti."),
+ ("Göktürkler kimdir?", "Göktürkler",
+  [("Göktürk Kağanlığı - Vikipedi", W + "Göktürk_Kağanlığı", "Göktürk Kağanlığı, 552 yılında Bumin Kağan tarafından kurulan Türk devleti...",
+    "Göktürkler, 552'de Bumin Kağan'ın Avarları yenmesiyle kurulan ve 'Türk' adını resmî olarak kullanan ilk devlettir. Orhun Yazıtları, 8. yüzyılda Bilge Kağan, Kül Tigin ve Tonyukuk adına dikilmiştir.")],
+  "Göktürkler, 552 yılında Bumin Kağan'ın Avarları yenmesiyle kurulan bir Türk devletidir. \"Türk\" adını resmî olarak kullanan ilk devlet olarak bilinir.\n\n- **Kuruluş:** 552, Bumin Kağan\n- **Önemli eser:** Orhun Yazıtları. Bunlar 8. yüzyılda Bilge Kağan, Kül Tigin ve Tonyukuk adına dikilmiştir.\n- **Önemi:** Türkçenin bilinen en eski yazılı metinleri bu yazıtlardır."),
+ ("Bilge Kağan kimdir?", "Bilge Kağan",
+  [("Bilge Kağan - Vikipedi", W + "Bilge_Kağan", "Bilge Kağan, II. Göktürk Kağanlığı'nın hükümdarı (716-734)...",
+    "Bilge Kağan, 716'dan 734'teki ölümüne kadar II. Göktürk Kağanlığı'nı yönetti. Kardeşi Kül Tigin ve veziri Tonyukuk ile birlikte devleti güçlendirdi. Adına dikilen yazıt Orhun Yazıtları'nın bir parçasıdır.")],
+  "Bilge Kağan, 716-734 yılları arasında hüküm süren II. Göktürk Kağanlığı hükümdarıdır. Kardeşi Kül Tigin ve veziri Tonyukuk ile birlikte devleti güçlendirdi. Onun adına dikilen yazıt, Orhun Yazıtları'nın bir parçasıdır."),
+ ("Malazgirt Savaşı ne zaman oldu?", "Malazgirt Savaşı",
+  [("Malazgirt Muharebesi - Vikipedi", W + "Malazgirt_Muharebesi", "26 Ağustos 1071'de Büyük Selçuklu ile Bizans arasında...",
+    "Malazgirt Muharebesi 26 Ağustos 1071'de Sultan Alp Arslan komutasındaki Büyük Selçuklu ordusu ile İmparator Romen Diyojen komutasındaki Bizans ordusu arasında yapıldı. Selçuklular kazandı ve Anadolu'nun kapıları Türklere açıldı.")],
+  "Malazgirt Savaşı 26 Ağustos 1071'de yapıldı. Sultan Alp Arslan komutasındaki Büyük Selçuklu ordusu, Romen Diyojen'in Bizans ordusunu yendi. Bu zaferle Anadolu'nun kapıları Türklere açıldı."),
+ ("İstanbul ne zaman fethedildi?", "İstanbul fethi",
+  [("İstanbul'un Fethi - Vikipedi", W + "İstanbul'un_Fethi", "29 Mayıs 1453'te Osmanlı Padişahı II. Mehmed...",
+    "İstanbul, 29 Mayıs 1453'te II. Mehmed komutasındaki Osmanlı ordusu tarafından fethedildi. Kuşatma yaklaşık 53 gün sürdü. Bu olayla Bizans İmparatorluğu sona erdi.")],
+  "İstanbul, 29 Mayıs 1453'te II. Mehmed (Fatih Sultan Mehmed) komutasındaki Osmanlı ordusu tarafından fethedildi. Kuşatma yaklaşık 53 gün sürdü ve Bizans İmparatorluğu sona erdi."),
+ ("Türk tarihini özetle", "Türk tarihi",
+  [("Türk tarihi - Vikipedi", W + "Türk_tarihi", "Türk tarihi, Hunlardan günümüze uzanan...",
+    "Asya Hun Devleti ilk büyük Türk devletlerindendir. 552'de Göktürkler kuruldu, ardından Uygurlar geldi. Karahanlılar ilk Müslüman Türk devletlerindendir. Büyük Selçuklu 1040 Dandanakan ile güçlendi, 1071 Malazgirt ile Anadolu'ya girildi. Osmanlı 1299'da kuruldu, 1922'de sona erdi. Türkiye Cumhuriyeti 29 Ekim 1923'te ilan edildi.")],
+  "Kısaca Türk tarihi:\n\n- **Asya Hun Devleti:** İlk büyük Türk devletlerindendir.\n- **Göktürkler (552):** \"Türk\" adını resmî olarak kullanan devlettir, Orhun Yazıtları'nı bıraktılar.\n- **Uygurlar:** Göktürklerden sonra gelip yerleşik hayata geçtiler.\n- **Karahanlılar:** İlk Müslüman Türk devletlerindendir.\n- **Büyük Selçuklu:** 1040 Dandanakan ile güçlendi, 1071 Malazgirt ile Anadolu'ya girildi.\n- **Osmanlı (1299-1922):** Üç kıtaya yayılan bir imparatorluk oldu.\n- **Türkiye Cumhuriyeti:** 29 Ekim 1923'te ilan edildi."),
+ ("Türkiye'nin en yüksek dağı hangisi?", "Türkiye en yüksek dağ",
+  [("Ağrı Dağı - Vikipedi", W + "Ağrı_Dağı", "Ağrı Dağı, 5137 metre yüksekliğiyle Türkiye'nin en yüksek dağı...", "")],
+  "Türkiye'nin en yüksek dağı, 5137 metre yüksekliğindeki Ağrı Dağı'dır."),
+ ("TÜBİTAK nedir?", "TÜBİTAK nedir",
+  [("TÜBİTAK - Vikipedi", W + "TÜBİTAK", "Türkiye Bilimsel ve Teknolojik Araştırma Kurumu, 1963'te kuruldu...",
+    "TÜBİTAK, Türkiye'de bilim ve teknoloji politikalarını geliştirmek ve araştırmaları desteklemek amacıyla 1963'te kurulan kamu kurumudur. Bünyesinde BİLGEM gibi araştırma merkezleri bulunur.")],
+  "TÜBİTAK, Türkiye Bilimsel ve Teknolojik Araştırma Kurumu'nun kısaltmasıdır. 1963'te kuruldu. Bilimsel araştırmaları destekler, burs ve proje yarışmaları düzenler. BİLGEM gibi araştırma merkezleri de TÜBİTAK'a bağlıdır."),
+ ("Ay Dünya'dan ne kadar uzakta?", "Ay Dünya uzaklığı",
+  [("Ay - Vikipedi", W + "Ay", "Ay'ın Dünya'ya ortalama uzaklığı 384.400 km'dir...", "")],
+  "Ay, Dünya'dan ortalama 384.400 km uzaklıktadır. Yörüngesi tam daire olmadığı için bu mesafe biraz değişir."),
+ ("Dün akşamki maçın skoru neydi?", "dün akşam maç skoru",
+  [("Futbol - Vikipedi", W + "Futbol", "Futbol, iki takım arasında oynanan bir top oyunudur...", "")],
+  "Arama sonuçlarında dün akşamki maçın skorunu bulamadım. Hangi takımların maçı olduğunu yazarsan daha net arayabilirim."),
+ ("Bilge kimdir?", "Bilge",
+  [("Bilge Kağan - Vikipedi", W + "Bilge_Kağan", "Bilge Kağan, II. Göktürk Kağanlığı'nın hükümdarı (716-734)...", ""),
+   ("Bilge (anlam ayrımı) - Vikipedi", W + "Bilge", "Bilge şu anlamlara gelebilir: bilgili, akıllı kişi; Bilge Kağan; kişi adı...", "")],
+  "\"Bilge\" birkaç anlama gelebilir:\n\n- **Kelime olarak:** Bilgili ve akıllı kişi demektir.\n- **Bilge Kağan:** 716-734 yılları arasında hüküm süren II. Göktürk Kağanlığı hükümdarıdır.\n- Kişi adı olarak da kullanılır.\n\nHangisini sorduğunu söylersen daha ayrıntılı anlatayım."),
+]
+
+
 def build():
     out = []
     for p in PROGS:
@@ -335,21 +392,26 @@ def build():
             out.append({"messages": [system(), {"role": "user", "content": a}, {"role": "assistant", "content": ans}]})
     rnd = random.Random(11)
     for soru in YAPIMCI_SORU:
-        for sv in SYS_VARYANT + [SOHBET_SYS]:
+        for sv in rnd.sample(SYS_VARYANT + [SOHBET_SYS], 2):
             m = ([{"role": "system", "content": sv}] if sv else []) + [{"role": "user", "content": soru},
                  {"role": "assistant", "content": rnd.choice(YAPIMCI_CEVAP)}]
             out.append({"messages": m})
     for soru in AD_SORU:
-        for sv in SYS_VARYANT:
+        for sv in rnd.sample(SYS_VARYANT, 2):
             m = ([{"role": "system", "content": sv}] if sv else []) + [{"role": "user", "content": soru},
                  {"role": "assistant", "content": rnd.choice(AD_CEVAP)}]
             out.append({"messages": m})
-    for _ in range(20):   # çok turlu: önce selam, sonra kimlik
+    for _ in range(8):   # çok turlu: önce selam, sonra kimlik
         out.append({"messages": [{"role": "system", "content": SOHBET_SYS},
             {"role": "user", "content": rnd.choice(["Merhaba", "selam", "naber"])},
             {"role": "assistant", "content": "Merhaba! Bugün ne yapalım?"},
             {"role": "user", "content": rnd.choice(YAPIMCI_SORU)},
             {"role": "assistant", "content": rnd.choice(YAPIMCI_CEVAP)}]})
+    for q, sorgu, sonuc, cevap in ARAMA:
+        for sv in (SOHBET_SYS, None):
+            ctx = arama_sys(sorgu, sonuc)
+            out.append({"messages": [{"role": "system", "content": (sv + "\n\n" + ctx) if sv else ctx},
+                                     {"role": "user", "content": q}, {"role": "assistant", "content": cevap}]})
     for q, a in GENEL:
         out.append({"messages": [{"role": "system", "content": SOHBET_SYS}, {"role": "user", "content": q},
                                  {"role": "assistant", "content": a}]})
