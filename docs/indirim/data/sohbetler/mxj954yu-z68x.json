@@ -63,8 +63,14 @@
    "rol": "kullanici",
    "metin": "neden fascholle dynamic değil",
    "zaman": "2026-12-14T19:00:28.295Z"
+  },
+  {
+   "rol": "bot",
+   "zaman": "2026-12-14T22:01:35+03:00",
+   "metin": "Sorduğun Fascolle Dynamic modeli şu anki güncel listemizde ve stoklarımızda yer almıyor. Hatta şu an gelen aday ürünler arasında sadece Samsung akıllı telefonlar bulunuyor. Fascolle Dynamic veya bütçene uygun diğer oyuncu koltuklarını tekrar inceleyebilmem için koltuk aramasını yenileyebiliriz.",
+   "urunler": []
   }
  ],
- "durum": "bekliyor",
- "guncellendi": "2026-12-14T19:00:28.295Z"
+ "durum": "hazir",
+ "guncellendi": "2026-12-14T22:01:35+03:00"
 }
