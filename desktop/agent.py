@@ -552,9 +552,9 @@ def _local_create(api: str, kwargs: dict):
     body.update(localfix.SAMPLING)
     body["max_tokens"] = min(int(body.get("max_tokens") or 1536), 1536)
     body["stop"] = localfix.STOP if body.get("tools") else localfix.STOP_NO_TOOLS
-    r = requests.post(api, json=body, timeout=600)
+    r = localfix.post(api, body)
     if r.status_code >= 400:
-        raise RuntimeError(f"{r.status_code}: {r.text[:300]}")
+        raise RuntimeError(localfix.friendly(r.status_code, r.text))
     m = r.json()["choices"][0]["message"]
     known = {t["function"]["name"] for t in (body.get("tools") or [])}
     raw = [c for c in (m.get("tool_calls") or []) if c.get("function", {}).get("name") in known]

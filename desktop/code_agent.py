@@ -101,7 +101,13 @@ class KodAgentWorker(QThread):
         h = {"Content-Type": "application/json"}
         if self._key:
             h["Authorization"] = f"Bearer {self._key}"
-        r = requests.post(self._api, json=body, headers=h, timeout=600)
+        if self._local:
+            import localfix
+            r = localfix.post(self._api, body, headers=h)
+            if r.status_code >= 400:
+                raise RuntimeError(localfix.friendly(r.status_code, r.text))
+        else:
+            r = requests.post(self._api, json=body, headers=h, timeout=600)
         if r.status_code >= 400:
             raise RuntimeError(f"{r.status_code}: {r.text[:400]}")
         return r.json()["choices"][0]["message"]

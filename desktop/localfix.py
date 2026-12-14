@@ -61,3 +61,111 @@ def clean(text: str) -> str:
     if t.count("```") % 2:
         t += "\n```"
     return t.strip()
+
+
+# ── Bağlam sınırı ────────────────────────────────────────────────────────────
+# Yerel sunucunun bağlamı (n_ctx) sınırlı. Uzun sohbet ya da büyük araç çıktısı bunu aşınca
+# sunucu 400 "exceed_context_size" döner. Mesajlar gönderilmeden önce sığacak kadar kısaltılır.
+_CTX = {"n": 0}
+
+
+def n_ctx(base: str = "http://127.0.0.1:8089") -> int:
+    if _CTX["n"]:
+        return _CTX["n"]
+    try:
+        import requests
+        d = requests.get(base + "/props", timeout=3).json()
+        n = int((d.get("default_generation_settings") or {}).get("n_ctx") or d.get("n_ctx") or 0)
+    except Exception:
+        n = 0
+    if n:
+        _CTX["n"] = n
+    return n or 8192
+
+
+def _toks(x) -> int:
+    s = x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
+    return len(s) // 3 + 4          # Türkçe için temkinli tahmin
+
+
+def _msg_toks(m: dict) -> int:
+    t = _toks(m.get("content") or "")
+    if m.get("tool_calls"):
+        t += _toks(m["tool_calls"])
+    return t
+
+
+def _cut(text: str, keep: int) -> str:
+    """Uzun metni baştan ve sondan koruyarak kısaltır (keep: yaklaşık token)."""
+    chars = max(200, keep * 3)
+    if len(text) <= chars:
+        return text
+    h = chars * 2 // 3
+    return text[:h] + "\n…(kısaltıldı)…\n" + text[-(chars - h):]
+
+
+def fit(messages: list[dict], max_tokens: int, tools=None, ctx: int = 0, scale: float = 1.0) -> list[dict]:
+    """Mesajları bağlama sığacak şekilde kısaltır: önce uzun içerikleri, sonra en eski mesajları atar.
+    Sistem mesajı ve son kullanıcı mesajı her zaman kalır."""
+    ctx = ctx or n_ctx()
+    budget = int((ctx - max_tokens - 300 - (_toks(tools) if tools else 0)) * scale)
+    budget = max(budget, 600)
+    msgs = [dict(m) for m in messages]
+    sys_m = msgs[0] if msgs and msgs[0].get("role") == "system" else None
+    rest = msgs[1:] if sys_m else msgs
+    if sys_m and _msg_toks(sys_m) > budget // 2:
+        sys_m["content"] = _cut(sys_m.get("content") or "", budget // 2)
+    room = budget - (_msg_toks(sys_m) if sys_m else 0)
+    # Tek bir mesaj bağlamın yarısından büyükse (dosya içeriği, komut çıktısı) kısalt
+    for m in rest:
+        if _msg_toks(m) > room // 2 and isinstance(m.get("content"), str):
+            m["content"] = _cut(m["content"], room // 2)
+    # En eskiden başlayarak at; araç çağrısı ile cevabını birlikte at
+    while len(rest) > 1 and sum(_msg_toks(m) for m in rest) > room:
+        rest.pop(0)
+        while len(rest) > 1 and rest[0].get("role") == "tool":
+            rest.pop(0)
+    if rest and sum(_msg_toks(m) for m in rest) > room and isinstance(rest[0].get("content"), str):
+        rest[0]["content"] = _cut(rest[0]["content"], max(200, room - 50))
+    return ([sys_m] if sys_m else []) + rest
+
+
+def overflow(err_text: str):
+    """Sunucu bağlam hatasıysa (istenen, n_ctx) döner; değilse None."""
+    if "exceed_context_size" not in err_text and "context size" not in err_text:
+        return None
+    try:
+        d = json.loads(err_text[err_text.index("{"):]).get("error", {})
+        return int(d.get("n_prompt_tokens") or 0), int(d.get("n_ctx") or 0)
+    except Exception:
+        return 0, 0
+
+
+def post(url: str, body: dict, headers=None, stream: bool = False, timeout: int = 600):
+    """Yerel sunucuya gönderir; bağlam aşılırsa mesajları daha da kısaltıp en fazla 3 kez yeniden dener."""
+    import requests
+    scale = 1.0
+    base = dict(body)
+    for _ in range(4):
+        b = dict(base)
+        b["messages"] = fit(base["messages"], int(b.get("max_tokens") or 1024), b.get("tools"), scale=scale)
+        r = requests.post(url, json=b, headers=headers, stream=stream, timeout=timeout)
+        if r.status_code != 400:
+            return r
+        ov = overflow(r.text)
+        if ov is None:
+            return r
+        need, ctx = ov
+        if ctx:
+            _CTX["n"] = ctx
+        base["max_tokens"] = max(512, int(base.get("max_tokens") or 1024) * 3 // 4)
+        room = ctx - base["max_tokens"] - 200 if ctx else 0
+        scale *= min(0.8, (room / need * 0.9) if need and room > 0 else 0.6)
+        r.close()
+    return r
+
+
+def friendly(code: int, text: str) -> str:
+    if overflow(text) is not None:
+        return "Sohbet yerel modelin belleğine sığmadı. Yeni bir sohbet açıp tekrar dene."
+    return f"{code}: {text[:300]}"

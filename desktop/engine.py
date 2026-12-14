@@ -92,7 +92,7 @@ def start(timeout: float = 180) -> bool:
         if not exe or not model:
             return False
         if _proc is None or _proc.poll() is not None:
-            ctx = int(mem.get_pref("engine_ctx", 8192) or 8192)
+            ctx = int(mem.get_pref("engine_ctx", 16384) or 16384)
             args = [exe, "-m", model, "--host", "127.0.0.1", "--port", str(PORT),
                     "-c", str(ctx), "-ngl", str(mem.get_pref("engine_gpu_layers", 99)), "--jinja",
                     "--alias", MODEL_NAME]
@@ -101,12 +101,18 @@ def start(timeout: float = 180) -> bool:
                 args += ["--chat-template-file", tpl]
             flags = 0x08000000 if os.name == "nt" else 0      # CREATE_NO_WINDOW
             log = open(os.path.join(ENGINE_DIR, "server.log"), "w", encoding="utf-8", errors="replace")
+            import localfix
+            localfix._CTX["n"] = 0
             _proc = subprocess.Popen(args, cwd=os.path.dirname(exe), stdout=log, stderr=subprocess.STDOUT,
                                      stdin=subprocess.DEVNULL, creationflags=flags)
         t0 = time.time()
         while time.time() - t0 < timeout:
             if _proc.poll() is not None:
-                # GPU ile açılamadıysa ekran kartı olmadan bir kez daha dene
+                # Bellek yetmediyse önce bağlamı küçült, sonra ekran kartı olmadan dene
+                if int(mem.get_pref("engine_ctx", 16384) or 16384) > 8192:
+                    mem.set_pref("engine_ctx", 8192)
+                    _proc = None
+                    return start(timeout - (time.time() - t0))
                 if str(mem.get_pref("engine_gpu_layers", 99)) != "0":
                     mem.set_pref("engine_gpu_layers", 0)
                     _proc = None
@@ -308,8 +314,9 @@ def stream_chat(messages: list[dict], temperature: float = 0.3, max_tokens: int 
         raise RuntimeError("Yerel model başlatılamadı. Ayarlar > Yerel model'den kurulumu kontrol et.")
     body = {"model": MODEL_NAME, "messages": messages, "stream": True, **localfix.SAMPLING,
             "temperature": temperature, "max_tokens": max_tokens, "stop": localfix.STOP_NO_TOOLS}
-    with requests.post(CHAT_URL, json=body, stream=True, timeout=600) as r:
-        r.raise_for_status()
+    with localfix.post(CHAT_URL, body, stream=True) as r:
+        if r.status_code >= 400:
+            raise RuntimeError(localfix.friendly(r.status_code, r.text))
         for line in r.iter_lines():
             if not line:
                 continue

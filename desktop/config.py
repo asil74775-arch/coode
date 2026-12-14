@@ -6,7 +6,7 @@ import sys
 
 # ── Kimlik ────────────────────────────────────────────────────────────────────
 APP_NAME    = "Göktürk"
-APP_VERSION = "4.0.9"
+APP_VERSION = "4.0.10"
 AUTHOR      = "Ahmet Selim Şentürk"
 
 SYSTEM_PROMPT = """Sen Göktürk'sün. Ahmet Selim Şentürk tarafından geliştirilen, Türkçe konuşan kişisel bir yapay zeka asistanısın. Konuştuğun kişinin adı {user_name}. Ona adıyla hitap et (doğal şekilde — her cümlede değil, selamlaşırken ve yeri geldikçe).
