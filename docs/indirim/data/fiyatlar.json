@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-13T21:02:52+03:00",
+ "guncellendi": "2026-12-14T04:04:50+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -15,6 +15,10 @@
     },
     {
      "tarih": "2026-12-13",
+     "fiyat": 3979.0
+    },
+    {
+     "tarih": "2026-12-14",
      "fiyat": 3979.0
     }
    ],
@@ -153,11 +157,11 @@
      "fiyat": 3999.0
     },
     {
-     "tarih": "2026-06-17",
+     "tarih": "2026-06-18",
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-13T21:02:41+03:00"
+   "kontrol": "2026-12-14T04:04:38+03:00"
   },
   "tmxj82j0n": {
    "sorgu": "thrustmaster tca quadrant",
@@ -174,6 +178,10 @@
     {
      "tarih": "2026-12-13",
      "fiyat": 6499.0
+    },
+    {
+     "tarih": "2026-12-14",
+     "fiyat": 6499.0
     }
    ],
    "hedef_bildirildi": null,
@@ -183,7 +191,7 @@
    "satici": "Amazon Türkiye",
    "link": "https://www.amazon.com.tr/dp/B08BKNBYLP?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/thrustmaster/thrustmaster-tca-quadrant-add-on-airbusedition-joystick.jpg",
-   "teklif_sayisi": 9,
+   "teklif_sayisi": 8,
    "min60": 5399.0,
    "gecmis": [
     {
@@ -347,7 +355,7 @@
      "fiyat": 6879.0
     }
    ],
-   "kontrol": "2026-12-13T21:02:45+03:00"
+   "kontrol": "2026-12-14T04:04:42+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -363,6 +371,10 @@
     },
     {
      "tarih": "2026-12-13",
+     "fiyat": 1779.0
+    },
+    {
+     "tarih": "2026-12-14",
      "fiyat": 1779.0
     }
    ],
@@ -505,11 +517,11 @@
      "fiyat": 2499.0
     },
     {
-     "tarih": "2026-06-17",
+     "tarih": "2026-06-18",
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-13T21:02:48+03:00"
+   "kontrol": "2026-12-14T04:04:46+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -517,6 +529,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-13",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-14",
      "fiyat": 4589.0
     }
    ],
@@ -655,11 +671,11 @@
      "fiyat": 4139.08
     },
     {
-     "tarih": "2026-06-17",
+     "tarih": "2026-06-18",
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-13T21:02:52+03:00"
+   "kontrol": "2026-12-14T04:04:50+03:00"
   }
  }
 }
