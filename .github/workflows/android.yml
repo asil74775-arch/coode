@@ -1,0 +1,71 @@
+name: İndirim botu - Android uygulaması
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "indirim-android/**"
+      - ".github/workflows/android.yml"
+  pull_request:
+    paths:
+      - "indirim-android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: indirim-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: indirim-android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: İmza anahtarını hazırla
+        env:
+          ANDROID_IMZA: ${{ secrets.ANDROID_IMZA }}
+        run: |
+          if [ -n "$ANDROID_IMZA" ]; then
+            echo "$ANDROID_IMZA" | base64 -d > "$RUNNER_TEMP/imza.p12"
+            echo "ANDROID_IMZA_DOSYASI=$RUNNER_TEMP/imza.p12" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_IMZA sırrı yok; APK geçici anahtarla imzalanıyor. Yeni sürümü kurmadan önce eskisini kaldırmak gerekir."
+          fi
+
+      - name: APK oluştur
+        env:
+          ANDROID_IMZA_SIFRE: ${{ secrets.ANDROID_IMZA_SIFRE }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk IndirimBotu.apk
+
+      - name: APK'yı sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: IndirimBotu-apk
+          path: indirim-android/IndirimBotu.apk
+
+      - name: Sürüm sayfasına yükle
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view indirim-android > /dev/null 2>&1; then
+            gh release create indirim-android --target main \
+              --title "İndirim Botu - Android" \
+              --notes "IndirimBotu.apk dosyasını telefonunuza indirip açın. Telefon izin isterse 'Bu kaynaktan yüklemeye izin ver' seçin."
+          fi
+          gh release upload indirim-android IndirimBotu.apk --clobber

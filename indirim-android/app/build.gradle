@@ -1,0 +1,48 @@
+plugins {
+    id "com.android.application"
+}
+
+// Her derlemede sürüm numarası artsın ki telefondaki uygulama üzerine kurulabilsin
+def derlemeNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+def imzaDosyasi = System.getenv("ANDROID_IMZA_DOSYASI")
+
+android {
+    namespace "com.indirimbotu.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.indirimbotu.app"
+        minSdk 24
+        targetSdk 34
+        versionCode derlemeNo
+        versionName "1.0.${derlemeNo}"
+    }
+
+    signingConfigs {
+        if (imzaDosyasi) {
+            kalici {
+                storeFile file(imzaDosyasi)
+                storePassword System.getenv("ANDROID_IMZA_SIFRE")
+                keyAlias "indirimbotu"
+                keyPassword System.getenv("ANDROID_IMZA_SIFRE")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Kalıcı imza yoksa hata vermesin, hata ayıklama anahtarıyla imzalansın
+            signingConfig imzaDosyasi ? signingConfigs.kalici : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
