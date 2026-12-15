@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-14T22:42:03+03:00",
+ "guncellendi": "2026-12-15T09:46:58+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -20,18 +20,26 @@
     {
      "tarih": "2026-12-14",
      "fiyat": 3979.0
+    },
+    {
+     "tarih": "2026-12-15",
+     "fiyat": 4299.0
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Fashcolle Dynamic Yeşil-Siyah Masajlı Oyuncu Koltuğu",
    "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
-   "fiyat": 3979.0,
-   "satici": "Trendyol Plus/indirgetir",
-   "link": "https://www.trendyol.com/fashcolle/dynamic-green-oyuncu-koltugu-p-906025507?merchantId=164806",
+   "fiyat": 4299.0,
+   "satici": "n11/indirgetir",
+   "link": "https://www.n11.com/urun/fashcolle-dynamic-green-masajli-oyuncu-koltugu-yesil-71773374?magaza=indirgetir",
    "resim": "https://cdn.akakce.com/z/fashcolle/fashcolle-dynamic-yesil-siyah-masajli.jpg",
-   "teklif_sayisi": 9,
+   "teklif_sayisi": 12,
    "min60": 3979.0,
    "gecmis": [
+    {
+     "tarih": "2026-12-15",
+     "fiyat": 4299.0
+    },
     {
      "tarih": "2026-12-10",
      "fiyat": 3979.0
@@ -157,11 +165,11 @@
      "fiyat": 3999.0
     },
     {
-     "tarih": "2026-06-18",
+     "tarih": "2026-06-19",
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-14T22:41:54+03:00"
+   "kontrol": "2026-12-15T09:46:49+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -181,6 +189,10 @@
     },
     {
      "tarih": "2026-12-14",
+     "fiyat": 1779.0
+    },
+    {
+     "tarih": "2026-12-15",
      "fiyat": 1779.0
     }
    ],
@@ -323,11 +335,11 @@
      "fiyat": 2499.0
     },
     {
-     "tarih": "2026-06-18",
+     "tarih": "2026-06-19",
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-14T22:41:57+03:00"
+   "kontrol": "2026-12-15T09:46:52+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -339,6 +351,10 @@
     },
     {
      "tarih": "2026-12-14",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-15",
      "fiyat": 4589.0
     }
    ],
@@ -477,11 +493,11 @@
      "fiyat": 4139.08
     },
     {
-     "tarih": "2026-06-18",
+     "tarih": "2026-06-19",
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-14T22:42:01+03:00"
+   "kontrol": "2026-12-15T09:46:56+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -489,6 +505,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-14",
+     "fiyat": 8449.0
+    },
+    {
+     "tarih": "2026-12-15",
      "fiyat": 8449.0
     }
    ],
@@ -663,7 +683,7 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-14T22:42:03+03:00"
+   "kontrol": "2026-12-15T09:46:58+03:00"
   }
  }
 }
