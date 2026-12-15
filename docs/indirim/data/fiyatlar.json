@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-15T09:46:58+03:00",
+ "guncellendi": "2026-12-16T02:29:14+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -23,22 +23,22 @@
     },
     {
      "tarih": "2026-12-15",
-     "fiyat": 4299.0
+     "fiyat": 4323.52
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Fashcolle Dynamic Yeşil-Siyah Masajlı Oyuncu Koltuğu",
    "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
-   "fiyat": 4299.0,
-   "satici": "n11/indirgetir",
-   "link": "https://www.n11.com/urun/fashcolle-dynamic-green-masajli-oyuncu-koltugu-yesil-71773374?magaza=indirgetir",
+   "fiyat": 4323.52,
+   "satici": "Koçtaş/İndirgetir",
+   "link": "https://www.koctas.com.tr/fashcolle-dynamic-green-masajli-oyuncu-koltugu/p/5002224457?shop=5080",
    "resim": "https://cdn.akakce.com/z/fashcolle/fashcolle-dynamic-yesil-siyah-masajli.jpg",
    "teklif_sayisi": 12,
    "min60": 3979.0,
    "gecmis": [
     {
-     "tarih": "2026-12-15",
-     "fiyat": 4299.0
+     "tarih": "2026-12-16",
+     "fiyat": 4323.52
     },
     {
      "tarih": "2026-12-10",
@@ -165,11 +165,11 @@
      "fiyat": 3999.0
     },
     {
-     "tarih": "2026-06-19",
+     "tarih": "2026-06-20",
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-15T09:46:49+03:00"
+   "kontrol": "2026-12-16T02:29:05+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -193,19 +193,23 @@
     },
     {
      "tarih": "2026-12-15",
-     "fiyat": 1779.0
+     "fiyat": 1699.0
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Gamepower Force RGB Kablolu/Kablosuz PC Oyun Kolu",
    "akakce": "https://www.akakce.com/oyun-kolu/en-ucuz-gamepower-force-rgb-pc-kablosuz-fiyati,1213985516.html",
-   "fiyat": 1779.0,
-   "satici": "Hepsiburada/İncehesap",
-   "link": "https://www.hepsiburada.com/gamepower-force-rgb-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-pc-uyumlu-ozellikler-ve-dayaniklilik-p-HBCV00009B0QB0?magaza=%C4%B0ncehesap",
-   "resim": "https://productimages.hepsiburada.net/s/777/600/110001741843062.jpg",
+   "fiyat": 1699.0,
+   "satici": "incehesap.com",
+   "link": "https://www.incehesap.com/gamepower-force-rgb-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati-79147/",
+   "resim": "https://www.incehesap.com/resim/urun/202510/68e8ca74cb3fd6.46494915_jfoqenhmgpikl.webp",
    "teklif_sayisi": 25,
    "min60": 1299.0,
    "gecmis": [
+    {
+     "tarih": "2026-12-15",
+     "fiyat": 1699.0
+    },
     {
      "tarih": "2026-12-03",
      "fiyat": 1779.0
@@ -335,11 +339,11 @@
      "fiyat": 2499.0
     },
     {
-     "tarih": "2026-06-19",
+     "tarih": "2026-06-20",
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-15T09:46:52+03:00"
+   "kontrol": "2026-12-16T02:29:09+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -493,11 +497,11 @@
      "fiyat": 4139.08
     },
     {
-     "tarih": "2026-06-19",
+     "tarih": "2026-06-20",
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-15T09:46:56+03:00"
+   "kontrol": "2026-12-16T02:29:13+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -519,7 +523,7 @@
    "satici": "Amazon Türkiye/xDrive",
    "link": "https://www.amazon.com.tr/dp/B0CRSM6M6B?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/xdrive/xdrive-15-li-plus-profesyonel-kumas-gri-siyah.jpg",
-   "teklif_sayisi": 45,
+   "teklif_sayisi": 43,
    "min60": 8398.26,
    "gecmis": [
     {
@@ -683,7 +687,7 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-15T09:46:58+03:00"
+   "kontrol": "2026-12-16T02:29:14+03:00"
   }
  }
 }

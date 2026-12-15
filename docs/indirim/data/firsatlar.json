@@ -1,30 +1,6 @@
 {
- "guncellendi": "2026-12-14T22:53:41+03:00",
+ "guncellendi": "2026-12-16T02:40:19+03:00",
  "urunler": [
-  {
-   "ad": "Roborock Qrevo 2 Pro Çöp İstasyonlu Akıllı Robot Süpürge",
-   "fiyat": 24500.0,
-   "onceki": 38999.0,
-   "dusus_yuzde": 37.2,
-   "min60_onceki": 37036.04,
-   "satici": "Hepsiburada/EGECAN CONTA",
-   "link": "https://www.hepsiburada.com/roborock-qrevo-2-pro-akilli-robot-supurge-beyaz-p-HBCV0000GV27YT?magaza=EGECAN%20CONTA",
-   "akakce": "https://www.akakce.com/robot-supurge/en-ucuz-roborock-qrevo-2-pro-cop-istasyonlu-akilli-fiyati,1667618446.html",
-   "resim": "https://cdn.akakce.com/z/roborock/roborock-qrevo-2-pro-cop-istasyonlu-akilli.jpg",
-   "kategori": "robot-supurge"
-  },
-  {
-   "ad": "Roborock Qrevo 2 Pro Beyaz Çöp İstasyonlu Akıllı Robot Süpürge",
-   "fiyat": 24500.0,
-   "onceki": 38999.0,
-   "dusus_yuzde": 37.2,
-   "min60_onceki": 37036.04,
-   "satici": "Hepsiburada/EGECAN CONTA",
-   "link": "https://www.hepsiburada.com/roborock-qrevo-2-pro-akilli-robot-supurge-beyaz-p-HBCV0000GV27YT?magaza=EGECAN%20CONTA",
-   "akakce": "https://www.akakce.com/robot-supurge/en-ucuz-roborock-qrevo-2-pro-beyaz-cop-istasyonlu-akilli-fiyati,1808497239.html",
-   "resim": "https://cdn.akakce.com/z/roborock/roborock-qrevo-2-pro-beyaz-cop-istasyonlu-akilli.jpg",
-   "kategori": "robot-supurge"
-  },
   {
    "ad": "Jean Paul Gaultier Le Male Elixir 125 ml Erkek Parfüm",
    "fiyat": 1100.0,
@@ -38,16 +14,16 @@
    "kategori": "parfum"
   },
   {
-   "ad": "Royal Canin Sterilised 10 kg Kısırlaştırılmış Yetişkin Kedi Maması",
-   "fiyat": 2225.0,
-   "onceki": 2700.0,
-   "dusus_yuzde": 17.6,
-   "min60_onceki": 2400.0,
-   "satici": "Hepsiburada/PATİ PARK",
-   "link": "https://www.hepsiburada.com/royal-canin-sterilised-37-kisirlastirilmis-kedi-mamasi-10-kg-p-HBCV0000D3I03M?magaza=PAT%C4%B0%20PARK",
-   "akakce": "https://www.akakce.com/kedi-mamasi/en-ucuz-royal-canin-sterilised-37-10-kg-kisirlastirilmis-yetiskin-fiyati,618319809.html",
-   "resim": "https://cdn.akakce.com/z/royal-canin/royal-canin-sterilised-37-10-kg-kisirlastirilmis-yetiskin.jpg",
-   "kategori": "kedi-mamasi"
+   "ad": "Adidas Terrex Skychaser AX5 Gore-Tex JQ2210 Siyah Erkek Outdoor Ayakkabı",
+   "fiyat": 4767.16,
+   "onceki": 5867.28,
+   "dusus_yuzde": 18.8,
+   "min60_onceki": 4820.14,
+   "satici": "Hepsiburada Premium/Hepsiburada",
+   "link": "https://www.hepsiburada.com/adidas-terrex-jq2210-terrex-skychaser-ax5-gore-tex-hiking-shoes-p-HBCV00008Q073I?magaza=Hepsiburada&bskt=1",
+   "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-adidas-terrex-skychaser-ax5-gore-tex-jq2210-siyah-erkek-outdoor-ayakkabi-fiyati,1164342142.html",
+   "resim": "https://cdn.akakce.com/z/adidas/adidas-terrex-skychaser-ax5-gore-tex-jq2210-siyah-erkek-outdoor-ayakkabi.jpg",
+   "kategori": "spor-ayakkabi"
   },
   {
    "ad": "Asus ROG Strix XG27AQWMG 26.5&quot; 0.03 ms 2K Pivot 280 Hz OLED Oyuncu Monitörü",
@@ -74,6 +50,30 @@
    "kategori": "lego-parcali-bloklar"
   },
   {
+   "ad": "iPhone 16 128 GB",
+   "fiyat": 61440.0,
+   "onceki": 71989.44,
+   "dusus_yuzde": 14.7,
+   "min60_onceki": 65999.0,
+   "satici": "idefix/HKTeknoloji",
+   "link": "https://www.idefix.com/apple-iphone-16-128-gb-laciverttas-apple-turkiye-garantili-p-11903116?vendorId=11975",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-16-fiyati,233850107.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-16.jpg",
+   "kategori": "cep-telefonu"
+  },
+  {
+   "ad": "iPhone 16 128 GB Laciverttaş",
+   "fiyat": 61440.0,
+   "onceki": 71989.44,
+   "dusus_yuzde": 14.7,
+   "min60_onceki": 67499.0,
+   "satici": "idefix/HKTeknoloji",
+   "link": "https://www.idefix.com/apple-iphone-16-128-gb-laciverttas-apple-turkiye-garantili-p-11903116?vendorId=11975",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-16-128-gb-laciverttas-fiyati,760848896.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-16-128-gb-laciverttas.jpg",
+   "kategori": "cep-telefonu"
+  },
+  {
    "ad": "Ecovacs Deebot T90 Omni Çöp İstasyonlu Akıllı Robot Süpürge",
    "fiyat": 25999.0,
    "onceki": 28999.0,
@@ -84,18 +84,6 @@
    "akakce": "https://www.akakce.com/robot-supurge/en-ucuz-ecovacs-deebot-t90-omni-cop-istasyonlu-akilli-fiyati,1453408716.html",
    "resim": "https://cdn.akakce.com/z/ecovacs/ecovacs-deebot-t90-omni-cop-istasyonlu-akilli.jpg",
    "kategori": "robot-supurge"
-  },
-  {
-   "ad": "Samsung Odyssey G5 G53F LS27FG530EUXUF 27&quot; 1 ms 2K IPS 200 Hz Oyuncu Monitörü",
-   "fiyat": 7444.65,
-   "onceki": 8289.0,
-   "dusus_yuzde": 10.2,
-   "min60_onceki": 7597.59,
-   "satici": "Amazon Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B0G1TFZYFZ?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/monitor/en-ucuz-samsung-odyssey-g5-g53f-ls27fg530euxuf-27-1-ms-2k-ips-200-hz-oyuncu-u-fiyati,1318519633.html",
-   "resim": "https://cdn.akakce.com/z/samsung/samsung-odyssey-g5-g53f-ls27fg530euxuf-27-1-ms-2k-ips-200-hz-oyuncu-u.jpg",
-   "kategori": "monitor"
   },
   {
    "ad": "NextStar YE-55IDG11 4K Ultra HD 55&quot; 140 Ekran Uydu Alıcılı Google Smart Mini LED TV",
@@ -122,18 +110,6 @@
    "kategori": "dikey-supurge"
   },
   {
-   "ad": "Pro Plan Somonlu 10 kg Kısırlaştırılmış Yetişkin Kedi Maması",
-   "fiyat": 2385.0,
-   "onceki": 2600.0,
-   "dusus_yuzde": 8.3,
-   "min60_onceki": 2440.0,
-   "satici": "Hepsiburada/PATİ PARK",
-   "link": "https://www.hepsiburada.com/purina-pro-plan-sterilised-somonlu-kisirlastirilmis-kedi-mamasi-10-kg-p-HBCV0000R5Y07O?magaza=PAT%C4%B0%20PARK",
-   "akakce": "https://www.akakce.com/kedi-mamasi/en-ucuz-pro-plan-sterilised-somonlu-ve-ton-balikli-10-kg-kisirlastirilmis-yetiskin-kuru-fiyati,1562420.html",
-   "resim": "https://cdn.akakce.com/z/pro-plan/pro-plan-sterilised-somonlu-ve-ton-balikli-10-kg-kisirlastirilmis-yetiskin-kuru.jpg",
-   "kategori": "kedi-mamasi"
-  },
-  {
    "ad": "Adidas KC7390 2026/2027 Alternatif Erkek Fenerbahçe Forması",
    "fiyat": 3689.1,
    "onceki": 3996.0,
@@ -144,6 +120,42 @@
    "akakce": "https://www.akakce.com/forma/en-ucuz-adidas-kc7390-2026-2027-alternatif-erkek-fenerbahce-si-fiyati,1604740457.html",
    "resim": "https://cdn.akakce.com/z/adidas/adidas-kc7390-2026-2027-alternatif-erkek-fenerbahce-si.jpg",
    "kategori": "forma"
+  },
+  {
+   "ad": "GameBooster GB-27F180QF 27&quot; 0.5 ms 2K IPS 180 Hz Oyuncu Monitörü",
+   "fiyat": 5450.0,
+   "onceki": 5899.0,
+   "dusus_yuzde": 7.6,
+   "min60_onceki": 5678.2,
+   "satici": "Hepsiburada/TEKNOÇAĞ",
+   "link": "https://www.hepsiburada.com/gamebooster-gb-27f180qf-27-180hz-fast-ips-0-5ms-mprt-2k-qhd-2xhdmi-2xdp-rgb-flat-gaming-monitor-p-HBCV00009UTHW8?magaza=TEKNO%C3%87A%C4%9E",
+   "akakce": "https://www.akakce.com/monitor/en-ucuz-gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u-fiyati,1184517334.html",
+   "resim": "https://cdn.akakce.com/z/gamebooster/gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u.jpg",
+   "kategori": "monitor"
+  },
+  {
+   "ad": "Delonghi Magnifica Plus ECAM320.70.TB Tam Otomatik Espresso Makinesi",
+   "fiyat": 26689.0,
+   "onceki": 28689.0,
+   "dusus_yuzde": 7.0,
+   "min60_onceki": 27299.0,
+   "satici": "n11/mediamarkt",
+   "link": "https://www.n11.com/urun/delonghi-magnifica-plus-ecam32070tb-tam-otomatik-kahve-makinesi-55721118?magaza=mediamarkt&renk=siyah",
+   "akakce": "https://www.akakce.com/espresso-makinesi/en-ucuz-delonghi-magnifica-plus-ecam320-70-tb-tam-otomatik-fiyati,675506099.html",
+   "resim": "https://cdn.akakce.com/z/delonghi/delonghi-magnifica-plus-ecam320-70-tb-tam-otomatik.jpg",
+   "kategori": "espresso-makinesi"
+  },
+  {
+   "ad": "Razer BlackWidow V4 X RGB Green Switch Kablolu Mekanik Oyuncu Klavyesi",
+   "fiyat": 1869.0,
+   "onceki": 1999.0,
+   "dusus_yuzde": 6.5,
+   "min60_onceki": 1999.0,
+   "satici": "Gaming.Gen.TR",
+   "link": "https://www.gaming.gen.tr/urun/506051/razer-blackwidow-v4-x-green-switch-rgb-kablolu-turkce-gaming-klavye-rz03-04701200-r3l1/",
+   "akakce": "https://www.akakce.com/klavye/en-ucuz-razer-blackwidow-v4-x-green-switch-kablolu-mekanik-oyuncu-si-fiyati,387101147.html",
+   "resim": "https://cdn.akakce.com/z/razer/razer-blackwidow-v4-x-green-switch-kablolu-mekanik-oyuncu-si.jpg",
+   "kategori": "klavye"
   },
   {
    "ad": "TCL 50Q6C 4K Ultra HD 50&quot; 127 Ekran Uydu Alıcılı Google Smart Mini LED TV",
@@ -158,28 +170,28 @@
    "kategori": "televizyon"
   },
   {
-   "ad": "Altus AL BZ 3475 Çift Kapılı No Frost Buzdolabı",
-   "fiyat": 25498.91,
-   "onceki": 27089.97,
+   "ad": "Philips Marathon Ultimate XB7150/07 900 W Toz Torbasız Süpürge",
+   "fiyat": 8749.0,
+   "onceki": 9299.0,
    "dusus_yuzde": 5.9,
-   "min60_onceki": 25861.28,
-   "satici": "Pttavm/EKLE",
-   "link": "https://www.pttavm.com/altus-al-bz-3475-cift-kapili-no-frost-buzdolabi-p-2015059575",
-   "akakce": "https://www.akakce.com/buzdolabi/en-ucuz-altus-al-bz-3475-cift-kapili-no-frost-fiyati,1703207128.html",
-   "resim": "https://cdn.akakce.com/z/altus/altus-al-bz-3475-cift-kapili-no-frost.jpg",
-   "kategori": "buzdolabi"
+   "min60_onceki": 8990.5,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B0C7RHJMF6?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/elektrikli-supurge/en-ucuz-philips-marathon-ultimate-xb7150-07-900-w-toz-torbasiz-supurge-fiyati,130316921.html",
+   "resim": "https://cdn.akakce.com/z/philips/philips-marathon-ultimate-xb7150-07-900-w-toz-torbasiz-supurge.jpg",
+   "kategori": "elektrikli-supurge"
   },
   {
-   "ad": "Grand Theft Auto 6 Standard Edition PS5 Oyunu",
-   "fiyat": 3299.0,
-   "onceki": 3499.0,
-   "dusus_yuzde": 5.7,
-   "min60_onceki": 3299.0,
-   "satici": "Trendyol/GamerShop İstanbul",
-   "link": "https://www.trendyol.com/rockstar-games/grand-theft-auto-gta-6-standart-edition-ps5-uyumlu-p-1245441019?merchantId=1089117",
-   "akakce": "https://www.akakce.com/ps5-oyunlari/en-ucuz-grand-theft-auto-6-ps5-oyunu-fiyati,953349264.html",
-   "resim": "https://cdn.akakce.com/z/rockstar/grand-theft-auto-6-ps5-oyunu.jpg",
-   "kategori": "ps5-oyunlari"
+   "ad": "Dyson Cyclone V10 Submarine Islak Kuru Şarjlı Dikey Süpürge",
+   "fiyat": 17934.0,
+   "onceki": 18999.0,
+   "dusus_yuzde": 5.6,
+   "min60_onceki": 17983.0,
+   "satici": "Pazarama/MEDIAMARKT",
+   "link": "https://www.pazarama.com/dyson-v10-submarine-islak-ve-kuru-kablosuz-supurge-p-5025155134016?magaza=mediamarkt",
+   "akakce": "https://www.akakce.com/dikey-supurge/en-ucuz-dyson-cyclone-v10-submarine-islak-kuru-fiyati,1287612535.html",
+   "resim": "https://cdn.akakce.com/z/dyson/dyson-cyclone-v10-submarine-islak-kuru.jpg",
+   "kategori": "dikey-supurge"
   },
   {
    "ad": "Arora Polo Farm 2000 W 4 Tekerlekli Elektrikli Motosiklet",
@@ -206,18 +218,6 @@
    "kategori": "dikey-supurge"
   },
   {
-   "ad": "AOC Q27G41ZDF 26.5&quot; 0.03 ms 2K 240 Hz OLED Oyuncu Monitörü",
-   "fiyat": 17999.0,
-   "onceki": 18599.0,
-   "dusus_yuzde": 3.2,
-   "min60_onceki": 18299.0,
-   "satici": "Gamer.Gen.Tr",
-   "link": "https://www.gamer.gen.tr/aoc-q27g41zdf-27-240hz-003ms-hdmi-dp-adaptive-sync-hdr10-qhd-qd-oled-gaming-monitor_u56708",
-   "akakce": "https://www.akakce.com/monitor/en-ucuz-aoc-q27g41zdf-26-5-0-03-ms-2k-240-hz-oyuncu-u-fiyati,1356406253.html",
-   "resim": "https://cdn.akakce.com/z/aoc/aoc-q27g41zdf-26-5-0-03-ms-2k-240-hz-oyuncu-u.jpg",
-   "kategori": "monitor"
-  },
-  {
    "ad": "AMD Ryzen 7 9700X Sekiz Çekirdek 3.8 GHz İşlemci",
    "fiyat": 12829.0,
    "onceki": 13238.79,
@@ -230,28 +230,28 @@
    "kategori": "islemci"
   },
   {
-   "ad": "Dyson V8 Origin Cyclone Şarjlı Dikey Süpürge",
-   "fiyat": 12795.0,
-   "onceki": 13129.0,
-   "dusus_yuzde": 2.5,
-   "min60_onceki": 12900.0,
-   "satici": "Trendyol/Venax",
-   "link": "https://www.trendyol.com/dyson/v8-origin-kablosuz-supurge-p-1226279897?merchantId=1248192",
-   "akakce": "https://www.akakce.com/dikey-supurge/en-ucuz-dyson-cyclone-v8-origin-dikey-fiyati,2020760154.html",
-   "resim": "https://cdn.dsmcdn.com/ty1996/prod/QC_PREP/20261029/18/23243679-f76d-3511-b7d6-997de35a1ec4/1_org_zoom.jpg?boutiqueId=61&merchantId=1248192",
-   "kategori": "dikey-supurge"
+   "ad": "AMD Ryzen 5 5600X Altı Çekirdek 3.70 GHz İşlemci",
+   "fiyat": 6705.6,
+   "onceki": 6849.0,
+   "dusus_yuzde": 2.1,
+   "min60_onceki": 6719.0,
+   "satici": "Amazon Türkiye/DFS Bilgisayar",
+   "link": "https://www.amazon.com.tr/dp/B08VHBJ1QL?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-5-5600x-alti-cekirdek-3-70-ghz-fiyati,874451068.html",
+   "resim": "https://cdn.akakce.com/z/amd/amd-ryzen-5-5600x-alti-cekirdek-3-70-ghz.jpg",
+   "kategori": "islemci"
   },
   {
-   "ad": "Roborock Qrevo Edge 2 Pro Çöp İstasyonlu Akıllı Robot Süpürge",
-   "fiyat": 55999.0,
-   "onceki": 56129.0,
-   "dusus_yuzde": 0.2,
-   "min60_onceki": 56129.0,
-   "satici": "Amazon Türkiye/VATAN BİLGİSAYAR",
-   "link": "https://www.amazon.com.tr/dp/B0GWR5RWP6?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/robot-supurge/en-ucuz-roborock-qrevo-edge-2-pro-cop-istasyonlu-akilli-fiyati,1352346172.html",
-   "resim": "https://cdn.akakce.com/z/roborock/roborock-qrevo-edge-2-pro-cop-istasyonlu-akilli.jpg",
-   "kategori": "robot-supurge"
+   "ad": "Dyson V10 Konical Şarjlı Dikey Süpürge",
+   "fiyat": 17399.0,
+   "onceki": 17499.0,
+   "dusus_yuzde": 0.6,
+   "min60_onceki": 17499.0,
+   "satici": "n11/mediamarkt",
+   "link": "https://www.n11.com/urun/dyson-v10-cyclone-konical-kablosuz-supurge-126350296?magaza=mediamarkt&renk=nikel-bakir",
+   "akakce": "https://www.akakce.com/dikey-supurge/en-ucuz-dyson-v10-cyclone-konical-sarjli-fiyati,1479615963.html",
+   "resim": "https://cdn.akakce.com/z/dyson/dyson-v10-cyclone-konical-sarjli.jpg",
+   "kategori": "dikey-supurge"
   },
   {
    "ad": "Asics Gel-Nimbus 28 1011C127 Erkek Koşu Ayakkabısı",
