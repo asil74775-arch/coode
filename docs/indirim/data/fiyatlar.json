@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T21:59:29+03:00",
+ "guncellendi": "2026-12-16T22:02:58+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -173,7 +173,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-16T21:59:15+03:00"
+   "kontrol": "2026-12-16T22:02:42+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -351,7 +351,7 @@
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-16T21:59:18+03:00"
+   "kontrol": "2026-12-16T22:02:46+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -513,7 +513,7 @@
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-16T21:59:22+03:00"
+   "kontrol": "2026-12-16T22:02:49+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -703,7 +703,7 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-16T21:59:23+03:00"
+   "kontrol": "2026-12-16T22:02:51+03:00"
   },
   "tmxpnrfs6": {
    "sorgu": "https://www.akakce.com/monitor/en-ucuz-gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u-fiyati,1184517334.html",
@@ -885,7 +885,7 @@
      "fiyat": 5459.0
     }
    ],
-   "kontrol": "2026-12-16T21:59:25+03:00"
+   "kontrol": "2026-12-16T22:02:52+03:00"
   },
   "tmxpntuo9": {
    "sorgu": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html?gad_source=1&gad_campaignid=15932330364&gbraid=0AAAAAD",
@@ -1067,7 +1067,7 @@
      "fiyat": 1199.0
     }
    ],
-   "kontrol": "2026-12-16T21:59:27+03:00"
+   "kontrol": "2026-12-16T22:02:54+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -1249,7 +1249,177 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-16T21:59:29+03:00"
+   "kontrol": "2026-12-16T22:02:56+03:00"
+  },
+  "tmxqhzc2s": {
+   "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-16",
+     "fiyat": 8499.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "Hawk Gaming Chair Fab V6 Stone Kumaş Oyuncu Koltuğu",
+   "akakce": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
+   "fiyat": 8499.0,
+   "satici": "Amazon Türkiye/Hawk Gaming Chair",
+   "link": "https://www.amazon.com.tr/dp/B0B9BWRQJV?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-v6.jpg",
+   "teklif_sayisi": 18,
+   "min60": 7999.0,
+   "gecmis": [
+    {
+     "tarih": "2026-12-11",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-09",
+     "fiyat": 7999.0
+    },
+    {
+     "tarih": "2026-12-06",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-04",
+     "fiyat": 8299.0
+    },
+    {
+     "tarih": "2026-12-03",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-11-23",
+     "fiyat": 8399.0
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-11-11",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-11-09",
+     "fiyat": 8749.0
+    },
+    {
+     "tarih": "2026-10-26",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-10-23",
+     "fiyat": 9299.0
+    },
+    {
+     "tarih": "2026-10-22",
+     "fiyat": 9228.35
+    },
+    {
+     "tarih": "2026-10-14",
+     "fiyat": 9299.0
+    },
+    {
+     "tarih": "2026-10-07",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-10-04",
+     "fiyat": 9299.0
+    },
+    {
+     "tarih": "2026-09-29",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-09-25",
+     "fiyat": 8729.03
+    },
+    {
+     "tarih": "2026-09-24",
+     "fiyat": 9398.0
+    },
+    {
+     "tarih": "2026-09-23",
+     "fiyat": 9399.0
+    },
+    {
+     "tarih": "2026-08-25",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-08-24",
+     "fiyat": 9449.0
+    },
+    {
+     "tarih": "2026-08-22",
+     "fiyat": 9398.0
+    },
+    {
+     "tarih": "2026-08-15",
+     "fiyat": 9449.0
+    },
+    {
+     "tarih": "2026-08-14",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-08-13",
+     "fiyat": 9449.0
+    },
+    {
+     "tarih": "2026-08-12",
+     "fiyat": 9289.0
+    },
+    {
+     "tarih": "2026-08-10",
+     "fiyat": 8979.0
+    },
+    {
+     "tarih": "2026-08-09",
+     "fiyat": 8949.0
+    },
+    {
+     "tarih": "2026-08-08",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-08-04",
+     "fiyat": 9449.0
+    },
+    {
+     "tarih": "2026-07-09",
+     "fiyat": 9214.03
+    },
+    {
+     "tarih": "2026-07-08",
+     "fiyat": 9999.0
+    },
+    {
+     "tarih": "2026-07-05",
+     "fiyat": 9214.03
+    },
+    {
+     "tarih": "2026-07-04",
+     "fiyat": 9079.25
+    },
+    {
+     "tarih": "2026-07-02",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-06-25",
+     "fiyat": 8999.0
+    },
+    {
+     "tarih": "2026-06-20",
+     "fiyat": 9999.0
+    }
+   ],
+   "kontrol": "2026-12-16T22:02:58+03:00"
   }
  }
 }
