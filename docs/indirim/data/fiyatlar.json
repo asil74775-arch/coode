@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T07:58:48+03:00",
+ "guncellendi": "2026-12-16T17:37:52+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -37,7 +37,7 @@
    "satici": "Koçtaş/İndirgetir",
    "link": "https://www.koctas.com.tr/fashcolle-dynamic-green-masajli-oyuncu-koltugu/p/5002224457?shop=5080",
    "resim": "https://cdn.akakce.com/z/fashcolle/fashcolle-dynamic-yesil-siyah-masajli.jpg",
-   "teklif_sayisi": 12,
+   "teklif_sayisi": 15,
    "min60": 3979.0,
    "gecmis": [
     {
@@ -173,7 +173,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-16T07:58:36+03:00"
+   "kontrol": "2026-12-16T17:37:40+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -351,7 +351,7 @@
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-16T07:58:39+03:00"
+   "kontrol": "2026-12-16T17:37:43+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -513,7 +513,7 @@
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-16T07:58:43+03:00"
+   "kontrol": "2026-12-16T17:37:47+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -539,7 +539,7 @@
    "satici": "Amazon Türkiye/xDrive",
    "link": "https://www.amazon.com.tr/dp/B0CRSM6M6B?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/xdrive/xdrive-15-li-plus-profesyonel-kumas-gri-siyah.jpg",
-   "teklif_sayisi": 43,
+   "teklif_sayisi": 50,
    "min60": 8398.26,
    "gecmis": [
     {
@@ -703,7 +703,7 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-16T07:58:45+03:00"
+   "kontrol": "2026-12-16T17:37:48+03:00"
   },
   "tmxpnrfs6": {
    "sorgu": "https://www.akakce.com/monitor/en-ucuz-gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u-fiyati,1184517334.html",
@@ -885,7 +885,7 @@
      "fiyat": 5459.0
     }
    ],
-   "kontrol": "2026-12-16T07:58:46+03:00"
+   "kontrol": "2026-12-16T17:37:50+03:00"
   },
   "tmxpntuo9": {
    "sorgu": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html?gad_source=1&gad_campaignid=15932330364&gbraid=0AAAAAD",
@@ -1067,7 +1067,7 @@
      "fiyat": 1199.0
     }
    ],
-   "kontrol": "2026-12-16T07:58:48+03:00"
+   "kontrol": "2026-12-16T17:37:52+03:00"
   }
  }
 }
