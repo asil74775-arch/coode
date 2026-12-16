@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T02:29:14+03:00",
+ "guncellendi": "2026-12-16T07:24:07+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -23,6 +23,10 @@
     },
     {
      "tarih": "2026-12-15",
+     "fiyat": 4323.52
+    },
+    {
+     "tarih": "2026-12-16",
      "fiyat": 4323.52
     }
    ],
@@ -169,7 +173,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-16T02:29:05+03:00"
+   "kontrol": "2026-12-16T07:23:57+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -193,6 +197,10 @@
     },
     {
      "tarih": "2026-12-15",
+     "fiyat": 1699.0
+    },
+    {
+     "tarih": "2026-12-16",
      "fiyat": 1699.0
     }
    ],
@@ -343,7 +351,7 @@
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-16T02:29:09+03:00"
+   "kontrol": "2026-12-16T07:24:01+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -359,6 +367,10 @@
     },
     {
      "tarih": "2026-12-15",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-16",
      "fiyat": 4589.0
     }
    ],
@@ -501,7 +513,7 @@
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-16T02:29:13+03:00"
+   "kontrol": "2026-12-16T07:24:05+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -513,6 +525,10 @@
     },
     {
      "tarih": "2026-12-15",
+     "fiyat": 8449.0
+    },
+    {
+     "tarih": "2026-12-16",
      "fiyat": 8449.0
     }
    ],
@@ -687,7 +703,7 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-16T02:29:14+03:00"
+   "kontrol": "2026-12-16T07:24:07+03:00"
   }
  }
 }
