@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T07:24:07+03:00",
+ "guncellendi": "2026-12-16T07:56:53+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -173,7 +173,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-16T07:23:57+03:00"
+   "kontrol": "2026-12-16T07:56:42+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -351,7 +351,7 @@
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-16T07:24:01+03:00"
+   "kontrol": "2026-12-16T07:56:46+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -513,7 +513,7 @@
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-16T07:24:05+03:00"
+   "kontrol": "2026-12-16T07:56:50+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -703,7 +703,189 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-16T07:24:07+03:00"
+   "kontrol": "2026-12-16T07:56:52+03:00"
+  },
+  "tmxpnrfs6": {
+   "sorgu": "https://www.akakce.com/monitor/en-ucuz-gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u-fiyati,1184517334.html",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-16",
+     "fiyat": 5450.0
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "GameBooster GB-27F180QF 27&quot; 0.5 ms 2K IPS 180 Hz Oyuncu Monitörü",
+   "akakce": "https://www.akakce.com/monitor/en-ucuz-gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u-fiyati,1184517334.html",
+   "fiyat": 5450.0,
+   "satici": "Hepsiburada/TEKNOÇAĞ",
+   "link": "https://www.hepsiburada.com/gamebooster-gb-27f180qf-27-180hz-fast-ips-0-5ms-mprt-2k-qhd-2xhdmi-2xdp-rgb-flat-gaming-monitor-p-HBCV00009UTHW8?magaza=TEKNO%C3%87A%C4%9E",
+   "resim": "https://cdn.akakce.com/z/gamebooster/gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u.jpg",
+   "teklif_sayisi": 11,
+   "min60": 5450.0,
+   "gecmis": [
+    {
+     "tarih": "2026-12-14",
+     "fiyat": 5450.0
+    },
+    {
+     "tarih": "2026-12-12",
+     "fiyat": 5899.0
+    },
+    {
+     "tarih": "2026-12-11",
+     "fiyat": 5700.0
+    },
+    {
+     "tarih": "2026-12-09",
+     "fiyat": 5678.2
+    },
+    {
+     "tarih": "2026-12-07",
+     "fiyat": 5700.0
+    },
+    {
+     "tarih": "2026-12-04",
+     "fiyat": 5874.0
+    },
+    {
+     "tarih": "2026-12-03",
+     "fiyat": 5877.0
+    },
+    {
+     "tarih": "2026-12-02",
+     "fiyat": 5880.0
+    },
+    {
+     "tarih": "2026-11-29",
+     "fiyat": 5989.0
+    },
+    {
+     "tarih": "2026-11-26",
+     "fiyat": 5699.05
+    },
+    {
+     "tarih": "2026-11-20",
+     "fiyat": 5999.0
+    },
+    {
+     "tarih": "2026-11-14",
+     "fiyat": 5820.0
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 5999.0
+    },
+    {
+     "tarih": "2026-11-11",
+     "fiyat": 5699.05
+    },
+    {
+     "tarih": "2026-11-05",
+     "fiyat": 6159.5
+    },
+    {
+     "tarih": "2026-10-30",
+     "fiyat": 6032.5
+    },
+    {
+     "tarih": "2026-10-28",
+     "fiyat": 6339.0
+    },
+    {
+     "tarih": "2026-10-19",
+     "fiyat": 5999.0
+    },
+    {
+     "tarih": "2026-10-15",
+     "fiyat": 6339.0
+    },
+    {
+     "tarih": "2026-10-14",
+     "fiyat": 5989.75
+    },
+    {
+     "tarih": "2026-10-12",
+     "fiyat": 6022.05
+    },
+    {
+     "tarih": "2026-10-11",
+     "fiyat": 6339.0
+    },
+    {
+     "tarih": "2026-10-10",
+     "fiyat": 6255.63
+    },
+    {
+     "tarih": "2026-10-07",
+     "fiyat": 6339.0
+    },
+    {
+     "tarih": "2026-10-05",
+     "fiyat": 5849.0
+    },
+    {
+     "tarih": "2026-09-24",
+     "fiyat": 5999.0
+    },
+    {
+     "tarih": "2026-09-11",
+     "fiyat": 5749.0
+    },
+    {
+     "tarih": "2026-09-10",
+     "fiyat": 5739.0
+    },
+    {
+     "tarih": "2026-09-07",
+     "fiyat": 5749.0
+    },
+    {
+     "tarih": "2026-09-01",
+     "fiyat": 5739.0
+    },
+    {
+     "tarih": "2026-08-21",
+     "fiyat": 5749.0
+    },
+    {
+     "tarih": "2026-08-18",
+     "fiyat": 5878.0
+    },
+    {
+     "tarih": "2026-08-13",
+     "fiyat": 6079.05
+    },
+    {
+     "tarih": "2026-08-09",
+     "fiyat": 6199.0
+    },
+    {
+     "tarih": "2026-07-26",
+     "fiyat": 5979.0
+    },
+    {
+     "tarih": "2026-07-24",
+     "fiyat": 6199.0
+    },
+    {
+     "tarih": "2026-07-18",
+     "fiyat": 6365.0
+    },
+    {
+     "tarih": "2026-07-16",
+     "fiyat": 6101.23
+    },
+    {
+     "tarih": "2026-07-11",
+     "fiyat": 6365.0
+    },
+    {
+     "tarih": "2026-07-10",
+     "fiyat": 5459.0
+    }
+   ],
+   "kontrol": "2026-12-16T07:56:53+03:00"
   }
  }
 }
