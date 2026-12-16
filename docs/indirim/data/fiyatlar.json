@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T07:56:53+03:00",
+ "guncellendi": "2026-12-16T07:58:48+03:00",
  "urunler": {
   "tmxj761dk": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-fashcolle-dynamic-yesil-siyah-masajli-fiyati,1253227772.html",
@@ -173,7 +173,7 @@
      "fiyat": 4098.35
     }
    ],
-   "kontrol": "2026-12-16T07:56:42+03:00"
+   "kontrol": "2026-12-16T07:58:36+03:00"
   },
   "tmxj93p9c": {
    "sorgu": "gamepower force rgb",
@@ -351,7 +351,7 @@
      "fiyat": 2444.96
     }
    ],
-   "kontrol": "2026-12-16T07:56:46+03:00"
+   "kontrol": "2026-12-16T07:58:39+03:00"
   },
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -513,7 +513,7 @@
      "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-16T07:56:50+03:00"
+   "kontrol": "2026-12-16T07:58:43+03:00"
   },
   "tmxnn1ess": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-xdrive-15-li-plus-profesyonel-kumas-gri-siyah-fiyati,568302849.html",
@@ -703,7 +703,7 @@
      "fiyat": 9699.0
     }
    ],
-   "kontrol": "2026-12-16T07:56:52+03:00"
+   "kontrol": "2026-12-16T07:58:45+03:00"
   },
   "tmxpnrfs6": {
    "sorgu": "https://www.akakce.com/monitor/en-ucuz-gamebooster-gb-27f180qf-27-0-5-ms-2k-ips-180-hz-oyuncu-u-fiyati,1184517334.html",
@@ -885,7 +885,189 @@
      "fiyat": 5459.0
     }
    ],
-   "kontrol": "2026-12-16T07:56:53+03:00"
+   "kontrol": "2026-12-16T07:58:46+03:00"
+  },
+  "tmxpntuo9": {
+   "sorgu": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html?gad_source=1&gad_campaignid=15932330364&gbraid=0AAAAAD",
+   "hedef": null,
+   "kayitlar": [
+    {
+     "tarih": "2026-12-16",
+     "fiyat": 1158.83
+    }
+   ],
+   "hedef_bildirildi": null,
+   "ad": "LEGO 77243 Speed Champions Oracle Red Bull Racing RB20 F1 Yarış Arabası",
+   "akakce": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html",
+   "fiyat": 1158.83,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B0DHSFBRPB?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "resim": "https://cdn.akakce.com/z/lego/lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi.jpg",
+   "teklif_sayisi": 85,
+   "min60": 1095.9,
+   "gecmis": [
+    {
+     "tarih": "2026-12-14",
+     "fiyat": 1158.83
+    },
+    {
+     "tarih": "2026-12-05",
+     "fiyat": 1182.48
+    },
+    {
+     "tarih": "2026-12-04",
+     "fiyat": 1199.25
+    },
+    {
+     "tarih": "2026-12-02",
+     "fiyat": 1215.22
+    },
+    {
+     "tarih": "2026-12-01",
+     "fiyat": 1109.08
+    },
+    {
+     "tarih": "2026-11-26",
+     "fiyat": 1139.4
+    },
+    {
+     "tarih": "2026-11-24",
+     "fiyat": 1104.15
+    },
+    {
+     "tarih": "2026-11-22",
+     "fiyat": 1182.48
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 1215.22
+    },
+    {
+     "tarih": "2026-11-01",
+     "fiyat": 1119.0
+    },
+    {
+     "tarih": "2026-10-31",
+     "fiyat": 1211.25
+    },
+    {
+     "tarih": "2026-10-30",
+     "fiyat": 1249.9
+    },
+    {
+     "tarih": "2026-10-26",
+     "fiyat": 1119.0
+    },
+    {
+     "tarih": "2026-10-20",
+     "fiyat": 1249.9
+    },
+    {
+     "tarih": "2026-10-19",
+     "fiyat": 1095.9
+    },
+    {
+     "tarih": "2026-10-18",
+     "fiyat": 1229.0
+    },
+    {
+     "tarih": "2026-10-14",
+     "fiyat": 1095.9
+    },
+    {
+     "tarih": "2026-10-12",
+     "fiyat": 1041.09
+    },
+    {
+     "tarih": "2026-10-05",
+     "fiyat": 1095.9
+    },
+    {
+     "tarih": "2026-10-03",
+     "fiyat": 1230.0
+    },
+    {
+     "tarih": "2026-10-01",
+     "fiyat": 1245.0
+    },
+    {
+     "tarih": "2026-09-30",
+     "fiyat": 1249.9
+    },
+    {
+     "tarih": "2026-09-28",
+     "fiyat": 1249.0
+    },
+    {
+     "tarih": "2026-09-26",
+     "fiyat": 1119.0
+    },
+    {
+     "tarih": "2026-09-19",
+     "fiyat": 1124.09
+    },
+    {
+     "tarih": "2026-09-16",
+     "fiyat": 1139.0
+    },
+    {
+     "tarih": "2026-09-07",
+     "fiyat": 1049.0
+    },
+    {
+     "tarih": "2026-09-04",
+     "fiyat": 1059.0
+    },
+    {
+     "tarih": "2026-09-02",
+     "fiyat": 1058.0
+    },
+    {
+     "tarih": "2026-08-29",
+     "fiyat": 1059.0
+    },
+    {
+     "tarih": "2026-08-28",
+     "fiyat": 1199.9
+    },
+    {
+     "tarih": "2026-08-19",
+     "fiyat": 1059.0
+    },
+    {
+     "tarih": "2026-08-17",
+     "fiyat": 1067.0
+    },
+    {
+     "tarih": "2026-08-15",
+     "fiyat": 1119.99
+    },
+    {
+     "tarih": "2026-08-14",
+     "fiyat": 1008.0
+    },
+    {
+     "tarih": "2026-08-13",
+     "fiyat": 1119.99
+    },
+    {
+     "tarih": "2026-08-12",
+     "fiyat": 1124.09
+    },
+    {
+     "tarih": "2026-08-07",
+     "fiyat": 1179.0
+    },
+    {
+     "tarih": "2026-08-01",
+     "fiyat": 1189.0
+    },
+    {
+     "tarih": "2026-07-23",
+     "fiyat": 1199.0
+    }
+   ],
+   "kontrol": "2026-12-16T07:58:48+03:00"
   }
  }
 }
