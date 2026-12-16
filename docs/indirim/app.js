@@ -509,5 +509,7 @@ yukle().then(() => { if (takip.urunler.some(t => !fiyatlar.urunler?.[t.id])) fiy
 ekranAc(['takip', 'firsat', 'bul'].includes(location.hash.slice(1)) ? location.hash.slice(1) : ayar.acilis)
 otomatikYenile()
 // Masaüstü uygulamasının içindeyken indirme bölümünü gizle
-if (/IndirimBotuMasaustu/.test(navigator.userAgent)) $('#masaustuBolum').hidden = true
+// Uygulamanın içindeyken indirme bölümünü gösterme; telefonda Android'i öne al
+if (/IndirimBotu(Masaustu|Mobil)/.test(navigator.userAgent)) $('#masaustuBolum').hidden = true
+else if (/Android/.test(navigator.userAgent)) $('#indirAndroid').after($('#indirWindows'))
 baglantiKontrol()
