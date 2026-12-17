@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-16T22:30:08+03:00",
+ "guncellendi": "2026-12-17T04:49:10+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -19,6 +19,10 @@
     },
     {
      "tarih": "2026-12-16",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-17",
      "fiyat": 4589.0
     }
    ],
@@ -155,13 +159,9 @@
     {
      "tarih": "2026-06-21",
      "fiyat": 4139.08
-    },
-    {
-     "tarih": "2026-06-20",
-     "fiyat": 4094.09
     }
    ],
-   "kontrol": "2026-12-16T22:30:01+03:00"
+   "kontrol": "2026-12-17T04:49:03+03:00"
   },
   "tmxpntuo9": {
    "sorgu": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html?gad_source=1&gad_campaignid=15932330364&gbraid=0AAAAAD",
@@ -169,6 +169,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-16",
+     "fiyat": 1158.83
+    },
+    {
+     "tarih": "2026-12-17",
      "fiyat": 1158.83
     }
    ],
@@ -343,7 +347,7 @@
      "fiyat": 1199.0
     }
    ],
-   "kontrol": "2026-12-16T22:30:03+03:00"
+   "kontrol": "2026-12-17T04:49:05+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -351,6 +355,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-16",
+     "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-17",
      "fiyat": 999.0
     }
    ],
@@ -365,7 +373,7 @@
    "min60": 899.0,
    "gecmis": [
     {
-     "tarih": "2026-12-16",
+     "tarih": "2026-12-17",
      "fiyat": 999.0
     },
     {
@@ -525,7 +533,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-16T22:30:05+03:00"
+   "kontrol": "2026-12-17T04:49:07+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -533,6 +541,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-16",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-17",
      "fiyat": 8499.0
     }
    ],
@@ -691,11 +703,11 @@
      "fiyat": 8999.0
     },
     {
-     "tarih": "2026-06-20",
+     "tarih": "2026-06-21",
      "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-16T22:30:06+03:00"
+   "kontrol": "2026-12-17T04:49:09+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -703,6 +715,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-16",
+     "fiyat": 20990.0
+    },
+    {
+     "tarih": "2026-12-17",
      "fiyat": 20990.0
     }
    ],
@@ -877,7 +893,7 @@
      "fiyat": 18563.8
     }
    ],
-   "kontrol": "2026-12-16T22:30:08+03:00"
+   "kontrol": "2026-12-17T04:49:10+03:00"
   }
  }
 }
