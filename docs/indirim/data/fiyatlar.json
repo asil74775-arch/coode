@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-17T17:37:05+03:00",
+ "guncellendi": "2026-12-17T18:51:48+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -161,193 +161,7 @@
      "fiyat": 4139.08
     }
    ],
-   "kontrol": "2026-12-17T17:36:58+03:00"
-  },
-  "tmxpntuo9": {
-   "sorgu": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html?gad_source=1&gad_campaignid=15932330364&gbraid=0AAAAAD",
-   "hedef": null,
-   "kayitlar": [
-    {
-     "tarih": "2026-12-16",
-     "fiyat": 1158.83
-    },
-    {
-     "tarih": "2026-12-17",
-     "fiyat": 1138.52
-    }
-   ],
-   "hedef_bildirildi": null,
-   "ad": "LEGO 77243 Speed Champions Oracle Red Bull Racing RB20 F1 Yarış Arabası",
-   "akakce": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html",
-   "fiyat": 1138.52,
-   "satici": "Amazon Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B0DHSFBRPB?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "resim": "https://cdn.akakce.com/z/lego/lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi.jpg",
-   "teklif_sayisi": 93,
-   "min60": 1095.9,
-   "gecmis": [
-    {
-     "tarih": "2026-12-17",
-     "fiyat": 1138.52
-    },
-    {
-     "tarih": "2026-12-14",
-     "fiyat": 1158.83
-    },
-    {
-     "tarih": "2026-12-05",
-     "fiyat": 1182.48
-    },
-    {
-     "tarih": "2026-12-04",
-     "fiyat": 1199.25
-    },
-    {
-     "tarih": "2026-12-02",
-     "fiyat": 1215.22
-    },
-    {
-     "tarih": "2026-12-01",
-     "fiyat": 1109.08
-    },
-    {
-     "tarih": "2026-11-26",
-     "fiyat": 1139.4
-    },
-    {
-     "tarih": "2026-11-24",
-     "fiyat": 1104.15
-    },
-    {
-     "tarih": "2026-11-22",
-     "fiyat": 1182.48
-    },
-    {
-     "tarih": "2026-11-13",
-     "fiyat": 1215.22
-    },
-    {
-     "tarih": "2026-11-01",
-     "fiyat": 1119.0
-    },
-    {
-     "tarih": "2026-10-31",
-     "fiyat": 1211.25
-    },
-    {
-     "tarih": "2026-10-30",
-     "fiyat": 1249.9
-    },
-    {
-     "tarih": "2026-10-26",
-     "fiyat": 1119.0
-    },
-    {
-     "tarih": "2026-10-20",
-     "fiyat": 1249.9
-    },
-    {
-     "tarih": "2026-10-19",
-     "fiyat": 1095.9
-    },
-    {
-     "tarih": "2026-10-18",
-     "fiyat": 1229.0
-    },
-    {
-     "tarih": "2026-10-14",
-     "fiyat": 1095.9
-    },
-    {
-     "tarih": "2026-10-12",
-     "fiyat": 1041.09
-    },
-    {
-     "tarih": "2026-10-05",
-     "fiyat": 1095.9
-    },
-    {
-     "tarih": "2026-10-03",
-     "fiyat": 1230.0
-    },
-    {
-     "tarih": "2026-10-01",
-     "fiyat": 1245.0
-    },
-    {
-     "tarih": "2026-09-30",
-     "fiyat": 1249.9
-    },
-    {
-     "tarih": "2026-09-28",
-     "fiyat": 1249.0
-    },
-    {
-     "tarih": "2026-09-26",
-     "fiyat": 1119.0
-    },
-    {
-     "tarih": "2026-09-19",
-     "fiyat": 1124.09
-    },
-    {
-     "tarih": "2026-09-16",
-     "fiyat": 1139.0
-    },
-    {
-     "tarih": "2026-09-07",
-     "fiyat": 1049.0
-    },
-    {
-     "tarih": "2026-09-04",
-     "fiyat": 1059.0
-    },
-    {
-     "tarih": "2026-09-02",
-     "fiyat": 1058.0
-    },
-    {
-     "tarih": "2026-08-29",
-     "fiyat": 1059.0
-    },
-    {
-     "tarih": "2026-08-28",
-     "fiyat": 1199.9
-    },
-    {
-     "tarih": "2026-08-19",
-     "fiyat": 1059.0
-    },
-    {
-     "tarih": "2026-08-17",
-     "fiyat": 1067.0
-    },
-    {
-     "tarih": "2026-08-15",
-     "fiyat": 1119.99
-    },
-    {
-     "tarih": "2026-08-14",
-     "fiyat": 1008.0
-    },
-    {
-     "tarih": "2026-08-13",
-     "fiyat": 1119.99
-    },
-    {
-     "tarih": "2026-08-12",
-     "fiyat": 1124.09
-    },
-    {
-     "tarih": "2026-08-07",
-     "fiyat": 1179.0
-    },
-    {
-     "tarih": "2026-08-01",
-     "fiyat": 1189.0
-    }
-   ],
-   "kontrol": "2026-12-17T17:37:00+03:00"
+   "kontrol": "2026-12-17T18:51:43+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -533,7 +347,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-17T17:37:02+03:00"
+   "kontrol": "2026-12-17T18:51:44+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -707,7 +521,7 @@
      "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-17T17:37:04+03:00"
+   "kontrol": "2026-12-17T18:51:46+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -893,7 +707,7 @@
      "fiyat": 18563.8
     }
    ],
-   "kontrol": "2026-12-17T17:37:05+03:00"
+   "kontrol": "2026-12-17T18:51:48+03:00"
   }
  }
 }
