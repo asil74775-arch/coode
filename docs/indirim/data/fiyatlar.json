@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-17T04:49:10+03:00",
+ "guncellendi": "2026-12-17T13:08:02+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -161,7 +161,7 @@
      "fiyat": 4139.08
     }
    ],
-   "kontrol": "2026-12-17T04:49:03+03:00"
+   "kontrol": "2026-12-17T13:07:55+03:00"
   },
   "tmxpntuo9": {
    "sorgu": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html?gad_source=1&gad_campaignid=15932330364&gbraid=0AAAAAD",
@@ -173,19 +173,23 @@
     },
     {
      "tarih": "2026-12-17",
-     "fiyat": 1158.83
+     "fiyat": 1138.53
     }
    ],
    "hedef_bildirildi": null,
    "ad": "LEGO 77243 Speed Champions Oracle Red Bull Racing RB20 F1 Yarış Arabası",
    "akakce": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi-fiyati,967530947.html",
-   "fiyat": 1158.83,
+   "fiyat": 1138.53,
    "satici": "Amazon Türkiye",
    "link": "https://www.amazon.com.tr/dp/B0DHSFBRPB?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/lego/lego-77243-speed-champions-oracle-red-bull-racing-rb20-f1-yaris-arabasi.jpg",
    "teklif_sayisi": 94,
    "min60": 1095.9,
    "gecmis": [
+    {
+     "tarih": "2026-12-17",
+     "fiyat": 1138.52
+    },
     {
      "tarih": "2026-12-14",
      "fiyat": 1158.83
@@ -341,13 +345,9 @@
     {
      "tarih": "2026-08-01",
      "fiyat": 1189.0
-    },
-    {
-     "tarih": "2026-07-23",
-     "fiyat": 1199.0
     }
    ],
-   "kontrol": "2026-12-17T04:49:05+03:00"
+   "kontrol": "2026-12-17T13:07:56+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -369,7 +369,7 @@
    "satici": "evidea.com",
    "link": "https://www.evidea.com/elektrikli-ev-aletleri/kiwi-kah-6643-hava-nemlendirici-beyaz-2-lt-Pbmv063/",
    "resim": "https://cdn.akakce.com/z/kiwi/kiwi-kah-6643-ultrasonik-hava-nemlendirici.jpg",
-   "teklif_sayisi": 18,
+   "teklif_sayisi": 19,
    "min60": 899.0,
    "gecmis": [
     {
@@ -533,7 +533,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-17T04:49:07+03:00"
+   "kontrol": "2026-12-17T13:07:58+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -707,7 +707,7 @@
      "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-17T04:49:09+03:00"
+   "kontrol": "2026-12-17T13:08:00+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -893,7 +893,7 @@
      "fiyat": 18563.8
     }
    ],
-   "kontrol": "2026-12-17T04:49:10+03:00"
+   "kontrol": "2026-12-17T13:08:02+03:00"
   }
  }
 }
