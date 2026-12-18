@@ -13,7 +13,10 @@ import android.provider.ContactsContract
 import android.text.format.DateUtils
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
@@ -21,11 +24,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallMade
 import androidx.compose.material.icons.automirrored.outlined.CallMissed
 import androidx.compose.material.icons.automirrored.outlined.CallReceived
+import androidx.compose.material.icons.automirrored.outlined.Chat
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -60,11 +67,33 @@ fun recentCalls(ctx: Context, limit: Int = 25): List<RecentCall> {
     return out
 }
 
+/** Kloro alt sayfası: kalın cam, büyük yuvarlak üst köşeler. */
 @OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun KSheet(title: String, onDismiss: () -> Unit, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss, sheetState = sheet,
+        shape = RoundedCornerShape(topStart = K.rXl, topEnd = K.rXl),
+        containerColor = Color(0xFFF5FBF7), scrimColor = Color(0xFF06110B).copy(alpha = .32f),
+        dragHandle = { Box(Modifier.padding(top = 10.dp).size(40.dp, 5.dp).clip(CircleShape).background(K.muted.copy(alpha = .3f))) },
+    ) {
+        LazyColumn(Modifier.fillMaxWidth().imePadding(), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 28.dp)) {
+            item {
+                Text(title, style = MaterialTheme.typography.titleLarge, fontSize = 21.sp, color = K.text,
+                    modifier = Modifier.padding(bottom = 4.dp))
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+private fun Divider() = Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(1.dp).background(K.line))
+
 @Composable
 fun BookingSheet(time: LocalDateTime, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var chosen by remember { mutableStateOf(setOf<String>()) }
     var name by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
@@ -85,7 +114,6 @@ fun BookingSheet(time: LocalDateTime, onDismiss: () -> Unit) {
         Repo.book(time, n, p, services())
         onDismiss()
     }
-
     val pickContact = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
         val uri = res.data?.data
         if (res.resultCode == Activity.RESULT_OK && uri != null) {
@@ -97,95 +125,77 @@ fun BookingSheet(time: LocalDateTime, onDismiss: () -> Unit) {
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
-        LazyColumn(Modifier.fillMaxWidth().imePadding(), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)) {
-            item {
-                Text("${time.format(Fmt.time)} · ${time.format(Fmt.dayTitle)}",
-                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            }
-            if (Repo.settings.services.isNotEmpty()) item {
-                SectionTitle("İstek")
-                ServiceChips(Repo.settings.services, chosen) { chosen = it }
-                Text("Tahmini ücret: ${Fmt.money(services().sumOf { it.price })}",
-                    style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
-            }
+    KSheet("${time.format(Fmt.time)} · ${time.format(Fmt.dayTitle).replaceFirstChar { it.titlecase(TR) }}", onDismiss) {
+        if (Repo.settings.services.isNotEmpty()) item {
+            SecTitle("İstek") { Badge(Fmt.money(services().sumOf { it.price })) }
+            ServiceChips(Repo.settings.services, chosen) { chosen = it }
+            Divider()
+        }
 
-            item {
-                SectionTitle("Yeni müşteri")
-                OutlinedTextField(name, { name = it }, label = { Text("Ad Soyad") }, singleLine = true,
-                    modifier = Modifier.fillMaxWidth())
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(phone, { phone = it }, label = { Text("Telefon") }, singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    modifier = Modifier.fillMaxWidth())
-                hint?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary) }
-                Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ book(name, phone) }, enabled = name.isNotBlank() || Phone.digits(phone).isNotEmpty()) {
-                        Icon(Icons.Outlined.Check, null); Spacer(Modifier.width(6.dp)); Text("Kaydet")
-                    }
-                    OutlinedButton({
-                        pickContact.launch(Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI))
-                    }) {
-                        Icon(Icons.Outlined.Contacts, null); Spacer(Modifier.width(6.dp)); Text("Rehberden seç")
-                    }
+        item {
+            SecTitle("Son arayanlar")
+            if (!hasCallLog) {
+                GlassButton("Arama geçmişini göster", { askCallLog.launch(Manifest.permission.READ_CALL_LOG) },
+                    icon = Icons.Outlined.Call, modifier = Modifier.fillMaxWidth())
+            } else if (calls.isEmpty()) Text("Arama geçmişi boş.", color = K.muted)
+        }
+        items(calls.take(12), key = { "c" + it.number + it.date }) { call ->
+            val known = Repo.clientForPhone(call.number)
+            val display = known?.name ?: call.name
+            GlassCard({
+                if (display.isNotBlank()) book(display, call.number)
+                else { phone = Phone.pretty(call.number); name = ""; hint = "Yeni numara — adını yazıp kaydedin." }
+            }, Modifier.fillMaxWidth().padding(bottom = 8.dp), level = Glass.Thin) {
+                val (icon, tint) = when (call.type) {
+                    CallLog.Calls.MISSED_TYPE, CallLog.Calls.REJECTED_TYPE -> Icons.AutoMirrored.Outlined.CallMissed to K.danger
+                    CallLog.Calls.OUTGOING_TYPE -> Icons.AutoMirrored.Outlined.CallMade to K.muted
+                    else -> Icons.AutoMirrored.Outlined.CallReceived to K.accent
                 }
+                Box(Modifier.padding(12.dp).size(40.dp).clip(CircleShape).background(tint.copy(alpha = .12f)),
+                    contentAlignment = Alignment.Center) { Icon(icon, null, tint = tint, modifier = Modifier.size(20.dp)) }
+                Column(Modifier.weight(1f).padding(vertical = 10.dp)) {
+                    Text(display.ifBlank { Phone.pretty(call.number) }, fontWeight = FontWeight.SemiBold, color = K.text)
+                    Text((if (display.isNotBlank()) Phone.pretty(call.number) + " · " else "") +
+                        DateUtils.getRelativeTimeSpanString(call.date), fontSize = 13.sp, color = K.muted)
+                }
+                if (known != null) Box(Modifier.padding(end = 12.dp)) { Badge("Müşteri") }
             }
+        }
 
-            item { SectionTitle("Son arayanlar") }
-            if (!hasCallLog) item {
-                OutlinedButton({ askCallLog.launch(Manifest.permission.READ_CALL_LOG) }) {
-                    Icon(Icons.Outlined.Call, null); Spacer(Modifier.width(6.dp)); Text("Arama geçmişini göster")
-                }
-            } else if (calls.isEmpty()) item {
-                Text("Arama geçmişi boş.", color = MaterialTheme.colorScheme.outline)
-            }
-            items(calls, key = { "c" + it.number + it.date }) { call ->
-                val known = Repo.clientForPhone(call.number)
-                val display = known?.name ?: call.name
-                ClickRow({
-                    if (display.isNotBlank()) book(display, call.number)
-                    else {
-                        phone = Phone.pretty(call.number); name = ""
-                        hint = "Yeni numara — adını yazıp Kaydet'e dokunun."
-                    }
-                }) {
-                    val (icon, tint) = when (call.type) {
-                        CallLog.Calls.MISSED_TYPE, CallLog.Calls.REJECTED_TYPE -> Icons.AutoMirrored.Outlined.CallMissed to Color(0xFFD32F2F)
-                        CallLog.Calls.OUTGOING_TYPE -> Icons.AutoMirrored.Outlined.CallMade to MaterialTheme.colorScheme.outline
-                        else -> Icons.AutoMirrored.Outlined.CallReceived to Color(0xFF2E7D32)
-                    }
-                    Icon(icon, null, tint = tint)
-                    Column(Modifier.weight(1f)) {
-                        Text(display.ifBlank { Phone.pretty(call.number) }, fontWeight = FontWeight.Medium)
-                        Text(
-                            (if (display.isNotBlank()) Phone.pretty(call.number) + " · " else "") +
-                                DateUtils.getRelativeTimeSpanString(call.date),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    if (known != null) AssistChip({}, { Text("Müşteri") })
-                }
-            }
+        item {
+            Divider()
+            SecTitle("Yeni müşteri")
+            KField(name, { name = it }, "Ad Soyad", Modifier.fillMaxWidth(), icon = Icons.Outlined.Person)
+            Spacer(Modifier.height(8.dp))
+            KField(phone, { phone = it }, "Telefon", Modifier.fillMaxWidth(), icon = Icons.Outlined.Phone,
+                keyboard = KeyboardOptions(keyboardType = KeyboardType.Phone))
+            hint?.let { Text(it, fontSize = 13.sp, color = K.ink, modifier = Modifier.padding(start = 6.dp, top = 6.dp)) }
+            Spacer(Modifier.height(10.dp))
+            GlassButton("Rehberden seç", {
+                pickContact.launch(Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI))
+            }, icon = Icons.Outlined.Contacts, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(12.dp))
+            DropButton("Randevuyu kaydet", { book(name, phone) }, Modifier.fillMaxWidth(), icon = Icons.Outlined.Check,
+                enabled = name.isNotBlank() || Phone.digits(phone).isNotEmpty())
+        }
 
-            val recent = Repo.recentClients.filter {
-                search.isBlank() || it.name.contains(search, true) ||
-                    (Phone.digits(search).isNotEmpty() && Phone.digits(it.phone).contains(Phone.digits(search)))
-            }.take(30)
-            if (Repo.clients.isNotEmpty()) item {
-                SectionTitle("Son müşteriler")
-                OutlinedTextField(search, { search = it }, placeholder = { Text("Müşteri ara") }, singleLine = true,
-                    leadingIcon = { Icon(Icons.Outlined.Search, null) }, modifier = Modifier.fillMaxWidth())
-            }
-            items(recent, key = { "m" + it.id }) { c ->
-                ClickRow({ book(c.name, c.phone) }) {
-                    Avatar(c.name)
-                    Column(Modifier.weight(1f)) {
-                        Text(c.name, fontWeight = FontWeight.Medium)
-                        if (c.phone.isNotBlank()) Text(Phone.pretty(c.phone), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+        val recent = Repo.recentClients.filter {
+            search.isBlank() || it.name.contains(search, true) ||
+                (Phone.digits(search).isNotEmpty() && Phone.digits(it.phone).contains(Phone.digits(search)))
+        }.take(30)
+        if (Repo.clients.isNotEmpty()) item {
+            Divider()
+            SecTitle("Son müşteriler")
+            KField(search, { search = it }, "Müşteri ara", Modifier.fillMaxWidth().padding(bottom = 10.dp), icon = Icons.Outlined.Search)
+        }
+        items(recent, key = { "m" + it.id }) { c ->
+            GlassCard({ book(c.name, c.phone) }, Modifier.fillMaxWidth().padding(bottom = 8.dp), level = Glass.Thin) {
+                Box(Modifier.padding(12.dp)) { Avatar(c.name) }
+                Column(Modifier.weight(1f)) {
+                    Text(c.name, fontWeight = FontWeight.SemiBold, color = K.text)
+                    if (c.phone.isNotBlank()) Text(Phone.pretty(c.phone), fontSize = 13.sp, color = K.muted)
                 }
             }
-            item { Spacer(Modifier.height(32.dp)) }
         }
     }
 }
@@ -193,24 +203,17 @@ fun BookingSheet(time: LocalDateTime, onDismiss: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ServiceChips(services: List<Service>, selected: Set<String>, onChange: (Set<String>) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         services.forEach { s ->
             val on = s.id in selected
-            FilterChip(
-                selected = on,
-                onClick = { onChange(if (on) selected - s.id else selected + s.id) },
-                label = { Text("${s.name} · ${Fmt.money(s.price)}") },
-                leadingIcon = if (on) {{ Icon(Icons.Outlined.Check, null, Modifier.size(18.dp)) }} else null,
-            )
+            KChip(s.name, on, { onChange(if (on) selected - s.id else selected + s.id) }, trailing = Fmt.money(s.price))
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailSheet(original: Appointment, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var a by remember { mutableStateOf(original) }
     var priceText by remember { mutableStateOf(if (original.price > 0) original.price.toString() else "") }
     var confirmDelete by remember { mutableStateOf(false) }
@@ -219,91 +222,80 @@ fun DetailSheet(original: Appointment, onDismiss: () -> Unit) {
     fun open(intent: Intent) = try { ctx.startActivity(intent) } catch (_: Exception) {}
     val reminder = "Merhaba ${a.clientName}, ${a.start.format(Fmt.dayTitle)} saat ${a.start.format(Fmt.time)} randevunuzu hatırlatırız. 💈"
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
-        LazyColumn(Modifier.fillMaxWidth().imePadding(), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp)) {
-            item {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Avatar(a.clientName)
-                    Column {
-                        Text(a.clientName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Text("${a.start.format(Fmt.time)} · ${a.start.format(Fmt.dayTitle)}",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-                if (a.phone.isNotBlank()) Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton({ open(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Phone.digits(a.phone)))) },
-                        Modifier.weight(1f)) { Icon(Icons.Outlined.Call, null); Spacer(Modifier.width(4.dp)); Text("Ara") }
-                    FilledTonalButton({
-                        open(Intent(Intent.ACTION_VIEW, Uri.parse(
-                            "https://wa.me/${Phone.international(a.phone)}?text=" + Uri.encode(reminder))))
-                    }, Modifier.weight(1f)) { Text("WhatsApp") }
-                    FilledTonalButton({
-                        open(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Phone.digits(a.phone)))
-                            .putExtra("sms_body", reminder))
-                    }, Modifier.weight(1f)) { Icon(Icons.Outlined.Sms, null); Spacer(Modifier.width(4.dp)); Text("SMS") }
-                }
+    KSheet(a.clientName.ifBlank { "Randevu" }, onDismiss) {
+        item {
+            Text("${a.start.format(Fmt.time)} · ${a.start.format(Fmt.dayTitle)}" + if (a.price > 0) " · ${Fmt.money(a.price)}" else "",
+                color = K.muted)
+            if (a.phone.isNotBlank()) Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlassButton("Ara", { open(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Phone.digits(a.phone)))) },
+                    Modifier.weight(1f), icon = Icons.Outlined.Call)
+                GlassButton("WhatsApp", {
+                    open(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/${Phone.international(a.phone)}?text=" + Uri.encode(reminder))))
+                }, Modifier.weight(1.3f), icon = Icons.AutoMirrored.Outlined.Chat)
+                GlassButton("SMS", {
+                    open(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Phone.digits(a.phone))).putExtra("sms_body", reminder))
+                }, Modifier.weight(1f), icon = Icons.Outlined.Sms)
             }
-            item {
-                SectionTitle("Müşteri")
-                OutlinedTextField(a.clientName, { a = a.copy(clientName = it) }, label = { Text("Ad Soyad") },
-                    singleLine = true, modifier = Modifier.fillMaxWidth())
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(a.phone, { a = a.copy(phone = it) }, label = { Text("Telefon") }, singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), modifier = Modifier.fillMaxWidth())
+            Divider()
+        }
+        item {
+            SecTitle("Müşteri")
+            KField(a.clientName, { a = a.copy(clientName = it) }, "Ad Soyad", Modifier.fillMaxWidth(), icon = Icons.Outlined.Person)
+            Spacer(Modifier.height(8.dp))
+            KField(a.phone, { a = a.copy(phone = it) }, "Telefon", Modifier.fillMaxWidth(), icon = Icons.Outlined.Phone,
+                keyboard = KeyboardOptions(keyboardType = KeyboardType.Phone))
+            Divider()
+        }
+        item {
+            SecTitle("Zaman")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlassButton(a.start.format(Fmt.dayTitle), {
+                    DatePickerDialog(ctx, { _, y, m, d ->
+                        a = a.copy(start = a.start.withYear(y).withMonth(m + 1).withDayOfMonth(d))
+                    }, a.start.year, a.start.monthValue - 1, a.start.dayOfMonth).show()
+                }, Modifier.weight(1f), icon = Icons.Outlined.CalendarMonth)
+                GlassButton(a.start.format(Fmt.time), {
+                    TimePickerDialog(ctx, { _, h, m -> a = a.copy(start = a.start.withHour(h).withMinute(m)) },
+                        a.start.hour, a.start.minute, true).show()
+                }, icon = Icons.Outlined.Schedule)
             }
-            item {
-                SectionTitle("Zaman")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton({
-                        DatePickerDialog(ctx, { _, y, m, d ->
-                            a = a.copy(start = a.start.withYear(y).withMonth(m + 1).withDayOfMonth(d))
-                        }, a.start.year, a.start.monthValue - 1, a.start.dayOfMonth).show()
-                    }) { Icon(Icons.Outlined.CalendarMonth, null); Spacer(Modifier.width(6.dp)); Text(a.start.format(Fmt.dayTitle)) }
-                    OutlinedButton({
-                        TimePickerDialog(ctx, { _, h, m -> a = a.copy(start = a.start.withHour(h).withMinute(m)) },
-                            a.start.hour, a.start.minute, true).show()
-                    }) { Icon(Icons.Outlined.Schedule, null); Spacer(Modifier.width(6.dp)); Text(a.start.format(Fmt.time)) }
-                }
+            Divider()
+        }
+        if (services.isNotEmpty()) item {
+            SecTitle("İstek ve fiyat")
+            val sel = services.filter { it.name in a.services }.map { it.id }.toSet()
+            ServiceChips(services, sel) { ids ->
+                val ch = services.filter { it.id in ids }
+                val total = ch.sumOf { it.price }
+                a = a.copy(services = ch.map { it.name }, price = total)
+                priceText = if (total > 0) total.toString() else ""
             }
-            if (services.isNotEmpty()) item {
-                SectionTitle("İstek ve fiyat")
-                val sel = services.filter { it.name in a.services }.map { it.id }.toSet()
-                ServiceChips(services, sel) { ids ->
-                    val ch = services.filter { it.id in ids }
-                    val total = ch.sumOf { it.price }
-                    a = a.copy(services = ch.map { it.name }, price = total)
-                    priceText = if (total > 0) total.toString() else ""
-                }
-                OutlinedTextField(priceText, {
-                    priceText = it.filter(Char::isDigit)
-                    a = a.copy(price = priceText.toIntOrNull() ?: 0)
-                }, label = { Text("Ücret (₺)") }, singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    supportingText = { Text("Hizmet seçince otomatik hesaplanır, elle değiştirebilirsiniz.") },
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-            }
-            item {
-                SectionTitle("Not")
-                OutlinedTextField(a.note, { a = a.copy(note = it) }, placeholder = { Text("Örn. kısa kesim, 3 numara") },
-                    modifier = Modifier.fillMaxWidth(), minLines = 2)
-            }
-            item {
-                Row(Modifier.padding(vertical = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ Repo.update(a); onDismiss() }, Modifier.weight(1f)) { Text("Kaydet") }
-                    OutlinedButton({ confirmDelete = true }, colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = MaterialTheme.colorScheme.error)) {
-                        Icon(Icons.Outlined.Delete, null); Spacer(Modifier.width(4.dp)); Text("Sil")
-                    }
-                }
-                Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(10.dp))
+            KField(priceText, {
+                priceText = it.filter(Char::isDigit).take(6)
+                a = a.copy(price = priceText.toIntOrNull() ?: 0)
+            }, "Ücret", Modifier.fillMaxWidth(), keyboard = KeyboardOptions(keyboardType = KeyboardType.Number),
+                suffix = "₺", align = TextAlign.End, icon = Icons.Outlined.Payments)
+            Text("Hizmet seçince otomatik hesaplanır, elle değiştirebilirsiniz.", fontSize = 12.5.sp, color = K.muted,
+                modifier = Modifier.padding(start = 6.dp, top = 6.dp))
+            Divider()
+        }
+        item {
+            SecTitle("Not")
+            KField(a.note, { a = a.copy(note = it) }, "Örn. kısa kesim, 3 numara", Modifier.fillMaxWidth(),
+                singleLine = false, minLines = 2)
+            Row(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DropButton("Kaydet", { Repo.update(a); onDismiss() }, Modifier.weight(1f), icon = Icons.Outlined.Check)
+                GlassButton("Sil", { confirmDelete = true }, icon = Icons.Outlined.Delete, tint = K.danger)
             }
         }
     }
 
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false },
+        containerColor = Color(0xFFF5FBF7), shape = RoundedCornerShape(K.rLg),
         title = { Text("Randevu silinsin mi?") },
-        confirmButton = { TextButton({ Repo.delete(original); confirmDelete = false; onDismiss() }) { Text("Sil") } },
+        confirmButton = { TextButton({ Repo.delete(original); confirmDelete = false; onDismiss() }) { Text("Sil", color = K.danger) } },
         dismissButton = { TextButton({ confirmDelete = false }) { Text("Vazgeç") } },
     )
 }
