@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-18T12:51:22+03:00",
+ "guncellendi": "2026-12-18T18:50:11+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -161,7 +161,7 @@
      "fiyat": 4129.0
     }
    ],
-   "kontrol": "2026-12-18T12:51:16+03:00"
+   "kontrol": "2026-12-18T18:50:05+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -351,7 +351,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-18T12:51:18+03:00"
+   "kontrol": "2026-12-18T18:50:07+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -529,7 +529,7 @@
      "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-18T12:51:20+03:00"
+   "kontrol": "2026-12-18T18:50:09+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -555,7 +555,7 @@
    "satici": "n11/domirobot",
    "link": "https://www.n11.com/urun/anycubic-kobra-x-3d-yazici-121659124?magaza=domirobot",
    "resim": "https://cdn.akakce.com/z/anycubic/anycubic-kobra-x.jpg",
-   "teklif_sayisi": 7,
+   "teklif_sayisi": 8,
    "min60": 17149.0,
    "gecmis": [
     {
@@ -719,7 +719,7 @@
      "fiyat": 18328.0
     }
    ],
-   "kontrol": "2026-12-18T12:51:22+03:00"
+   "kontrol": "2026-12-18T18:50:11+03:00"
   }
  }
 }
