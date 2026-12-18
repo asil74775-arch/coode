@@ -1,0 +1,52 @@
+name: Berber Randevu - iPhone (.ipa)
+
+on:
+  push:
+    paths:
+      - "berber-randevu/**"
+      - ".github/workflows/berber-ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: berber-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: berber-randevu
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen kur
+        run: brew install xcodegen
+
+      - name: Xcode projesini oluştur
+        run: xcodegen generate
+
+      - name: Derle (imzasız)
+        run: |
+          xcodebuild \
+            -project BerberRandevu.xcodeproj \
+            -scheme BerberRandevu \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 80
+          test "${PIPESTATUS[0]}" -eq 0
+
+      - name: .ipa paketle
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/BerberRandevu.app Payload/
+          zip -qry BerberRandevu.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BerberRandevu-ipa
+          path: berber-randevu/BerberRandevu.ipa
+          retention-days: 30
