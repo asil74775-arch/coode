@@ -2,99 +2,103 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject var store: Store
-    @State private var newServiceName = ""
-    @State private var newServicePrice: Int?
-
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @State private var newServiceName = ""
+    @State private var newServicePrice = ""
     @State private var notificationsDenied = false
 
-    private let lengths = [10, 15, 20, 30, 40, 45, 60, 90]
-    private let reminderOptions = [0, 5, 10, 15, 30, 45, 60, 120]
-
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    DatePicker("İlk randevu", selection: minutesBinding(\.openMinutes),
-                               displayedComponents: .hourAndMinute)
-                    DatePicker("Son randevu biter", selection: minutesBinding(\.closeMinutes),
-                               displayedComponents: .hourAndMinute)
-                    Picker("Kaç dakikada bir müşteri", selection: $store.settings.slotLength) {
-                        ForEach(lengths, id: \.self) { Text("\($0) dk").tag($0) }
-                    }
-                } header: {
-                    Text("Çalışma saatleri")
-                } footer: {
-                    Text(summary)
-                }
+        let s = store.settings
+        ScrollView {
+            VStack(spacing: 8) {
+                TopPill()
+                Text("Ayarlar").font(K.display(30)).tracking(-0.6)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 4).padding(.top, 14).padding(.bottom, 4)
 
-                Section {
-                    Picker("Randevudan", selection: $store.settings.reminderMinutes) {
-                        ForEach(reminderOptions, id: \.self) { Text(Notifier.label($0)).tag($0) }
-                    }
-                    if notificationsDenied && store.settings.reminderMinutes > 0 {
-                        Button {
+                VStack(alignment: .leading, spacing: 0) {
+                    SecTitle("Çalışma saatleri")
+                    timeRow("İlk randevu", \.openMinutes)
+                    timeRow("Son randevu biter", \.closeMinutes)
+                    Text("Kaç dakikada bir müşteri").font(K.body(16)).padding(.top, 10)
+                    Text(summary).font(K.body(12.5)).foregroundStyle(K.muted).padding(.bottom, 8)
+                    Seg(options: Array(Set([15, 20, 30, 45, 60, s.slotLength])).sorted(),
+                        value: $store.settings.slotLength) { "\($0) dk" }
+
+                    line
+                    SecTitle("Hatırlatma")
+                    Text("Randevudan önce bildirim").font(K.body(16)).padding(.bottom, 8)
+                    Seg(options: Array(Set([0, 10, 15, 30, 60, s.reminderMinutes])).sorted(),
+                        value: $store.settings.reminderMinutes) { $0 == 0 ? "Kapalı" : ($0 % 60 == 0 ? "\($0 / 60) sa" : "\($0) dk") }
+                    if notificationsDenied && s.reminderMinutes > 0 {
+                        GlassButton(title: "Bildirimler kapalı — aç", icon: "bell.slash", tint: K.danger) {
                             if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
-                        } label: {
-                            Label("Bildirimler kapalı — açmak için dokunun", systemImage: "bell.slash")
-                                .foregroundStyle(.red)
                         }
+                        .padding(.top, 10)
                     }
-                } header: {
-                    Text("Hatırlatma bildirimi")
-                } footer: {
                     Text("Her randevudan önce telefona bildirim gelir: saat, müşteri, istek ve ücret.")
-                }
+                        .font(K.body(12.5)).foregroundStyle(K.muted).padding(.top, 8)
 
-                Section {
-                    ForEach($store.settings.services) { $s in
-                        HStack {
-                            TextField("Hizmet", text: $s.name)
-                            TextField("Fiyat", value: $s.price, format: .number)
-                                .keyboardType(.numberPad)
-                                .multilineTextAlignment(.trailing)
-                                .frame(width: 80)
-                            Text("₺").foregroundStyle(.secondary)
+                    line
+                    SecTitle("Hizmetler ve fiyatlar")
+                    ForEach($store.settings.services) { $sv in
+                        HStack(spacing: 8) {
+                            KField(placeholder: "Hizmet", text: $sv.name)
+                            KField(placeholder: "0", text: Binding(
+                                get: { sv.price > 0 ? String(sv.price) : "" },
+                                set: { sv.price = Int(String(Phone.digits($0).prefix(6))) ?? 0 }),
+                                keyboard: .numberPad, suffix: "₺", alignEnd: true)
+                                .frame(width: 108)
+                            GlassButton(icon: "trash", tint: K.danger) {
+                                store.settings.services.removeAll { $0.id == sv.id }
+                            }
                         }
+                        .padding(.bottom, 8)
                     }
-                    .onDelete { store.settings.services.remove(atOffsets: $0) }
-                    .onMove { store.settings.services.move(fromOffsets: $0, toOffset: $1) }
-
-                    HStack {
-                        TextField("Yeni hizmet", text: $newServiceName)
-                        TextField("Fiyat", value: $newServicePrice, format: .number)
-                            .keyboardType(.numberPad)
-                            .multilineTextAlignment(.trailing)
-                            .frame(width: 80)
-                        Button {
+                    HStack(spacing: 8) {
+                        KField(placeholder: "Yeni hizmet", text: $newServiceName)
+                        KField(placeholder: "Fiyat", text: $newServicePrice, keyboard: .numberPad, suffix: "₺", alignEnd: true)
+                            .frame(width: 108)
+                        GlassButton(icon: "plus", tint: K.accent) {
                             let name = newServiceName.trimmingCharacters(in: .whitespaces)
-                            store.settings.services.append(Service(name: name, price: newServicePrice ?? 0))
-                            newServiceName = ""
-                            newServicePrice = nil
-                        } label: {
-                            Image(systemName: "plus.circle.fill").font(.title3)
+                            guard !name.isEmpty else { return }
+                            store.settings.services.append(Service(name: name, price: Int(Phone.digits(newServicePrice)) ?? 0))
+                            newServiceName = ""; newServicePrice = ""
                         }
-                        .buttonStyle(.borderless)
-                        .disabled(newServiceName.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
-                } header: {
-                    Text("Hizmetler ve fiyatlar")
-                } footer: {
-                    Text("Randevu eklerken müşterinin isteğini seçersiniz; tahmini ücret bu fiyatlardan hesaplanır. Silmek için sola kaydırın.")
+                    Text("Randevu eklerken müşterinin isteğini seçersiniz; tahmini ücret bu fiyatlardan hesaplanır.")
+                        .font(K.body(12.5)).foregroundStyle(K.muted).padding(.top, 8)
                 }
+                .padding(.horizontal, 18).padding(.bottom, 18)
+                .glass(radius: K.rLg)
             }
-            .navigationTitle("Ayarlar")
-            .toolbar { EditButton() }
-            .task { await refreshPermission() }
-            .onChange(of: scenePhase) { _ in Task { await refreshPermission() } }
-            .onChange(of: store.settings.reminderMinutes) { _ in
-                Task {
-                    try? await Task.sleep(nanoseconds: 1_500_000_000)
-                    await refreshPermission()
-                }
+            .padding(.horizontal, 14)
+            .padding(.top, 6)
+            .padding(.bottom, 110)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .task { await refreshPermission() }
+        .onChange(of: scenePhase) { _ in Task { await refreshPermission() } }
+        .onChange(of: store.settings.reminderMinutes) { _ in
+            Task {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                await refreshPermission()
             }
         }
+    }
+
+    private var line: some View { Divider().overlay(K.line).padding(.top, 16) }
+
+    private func timeRow(_ title: String, _ key: WritableKeyPath<Settings, Int>) -> some View {
+        HStack {
+            Text(title).font(K.body(16))
+            Spacer()
+            DatePicker(title, selection: minutesBinding(key), displayedComponents: .hourAndMinute)
+                .labelsHidden()
+        }
+        .frame(minHeight: 52)
     }
 
     private func refreshPermission() async {

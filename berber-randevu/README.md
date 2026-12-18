@@ -1,7 +1,7 @@
 # 💈 Berber Randevu (iPhone + Android)
 
 Berberler için sade bir randevu uygulaması.
-- iPhone: SwiftUI, iOS 16+ (`BerberRandevu/`)
+- iPhone: SwiftUI, iOS 16.4+ (`BerberRandevu/`)
 - Android: Kotlin + Jetpack Compose, Android 8+ (`android/`)
 
 ## Özellikler

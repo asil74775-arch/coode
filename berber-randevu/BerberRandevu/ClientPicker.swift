@@ -13,84 +13,75 @@ struct ClientPicker: View {
     @State private var newPhone = ""
     @State private var pasteInfo: String?
     @State private var selectedServices: Set<UUID> = []
-    @FocusState private var nameFocused: Bool
 
     var body: some View {
-        NavigationStack {
-            List {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text("\(Fmt.time.string(from: time)) · \(Fmt.dayTitle.string(from: time).capitalizedFirst)")
+                        .font(K.display(21, bold: false)).lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer()
+                    GlassButton(icon: "xmark") { dismiss() }
+                }
+                .padding(.top, 18)
+
                 if !store.settings.services.isEmpty {
-                    Section {
-                        ServiceChips(services: store.settings.services, selected: $selectedServices)
-                            .listRowInsets(EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12))
-                    } header: {
-                        Text("İstek")
-                    } footer: {
-                        Text("Tahmini ücret: \(Money.tl(chosenServices.reduce(0) { $0 + $1.price }))")
-                            .font(.footnote.weight(.semibold))
-                    }
+                    SecTitle(text: "İstek") { Badge(text: Money.tl(chosenServices.reduce(0) { $0 + $1.price })) }
+                    ServiceChips(services: store.settings.services, selected: $selectedServices)
+                    Divider().overlay(K.line).padding(.top, 14)
                 }
 
-                Section {
-                    Button {
-                        ContactPickerPresenter.present { name, phone in
-                            book(name: name, phone: phone)
-                        }
-                    } label: {
-                        Label("Rehberden seç", systemImage: "person.crop.circle.badge.plus")
+                SecTitle("Müşteri")
+                VStack(spacing: 8) {
+                    KField(placeholder: "Ad Soyad", text: $newName, icon: "person")
+                    KField(placeholder: "Telefon", text: $newPhone, icon: "phone", keyboard: .phonePad)
+                }
+                if let pasteInfo {
+                    Text(pasteInfo).font(K.body(13)).foregroundStyle(K.ink).padding(.top, 6).padding(.leading, 6)
+                }
+                HStack(spacing: 8) {
+                    GlassButton(title: "Rehberden seç", icon: "person.crop.circle.badge.plus", expand: true) {
+                        ContactPickerPresenter.present { name, phone in book(name: name, phone: phone) }
                     }
-
                     PasteButton(payloadType: String.self) { strings in
                         guard let text = strings.first else { return }
                         Task { @MainActor in handlePaste(text) }
                     }
                     .labelStyle(.titleAndIcon)
                     .buttonBorderShape(.capsule)
-                } header: {
-                    Text("Hızlı ekle")
-                } footer: {
-                    Text("Son arayanı eklemek için: Telefon › Son Aramalar › numaranın yanındaki ⓘ › numaraya basılı tutun › Kopyala. Sonra buraya dönüp Yapıştır'a dokunun.")
+                    .tint(K.accent)
                 }
+                .padding(.top, 10)
+                Text("Son arayanı eklemek için: Telefon › Son Aramalar › ⓘ › numaraya basılı tutup Kopyala, sonra Yapıştır.")
+                    .font(K.body(12.5)).foregroundStyle(K.muted).padding(.top, 8).padding(.horizontal, 4)
 
-                Section("Yeni müşteri") {
-                    TextField("Ad Soyad", text: $newName)
-                        .textContentType(.name)
-                        .focused($nameFocused)
-                    TextField("Telefon", text: $newPhone)
-                        .keyboardType(.phonePad)
-                        .textContentType(.telephoneNumber)
-                    if let pasteInfo {
-                        Text(pasteInfo).font(.caption).foregroundStyle(.secondary)
-                    }
-                    Button {
-                        book(name: newName, phone: newPhone)
-                    } label: {
-                        Label("Randevuyu kaydet", systemImage: "checkmark.circle.fill")
-                            .font(.body.weight(.semibold))
-                    }
-                    .disabled(newName.trimmingCharacters(in: .whitespaces).isEmpty
-                              && Phone.digits(newPhone).isEmpty)
+                DropButton(title: "Randevuyu kaydet", icon: "checkmark",
+                           enabled: !newName.trimmingCharacters(in: .whitespaces).isEmpty || !Phone.digits(newPhone).isEmpty) {
+                    book(name: newName, phone: newPhone)
                 }
+                .padding(.top, 14)
 
-                if !filteredClients.isEmpty {
-                    Section("Son müşteriler") {
+                if !store.clients.isEmpty {
+                    Divider().overlay(K.line).padding(.top, 16)
+                    SecTitle("Son müşteriler")
+                    KField(placeholder: "Müşteri ara", text: $search, icon: "magnifyingglass").padding(.bottom, 10)
+                    VStack(spacing: 8) {
                         ForEach(filteredClients) { c in
-                            Button { book(name: c.name, phone: c.phone) } label: {
-                                ClientRow(client: c)
-                            }
+                            Button { book(name: c.name, phone: c.phone) } label: { ClientRow(client: c) }
+                                .buttonStyle(Jelly())
                         }
                     }
                 }
             }
-            .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always),
-                        prompt: "Müşteri ara")
-            .navigationTitle("\(Fmt.time.string(from: time)) · \(Fmt.dayTitle.string(from: time))")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Vazgeç") { dismiss() }
-                }
-            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 30)
         }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    private var chosenServices: [Service] {
+        store.settings.services.filter { selectedServices.contains($0.id) }
     }
 
     private var filteredClients: [Client] {
@@ -107,10 +98,6 @@ struct ClientPicker: View {
     private func book(name: String, phone: String) {
         store.book(at: time, name: name, phone: phone, services: chosenServices)
         dismiss()
-    }
-
-    private var chosenServices: [Service] {
-        store.settings.services.filter { selectedServices.contains($0.id) }
     }
 
     private func handlePaste(_ text: String) {
@@ -132,7 +119,6 @@ struct ClientPicker: View {
                 pasteInfo = "Rehberde bulundu."
             } else {
                 pasteInfo = "Yeni numara — adını yazın."
-                nameFocused = true
             }
         }
     }
@@ -140,53 +126,59 @@ struct ClientPicker: View {
 
 struct ClientRow: View {
     let client: Client
+    var trailing: String? = nil
     var body: some View {
         HStack(spacing: 12) {
-            Text(initials)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(width: 36, height: 36)
-                .background(Circle().fill(Color.accentColor.gradient))
+            Avatar(name: client.name)
             VStack(alignment: .leading, spacing: 2) {
-                Text(client.name).foregroundStyle(.primary)
-                if !client.phone.isEmpty {
-                    Text(Phone.pretty(client.phone)).font(.caption).foregroundStyle(.secondary)
-                }
+                Text(client.name).font(K.body(16, .semibold)).foregroundStyle(K.text)
+                let sub = [Phone.pretty(client.phone), trailing ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+                if !sub.isEmpty { Text(sub).font(K.body(13)).foregroundStyle(K.muted) }
             }
+            Spacer()
         }
-    }
-    private var initials: String {
-        let parts = client.name.split(separator: " ").prefix(2)
-        let s = parts.compactMap(\.first).map(String.init).joined()
-        return s.isEmpty ? "#" : s.uppercased(with: Fmt.tr)
+        .padding(10)
+        .glass(.thin)
+        .contentShape(Rectangle())
     }
 }
 
-/// Hizmetleri dokunarak seçilen etiketler halinde gösterir.
+/// Hizmetleri dokunarak seçilen çipler halinde gösterir.
 struct ServiceChips: View {
     let services: [Service]
     @Binding var selected: Set<UUID>
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 8)], spacing: 8) {
+        FlowLayout(spacing: 8) {
             ForEach(services) { s in
-                let on = selected.contains(s.id)
-                Button {
-                    if on { selected.remove(s.id) } else { selected.insert(s.id) }
-                } label: {
-                    VStack(spacing: 2) {
-                        Text(s.name).font(.subheadline.weight(.medium)).lineLimit(1)
-                        Text(Money.tl(s.price)).font(.caption)
-                            .foregroundStyle(on ? Color.white.opacity(0.85) : Color.secondary)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .foregroundStyle(on ? Color.white : Color.primary)
-                    .background(RoundedRectangle(cornerRadius: 10)
-                        .fill(on ? Color.accentColor : Color(.tertiarySystemFill)))
+                KChip(title: s.name, trailing: Money.tl(s.price), selected: selected.contains(s.id)) {
+                    if selected.contains(s.id) { selected.remove(s.id) } else { selected.insert(s.id) }
                 }
-                .buttonStyle(.plain)
             }
+        }
+    }
+}
+
+/// Satır satır sarılan yerleşim (çipler için).
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxW = proposal.width ?? .infinity
+        var x: CGFloat = 0, y: CGFloat = 0, rowH: CGFloat = 0, width: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x > 0 && x + s.width > maxW { x = 0; y += rowH + spacing; rowH = 0 }
+            x += s.width + spacing; rowH = max(rowH, s.height); width = max(width, x - spacing)
+        }
+        return CGSize(width: min(width, maxW), height: y + rowH)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX, y = bounds.minY, rowH: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x > bounds.minX && x + s.width > bounds.maxX { x = bounds.minX; y += rowH + spacing; rowH = 0 }
+            v.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(s))
+            x += s.width + spacing; rowH = max(rowH, s.height)
         }
     }
 }
