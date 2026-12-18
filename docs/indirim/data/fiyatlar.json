@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-17T18:51:48+03:00",
+ "guncellendi": "2026-12-18T03:43:51+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -23,6 +23,10 @@
     },
     {
      "tarih": "2026-12-17",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-18",
      "fiyat": 4589.0
     }
    ],
@@ -155,13 +159,9 @@
     {
      "tarih": "2026-06-22",
      "fiyat": 4129.0
-    },
-    {
-     "tarih": "2026-06-21",
-     "fiyat": 4139.08
     }
    ],
-   "kontrol": "2026-12-17T18:51:43+03:00"
+   "kontrol": "2026-12-18T03:43:45+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -174,6 +174,10 @@
     {
      "tarih": "2026-12-17",
      "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-18",
+     "fiyat": 999.0
     }
    ],
    "hedef_bildirildi": null,
@@ -183,11 +187,11 @@
    "satici": "evidea.com",
    "link": "https://www.evidea.com/elektrikli-ev-aletleri/kiwi-kah-6643-hava-nemlendirici-beyaz-2-lt-Pbmv063/",
    "resim": "https://cdn.akakce.com/z/kiwi/kiwi-kah-6643-ultrasonik-hava-nemlendirici.jpg",
-   "teklif_sayisi": 18,
+   "teklif_sayisi": 17,
    "min60": 899.0,
    "gecmis": [
     {
-     "tarih": "2026-12-17",
+     "tarih": "2026-12-18",
      "fiyat": 999.0
     },
     {
@@ -347,7 +351,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-17T18:51:44+03:00"
+   "kontrol": "2026-12-18T03:43:47+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -359,6 +363,10 @@
     },
     {
      "tarih": "2026-12-17",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-18",
      "fiyat": 8499.0
     }
    ],
@@ -517,11 +525,11 @@
      "fiyat": 8999.0
     },
     {
-     "tarih": "2026-06-21",
+     "tarih": "2026-06-22",
      "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-17T18:51:46+03:00"
+   "kontrol": "2026-12-18T03:43:49+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -533,6 +541,10 @@
     },
     {
      "tarih": "2026-12-17",
+     "fiyat": 20990.0
+    },
+    {
+     "tarih": "2026-12-18",
      "fiyat": 20990.0
     }
    ],
@@ -707,7 +719,7 @@
      "fiyat": 18563.8
     }
    ],
-   "kontrol": "2026-12-17T18:51:48+03:00"
+   "kontrol": "2026-12-18T03:43:51+03:00"
   }
  }
 }
