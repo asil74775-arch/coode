@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Berber Randevu</title>
+<meta name="theme-color" content="#eaf5ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Randevu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../indirim/kloro.css">
+<style>
+  body{min-height:100dvh;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px));
+    background:radial-gradient(900px 520px at 85% -10%,rgb(74 222 128/.22),transparent 60%),radial-gradient(700px 480px at -10% 40%,rgb(22 163 74/.10),transparent 60%),var(--bg);background-attachment:fixed}
+  .wrap{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 16px}
+  header.top{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:15;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:var(--r-pill);margin-bottom:14px}
+  header.top .kloro-icon{--s:38px}
+  header.top h1{font-size:19px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .sp{flex:1}
+  header.top .btn{min-height:38px;padding:0 14px;font-size:14px}
+  header.top .btn-icon{width:38px;padding:0}
+  .muted{color:var(--text-muted)} .small{font-size:13px}
+  svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .screen-title{margin:6px 4px 14px}
+  .screen-title h2{font-size:28px;margin:0;font-weight:700}
+  .screen-title p{margin:2px 0 0}
+
+  /* Gün şeridi */
+  .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 14px;margin:0 -14px;padding-inline:14px;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:none;scroll-snap-align:center;display:grid;place-items:center;gap:1px;width:56px;height:76px;border:0;border-radius:22px;color:var(--text-2)}
+  .day small{font:600 11px var(--font);letter-spacing:.06em;text-transform:uppercase}
+  .day b{font:700 21px var(--font-display)}
+  .day i{width:6px;height:6px;border-radius:50%;background:transparent}
+  .day.has i{background:var(--accent)}
+  .day.today{color:var(--accent-ink);box-shadow:inset 0 0 0 1.5px var(--accent),inset 0 1px 0 var(--glass-edge)}
+  .day[aria-selected="true"]{color:var(--on-accent);
+    background:radial-gradient(120% 140% at 28% 12%,var(--accent-hi) 0%,var(--accent) 46%,var(--accent-deep) 100%);
+    box-shadow:inset 0 1px 1px rgb(255 255 255/.65),inset 0 -8px 14px -6px rgb(0 0 0/.28),0 10px 22px -10px var(--accent)}
+  .day[aria-selected="true"] i{background:#fff}
+
+  .summary{padding:14px 16px;border-radius:var(--r);margin-bottom:14px}
+  .summary .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .summary .big{font:700 22px var(--font-display)}
+  .summary .num{font-weight:500;color:var(--accent-ink)}
+
+  .slots{display:grid;gap:8px}
+  .slot{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 16px;border:0;border-radius:var(--r);text-align:left;color:var(--text)}
+  .slot .t{width:52px;flex:none;font:500 16px var(--mono);font-variant-numeric:tabular-nums;color:var(--text-muted)}
+  .slot.empty .lbl{flex:1;color:var(--text-muted)}
+  .slot.empty .plus{color:var(--accent)}
+  .slot.booked .t{color:var(--accent-ink);font-weight:600}
+  .slot.booked .bar{width:4px;align-self:stretch;border-radius:4px;background:linear-gradient(var(--accent-hi),var(--accent-deep));flex:none}
+  .slot .who{flex:1;min-width:0}
+  .slot .who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot .who span{display:block;font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .slot .price{font:500 14px var(--mono);color:var(--accent-ink)}
+
+  /* Listeler */
+  .list{display:grid;gap:8px}
+  .person{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:var(--r);text-align:left;color:var(--text)}
+  .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font:600 15px var(--font-display);
+    background:radial-gradient(120% 120% at 28% 18%,var(--accent-hi),var(--accent) 48%,var(--accent-deep));box-shadow:inset 0 1px 1px rgb(255 255 255/.6)}
+  .person .who{flex:1;min-width:0}
+  .person .who b{display:block;font-weight:600}
+  .person .who span{font-size:13px;color:var(--text-muted)}
+  .person .btn-icon{width:40px;min-height:40px}
+  .blank{padding:36px 24px;text-align:center;border-radius:var(--r-lg)}
+  .blank h3{margin:0 0 6px;font-size:20px}
+
+  /* Pencereler */
+  dialog{border:0;padding:0;background:none;color:inherit;width:min(600px,100vw);max-width:none;max-height:100dvh;margin:auto auto 0}
+  @media (min-width:640px){dialog{margin:auto}}
+  dialog::backdrop{background:rgb(6 17 11/.32);backdrop-filter:blur(4px)}
+  .sheet{max-height:calc(100dvh - 24px);overflow:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))!important;border-radius:var(--r-xl) var(--r-xl) 0 0!important}
+  @media (min-width:640px){.sheet{border-radius:var(--r-xl)!important}}
+  .sheet-top{position:sticky;top:-18px;z-index:2;display:flex;align-items:center;gap:10px;margin:-18px -18px 6px;padding:16px 18px 10px;
+    background:rgb(var(--glass-tint)/.88);backdrop-filter:blur(12px);border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .sheet-top h3{flex:1;margin:0;font-size:20px}
+  .sec{padding:14px 0;border-top:1px solid color-mix(in srgb,var(--text-muted) 18%,transparent)}
+  .sec:first-of-type{border-top:0}
+  .sec h4{margin:0 0 10px;font:600 12.5px var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center}
+  .sec h4 .badge{text-transform:none;letter-spacing:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip small{font:12px var(--mono);color:var(--text-muted);margin-left:4px}
+  .chip[aria-pressed="true"] small{color:var(--accent-ink)}
+  .stack{display:grid;gap:8px}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .acts .btn{flex:1}
+  a.btn{text-decoration:none;color:var(--text)}
+  .btn.wide{width:100%}
+  .field input[type=date],.field input[type=time]{min-height:42px}
+  .field textarea{flex:1;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--text);resize:none;padding:10px 0;min-height:44px}
+  .field.area{border-radius:22px;align-items:flex-start}
+  .hint{font-size:12.5px;color:var(--text-muted);margin:8px 4px 0}
+  .ok{color:var(--accent-ink)}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:4px 0}
+  .set-row>span{display:flex;flex-direction:column;font-size:15px}
+  .set-row small{color:var(--text-muted);font-size:12.5px}
+  .set-row .field{min-height:40px;padding:0 12px;flex:none}
+  .set-row.col{flex-direction:column;align-items:stretch;gap:8px}
+  .seg.full{display:flex;width:100%}
+  .seg.full button{flex:1;padding:0 6px;font-size:13px}
+  .svc{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .svc .field{min-height:42px;min-width:0;padding:0 14px}
+  .svc .field input{width:100%}
+  .svc .name{flex:1 1 auto}
+  .svc .cost{flex:0 0 108px;width:108px}
+  .svc .cost input{text-align:right}
+  .svc .btn-icon{flex:none}
+  .toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;padding:10px 18px;border-radius:22px;font-size:14px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
+  .dock button{width:80px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top glass-thick">
+    <span class="kloro-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M7.8 16.2 17 4M16.2 16.2 7 4"/></svg></span>
+    <h1>Randevu</h1>
+    <span class="sp"></span>
+    <button id="todayBtn" class="btn btn-glass press" hidden>Bugün</button>
+    <label class="btn btn-glass btn-icon press" title="Gün seç" style="position:relative;overflow:hidden">
+      <svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <input id="datePick" type="date" aria-label="Gün seç" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+    </label>
+  </header>
+
+  <main>
+    <section id="screen-day"></section>
+    <section id="screen-clients" hidden></section>
+    <section id="screen-settings" hidden></section>
+  </main>
+</div>
+
+<nav class="dock glass-thick" aria-label="Bölümler">
+  <button data-tab="day" aria-current="true"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Randevular</button>
+  <button data-tab="clients"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.4 3.4 0 0 1 0 6.4M18.5 14.8c1.7.8 2.8 2.5 3 5.2"/></svg>Müşteriler</button>
+  <button data-tab="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
+</nav>
+
+<dialog id="sheet"><div class="glass-thick sheet" id="sheetBody"></div></dialog>
+<div id="toast" class="toast glass-thick" hidden></div>
+
+<script src="../indirim/kloro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
