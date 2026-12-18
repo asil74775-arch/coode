@@ -1,6 +1,8 @@
-# 💈 Berber Randevu (iPhone)
+# 💈 Berber Randevu (iPhone + Android)
 
-Berberler için sade bir randevu uygulaması (SwiftUI, iOS 16+).
+Berberler için sade bir randevu uygulaması.
+- iPhone: SwiftUI, iOS 16+ (`BerberRandevu/`)
+- Android: Kotlin + Jetpack Compose, Android 8+ (`android/`)
 
 ## Özellikler
 - **Randevular sekmesi:** Üstte kaydırılabilir gün şeridi (takvimden de gün seçilir). Altta o günün saat kutucukları.
@@ -20,6 +22,19 @@ Apple, hiçbir uygulamanın iPhone'daki arama geçmişini okumasına izin vermez
 Bu yüzden uygulama şu kısayolu kullanır:
 1. Telefon › **Son Aramalar** › numaranın yanındaki **ⓘ** › numaraya basılı tutun › **Kopyala**
 2. Uygulamada **Yapıştır**'a dokunun. Numara kayıtlı müşteriyse veya rehberdeyse ad kendiliğinden gelir.
+
+## Android'e yükleme
+Android'de uygulama **arama geçmişini doğrudan okuyabilir**: randevu eklerken "Son arayanlar" listesi çıkar,
+gelen/cevapsız/giden aramalar işaretli görünür, dokununca randevu oluşur. (İlk seferde izin ister.)
+
+1. Telefondan şu bağlantıyı açın ve APK'yı indirin:
+   `https://github.com/asil74775-arch/coode/releases/download/berber-randevu/BerberRandevu.apk`
+   (Ya da GitHub › Actions › "Berber Randevu - Android (.apk)" › BerberRandevu-apk.)
+2. Dosyaya dokunun; "Bilinmeyen uygulamaları yükle" izni sorulursa tarayıcıya izin verin.
+3. Play Koruma uyarı verirse **"Yine de yükle"** deyin (uygulama Play Store'da olmadığı için çıkar).
+4. Android 13+'te arama geçmişi izni gri görünürse: Ayarlar › Uygulamalar › Randevu › ⋮ › **Kısıtlanmış ayarlara izin ver**.
+
+Yeni sürümler eskisinin üzerine kurulur, veriler silinmez (APK her zaman aynı anahtarla imzalanır).
 
 ## Yayınlamadan iPhone'a yükleme
 

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "berber-randevu/**"
+      - "!berber-randevu/android/**"
       - ".github/workflows/berber-ios.yml"
   workflow_dispatch:
 
