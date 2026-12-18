@@ -4,6 +4,8 @@ import SwiftUI
 struct BerberRandevuApp: App {
     @StateObject private var store = Store()
 
+    init() { Notifier.setUp() }
+
     var body: some Scene {
         WindowGroup {
             TabView {

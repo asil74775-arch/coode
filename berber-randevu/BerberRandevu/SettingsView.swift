@@ -5,7 +5,12 @@ struct SettingsView: View {
     @State private var newServiceName = ""
     @State private var newServicePrice: Int?
 
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var notificationsDenied = false
+
     private let lengths = [10, 15, 20, 30, 40, 45, 60, 90]
+    private let reminderOptions = [0, 5, 10, 15, 30, 45, 60, 120]
 
     var body: some View {
         NavigationStack {
@@ -22,6 +27,24 @@ struct SettingsView: View {
                     Text("Çalışma saatleri")
                 } footer: {
                     Text(summary)
+                }
+
+                Section {
+                    Picker("Randevudan", selection: $store.settings.reminderMinutes) {
+                        ForEach(reminderOptions, id: \.self) { Text(Notifier.label($0)).tag($0) }
+                    }
+                    if notificationsDenied && store.settings.reminderMinutes > 0 {
+                        Button {
+                            if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                        } label: {
+                            Label("Bildirimler kapalı — açmak için dokunun", systemImage: "bell.slash")
+                                .foregroundStyle(.red)
+                        }
+                    }
+                } header: {
+                    Text("Hatırlatma bildirimi")
+                } footer: {
+                    Text("Her randevudan önce telefona bildirim gelir: saat, müşteri, istek ve ücret.")
                 }
 
                 Section {
@@ -63,7 +86,19 @@ struct SettingsView: View {
             }
             .navigationTitle("Ayarlar")
             .toolbar { EditButton() }
+            .task { await refreshPermission() }
+            .onChange(of: scenePhase) { _ in Task { await refreshPermission() } }
+            .onChange(of: store.settings.reminderMinutes) { _ in
+                Task {
+                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                    await refreshPermission()
+                }
+            }
         }
+    }
+
+    private func refreshPermission() async {
+        notificationsDenied = await Notifier.authorizationStatus() == .denied
     }
 
     private var summary: String {

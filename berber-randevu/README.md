@@ -11,6 +11,7 @@ Berberler için sade bir randevu uygulaması (SwiftUI, iOS 16+).
   - Elle ad/telefon girişi
 - **Randevu detayı:** Ara, WhatsApp veya SMS ile hatırlatma, saati taşıma, hizmet/fiyat ve not düzenleme, silme.
 - **Müşteriler sekmesi:** müşteriler ve kaç randevu aldıkları.
+- **Hatırlatma bildirimi:** her randevudan önce (5 dk – 2 saat, Ayarlar'dan seçilir) saat, müşteri, istek ve ücretle bildirim gelir.
 - **Ayarlar:** ilk randevu saati, son randevunun bitiş saati, kaç dakikada bir müşteri alındığı, hizmet ve fiyat listesi.
 - Veriler telefonda saklanır; internet gerekmez.
 

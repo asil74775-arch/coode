@@ -28,6 +28,7 @@ struct Settings: Codable, Equatable {
     var openMinutes: Int = 9 * 60      // ilk randevu 09:00
     var closeMinutes: Int = 21 * 60    // son randevu bu saatten önce biter
     var slotLength: Int = 30           // kaç dakikada bir müşteri
+    var reminderMinutes: Int = 30      // randevudan kaç dk önce bildirim (0 = kapalı)
     var services: [Service] = [
         Service(name: "Saç kesimi", price: 300),
         Service(name: "Sakal", price: 150),
@@ -69,9 +70,14 @@ enum Phone {
 
 @MainActor
 final class Store: ObservableObject {
-    @Published var appointments: [Appointment] = [] { didSet { save() } }
+    @Published var appointments: [Appointment] = [] { didSet { save(); syncReminders() } }
     @Published var clients: [Client] = [] { didSet { save() } }
-    @Published var settings = Settings() { didSet { save() } }
+    @Published var settings = Settings() {
+        didSet {
+            save()
+            if settings.reminderMinutes != oldValue.reminderMinutes { syncReminders() }
+        }
+    }
 
     private var loading = false
     private let url: URL = {
@@ -86,7 +92,15 @@ final class Store: ObservableObject {
         return c
     }()
 
-    init() { load() }
+    init() {
+        load()
+        syncReminders()
+    }
+
+    func syncReminders() {
+        guard !loading else { return }
+        Notifier.resync(appointments, minutesBefore: settings.reminderMinutes)
+    }
 
     // MARK: Kayıt
 
@@ -258,5 +272,6 @@ extension Settings {
         closeMinutes = try c.decodeIfPresent(Int.self, forKey: .closeMinutes) ?? d.closeMinutes
         slotLength = try c.decodeIfPresent(Int.self, forKey: .slotLength) ?? d.slotLength
         services = try c.decodeIfPresent([Service].self, forKey: .services) ?? d.services
+        reminderMinutes = try c.decodeIfPresent(Int.self, forKey: .reminderMinutes) ?? d.reminderMinutes
     }
 }
