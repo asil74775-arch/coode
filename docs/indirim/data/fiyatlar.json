@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-19T00:12:28+03:00",
+ "guncellendi": "2026-12-19T03:43:20+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -27,6 +27,10 @@
     },
     {
      "tarih": "2026-12-18",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-19",
      "fiyat": 4589.0
     }
    ],
@@ -161,7 +165,7 @@
      "fiyat": 4129.0
     }
    ],
-   "kontrol": "2026-12-19T00:12:16+03:00"
+   "kontrol": "2026-12-19T03:43:13+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -177,6 +181,10 @@
     },
     {
      "tarih": "2026-12-18",
+     "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-19",
      "fiyat": 999.0
     }
    ],
@@ -351,7 +359,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-19T00:12:17+03:00"
+   "kontrol": "2026-12-19T03:43:15+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -367,6 +375,10 @@
     },
     {
      "tarih": "2026-12-18",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-19",
      "fiyat": 8499.0
     }
    ],
@@ -529,7 +541,7 @@
      "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-19T00:12:19+03:00"
+   "kontrol": "2026-12-19T03:43:16+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -545,6 +557,10 @@
     },
     {
      "tarih": "2026-12-18",
+     "fiyat": 20980.0
+    },
+    {
+     "tarih": "2026-12-19",
      "fiyat": 20980.0
     }
    ],
@@ -719,189 +735,7 @@
      "fiyat": 18328.0
     }
    ],
-   "kontrol": "2026-12-19T00:12:21+03:00"
-  },
-  "tmxthh0hx": {
-   "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
-   "hedef": null,
-   "kayitlar": [
-    {
-     "tarih": "2026-12-18",
-     "fiyat": 5350.0
-    }
-   ],
-   "hedef_bildirildi": null,
-   "ad": "Western Digital Blue SN5100 WDS500G5B0E PCI-Express 4.0 500 GB M.2 SSD",
-   "akakce": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html",
-   "fiyat": 5350.0,
-   "satici": "n11/akerbilisim",
-   "link": "https://www.n11.com/urun/wd-500gb-blue-sn5100-nvme-gen4-m2-ssd-6600mb-okuma-5600mb-yazma-wds500g5b0e-117085887?magaza=akerbilisim",
-   "resim": "https://cdn.akakce.com/z/western-digital/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2.jpg",
-   "teklif_sayisi": 143,
-   "min60": 4496.13,
-   "gecmis": [
-    {
-     "tarih": "2026-12-19",
-     "fiyat": 5350.0
-    },
-    {
-     "tarih": "2026-12-17",
-     "fiyat": 5342.53
-    },
-    {
-     "tarih": "2026-12-15",
-     "fiyat": 5101.97
-    },
-    {
-     "tarih": "2026-12-12",
-     "fiyat": 4889.56
-    },
-    {
-     "tarih": "2026-12-09",
-     "fiyat": 4801.5
-    },
-    {
-     "tarih": "2026-12-04",
-     "fiyat": 4849.0
-    },
-    {
-     "tarih": "2026-12-03",
-     "fiyat": 4749.0
-    },
-    {
-     "tarih": "2026-12-02",
-     "fiyat": 4799.0
-    },
-    {
-     "tarih": "2026-12-01",
-     "fiyat": 4849.0
-    },
-    {
-     "tarih": "2026-11-30",
-     "fiyat": 4829.0
-    },
-    {
-     "tarih": "2026-11-27",
-     "fiyat": 4673.82
-    },
-    {
-     "tarih": "2026-11-26",
-     "fiyat": 4559.05
-    },
-    {
-     "tarih": "2026-11-24",
-     "fiyat": 4699.0
-    },
-    {
-     "tarih": "2026-11-19",
-     "fiyat": 4799.0
-    },
-    {
-     "tarih": "2026-11-18",
-     "fiyat": 4948.99
-    },
-    {
-     "tarih": "2026-11-17",
-     "fiyat": 4950.0
-    },
-    {
-     "tarih": "2026-11-13",
-     "fiyat": 4849.0
-    },
-    {
-     "tarih": "2026-11-12",
-     "fiyat": 4650.0
-    },
-    {
-     "tarih": "2026-11-11",
-     "fiyat": 4496.13
-    },
-    {
-     "tarih": "2026-11-09",
-     "fiyat": 5089.0
-    },
-    {
-     "tarih": "2026-11-03",
-     "fiyat": 5099.0
-    },
-    {
-     "tarih": "2026-11-02",
-     "fiyat": 5139.0
-    },
-    {
-     "tarih": "2026-11-01",
-     "fiyat": 5205.07
-    },
-    {
-     "tarih": "2026-10-31",
-     "fiyat": 5281.47
-    },
-    {
-     "tarih": "2026-10-30",
-     "fiyat": 5289.0
-    },
-    {
-     "tarih": "2026-10-26",
-     "fiyat": 5299.0
-    },
-    {
-     "tarih": "2026-10-25",
-     "fiyat": 5336.76
-    },
-    {
-     "tarih": "2026-10-24",
-     "fiyat": 5349.0
-    },
-    {
-     "tarih": "2026-10-23",
-     "fiyat": 5335.08
-    },
-    {
-     "tarih": "2026-10-22",
-     "fiyat": 5002.47
-    },
-    {
-     "tarih": "2026-10-21",
-     "fiyat": 5379.0
-    },
-    {
-     "tarih": "2026-10-20",
-     "fiyat": 5399.0
-    },
-    {
-     "tarih": "2026-10-18",
-     "fiyat": 5478.6
-    },
-    {
-     "tarih": "2026-10-15",
-     "fiyat": 4700.0
-    },
-    {
-     "tarih": "2026-10-14",
-     "fiyat": 5035.95
-    },
-    {
-     "tarih": "2026-10-13",
-     "fiyat": 5208.0
-    },
-    {
-     "tarih": "2026-10-10",
-     "fiyat": 5043.57
-    },
-    {
-     "tarih": "2026-10-08",
-     "fiyat": 5099.0
-    },
-    {
-     "tarih": "2026-10-07",
-     "fiyat": 4780.0
-    },
-    {
-     "tarih": "2026-10-06",
-     "fiyat": 5099.0
-    }
-   ],
-   "kontrol": "2026-12-19T00:12:22+03:00"
+   "kontrol": "2026-12-19T03:43:18+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -910,6 +744,10 @@
     {
      "tarih": "2026-12-18",
      "fiyat": 5350.0
+    },
+    {
+     "tarih": "2026-12-19",
+     "fiyat": 5350.0
     }
    ],
    "hedef_bildirildi": null,
@@ -1083,28 +921,7 @@
      "fiyat": 5099.0
     }
    ],
-   "kontrol": "2026-12-19T00:12:24+03:00"
-  },
-  "tmxthh91x": {
-   "sorgu": "www.bruh.com",
-   "hedef": null,
-   "kayitlar": [
-    {
-     "tarih": "2026-12-18",
-     "fiyat": 49199.0
-    }
-   ],
-   "hedef_bildirildi": null,
-   "ad": "https://www.trendyol.com/lenovo/ideapad-slim-3-amd-ryzen-7-170-cpu-16-gb-1-tb-amd-radeon-680-m-freedos-14-inc-ips-83k6006jtr-p-1111432449?isRecoEnginePdpEnabled=false&merchantId=118352&filterOverPrice",
-   "akakce": "https://www.akakce.com/laptop-notebook/en-ucuz-https-www-trendyol-com-lenovo-ideapad-slim-3-amd-ryzen-7-170-cpu-16-gb-1-tb-amd-radeon-680-m-freedos-14-inc-ips-83k6006jtr-p-1111432449-isrecoenginepdpenabled-false-merchantid-118352-filteroverprice-fiyati,1790960617.html",
-   "fiyat": 49199.0,
-   "satici": "Pazarama/KanyonTeknoloji",
-   "link": "https://www.pazarama.com/lenovo-ideapad-slim-3-dizustu-bilgisayar-gri-16gb-1tb-ryzen-7-199273357819-p-199273357819?magaza=kanyonteknoloji",
-   "resim": "https://img.pzrmcdn.com/asset/199273357819/images/httpswwwtrendyolcomlenovoideapadslim3amdryzen7170cpu16gb1tbamdradeon680mfreedos14incips83k6006jtrp1111432449isrecoenginepdpenabledfalsemerchantid118352filteroverpricelistingsfalse-19f171181-e91f-4e6c-af63-",
-   "teklif_sayisi": 2,
-   "min60": null,
-   "gecmis": [],
-   "kontrol": "2026-12-19T00:12:28+03:00"
+   "kontrol": "2026-12-19T03:43:20+03:00"
   }
  }
 }
