@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-20T22:23:12+03:00",
+ "guncellendi": "2026-12-21T03:28:10+03:00",
  "urunler": {
   "tmxlhfray": {
    "sorgu": "Micron 2400 512 GB M.2 SSD",
@@ -35,6 +35,10 @@
     },
     {
      "tarih": "2026-12-20",
+     "fiyat": 4589.0
+    },
+    {
+     "tarih": "2026-12-21",
      "fiyat": 4589.0
     }
    ],
@@ -165,11 +169,11 @@
      "fiyat": 3899.0
     },
     {
-     "tarih": "2026-06-24",
+     "tarih": "2026-06-25",
      "fiyat": 4129.0
     }
    ],
-   "kontrol": "2026-12-20T22:23:06+03:00"
+   "kontrol": "2026-12-21T03:28:03+03:00"
   },
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -193,6 +197,10 @@
     },
     {
      "tarih": "2026-12-20",
+     "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-21",
      "fiyat": 999.0
     }
    ],
@@ -367,7 +375,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-20T22:23:07+03:00"
+   "kontrol": "2026-12-21T03:28:05+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -391,6 +399,10 @@
     },
     {
      "tarih": "2026-12-20",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-21",
      "fiyat": 8499.0
     }
    ],
@@ -547,13 +559,9 @@
     {
      "tarih": "2026-06-25",
      "fiyat": 8999.0
-    },
-    {
-     "tarih": "2026-06-24",
-     "fiyat": 9999.0
     }
    ],
-   "kontrol": "2026-12-20T22:23:09+03:00"
+   "kontrol": "2026-12-21T03:28:07+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -577,6 +585,10 @@
     },
     {
      "tarih": "2026-12-20",
+     "fiyat": 20980.0
+    },
+    {
+     "tarih": "2026-12-21",
      "fiyat": 20980.0
     }
    ],
@@ -751,7 +763,7 @@
      "fiyat": 18328.0
     }
    ],
-   "kontrol": "2026-12-20T22:23:11+03:00"
+   "kontrol": "2026-12-21T03:28:08+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -767,6 +779,10 @@
     },
     {
      "tarih": "2026-12-20",
+     "fiyat": 5350.0
+    },
+    {
+     "tarih": "2026-12-21",
      "fiyat": 5350.0
     }
    ],
@@ -941,7 +957,7 @@
      "fiyat": 5099.0
     }
    ],
-   "kontrol": "2026-12-20T22:23:12+03:00"
+   "kontrol": "2026-12-21T03:28:10+03:00"
   }
  }
 }
