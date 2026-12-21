@@ -1,6 +1,18 @@
 {
- "guncellendi": "2026-12-20T12:46:00+03:00",
+ "guncellendi": "2026-12-21T14:06:32+03:00",
  "urunler": [
+  {
+   "ad": "Pro Plan Kitten Tavuklu 10 kg Yavru Kedi Maması",
+   "fiyat": 1100.85,
+   "onceki": 3276.0,
+   "dusus_yuzde": 66.4,
+   "min60_onceki": 2925.0,
+   "satici": "Petzzshop.com",
+   "link": "https://www.petzzshop.com/pro-plan-kitten-tavuklu-yavru-kedi-mamasi?vid=6a5d24dd-be61-4366-8f8e-5866e3682bac",
+   "akakce": "https://www.akakce.com/kedi-mamasi/en-ucuz-pro-plan-junior-optistart-tavuklu-ve-pirincli-10-kg-yavru-kuru-fiyati,4781088.html",
+   "resim": "https://cdn.akakce.com/z/pro-plan/pro-plan-junior-optistart-tavuklu-ve-pirincli-10-kg-yavru-kuru.jpg",
+   "kategori": "kedi-mamasi"
+  },
   {
    "ad": "Lattafa Khamrah EDP 100 ml Parfüm",
    "fiyat": 950.0,
@@ -14,16 +26,76 @@
    "kategori": "parfum"
   },
   {
+   "ad": "Tariş Kuzey Ege Natürel Sızma Zeytinyağı 5 lt",
+   "fiyat": 1513.0,
+   "onceki": 1954.15,
+   "dusus_yuzde": 22.6,
+   "min60_onceki": 1602.0,
+   "satici": "Hepsiburada/Tariş Zeytinyağı",
+   "link": "https://www.hepsiburada.com/taris-naturel-sizma-zeytinyagi-5-lt-kuzey-ege-bolgesi-yerli-uretim-ozellikleriyle-p-HBV00000CFGDZ?magaza=Tari%C5%9F%20Zeytinya%C4%9F%C4%B1",
+   "akakce": "https://www.akakce.com/sivi-yag/en-ucuz-taris-naturel-kuzey-ege-sizma-5-lt-fiyati,398445444.html",
+   "resim": "https://cdn.akakce.com/taris/taris-naturel-kuzey-ege-sizma-5-lt-z.jpg",
+   "kategori": "sivi-yag"
+  },
+  {
+   "ad": "Sensodyne Onarım ve Koruma 75 ml Florürlü Diş Macunu",
+   "fiyat": 125.25,
+   "onceki": 158.36,
+   "dusus_yuzde": 20.9,
+   "min60_onceki": 129.57,
+   "satici": "n11/haleon",
+   "link": "https://www.n11.com/urun/sensodyne-whitening-onarim-ve-koruma-dis-macunu-75-ml-179069?magaza=haleon",
+   "akakce": "https://www.akakce.com/dis-macunu/en-ucuz-sensodyne-onarim-ve-koruma-75-ml-fiyati,938366.html",
+   "resim": "https://cdn.akakce.com/z/sensodyne/sensodyne-onarim-ve-koruma-75-ml.jpg",
+   "kategori": "dis-macunu"
+  },
+  {
    "ad": "Adidas Terrex Skychaser AX5 Gore-Tex JQ2210 Siyah Erkek Outdoor Ayakkabı",
    "fiyat": 4767.16,
    "onceki": 5867.28,
    "dusus_yuzde": 18.8,
    "min60_onceki": 4820.14,
-   "satici": "Hepsiburada Premium/Hepsiburada",
-   "link": "https://www.hepsiburada.com/adidas-terrex-jq2210-terrex-skychaser-ax5-gore-tex-hiking-shoes-p-HBCV00008Q073I?magaza=Hepsiburada&bskt=1",
+   "satici": "Hepsiburada/Hepsiburada",
+   "link": "https://www.hepsiburada.com/adidas-terrex-jq2210-terrex-skychaser-ax5-gore-tex-hiking-shoes-p-HBCV00008PZUV9?magaza=Hepsiburada",
    "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-adidas-terrex-skychaser-ax5-gore-tex-jq2210-siyah-erkek-outdoor-ayakkabi-fiyati,1164342142.html",
    "resim": "https://cdn.akakce.com/z/adidas/adidas-terrex-skychaser-ax5-gore-tex-jq2210-siyah-erkek-outdoor-ayakkabi.jpg",
    "kategori": "spor-ayakkabi"
+  },
+  {
+   "ad": "Magly Stones Manyetik Taş Oyunu",
+   "fiyat": 499.0,
+   "onceki": 613.75,
+   "dusus_yuzde": 18.7,
+   "min60_onceki": 566.0,
+   "satici": "A101",
+   "link": "https://www.a101.com.tr/anne-bebek-oyuncak/magly-manyetik-tas-oyunu_p-26072940",
+   "akakce": "https://www.akakce.com/kutu-oyunu/en-ucuz-magly-stones-manyetik-tas-oyunu-fiyati,1355809902.html",
+   "resim": "https://cdn.akakce.com/z/magly/magly-stones-manyetik-tas-oyunu.jpg",
+   "kategori": "kutu-oyunu"
+  },
+  {
+   "ad": "Themra Epimedyumlu Bitkisel Karışımlı Macun 43 gr",
+   "fiyat": 219.35,
+   "onceki": 246.74,
+   "dusus_yuzde": 11.1,
+   "min60_onceki": 220.96,
+   "satici": "Pttavm/MARKETELLA",
+   "link": "https://www.pttavm.com/balli-bitkisel-macunu-43-gr-p-2018328115",
+   "akakce": "https://www.akakce.com/bitkisel-macun/en-ucuz-themra-balli-bitkisel-karisim-macun-43-gr-fiyati,1748054984.html",
+   "resim": "https://cdn.akakce.com/z/themra/themra-balli-bitkisel-karisim-macun-43-gr.jpg",
+   "kategori": "bitkisel-macun"
+  },
+  {
+   "ad": "Reflex Plus Kokusuz 7 lt Tofu Kedi Kumu",
+   "fiyat": 339.0,
+   "onceki": 379.0,
+   "dusus_yuzde": 10.6,
+   "min60_onceki": 349.0,
+   "satici": "A101 Pati",
+   "link": "https://www.a101.com.tr/pati/kedi/reflex-plus-kokusuz-tofu-kedi-kumu-2-8-kg-7-l_p-25009873",
+   "akakce": "https://www.akakce.com/kedi-kumu/en-ucuz-reflex-kokusuz-7-lt-tofu-fiyati,1351761747.html",
+   "resim": "https://cdn.akakce.com/z/reflex/reflex-kokusuz-7-lt-tofu.jpg",
+   "kategori": "kedi-kumu"
   },
   {
    "ad": "Philips AquaClean CA6903/10 Kireç ve Su Filtresi",
@@ -38,16 +110,16 @@
    "kategori": "espresso-makinesi-yedek-parca"
   },
   {
-   "ad": "Philips Lumea SenseIQ Series 9900 BRI950/02 IPL Lazer Epilasyon Aleti",
-   "fiyat": 7175.0,
-   "onceki": 7961.62,
-   "dusus_yuzde": 9.9,
-   "min60_onceki": 7226.01,
-   "satici": "Hepsiburada/THERMORA WORLD",
-   "link": "https://www.hepsiburada.com/philips-lumea-9900-serisi-bri950-02-ipl-tuy-alma-skinai-uygulama-vucut-ve-yuz-icin-2-baslik-canta-p-HBCV0000AFO5DX?magaza=THERMORA%20WORLD",
-   "akakce": "https://www.akakce.com/epilasyon-aleti/en-ucuz-philips-lumea-senseiq-series-9900-bri950-02-ipl-lazer-epilasyon-cihazi-fiyati,1260417384.html",
-   "resim": "https://cdn.akakce.com/z/philips/philips-lumea-senseiq-series-9900-bri950-02-ipl-lazer-epilasyon-cihazi.jpg",
-   "kategori": "epilasyon-aleti"
+   "ad": "Robo Süper 150 Psi Akü Şarj Cihazı",
+   "fiyat": 1600.0,
+   "onceki": 1772.4,
+   "dusus_yuzde": 9.7,
+   "min60_onceki": 1699.0,
+   "satici": "Koçtaş/Robo Türkiye",
+   "link": "https://www.koctas.com.tr/robo-super-4lu-sarjli-aku-atesleyici-lastik-sisirici-powebank-led-isik-150psi-yuksek-basincli-gri/p/5003080305?shop=9821",
+   "akakce": "https://www.akakce.com/aku-sarj-cihazi/en-ucuz-robo-super-4-lu-sarjli-aku-atesleyici-lastik-sisirici-powebank-led-isik-150psi-yuksek-basincli-gri-fiyati,1421033160.html",
+   "resim": "https://koctas-img.mncdn.com/mnpadding/600/600/ffffff/productimages/5003080305/5003080305_1_MC/9493158395954_1770620449264.jpg",
+   "kategori": "aku-sarj-cihazi"
   },
   {
    "ad": "Razer BlackWidow V4 X RGB Green Switch Kablolu Mekanik Oyuncu Klavyesi",
@@ -62,16 +134,28 @@
    "kategori": "klavye"
   },
   {
-   "ad": "NextStar YE-55IDG11 4K Ultra HD 55&quot; 140 Ekran Uydu Alıcılı Google Smart Mini LED TV",
-   "fiyat": 23495.0,
-   "onceki": 25999.0,
-   "dusus_yuzde": 9.6,
-   "min60_onceki": 23499.0,
+   "ad": "Frenli Kızak, Siyah",
+   "fiyat": 1199.0,
+   "onceki": 1319.12,
+   "dusus_yuzde": 9.1,
+   "min60_onceki": 1199.0,
+   "satici": "n11/sabanbaba",
+   "link": "https://www.n11.com/urun/frenli-kizak-kirmizi-19073108?magaza=sabanbaba",
+   "akakce": "https://www.akakce.com/kizak/en-ucuz-frenli-siyah-fiyati,1553832879.html",
+   "resim": "https://n11scdn.akamaized.net/a1/1024/01/09/44/39/IMG-2466582488853201216.jpg",
+   "kategori": "kizak"
+  },
+  {
+   "ad": "Logitech Hyperion Fury G402 910-004068 Optik Kablolu Oyuncu Mouse",
+   "fiyat": 829.0,
+   "onceki": 910.0,
+   "dusus_yuzde": 8.9,
+   "min60_onceki": 898.99,
    "satici": "Amazon Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B0FXV476G3?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/televizyon/en-ucuz-nextstar-ye-55idg11-4k-ultra-hd-55-140-ekran-uydu-alicili-google-smart-miniled-tv-fiyati,1280218520.html",
-   "resim": "https://cdn.akakce.com/z/nextstar/nextstar-ye-55idg11-4k-ultra-hd-55-140-ekran-uydu-alicili-google-smart-miniled-tv.jpg",
-   "kategori": "televizyon"
+   "link": "https://www.amazon.com.tr/dp/B00LFBEOUA?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/mouse/en-ucuz-logitech-hyperion-fury-g402-910-004068-oyuncu-mouse-fiyati,4238394.html",
+   "resim": "https://cdn.akakce.com/z/logitech/logitech-hyperion-fury-g402-910-004068-oyuncu-mouse.jpg",
+   "kategori": "mouse"
   },
   {
    "ad": "Xiaomi Mi Smart Space Heater S Akıllı Elektrikli Isıtıcı",
@@ -86,30 +170,6 @@
    "kategori": "isitici"
   },
   {
-   "ad": "Kobo Clara BW 16 GB 6&quot; E-Kitap Okuyucu",
-   "fiyat": 9499.0,
-   "onceki": 10349.0,
-   "dusus_yuzde": 8.2,
-   "min60_onceki": 9864.0,
-   "satici": "D&R",
-   "link": "https://www.dr.com.tr/Elektronik/Kobo-Clara-Black-White-E-Reader-Siyah-Beyaz/Kobo-E-kitap-Okuyucular/Kobo-E-kitap-Aksesuarlari/urunno=0002117840001",
-   "akakce": "https://www.akakce.com/e-kitap-okuyucu/en-ucuz-kobo-clara-bw-16-gb-6-fiyati,666084636.html",
-   "resim": "https://cdn.akakce.com/z/kobo/kobo-clara-bw-16-gb-6.jpg",
-   "kategori": "e-kitap-okuyucu"
-  },
-  {
-   "ad": "Lian Li O11 Dynamic Mini V2 Flow Fanlı ATX Oyuncu Kasası",
-   "fiyat": 6474.07,
-   "onceki": 6999.0,
-   "dusus_yuzde": 7.5,
-   "min60_onceki": 6799.1,
-   "satici": "Amazon Türkiye/MAT BİLGİSAYAR",
-   "link": "https://www.amazon.com.tr/dp/B0FK5H7RZ2?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/bilgisayar-kasasi/en-ucuz-lian-li-o11-dynamic-mini-v2-flow-fanli-atx-oyuncu-kasasi-fiyati,1231457450.html",
-   "resim": "https://cdn.akakce.com/z/lian-li/lian-li-o11-dynamic-mini-v2-flow-fanli-atx-oyuncu-kasasi.jpg",
-   "kategori": "bilgisayar-kasasi"
-  },
-  {
    "ad": "Seiko Presage Cocktail Time SRPB41 Çelik Kordon Mavi Erkek Kol Saati",
    "fiyat": 17620.0,
    "onceki": 19000.0,
@@ -120,6 +180,18 @@
    "akakce": "https://www.akakce.com/kol-saati/en-ucuz-seiko-srpb41j-fiyati,98942553.html",
    "resim": "https://cdn.akakce.com/z/seiko/seiko-srpb41j.jpg",
    "kategori": "kol-saati"
+  },
+  {
+   "ad": "Logitech G733 Lightspeed Siyah RGB 7.1 Kablosuz Kulak Üstü Oyuncu Kulaklığı",
+   "fiyat": 5989.0,
+   "onceki": 6460.0,
+   "dusus_yuzde": 7.3,
+   "min60_onceki": 5999.0,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B07W7KT2B3?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/kulaklik/en-ucuz-logitech-g733-7-1-981-000864-siyah-kablosuz-mikrofonlu-oyuncu-kulakligi-fiyati,1007074716.html",
+   "resim": "https://cdn.akakce.com/z/logitech/logitech-g733-7-1-981-000864-siyah-kablosuz-mikrofonlu-oyuncu-kulakligi.jpg",
+   "kategori": "kulaklik"
   },
   {
    "ad": "Bridgestone Blizzak 6 235/55 R18 104V XL Kış Lastiği - 2026",
@@ -134,64 +206,28 @@
    "kategori": "lastik"
   },
   {
-   "ad": "TCL 50Q6C 4K Ultra HD 50&quot; 127 Ekran Uydu Alıcılı Google Smart Mini LED TV",
-   "fiyat": 30999.0,
-   "onceki": 32999.0,
-   "dusus_yuzde": 6.1,
-   "min60_onceki": 30999.0,
-   "satici": "Amazon Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B08GPQ24XK?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/televizyon/en-ucuz-tcl-50q6c-4k-ultra-hd-50-127-ekran-uydu-alicili-google-smart-mini-led-tv-fiyati,1719711260.html",
-   "resim": "https://cdn.akakce.com/z/tcl/tcl-50q6c-4k-ultra-hd-50-127-ekran-uydu-alicili-google-smart-mini-led-tv.jpg",
-   "kategori": "televizyon"
-  },
-  {
-   "ad": "Dyson Airwrap i.d. Ceramic Apricot Saç Şekillendirme Seti",
-   "fiyat": 15660.0,
-   "onceki": 16650.0,
-   "dusus_yuzde": 5.9,
-   "min60_onceki": 15660.0,
-   "satici": "Hepsiburada/KAPLAN STOREE",
-   "link": "https://www.hepsiburada.com/dyson-airwrap-i-d-sac-sekillendirme-ve-kurutma-seti-ceramic-apricot-p-HBCV0000JXST0Y?magaza=KAPLAN%20STOREE",
-   "akakce": "https://www.akakce.com/sac-sekillendirme-seti/en-ucuz-dyson-airwrap-i-d-ceramic-apricot-fiyati,1465543657.html",
-   "resim": "https://cdn.akakce.com/z/dyson/dyson-airwrap-i-d-ceramic-apricot.jpg",
-   "kategori": "sac-sekillendirme-seti"
-  },
-  {
-   "ad": "Samsung 990 PRO MZ-V9P1T0BW PCI-Express 4.0 1 TB M.2 SSD",
-   "fiyat": 12064.05,
-   "onceki": 12699.0,
+   "ad": "Dell Alienware AW2725D 27&quot; 0.03 ms 2K Pivot 280 Hz OLED Oyuncu Monitörü",
+   "fiyat": 23559.05,
+   "onceki": 24799.0,
    "dusus_yuzde": 5.0,
-   "min60_onceki": 12333.01,
-   "satici": "n11/nidaxin",
-   "link": "https://www.n11.com/urun/samsung-990-pro-mz-v9p1t0bw-1-tb-74506900-mbs-m2-nvme-ssd-27477481?magaza=nidaxin",
-   "akakce": "https://www.akakce.com/ssd/en-ucuz-samsung-1-tb-990-pro-mz-v9p1t0bw-m-2-pci-express-4-0-fiyati,120631121.html",
-   "resim": "https://n11scdn.akamaized.net/a1/1024/14/36/90/86/IMG-3041062388568630961.jpg",
-   "kategori": "ssd"
+   "min60_onceki": 24209.2,
+   "satici": "Hepsiburada/Ebrar Bilgisayar",
+   "link": "https://www.hepsiburada.com/dell-alienware-aw2725d-27-inc-qhd-2560x1440-280hz-qd-oled-panel-oyun-monitoru-p-HBCV00009S982S?magaza=Ebrar%20Bilgisayar",
+   "akakce": "https://www.akakce.com/monitor/en-ucuz-dell-alienware-aw2725d-27-0-03-ms-2k-pivot-280-hz-oyuncu-u-fiyati,1176423238.html",
+   "resim": "https://cdn.akakce.com/z/dell/dell-alienware-aw2725d-27-0-03-ms-2k-pivot-280-hz-oyuncu-u.jpg",
+   "kategori": "monitor"
   },
   {
-   "ad": "Logitech MX Keys Mini 920-010504 TKL Q Kablosuz Klavye",
-   "fiyat": 3822.0,
-   "onceki": 3970.0,
-   "dusus_yuzde": 3.7,
-   "min60_onceki": 3863.08,
-   "satici": "Pazarama/MEDIAMARKT",
-   "link": "https://www.pazarama.com/logitech-920-010504-mx-keys-mini-aydinlatmali-kablosuz-turkce-q-klavye-p-5099206099081?magaza=mediamarkt",
-   "akakce": "https://www.akakce.com/klavye/en-ucuz-logitech-mx-keys-mini-q-920-010504-kablosuz-fiyati,1748404185.html",
-   "resim": "https://cdn.akakce.com/z/logitech/logitech-mx-keys-mini-q-920-010504-kablosuz.jpg",
-   "kategori": "klavye"
-  },
-  {
-   "ad": "Xiaomi Redmi Note 17 Pro 256 GB 8 GB Mor",
-   "fiyat": 23399.0,
-   "onceki": 24199.0,
-   "dusus_yuzde": 3.3,
-   "min60_onceki": 23399.0,
-   "satici": "Pttavm/GAMA TECH",
-   "link": "https://www.pttavm.com/xiaomi-redmi-note-17-pro-5g-8-gb-256-gb-mor-ithalatci-garantili-p-2017870936",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-xiaomi-redmi-note-17-pro-256-gb-mor-fiyati,1719424217.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-redmi-note-17-pro-256-gb-mor.jpg",
-   "kategori": "cep-telefonu"
+   "ad": "Roborock Qrevo Curv 2 Flow Çöp İstasyonlu Akıllı Robot Süpürge",
+   "fiyat": 40499.0,
+   "onceki": 42499.0,
+   "dusus_yuzde": 4.7,
+   "min60_onceki": 41423.55,
+   "satici": "Amazon Türkiye/Roborock Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B0FXG2BDTJ?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/robot-supurge/en-ucuz-roborock-qrevo-curv-2-flow-cop-istasyonlu-akilli-fiyati,1306774523.html",
+   "resim": "https://cdn.akakce.com/z/roborock/roborock-qrevo-curv-2-flow-cop-istasyonlu-akilli.jpg",
+   "kategori": "robot-supurge"
   },
   {
    "ad": "Salomon Alphaglide Gore-Tex Erkek Koşu Ayakkabısı",
@@ -242,52 +278,16 @@
    "kategori": "cep-telefonu"
   },
   {
-   "ad": "AMD Ryzen 7 5700X Sekiz Çekirdek 3.40 GHz İşlemci",
-   "fiyat": 8351.52,
-   "onceki": 8399.0,
-   "dusus_yuzde": 0.6,
-   "min60_onceki": 8399.0,
-   "satici": "Amazon Türkiye/DFS Bilgisayar",
-   "link": "https://www.amazon.com.tr/dp/B0DPFRCBVN?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-7-5700x-sekz-cekirdek-3-40-ghz-fiyati,1782415462.html",
-   "resim": "https://cdn.akakce.com/z/amd/amd-ryzen-7-5700x-sekz-cekirdek-3-40-ghz.jpg",
-   "kategori": "islemci"
-  },
-  {
-   "ad": "AMD Ryzen 7 5700X Sekiz Çekirdek 3.40 GHz Kutusuz Fansız İşlemci",
-   "fiyat": 8351.52,
-   "onceki": 8399.0,
-   "dusus_yuzde": 0.6,
-   "min60_onceki": 8399.0,
-   "satici": "Amazon Türkiye/DFS Bilgisayar",
-   "link": "https://www.amazon.com.tr/dp/B0DPFRCBVN?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-7-5700x-sekiz-cekirdek-3-40-ghz-kutusuz-fiyati,251334881.html",
-   "resim": "https://cdn.akakce.com/z/amd/amd-ryzen-7-5700x-sekiz-cekirdek-3-40-ghz-kutusuz.jpg",
-   "kategori": "islemci"
-  },
-  {
-   "ad": "Asus TUF Gaming VG259QM5A 24.5&quot; 0.3 ms Full HD IPS 240 Hz Oyuncu Monitörü",
-   "fiyat": 5999.0,
-   "onceki": 6027.97,
+   "ad": "UGREEN 10902 Type-C M.2 SSD Harddisk Kutusu",
+   "fiyat": 894.15,
+   "onceki": 899.0,
    "dusus_yuzde": 0.5,
-   "min60_onceki": 6027.97,
-   "satici": "idefix/Prime",
-   "link": "https://www.idefix.com/asus-tuf-gaming-vg259qm5a-245-03ms-240hz-full-hd-dp-2xhdmi-hoparlor-fast-ips-led-elmb-sync-premium-gamin-p-15484785?vendorId=5147",
-   "akakce": "https://www.akakce.com/monitor/en-ucuz-asus-tuf-gaming-vg259qm5a-24-5-0-3-ms-full-hd-ips-240-hz-oyuncu-u-fiyati,1201868430.html",
-   "resim": "https://cdn.akakce.com/z/asus/asus-tuf-gaming-vg259qm5a-24-5-0-3-ms-full-hd-ips-240-hz-oyuncu-u.jpg",
-   "kategori": "monitor"
-  },
-  {
-   "ad": "iFFALCON 85U95A 4K Ultra HD 85&quot; 216 Ekran Uydu Alıcılı Google Smart Mini LED TV",
-   "fiyat": 79799.0,
-   "onceki": 79999.0,
-   "dusus_yuzde": 0.3,
-   "min60_onceki": 79999.0,
-   "satici": "Hepsiburada/iFFALCON Türkiye",
-   "link": "https://www.hepsiburada.com/iffalcon-85u95a-85-216-ekran-uydu-alicili-4k-ultra-hd-google-miniled-tv-p-HBCV0000C4Q9BJ?magaza=iFFALCON%20T%C3%BCrkiye",
-   "akakce": "https://www.akakce.com/televizyon/en-ucuz-iffalcon-85u95a-4k-ultra-hd-85-216-ekran-uydu-alicili-google-smart-mini-led-tv-fiyati,1340201934.html",
-   "resim": "https://cdn.akakce.com/z/iffalcon/iffalcon-85u95a-4k-ultra-hd-85-216-ekran-uydu-alicili-google-smart-mini-led-tv.jpg",
-   "kategori": "televizyon"
+   "min60_onceki": 899.0,
+   "satici": "Hepsiburada/exbilisim",
+   "link": "https://www.hepsiburada.com/ugreen-10902-cm400-m-2-nvme-ssd-disk-kutusu-type-c-usb-3-1-gen2-pcie-m-key-m-b-key-gri-renk-aluminyum-alasim-malzeme-p-HBCV00000GYAI1?magaza=exbilisim",
+   "akakce": "https://www.akakce.com/harddisk-kutusu/en-ucuz-ugreen-10902-type-c-m-2-ssd-fiyati,1044925428.html",
+   "resim": "https://cdn.akakce.com/z/ugreen/ugreen-10902-type-c-m-2-ssd.jpg",
+   "kategori": "harddisk-kutusu"
   },
   {
    "ad": "AMD Ryzen 5 5600X Altı Çekirdek 3.70 GHz İşlemci",
