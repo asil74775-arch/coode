@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-21T22:09:02+03:00",
+ "guncellendi": "2026-12-22T05:43:36+03:00",
  "urunler": {
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -28,6 +28,10 @@
     {
      "tarih": "2026-12-21",
      "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-22",
+     "fiyat": 999.0
     }
    ],
    "hedef_bildirildi": null,
@@ -37,7 +41,7 @@
    "satici": "evidea.com",
    "link": "https://www.evidea.com/elektrikli-ev-aletleri/kiwi-kah-6643-hava-nemlendirici-beyaz-2-lt-Pbmv063/",
    "resim": "https://cdn.akakce.com/z/kiwi/kiwi-kah-6643-ultrasonik-hava-nemlendirici.jpg",
-   "teklif_sayisi": 17,
+   "teklif_sayisi": 15,
    "min60": 899.0,
    "gecmis": [
     {
@@ -201,7 +205,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-21T22:08:51+03:00"
+   "kontrol": "2026-12-22T05:43:25+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -229,6 +233,10 @@
     },
     {
      "tarih": "2026-12-21",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-22",
      "fiyat": 8499.0
     }
    ],
@@ -383,11 +391,11 @@
      "fiyat": 8499.0
     },
     {
-     "tarih": "2026-06-25",
+     "tarih": "2026-06-26",
      "fiyat": 8999.0
     }
    ],
-   "kontrol": "2026-12-21T22:08:53+03:00"
+   "kontrol": "2026-12-22T05:43:27+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -415,6 +423,10 @@
     },
     {
      "tarih": "2026-12-21",
+     "fiyat": 20980.0
+    },
+    {
+     "tarih": "2026-12-22",
      "fiyat": 20980.0
     }
    ],
@@ -589,7 +601,7 @@
      "fiyat": 18328.0
     }
    ],
-   "kontrol": "2026-12-21T22:08:55+03:00"
+   "kontrol": "2026-12-22T05:43:29+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -609,6 +621,10 @@
     },
     {
      "tarih": "2026-12-21",
+     "fiyat": 5350.0
+    },
+    {
+     "tarih": "2026-12-22",
      "fiyat": 5350.0
     }
    ],
@@ -783,7 +799,7 @@
      "fiyat": 5099.0
     }
    ],
-   "kontrol": "2026-12-21T22:08:56+03:00"
+   "kontrol": "2026-12-22T05:43:30+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -792,19 +808,23 @@
     {
      "tarih": "2026-12-21",
      "fiyat": 5178.51
+    },
+    {
+     "tarih": "2026-12-22",
+     "fiyat": 5451.06
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Kingston NV3 500GB M.2 NVMe PCIe 4.0 SSD 6000 MB/s Okuma 2200 MB/s Yazma Hızı",
    "akakce": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
-   "fiyat": 5178.51,
+   "fiyat": 5451.06,
    "satici": "Hepsiburada/Apollo Trend Shop",
    "link": "https://www.hepsiburada.com/kingston-nv3-500gb-m-2-nvme-pcie-4-0-ssd-6000-mb-s-okuma-2200-mb-s-yazma-hizi-p-HBCV00006TUEQS?magaza=Apollo%20Trend%20Shop",
    "resim": "https://productimages.hepsiburada.net/s/777/600/110000752741988.jpg",
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-21T22:08:58+03:00"
+   "kontrol": "2026-12-22T05:43:32+03:00"
   },
   "tmxxk659e": {
    "sorgu": "gamepower force rgb",
@@ -812,6 +832,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-21",
+     "fiyat": 1699.0
+    },
+    {
+     "tarih": "2026-12-22",
      "fiyat": 1699.0
     }
    ],
@@ -822,7 +846,7 @@
    "satici": "incehesap.com",
    "link": "https://www.incehesap.com/gamepower-force-rgb-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati-79147/",
    "resim": "https://www.incehesap.com/resim/urun/202510/68e8ca74cb3fd6.46494915_jfoqenhmgpikl.webp",
-   "teklif_sayisi": 22,
+   "teklif_sayisi": 23,
    "min60": 1299.0,
    "gecmis": [
     {
@@ -962,7 +986,7 @@
      "fiyat": 1581.48
     }
    ],
-   "kontrol": "2026-12-21T22:09:02+03:00"
+   "kontrol": "2026-12-22T05:43:36+03:00"
   }
  }
 }
