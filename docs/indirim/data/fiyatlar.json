@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-24T22:11:39+03:00",
+ "guncellendi": "2026-12-24T22:13:51+03:00",
  "urunler": {
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -213,7 +213,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-24T22:11:27+03:00"
+   "kontrol": "2026-12-24T22:13:44+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -411,7 +411,7 @@
      "fiyat": 8999.0
     }
    ],
-   "kontrol": "2026-12-24T22:11:29+03:00"
+   "kontrol": "2026-12-24T22:13:45+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -625,7 +625,7 @@
      "fiyat": 18249.0
     }
    ],
-   "kontrol": "2026-12-24T22:11:30+03:00"
+   "kontrol": "2026-12-24T22:13:47+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -831,7 +831,7 @@
      "fiyat": 4780.0
     }
    ],
-   "kontrol": "2026-12-24T22:11:32+03:00"
+   "kontrol": "2026-12-24T22:13:48+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -864,115 +864,93 @@
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-24T22:11:34+03:00"
+   "kontrol": "2026-12-24T22:13:50+03:00"
   },
-  "tmy1xoh14": {
-   "sorgu": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp70-kapasitif-joystick-adaptive-trigger-kablosuz-beyaz-kablosuz-gamepad-pc-uyumlu-fiyati,1639650311.html",
+  "tmy1xw8rl": {
+   "sorgu": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp40-tmr-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati,1716208890.html?gad_source=1&gad_campaignid=21014980057&gbraid=0AAAAADsWTCxMbgjgsm7oGnELH",
    "hedef": null,
    "kayitlar": [
     {
      "tarih": "2026-12-24",
-     "fiyat": 5299.0
+     "fiyat": 2999.0
     }
    ],
    "hedef_bildirildi": null,
-   "ad": "BEITONG KP70 Kapasitif Joystick Adaptive Trigger Kablosuz Beyaz Kablosuz Gamepad ( PC Uyumlu )",
-   "akakce": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp70-kapasitif-joystick-adaptive-trigger-kablosuz-beyaz-kablosuz-gamepad-pc-uyumlu-fiyati,1639650311.html",
-   "fiyat": 5299.0,
-   "satici": "Hepsiburada/İncehesap",
-   "link": "https://www.hepsiburada.com/beitong-kp70-kapasitif-sertlik-ayarlanabilr-joystick-adaptive-trigger-kablosuz-gamepad-pc-uyumlu-p-HBCV0000F8C3IM?magaza=%C4%B0ncehesap",
-   "resim": "https://productimages.hepsiburada.net/s/777/600/110001787922139.jpg",
-   "teklif_sayisi": 7,
-   "min60": 4999.0,
+   "ad": "Beitong KP40 TMR Kablosuz Beyaz Gamepad (2.4G, Bluetooth, Kablolu)",
+   "akakce": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp40-tmr-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati,1716208890.html",
+   "fiyat": 2999.0,
+   "satici": "incehesap.com",
+   "link": "https://www.incehesap.com/beitong-kp40-tmr-sertlik-ayarlanabilir-joystick-kablosuz-beyaz-gamepad-fiyati-87771/",
+   "resim": "https://www.incehesap.com/resim/urun/202606/6a1d9ec08a6e67.84435336_injhlkpemqfog.webp",
+   "teklif_sayisi": 8,
+   "min60": 2699.0,
    "gecmis": [
     {
-     "tarih": "2026-12-12",
-     "fiyat": 5299.0
+     "tarih": "2026-12-15",
+     "fiyat": 2999.0
     },
     {
-     "tarih": "2026-12-01",
-     "fiyat": 4999.0
+     "tarih": "2026-12-08",
+     "fiyat": 3179.0
     },
     {
-     "tarih": "2026-11-25",
-     "fiyat": 5209.0
+     "tarih": "2026-12-02",
+     "fiyat": 3149.0
     },
     {
-     "tarih": "2026-11-24",
-     "fiyat": 4999.0
+     "tarih": "2026-11-29",
+     "fiyat": 2999.0
+    },
+    {
+     "tarih": "2026-11-27",
+     "fiyat": 2924.03
+    },
+    {
+     "tarih": "2026-11-17",
+     "fiyat": 2999.0
+    },
+    {
+     "tarih": "2026-11-14",
+     "fiyat": 2943.08
+    },
+    {
+     "tarih": "2026-11-13",
+     "fiyat": 2911.09
+    },
+    {
+     "tarih": "2026-11-11",
+     "fiyat": 2879.1
+    },
+    {
+     "tarih": "2026-11-01",
+     "fiyat": 2911.09
+    },
+    {
+     "tarih": "2026-10-28",
+     "fiyat": 2943.08
     },
     {
      "tarih": "2026-10-27",
-     "fiyat": 5999.0
-    },
-    {
-     "tarih": "2026-10-25",
-     "fiyat": 5499.0
-    },
-    {
-     "tarih": "2026-10-24",
-     "fiyat": 5671.71
+     "fiyat": 2780.91
     },
     {
      "tarih": "2026-10-07",
-     "fiyat": 5499.0
+     "fiyat": 2699.0
     },
     {
-     "tarih": "2026-09-02",
-     "fiyat": 5999.0
+     "tarih": "2026-09-17",
+     "fiyat": 2899.0
     },
     {
-     "tarih": "2026-08-27",
-     "fiyat": 6187.09
+     "tarih": "2026-09-16",
+     "fiyat": 2849.05
     },
     {
-     "tarih": "2026-08-24",
-     "fiyat": 6599.0
-    },
-    {
-     "tarih": "2026-08-18",
-     "fiyat": 6595.03
-    },
-    {
-     "tarih": "2026-08-17",
-     "fiyat": 6599.0
-    },
-    {
-     "tarih": "2026-08-15",
-     "fiyat": 6459.05
-    },
-    {
-     "tarih": "2026-08-12",
-     "fiyat": 6599.0
-    },
-    {
-     "tarih": "2026-08-08",
-     "fiyat": 5999.0
-    },
-    {
-     "tarih": "2026-08-02",
-     "fiyat": 5499.0
-    },
-    {
-     "tarih": "2026-07-13",
-     "fiyat": 6999.0
+     "tarih": "2026-09-15",
+     "fiyat": 2899.0
     }
    ],
-   "kontrol": "2026-12-24T22:11:36+03:00"
-  },
-  "tmy1xtbx0": {
-   "sorgu": "https://www.hepsiburada.com/beitong-kp50-hall-effect-lcd-ekranli-kablosuz-beyaz-gamepad-pc-nintendo-switch-android-ios-uyumlu-p-HBCV0000F9H05D?magaza=%C4%B0ncehesap&utm_source=akakce&utm_medium=cpc&ut",
-   "hedef": null,
-   "kayitlar": [],
-   "hedef_bildirildi": null,
-   "ad": null,
-   "akakce": null,
-   "fiyat": null,
-   "satici": null,
-   "link": null,
-   "resim": null,
-   "min60": null,
-   "hata": "Akakçe'de bu adla ürün bulunamadı. Yazımı kontrol et ya da ürünün Akakçe linkini yapıştır"
+   "kontrol": "2026-12-24T22:13:51+03:00"
   }
  }
 }
