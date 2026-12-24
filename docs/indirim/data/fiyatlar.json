@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-23T19:42:59+03:00",
+ "guncellendi": "2026-12-24T04:32:13+03:00",
  "urunler": {
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -35,6 +35,10 @@
     },
     {
      "tarih": "2026-12-23",
+     "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-24",
      "fiyat": 999.0
     }
    ],
@@ -209,7 +213,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-23T19:42:48+03:00"
+   "kontrol": "2026-12-24T04:32:02+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -245,6 +249,10 @@
     },
     {
      "tarih": "2026-12-23",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-24",
      "fiyat": 8499.0
     }
    ],
@@ -399,11 +407,11 @@
      "fiyat": 8499.0
     },
     {
-     "tarih": "2026-06-27",
+     "tarih": "2026-06-28",
      "fiyat": 8999.0
     }
    ],
-   "kontrol": "2026-12-23T19:42:50+03:00"
+   "kontrol": "2026-12-24T04:32:03+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -439,6 +447,10 @@
     },
     {
      "tarih": "2026-12-23",
+     "fiyat": 20566.28
+    },
+    {
+     "tarih": "2026-12-24",
      "fiyat": 20566.28
     }
    ],
@@ -613,7 +625,7 @@
      "fiyat": 18249.0
     }
    ],
-   "kontrol": "2026-12-23T19:42:52+03:00"
+   "kontrol": "2026-12-24T04:32:05+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -641,6 +653,10 @@
     },
     {
      "tarih": "2026-12-23",
+     "fiyat": 5350.0
+    },
+    {
+     "tarih": "2026-12-24",
      "fiyat": 5350.0
     }
    ],
@@ -815,7 +831,7 @@
      "fiyat": 5099.0
     }
    ],
-   "kontrol": "2026-12-23T19:42:54+03:00"
+   "kontrol": "2026-12-24T04:32:07+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -832,19 +848,23 @@
     {
      "tarih": "2026-12-23",
      "fiyat": 5451.06
+    },
+    {
+     "tarih": "2026-12-24",
+     "fiyat": 5560.1
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Kingston NV3 500GB M.2 NVMe PCIe 4.0 SSD 6000 MB/s Okuma 2200 MB/s Yazma Hızı",
    "akakce": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
-   "fiyat": 5451.06,
-   "satici": "Hepsiburada/Apollo Trend Shop",
-   "link": "https://www.hepsiburada.com/kingston-nv3-500gb-m-2-nvme-pcie-4-0-ssd-6000-mb-s-okuma-2200-mb-s-yazma-hizi-p-HBCV00006TUEQS?magaza=Apollo%20Trend%20Shop",
+   "fiyat": 5560.1,
+   "satici": "Hepsiburada/HMD BİLGİSAYAR",
+   "link": "https://www.hepsiburada.com/kingston-nv3-500gb-m-2-nvme-pcie-4-0-ssd-6000-mb-s-okuma-2200-mb-s-yazma-hizi-p-HBCV00006TUEQS?magaza=HMD%20B%C4%B0LG%C4%B0SAYAR",
    "resim": "https://productimages.hepsiburada.net/s/777/600/110000752741988.jpg",
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-23T19:42:55+03:00"
+   "kontrol": "2026-12-24T04:32:09+03:00"
   },
   "tmxxk659e": {
    "sorgu": "gamepower force rgb",
@@ -860,6 +880,10 @@
     },
     {
      "tarih": "2026-12-23",
+     "fiyat": 1699.0
+    },
+    {
+     "tarih": "2026-12-24",
      "fiyat": 1699.0
     }
    ],
@@ -1010,7 +1034,7 @@
      "fiyat": 1581.48
     }
    ],
-   "kontrol": "2026-12-23T19:42:59+03:00"
+   "kontrol": "2026-12-24T04:32:13+03:00"
   }
  }
 }
