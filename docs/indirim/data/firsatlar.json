@@ -1,17 +1,29 @@
 {
- "guncellendi": "2026-12-23T13:40:01+03:00",
+ "guncellendi": "2026-12-24T13:53:39+03:00",
  "urunler": [
   {
-   "ad": "Roborock Yüzey Temizleme Solüsyonu 200 ml",
-   "fiyat": 499.0,
-   "onceki": 989.01,
-   "dusus_yuzde": 49.5,
-   "min60_onceki": 499.0,
-   "satici": "Teknosa/teknosa",
-   "link": "https://www.teknosa.com/roborock-yuzey-temizleme-solusyonu-200-ml-p-787128489?shopId=teknosa",
-   "akakce": "https://www.akakce.com/supurge-yedek-parca/en-ucuz-roborock-yuzey-temizleme-solusyonu-200-ml-fiyati,952772892.html",
-   "resim": "https://cdn.akakce.com/z/roborock/roborock-yuzey-temizleme-solusyonu-200-ml.jpg",
-   "kategori": "supurge-yedek-parca"
+   "ad": "Xiaomi 2 MJCQB06QW Şarjlı Araç Kompresörü",
+   "fiyat": 2565.87,
+   "onceki": 3270.63,
+   "dusus_yuzde": 21.5,
+   "min60_onceki": 2565.87,
+   "satici": "idefix/ProplusMarket",
+   "link": "https://www.idefix.com/xiaomi-mijia-hava-pompasi-2-mjcqb06qw-tasinabilir-evrensel-elektrikli-hava-kompresoru-2-lastik-senso-p-19767143?vendorId=7763",
+   "akakce": "https://www.akakce.com/arac-kompresoru/en-ucuz-xiaomi-mjcqb06qw-tasinabilir-elektrikli-hava-kompresoru-2-fiyati,934354071.html",
+   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-mjcqb06qw-tasinabilir-elektrikli-hava-kompresoru-2.jpg",
+   "kategori": "arac-kompresoru"
+  },
+  {
+   "ad": "Aula WIN68 HE RGB %65 TKL GrayWood Magnetic Switch Kablolu Mekanik Oyuncu Klavyesi",
+   "fiyat": 1549.0,
+   "onceki": 1962.3,
+   "dusus_yuzde": 21.1,
+   "min60_onceki": 1549.0,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B0FKTNLMJ9?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/klavye/en-ucuz-aula-win68he-rgb-65-tkl-magnetic-switch-kablolu-mekanik-oyuncu-si-fiyati,1144723648.html",
+   "resim": "https://cdn.akakce.com/z/aula/aula-win68he-rgb-65-tkl-magnetic-switch-kablolu-mekanik-oyuncu-si.jpg",
+   "kategori": "klavye"
   },
   {
    "ad": "Sensodyne Onarım ve Koruma 75 ml Florürlü Diş Macunu",
@@ -26,18 +38,6 @@
    "kategori": "dis-macunu"
   },
   {
-   "ad": "Xiaomi Mi Air Purifier 4 Pro Akıllı Hava Temizleyici",
-   "fiyat": 10999.0,
-   "onceki": 13426.0,
-   "dusus_yuzde": 18.1,
-   "min60_onceki": 11519.0,
-   "satici": "Hepsiburada/BORTAS TEKNOJİ",
-   "link": "https://www.hepsiburada.com/xiaomi-mi-air-purifier-4-lite-akilli-hava-temizleyici-beyaz-renk-sessiz-calisma-ve-otomatik-mod-ozellikleri-p-HBV00000GH8HX?magaza=BORTAS%20TEKNOJ%C4%B0",
-   "akakce": "https://www.akakce.com/hava-temizleyici/en-ucuz-xiaomi-mi-air-purifier-4-pro-akilli-fiyati,1781935309.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-mi-air-purifier-4-pro-akilli.jpg",
-   "kategori": "hava-temizleyici"
-  },
-  {
    "ad": "iPhone 14 128 GB Yıldız Işığı",
    "fiyat": 49919.04,
    "onceki": 59999.04,
@@ -48,18 +48,6 @@
    "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-14-128-gb-yildiz-isigi-fiyati,2078289389.html",
    "resim": "https://cdn.akakce.com/z/apple/iphone-14-128-gb-yildiz-isigi.jpg",
    "kategori": "cep-telefonu"
-  },
-  {
-   "ad": "Salomon Supercross 4 Gore-Tex Erkek Koşu Ayakkabısı",
-   "fiyat": 4629.67,
-   "onceki": 5499.0,
-   "dusus_yuzde": 15.8,
-   "min60_onceki": 4949.1,
-   "satici": "Trendyol Plus/Tnj Outdoor",
-   "link": "https://www.trendyol.com/salomon/supercross-4-gtx-l417316-erkek-outdoor-ayakkabi-siyah-p-341266808?merchantId=927119",
-   "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-salomon-supercross-4-gtx-gore-tex-l41731600-outdoor-erkek-spor-ayakkabi-fiyati,2108804256.html",
-   "resim": "https://cdn.akakce.com/z/salomon/salomon-supercross-4-gtx-gore-tex-l41731600-outdoor-erkek-spor-ayakkabi.jpg",
-   "kategori": "spor-ayakkabi"
   },
   {
    "ad": "Dyson Airwrap i.d. Ceramic Apricot Saç Şekillendirme Seti",
@@ -92,7 +80,7 @@
    "dusus_yuzde": 11.1,
    "min60_onceki": 220.96,
    "satici": "Pttavm/MARKETELLA",
-   "link": "https://www.pttavm.com/balli-bitkisel-macunu-43-gr-p-PT0HT7M90PQIKX",
+   "link": "https://www.pttavm.com/balli-bitkisel-macunu-43-gr-p-PT0HT7M90PQIKX?variantSku=PT0HT7M90PQIKW&merchantId=50846",
    "akakce": "https://www.akakce.com/bitkisel-macun/en-ucuz-themra-balli-bitkisel-karisim-macun-43-gr-fiyati,1748054984.html",
    "resim": "https://cdn.akakce.com/z/themra/themra-balli-bitkisel-karisim-macun-43-gr.jpg",
    "kategori": "bitkisel-macun"
@@ -122,18 +110,6 @@
    "kategori": "bot"
   },
   {
-   "ad": "Samsung 990 PRO MZ-V9P1T0BW PCI-Express 4.0 1 TB M.2 SSD",
-   "fiyat": 11903.07,
-   "onceki": 13112.42,
-   "dusus_yuzde": 9.2,
-   "min60_onceki": 12064.05,
-   "satici": "Hepsiburada/KOZALAR GÜZELLİK LTD",
-   "link": "https://www.hepsiburada.com/samsung-1tb-990-pro-mz-v9p1t0bw-7450-6900mb-s-pcie-nvme-m-2-ssd-harddisk-p-HBCV000037QNNA?magaza=KOZALAR%20G%C3%9CZELL%C4%B0K%20LTD",
-   "akakce": "https://www.akakce.com/ssd/en-ucuz-samsung-1-tb-990-pro-mz-v9p1t0bw-m-2-pci-express-4-0-fiyati,120631121.html",
-   "resim": "https://productimages.hepsiburada.net/s/777/600/110001193819274.jpg",
-   "kategori": "ssd"
-  },
-  {
    "ad": "Frenli Kızak, Siyah",
    "fiyat": 1199.0,
    "onceki": 1319.12,
@@ -144,18 +120,6 @@
    "akakce": "https://www.akakce.com/kizak/en-ucuz-frenli-siyah-fiyati,1553832879.html",
    "resim": "https://n11scdn.akamaized.net/a1/1024/01/09/44/39/IMG-2466582488853201216.jpg",
    "kategori": "kizak"
-  },
-  {
-   "ad": "Xiaomi Mi Smart Space Heater S Akıllı Elektrikli Isıtıcı",
-   "fiyat": 5499.0,
-   "onceki": 5999.0,
-   "dusus_yuzde": 8.3,
-   "min60_onceki": 5999.0,
-   "satici": "A101",
-   "link": "https://www.a101.com.tr/elektronik/xiaomi-mi-smart-space-heater-s-akilli-elektrikli-isitici_p-26068792",
-   "akakce": "https://www.akakce.com/isitici/en-ucuz-xiaomi-mi-smart-space-heater-s-akilli-elektrikli-fiyati,964034498.html",
-   "resim": "https://cdn.akakce.com/xiaomi/xiaomi-mi-smart-space-heater-s-akilli-elektrikli-z.jpg",
-   "kategori": "isitici"
   },
   {
    "ad": "Xiaomi A Pro 4K Ultra HD 55&quot; 140 Ekran Uydu Alıcılı Google Smart QLED TV",
@@ -176,10 +140,22 @@
    "dusus_yuzde": 7.3,
    "min60_onceki": 17620.0,
    "satici": "Pttavm/Trend Saatler",
-   "link": "https://www.pttavm.com/srpb41j-seiko-presage-erkek-kol-saati-srpb41j-p-PT0H4O5DHE5401",
+   "link": "https://www.pttavm.com/srpb41j-seiko-presage-erkek-kol-saati-srpb41j-p-PT0H4O5DHE5401?variantSku=PT0H4O5DHE5400&merchantId=20182723",
    "akakce": "https://www.akakce.com/kol-saati/en-ucuz-seiko-srpb41j-fiyati,98942553.html",
    "resim": "https://cdn.akakce.com/z/seiko/seiko-srpb41j.jpg",
    "kategori": "kol-saati"
+  },
+  {
+   "ad": "Salomon X Ultra 5 Gore-Tex L47797800 Gri-Turuncu Erkek Outdoor Ayakkabı",
+   "fiyat": 6339.99,
+   "onceki": 6839.99,
+   "dusus_yuzde": 7.3,
+   "min60_onceki": 6486.47,
+   "satici": "Amazon Türkiye/Sporthink",
+   "link": "https://www.amazon.com.tr/dp/B0GCZVTJX4?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-salomon-x-ultra-5-gore-tex-l47797800-gri-turuncu-erkek-outdoor-ayakkabi-fiyati,1226520093.html",
+   "resim": "https://cdn.akakce.com/z/salomon/salomon-x-ultra-5-gore-tex-l47797800-gri-turuncu-erkek-outdoor-ayakkabi.jpg",
+   "kategori": "spor-ayakkabi"
   },
   {
    "ad": "Kobo Clara BW 16 GB 6&quot; E-Kitap Okuyucu",
@@ -206,40 +182,76 @@
    "kategori": "bot"
   },
   {
-   "ad": "Xiaomi Mijia Smart Evaporative Humidifier Pro Buhar Makinesi",
-   "fiyat": 6374.15,
-   "onceki": 6799.15,
-   "dusus_yuzde": 6.3,
-   "min60_onceki": 6399.0,
-   "satici": "Hepsiburada/Xiaomi Resmi Mağazası",
-   "link": "https://www.hepsiburada.com/xiaomi-mijia-smart-evaporative-humidifier-pro-600-ml-sa-buharsiz-nemlendirme-buyuk-odalarda-bile-hizli-nem-dagitimi-30-7-db-a-sessiz-calisma-gece-boyunca-rahatsizlik-vermeden-nemlendirme-p-HBCV0000HLMJAW?magaza=Xiaomi%20Resmi%2",
-   "akakce": "https://www.akakce.com/buhar-makinesi/en-ucuz-xiaomi-mijia-smart-evaporative-humidifier-pro-fiyati,1345717078.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-mijia-smart-evaporative-humidifier-pro.jpg",
-   "kategori": "buhar-makinesi"
+   "ad": "Lenovo Idea Tab ZAFR0033TR 128 GB 11&quot; Tablet",
+   "fiyat": 8999.0,
+   "onceki": 9499.0,
+   "dusus_yuzde": 5.3,
+   "min60_onceki": 8999.0,
+   "satici": "Amazon Türkiye/GpnTeknoloji",
+   "link": "https://www.amazon.com.tr/dp/B0GPF478H5?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/tablet/en-ucuz-lenovo-idea-tab-zafr0033tr-128-gb-11-fiyati,1426669968.html",
+   "resim": "https://cdn.akakce.com/z/lenovo/lenovo-idea-tab-zafr0033tr-128-gb-11.jpg",
+   "kategori": "tablet"
   },
   {
-   "ad": "Fazeon X24F167S 23.8&quot; 0.5 ms Full HD IPS 165 Hz Oyuncu Monitörü",
-   "fiyat": 3105.55,
-   "onceki": 3269.0,
+   "ad": "Nikon CoolPix P1100 Dijital Fotoğraf Makinesi",
+   "fiyat": 49999.0,
+   "onceki": 52684.53,
+   "dusus_yuzde": 5.1,
+   "min60_onceki": 51091.55,
+   "satici": "Cinego",
+   "link": "https://www.cinego.com.tr/urun/nikon-coolpix-p1100-dijital-fotograf-makinesi",
+   "akakce": "https://www.akakce.com/fotograf-makinesi/en-ucuz-nikon-coolpix-p1100-dijital-fiyati,930465617.html",
+   "resim": "https://cdn.akakce.com/z/nikon/nikon-coolpix-p1100-dijital.jpg",
+   "kategori": "fotograf-makinesi"
+  },
+  {
+   "ad": "Dragon Heart BDL5041 Erkek Siyah Günlük Spor Ayakkabı",
+   "fiyat": 3411.45,
+   "onceki": 3591.0,
    "dusus_yuzde": 5.0,
-   "min60_onceki": 3199.0,
-   "satici": "Hepsiburada/Hepsiburada",
-   "link": "https://www.hepsiburada.com/fazeon-x24f167s-24-165hz-0-5ms-fast-ips-fhd-hdmi-1-dp-1-gaming-monitor-p-HBCV0000J21G12?magaza=Hepsiburada",
-   "akakce": "https://www.akakce.com/monitor/en-ucuz-fazeon-x24f167s-23-8-0-5-ms-full-hd-ips-165-hz-oyuncu-u-fiyati,1817083595.html",
-   "resim": "https://cdn.akakce.com/z/fazeon/fazeon-x24f167s-23-8-0-5-ms-full-hd-ips-165-hz-oyuncu-u.jpg",
-   "kategori": "monitor"
+   "min60_onceki": 3569.99,
+   "satici": "Pazarama Plus",
+   "link": "https://www.pazarama.com/dragon-heart-bdl5041-erkek-siyah-gunluk-spor-ayakkabi-p-ay08690001007584?magaza=ay-ayakkabim",
+   "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-dragon-heart-bdl5041-erkek-siyah-gunluk-fiyati,1767829820.html",
+   "resim": "https://img.pzrmcdn.com/asset/AY08690001007584/images/dragonheartbdl5041erkeksiyahgnlksporayakkab-10beab962-b8e9-48c3-a2ef-3760ae2a398b.png",
+   "kategori": "spor-ayakkabi"
   },
   {
-   "ad": "Roborock Qrevo Curv 2 Flow Çöp İstasyonlu Akıllı Robot Süpürge",
-   "fiyat": 40499.0,
-   "onceki": 42499.0,
-   "dusus_yuzde": 4.7,
-   "min60_onceki": 41423.55,
-   "satici": "Amazon Türkiye/Roborock Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B0FXG2BDTJ?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/robot-supurge/en-ucuz-roborock-qrevo-curv-2-flow-cop-istasyonlu-akilli-fiyati,1306774523.html",
-   "resim": "https://cdn.akakce.com/z/roborock/roborock-qrevo-curv-2-flow-cop-istasyonlu-akilli.jpg",
-   "kategori": "robot-supurge"
+   "ad": "Çotanak Fındık Yağı 5 lt",
+   "fiyat": 999.95,
+   "onceki": 1050.0,
+   "dusus_yuzde": 4.8,
+   "min60_onceki": 1050.0,
+   "satici": "Amazon Türkiye/kaytika",
+   "link": "https://www.amazon.com.tr/dp/B0BCQVYGRV?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/sivi-yag/en-ucuz-cotanak-5-lt-teneke-fiyati,4103989.html",
+   "resim": "https://cdn.akakce.com/z/cotanak/cotanak-5-lt-teneke.jpg",
+   "kategori": "sivi-yag"
+  },
+  {
+   "ad": "DJI Mavic 4 Pro Fly More Combo RC 2 Kumandalı Drone",
+   "fiyat": 160000.0,
+   "onceki": 165998.0,
+   "dusus_yuzde": 3.6,
+   "min60_onceki": 163999.0,
+   "satici": "Cinego",
+   "link": "https://www.cinego.com.tr/urun/dji-mavic-4-pro-fly-more-combo-rc-2-kumandali-drone",
+   "akakce": "https://www.akakce.com/drone/en-ucuz-dji-mavic-4-pro-fly-more-combo-rc-2-kumandali-fiyati,1063827318.html",
+   "resim": "https://cdn.akakce.com/z/dji/dji-mavic-4-pro-fly-more-combo-rc-2-kumandali.jpg",
+   "kategori": "drone"
+  },
+  {
+   "ad": "Volta VMP1 4000 W 4 Tekerlekli Elektrikli Kamyonet",
+   "fiyat": 279990.0,
+   "onceki": 289990.0,
+   "dusus_yuzde": 3.4,
+   "min60_onceki": 279990.0,
+   "satici": "A101",
+   "link": "https://www.a101.com.tr/oto-bahce-yapi/volta-vmp1-4-tekerlekli-elektrikli-kamyonet_p-26069342",
+   "akakce": "https://www.akakce.com/elektrikli-motosiklet/en-ucuz-volta-volta-vmp1-4000-w-4-tekerlekli-elektrikli-kamyonet-fiyati,1359426682.html",
+   "resim": "https://cdn.akakce.com/z/volta/volta-volta-vmp1-4000-w-4-tekerlekli-elektrikli-kamyonet.jpg",
+   "kategori": "elektrikli-motosiklet"
   },
   {
    "ad": "Dyson Spot+Scrub Ai Çöp İstasyonlu Akıllı Robot Süpürge",
@@ -260,7 +272,7 @@
    "dusus_yuzde": 3.0,
    "min60_onceki": 2849.0,
    "satici": "Hepsiburada/D-MAX AYAKKABI",
-   "link": "https://www.hepsiburada.com/camper-pelotas-ariel-erkek-siyah-sneaker-16002-317-suni-deri-poliuretan-taban-ile-gunluk-kullanim-icin-p-HBCV00004TQ1JN?magaza=D-MAX%20AYAKKABI",
+   "link": "https://www.hepsiburada.com/camper-pelotas-ariel-erkek-siyah-sneaker-16002-317-p-HBCV00004TQ1JO?magaza=D-MAX%20AYAKKABI",
    "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-camper-pelotas-16002-318-siyah-erkek-fiyati,986659648.html",
    "resim": "https://cdn.akakce.com/z/camper/camper-pelotas-16002-318-siyah-erkek.jpg",
    "kategori": "spor-ayakkabi"
@@ -272,22 +284,22 @@
    "dusus_yuzde": 3.0,
    "min60_onceki": 2849.0,
    "satici": "Hepsiburada/D-MAX AYAKKABI",
-   "link": "https://www.hepsiburada.com/camper-pelotas-ariel-erkek-siyah-sneaker-16002-317-suni-deri-poliuretan-taban-ile-gunluk-kullanim-icin-p-HBCV00004TQ1JN?magaza=D-MAX%20AYAKKABI",
+   "link": "https://www.hepsiburada.com/camper-pelotas-ariel-erkek-siyah-sneaker-16002-317-p-HBCV00004TQ1JO?magaza=D-MAX%20AYAKKABI",
    "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-camper-pelotas-16002-fiyati,338433050.html",
    "resim": "https://cdn.akakce.com/z/camper/camper-pelotas-16002.jpg",
    "kategori": "spor-ayakkabi"
   },
   {
-   "ad": "AMD Ryzen 5 5600 Altı Çekirdek 3.50 GHz Kutusuz Fansız İşlemci",
-   "fiyat": 5666.74,
-   "onceki": 5818.36,
-   "dusus_yuzde": 2.6,
-   "min60_onceki": 5755.05,
-   "satici": "Amazon Türkiye/DFS Bilgisayar",
-   "link": "https://www.amazon.com.tr/dp/B0GVNNSN52?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-5-5600-alti-cekirdek-3-50-ghz-kutusuz-fansiz-fiyati,632244017.html",
-   "resim": "https://cdn.akakce.com/z/amd/amd-ryzen-5-5600-alti-cekirdek-3-50-ghz-kutusuz-fansiz.jpg",
-   "kategori": "islemci"
+   "ad": "Head & Shoulders Clinical Strength 400 ml Kepek Şampuanı",
+   "fiyat": 347.6,
+   "onceki": 356.4,
+   "dusus_yuzde": 2.5,
+   "min60_onceki": 356.4,
+   "satici": "idefix/Liya Cosmetics",
+   "link": "https://www.idefix.com/head-shoulders-clinical-strength-sampuan-400-ml-p-11309011?vendorId=30327",
+   "akakce": "https://www.akakce.com/sampuan/en-ucuz-head-shoulders-clinical-strength-400-ml-fiyati,5752737.html",
+   "resim": "https://cdn.akakce.com/z/head-shoulders/head-shoulders-clinical-strength-400-ml.jpg",
+   "kategori": "sampuan"
   },
   {
    "ad": "Toshiba 50UV1563DT 4K Ultra HD 50&quot; 127 Ekran Uydu Alıcılı Smart LED TV",
@@ -302,76 +314,76 @@
    "kategori": "televizyon"
   },
   {
+   "ad": "Philips Marathon Ultimate XB9550/10 899 W Toz Torbasız Elektrikli Süpürge",
+   "fiyat": 14640.0,
+   "onceki": 14999.0,
+   "dusus_yuzde": 2.4,
+   "min60_onceki": 14999.0,
+   "satici": "n11/mediamarkt",
+   "link": "https://www.n11.com/urun/philips-marathon-9000-serisi-ultimate-xb955010-899-w-toz-torbasiz-elektrikli-supurge-141214490?magaza=mediamarkt&renk=siyah",
+   "akakce": "https://www.akakce.com/elektrikli-supurge/en-ucuz-philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz-fiyati,1727228310.html",
+   "resim": "https://cdn.akakce.com/z/philips/philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz.jpg",
+   "kategori": "elektrikli-supurge"
+  },
+  {
+   "ad": "iPhone Duo 256 GB Gece Rengi",
+   "fiyat": 197999.0,
+   "onceki": 199999.0,
+   "dusus_yuzde": 1.0,
+   "min60_onceki": 199999.0,
+   "satici": "Pttavm/NewPhone",
+   "link": "https://www.pttavm.com/apple-iphone-duo-256-gb-gece-rengi-ithalatci-garantili-p-PT0HBXN6WOYQ01?variantSku=PT0HBXN6WOYQ00&merchantId=721548",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-duo-256-gb-gece-rengi-fiyati,1708006638.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-duo-256-gb-gece-rengi.jpg",
+   "kategori": "cep-telefonu"
+  },
+  {
+   "ad": "AMD Ryzen 5 5600 Altı Çekirdek 3.50 GHz İşlemci",
+   "fiyat": 5649.0,
+   "onceki": 5666.74,
+   "dusus_yuzde": 0.3,
+   "min60_onceki": 5656.87,
+   "satici": "Amazon Türkiye/APTEK_TEKNOLOJİ",
+   "link": "https://www.amazon.com.tr/dp/B0BTLSBF6M?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-5-5600-alti-cekirdek-3-50-ghz-fiyati,1782415463.html",
+   "resim": "https://cdn.akakce.com/z/amd/amd-ryzen-5-5600-alti-cekirdek-3-50-ghz.jpg",
+   "kategori": "islemci"
+  },
+  {
+   "ad": "AMD Ryzen 5 5600 Altı Çekirdek 3.50 GHz Kutusuz Fansız İşlemci",
+   "fiyat": 5649.0,
+   "onceki": 5666.74,
+   "dusus_yuzde": 0.3,
+   "min60_onceki": 5666.74,
+   "satici": "Amazon Türkiye/APTEK_TEKNOLOJİ",
+   "link": "https://www.amazon.com.tr/dp/B0BTLSBF6M?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/islemci/en-ucuz-amd-ryzen-5-5600-alti-cekirdek-3-50-ghz-kutusuz-fansiz-fiyati,632244017.html",
+   "resim": "https://cdn.akakce.com/z/amd/amd-ryzen-5-5600-alti-cekirdek-3-50-ghz-kutusuz-fansiz.jpg",
+   "kategori": "islemci"
+  },
+  {
+   "ad": "Arçelik A 100 B 3 Programlı Bulaşık Makinesi",
+   "fiyat": 18770.0,
+   "onceki": 18780.0,
+   "dusus_yuzde": 0.1,
+   "min60_onceki": 18780.0,
+   "satici": "n11/sasmazerltd",
+   "link": "https://www.n11.com/urun/arcelik-a-100-b-3-programli-solo-bulasik-makinesi-beyaz-156967840?magaza=sasmazerltd",
+   "akakce": "https://www.akakce.com/bulasik-makinesi/en-ucuz-arcelik-a-100-b-3-programli-fiyati,1872832968.html",
+   "resim": "https://cdn.akakce.com/z/arcelik/arcelik-a-100-b-3-programli.jpg",
+   "kategori": "bulasik-makinesi"
+  },
+  {
    "ad": "Crucial 16 GB 3200 MHz CL22 CT16G4SFRA32A DDR4 Ram",
-   "fiyat": 5380.0,
-   "onceki": 5438.0,
-   "dusus_yuzde": 1.1,
-   "min60_onceki": 5438.0,
+   "fiyat": 5379.0,
+   "onceki": 5380.0,
+   "dusus_yuzde": 0.0,
+   "min60_onceki": 5380.0,
    "satici": "n11/cosmonyteknoloji",
    "link": "https://www.n11.com/urun/crucial-ntb-ct16g4sfra32a-16-gb-ddr4-3200-mhz-cl22-notebook-ram-1580355?magaza=cosmonyteknoloji",
    "akakce": "https://www.akakce.com/ram/en-ucuz-crucial-16-gb-3200-mhz-ddr4-ct16g4sfra32a-fiyati,812380646.html",
    "resim": "https://n11scdn.akamaized.net/a1/1024/03/28/97/70/IMG-4647737969382699868.jpg",
    "kategori": "ram"
-  },
-  {
-   "ad": "Xiaomi Redmi Note 17 Pro 256 GB 8 GB Siyah",
-   "fiyat": 23399.0,
-   "onceki": 23599.0,
-   "dusus_yuzde": 0.8,
-   "min60_onceki": 23599.0,
-   "satici": "Pttavm/Mobil Market",
-   "link": "https://www.pttavm.com/xiaomi-redmi-note-17-pro-5g-8-gb-256-gb-siyah-ithalatci-garantili-p-PT0GD6USCR2E1T",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-xiaomi-redmi-note-17-pro-256-gb-siyah-fiyati,1719422514.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-redmi-note-17-pro-256-gb-siyah.jpg",
-   "kategori": "cep-telefonu"
-  },
-  {
-   "ad": "Dyson Hushjet Purifier Compact Hava Temizleyici",
-   "fiyat": 13999.0,
-   "onceki": 14099.0,
-   "dusus_yuzde": 0.7,
-   "min60_onceki": 13999.0,
-   "satici": "Teknosa/Kapında Teknoloji",
-   "link": "https://www.teknosa.com/dyson-hushjet-hj10-siyahturkuaz-kompakt-hava-temizleyici-p-100000063340?shopId=5171",
-   "akakce": "https://www.akakce.com/hava-temizleyici/en-ucuz-dyson-hushjet-purifier-compact-fiyati,1176246172.html",
-   "resim": "https://cdn.akakce.com/z/dyson/dyson-hushjet-purifier-compact.jpg",
-   "kategori": "hava-temizleyici"
-  },
-  {
-   "ad": "Arçelik 8121 MX 1200 Devir 8 kg Çamaşır Makinesi",
-   "fiyat": 21770.0,
-   "onceki": 21920.0,
-   "dusus_yuzde": 0.7,
-   "min60_onceki": 21920.0,
-   "satici": "n11/sasmazerltd",
-   "link": "https://www.n11.com/urun/arcelik-8121-mx-8-kg-camasir-makinesi-beyaz-152821373?magaza=sasmazerltd",
-   "akakce": "https://www.akakce.com/camasir-makinesi/en-ucuz-arcelik-8121-mx-1200-devir-8-kg-fiyati,1812742261.html",
-   "resim": "https://cdn.akakce.com/z/arcelik/arcelik-8121-mx-1200-devir-8-kg.jpg",
-   "kategori": "camasir-makinesi"
-  },
-  {
-   "ad": "Perodia Luxury Series 150 Cm 230 Dal Plastik Ayaklı Yılbaşı Çam Ağacı",
-   "fiyat": 914.0,
-   "onceki": 919.0,
-   "dusus_yuzde": 0.5,
-   "min60_onceki": 919.0,
-   "satici": "Trendyol Plus/Viyalente",
-   "link": "https://www.trendyol.com/perodia/luxury-series-150-cm-230-dal-plastik-ayakli-yilbasi-cam-agaci-p-803714014?merchantId=140807",
-   "akakce": "https://www.akakce.com/yilbasi-agaci/en-ucuz-perodia-luxury-series-150-cm-230-dal-plastik-ayakli-yilbasi-cam-agaci-fiyati,1262898223.html",
-   "resim": "https://cdn.dsmcdn.com/ty1793/prod/QC_ENRICHMENT/20251122/10/b5e1b022-696c-3cfe-a4cb-fa9053cff8fa/1_org_zoom.jpg?boutiqueId=61&merchantId=140807",
-   "kategori": "yilbasi-agaci"
-  },
-  {
-   "ad": "Head & Shoulders Clinical Strength 400 ml Kepek Şampuanı",
-   "fiyat": 368.72,
-   "onceki": 369.6,
-   "dusus_yuzde": 0.2,
-   "min60_onceki": 369.6,
-   "satici": "idefix/Dr Pazar",
-   "link": "https://www.idefix.com/head-shoulders-clinical-strength-sampuan-400-ml-p-11309011?vendorId=30317",
-   "akakce": "https://www.akakce.com/sampuan/en-ucuz-head-shoulders-clinical-strength-400-ml-fiyati,5752737.html",
-   "resim": "https://cdn.akakce.com/z/head-shoulders/head-shoulders-clinical-strength-400-ml.jpg",
-   "kategori": "sampuan"
   }
  ]
 }
