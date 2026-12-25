@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-24T22:13:51+03:00",
+ "guncellendi": "2026-12-25T04:25:14+03:00",
  "urunler": {
   "tmxqhuq38": {
    "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
@@ -39,6 +39,10 @@
     },
     {
      "tarih": "2026-12-24",
+     "fiyat": 999.0
+    },
+    {
+     "tarih": "2026-12-25",
      "fiyat": 999.0
     }
    ],
@@ -213,7 +217,7 @@
      "fiyat": 1140.1
     }
    ],
-   "kontrol": "2026-12-24T22:13:44+03:00"
+   "kontrol": "2026-12-25T04:25:05+03:00"
   },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -253,6 +257,10 @@
     },
     {
      "tarih": "2026-12-24",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-25",
      "fiyat": 8499.0
     }
    ],
@@ -407,11 +415,11 @@
      "fiyat": 8499.0
     },
     {
-     "tarih": "2026-06-28",
+     "tarih": "2026-06-29",
      "fiyat": 8999.0
     }
    ],
-   "kontrol": "2026-12-24T22:13:45+03:00"
+   "kontrol": "2026-12-25T04:25:07+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -452,18 +460,26 @@
     {
      "tarih": "2026-12-24",
      "fiyat": 20566.28
+    },
+    {
+     "tarih": "2026-12-25",
+     "fiyat": 20500.0
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Anycubic Kobra X 3D Yazıcı",
    "akakce": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
-   "fiyat": 20566.28,
-   "satici": "Trendyol/DomiRobot",
-   "link": "https://www.trendyol.com/anycubic/kobra-x-3d-yazici-p-1120940561?merchantId=468507",
+   "fiyat": 20500.0,
+   "satici": "3dultra.com.tr",
+   "link": "https://3dultra.com.tr/anycubic-kobra-x-3d-yazici",
    "resim": "https://cdn.akakce.com/z/anycubic/anycubic-kobra-x.jpg",
-   "teklif_sayisi": 9,
+   "teklif_sayisi": 11,
    "min60": 17149.0,
    "gecmis": [
+    {
+     "tarih": "2026-12-25",
+     "fiyat": 20500.0
+    },
     {
      "tarih": "2026-12-22",
      "fiyat": 20566.28
@@ -619,13 +635,9 @@
     {
      "tarih": "2026-07-28",
      "fiyat": 18200.0
-    },
-    {
-     "tarih": "2026-07-27",
-     "fiyat": 18249.0
     }
    ],
-   "kontrol": "2026-12-24T22:13:47+03:00"
+   "kontrol": "2026-12-25T04:25:09+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -658,21 +670,25 @@
     {
      "tarih": "2026-12-24",
      "fiyat": 5518.16
+    },
+    {
+     "tarih": "2026-12-25",
+     "fiyat": 5427.08
     }
    ],
    "hedef_bildirildi": null,
    "ad": "Western Digital Blue SN5100 WDS500G5B0E PCI-Express 4.0 500 GB M.2 SSD",
    "akakce": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html",
-   "fiyat": 5518.16,
-   "satici": "n11/besyildizbilgisayar",
-   "link": "https://www.n11.com/urun/wd-blue-sn5100-500gb-nvme-ssd-pcle-40-okuma-6600ms-yazma-5600ms-m2-ssd-500gb-112908930?magaza=besyildizbilgisayar",
+   "fiyat": 5427.08,
+   "satici": "n11/stsofis",
+   "link": "https://www.n11.com/urun/wd-blue-sn5100-500gb-nvme-ssd-pcle-40-okuma-6600ms-yazma-5600ms-m2-ssd-500gb-112908930?magaza=stsofis",
    "resim": "https://cdn.akakce.com/z/western-digital/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2.jpg",
-   "teklif_sayisi": 130,
+   "teklif_sayisi": 131,
    "min60": 4496.13,
    "gecmis": [
     {
-     "tarih": "2026-12-24",
-     "fiyat": 5518.16
+     "tarih": "2026-12-25",
+     "fiyat": 5427.08
     },
     {
      "tarih": "2026-12-19",
@@ -831,7 +847,7 @@
      "fiyat": 4780.0
     }
    ],
-   "kontrol": "2026-12-24T22:13:48+03:00"
+   "kontrol": "2026-12-25T04:25:11+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -852,6 +868,10 @@
     {
      "tarih": "2026-12-24",
      "fiyat": 5560.1
+    },
+    {
+     "tarih": "2026-12-25",
+     "fiyat": 5560.1
     }
    ],
    "hedef_bildirildi": null,
@@ -864,7 +884,7 @@
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-24T22:13:50+03:00"
+   "kontrol": "2026-12-25T04:25:13+03:00"
   },
   "tmy1xw8rl": {
    "sorgu": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp40-tmr-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati,1716208890.html?gad_source=1&gad_campaignid=21014980057&gbraid=0AAAAADsWTCxMbgjgsm7oGnELH",
@@ -872,6 +892,10 @@
    "kayitlar": [
     {
      "tarih": "2026-12-24",
+     "fiyat": 2999.0
+    },
+    {
+     "tarih": "2026-12-25",
      "fiyat": 2999.0
     }
    ],
@@ -950,7 +974,7 @@
      "fiyat": 2899.0
     }
    ],
-   "kontrol": "2026-12-24T22:13:51+03:00"
+   "kontrol": "2026-12-25T04:25:14+03:00"
   }
  }
 }
