@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ajandam — Günlük Planlayıcı</title>
+<meta name="description" content="Randevu, toplantı, ders ve gezilerini planla; zamanı gelince hatırlatsın.">
+<meta name="theme-color" content="#F5F6FA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main>
+    <!-- GÜN -->
+    <section id="v-gun" class="view" aria-labelledby="g-title">
+      <header class="head">
+        <div>
+          <p class="hello" id="g-hello"></p>
+          <h1 id="g-title"></h1>
+        </div>
+        <button class="pill" id="g-today" hidden>Bugün</button>
+      </header>
+      <div class="week" id="g-week" role="tablist" aria-label="Hafta"></div>
+      <div class="progress" id="g-progress"></div>
+      <form class="quick" id="quick" autocomplete="off">
+        <span class="quick-ic" aria-hidden="true">⚡</span>
+        <input id="quick-in" type="text" enterkeyhint="done" placeholder="Hızlı ekle: yarın 15:00 dişçi randevusu" aria-label="Hızlı ekle">
+        <button type="submit" class="quick-go" aria-label="Ekle">➤</button>
+      </form>
+      <p class="quick-prev" id="quick-prev" aria-live="polite"></p>
+      <div id="g-overdue"></div>
+      <div class="list" id="g-list"></div>
+    </section>
+
+    <!-- TAKVİM -->
+    <section id="v-takvim" class="view" hidden aria-labelledby="t-title">
+      <header class="head">
+        <button class="icon-btn" id="t-prev" aria-label="Önceki ay">‹</button>
+        <h1 id="t-title" class="center"></h1>
+        <button class="icon-btn" id="t-next" aria-label="Sonraki ay">›</button>
+      </header>
+      <div class="cal-head" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+      <div class="cal" id="t-grid"></div>
+      <h2 class="sub" id="t-day"></h2>
+      <div class="list" id="t-list"></div>
+    </section>
+
+    <!-- LİSTE -->
+    <section id="v-liste" class="view" hidden aria-labelledby="l-title">
+      <header class="head"><h1 id="l-title">Yaklaşanlar</h1></header>
+      <label class="search"><span aria-hidden="true">🔍</span><input id="l-q" type="search" placeholder="Planlarda ara" aria-label="Planlarda ara"></label>
+      <div class="chips scroll" id="l-cats" role="group" aria-label="Kategori süzgeci"></div>
+      <div id="l-list"></div>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="v-ayar" class="view" hidden aria-labelledby="a-title">
+      <header class="head"><h1 id="a-title">Ayarlar</h1></header>
+
+      <h2 class="sub">Bildirimler</h2>
+      <div class="group" id="a-notif"></div>
+
+      <div class="group">
+        <label class="row"><span><b>Günlük özet</b><small>Her sabah o günün planlarını bildirir</small></span>
+          <input type="checkbox" class="switch" id="a-summary"></label>
+        <label class="row" id="a-summary-row"><span><b>Özet saati</b></span><input type="time" id="a-summary-time"></label>
+        <label class="row"><span><b>Tüm gün planlar</b><small>Bu saatte hatırlatılır</small></span><input type="time" id="a-allday-time"></label>
+      </div>
+
+      <h2 class="sub">Yeni planlarda varsayılan hatırlatma</h2>
+      <div class="chips wrap" id="a-defrem" role="group" aria-label="Varsayılan hatırlatma"></div>
+
+      <h2 class="sub">Görünüm</h2>
+      <div class="seg" id="a-theme" role="radiogroup" aria-label="Tema">
+        <button role="radio" data-v="auto">Otomatik</button><button role="radio" data-v="light">Açık</button><button role="radio" data-v="dark">Koyu</button>
+      </div>
+
+      <h2 class="sub">Veriler</h2>
+      <div class="group">
+        <button class="row btn-row" id="a-export"><span><b>Yedekle</b><small>Tüm planları dosyaya kaydet</small></span><span aria-hidden="true">⬇️</span></button>
+        <label class="row btn-row" for="a-import"><span><b>Yedekten geri yükle</b><small>Daha önce kaydettiğin dosyayı seç</small></span><span aria-hidden="true">⬆️</span></label>
+        <input type="file" id="a-import" hidden>
+        <button class="row btn-row danger" id="a-wipe"><span><b>Tüm planları sil</b></span><span aria-hidden="true">🗑️</span></button>
+      </div>
+      <p class="about" id="a-about"></p>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Yeni plan ekle"><span aria-hidden="true">+</span></button>
+
+  <nav class="tabs" aria-label="Bölümler">
+    <button data-view="gun" aria-current="page"><span aria-hidden="true">🏠</span>Gün</button>
+    <button data-view="takvim"><span aria-hidden="true">📅</span>Takvim</button>
+    <button data-view="liste"><span aria-hidden="true">📋</span>Liste</button>
+    <button data-view="ayar"><span aria-hidden="true">⚙️</span>Ayarlar</button>
+  </nav>
+</div>
+
+<!-- PLAN FORMU -->
+<div class="overlay" id="sheet" hidden>
+  <form class="sheet" id="form" autocomplete="off" novalidate role="dialog" aria-modal="true" aria-labelledby="f-head">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <button type="button" class="link" id="f-cancel">Vazgeç</button>
+      <h2 id="f-head">Yeni plan</h2>
+      <button type="submit" class="link strong">Kaydet</button>
+    </div>
+    <input id="f-title" class="big-input" type="text" maxlength="200" placeholder="Ne planlıyorsun?" aria-label="Başlık" required>
+    <p class="err" id="f-err" role="alert"></p>
+    <div class="chips wrap" id="f-cats" role="radiogroup" aria-label="Kategori"></div>
+
+    <div class="group">
+      <label class="row"><span><b>Tarih</b></span><input type="date" id="f-date" required></label>
+      <label class="row"><span><b>Tüm gün</b></span><input type="checkbox" class="switch" id="f-allday"></label>
+      <div class="row" id="f-times">
+        <label><span>Başlangıç</span><input type="time" id="f-time"></label>
+        <label><span>Bitiş</span><input type="time" id="f-endtime"></label>
+      </div>
+      <label class="row" id="f-enddate-row"><span><b>Bitiş tarihi</b><small>Birkaç gün sürecekse (gezi, tatil)</small></span><input type="date" id="f-enddate"></label>
+      <label class="row"><span><b>Tekrar</b></span><select id="f-rep"></select></label>
+      <label class="row" id="f-until-row"><span><b>Tekrar bitişi</b><small>Boş bırakılırsa süresiz</small></span><input type="date" id="f-until"></label>
+    </div>
+
+    <h3 class="sub">🔔 Hatırlatma</h3>
+    <div class="chips wrap" id="f-rems" role="group" aria-label="Hatırlatma zamanları"></div>
+
+    <div class="group">
+      <label class="row col"><span><b>Yer</b></span><input type="text" id="f-place" maxlength="200" placeholder="Adres, sınıf, bağlantı…"></label>
+      <label class="row col"><span><b>Not</b></span><textarea id="f-note" rows="3" maxlength="2000" placeholder="Yanına alacakların, hazırlık…"></textarea></label>
+    </div>
+
+    <div class="occ" id="f-occ"></div>
+    <div class="actions" id="f-actions">
+      <button type="button" class="btn ghost" id="f-done"></button>
+      <button type="button" class="btn danger" id="f-delete">Sil</button>
+    </div>
+    <button type="submit" class="btn primary block">Kaydet</button>
+  </form>
+</div>
+
+<!-- ONAY PENCERESİ -->
+<div class="overlay center" id="dialog" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-msg">
+    <h2 id="d-title"></h2>
+    <p id="d-msg"></p>
+    <div class="d-btns" id="d-btns"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button id="toast-act" hidden></button></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

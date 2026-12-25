@@ -1,0 +1,64 @@
+name: Ajandam - Android uygulaması
+# docs/ajandam (arayüz) ya da ajandam/ (Android, testler) değişince APK derlenir.
+# main dalında "ajandam" sürüm sayfasına Ajandam.apk olarak yüklenir (indirme linki hiç değişmez).
+on:
+  push:
+    paths:
+      - "docs/ajandam/**"
+      - "ajandam/**"
+      - ".github/workflows/ajandam.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ajandam-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Testler
+        run: node --test ajandam/test/core.test.js
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: APK derle
+        working-directory: ajandam/android
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - run: cp ajandam/android/app/build/outputs/apk/release/app-release.apk Ajandam.apk
+
+      - name: APK'yı sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ajandam-apk
+          path: Ajandam.apk
+
+      - name: Sürüm sayfasına yükle
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOT="Ajandam.apk dosyasını telefonda indirip açın ve Yükle'ye dokunun (izin isterse 'Bu kaynaktan yüklemeye izin ver'). Yeni sürüm eskisinin üzerine kurulur, planlar silinmez. Web sürümü: https://asil74775-arch.github.io/coode/ajandam/"
+          if ! gh release view ajandam > /dev/null 2>&1; then
+            gh release create ajandam --target main --title "Ajandam - Android" --notes "$NOT"
+          fi
+          gh release edit ajandam --notes "$NOT (derleme ${{ github.run_number }})"
+          gh release upload ajandam Ajandam.apk --clobber

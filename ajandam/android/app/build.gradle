@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+// GitHub Actions her derlemede sürüm numarasını artırır; yeni APK eskisinin üzerine kurulur.
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'com.ajandam.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.ajandam.app"
+        minSdk 26
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0.${runNo}"
+    }
+
+    // Sabit imza: güncellemeler eskisinin üzerine kurulur, planlar silinmez.
+    signingConfigs {
+        release {
+            storeFile file('ajandam.keystore')
+            storePassword 'ajandam2026'
+            keyAlias 'ajandam'
+            keyPassword 'ajandam2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    // Arayüz dosyaları doğrudan web sürümünden (docs/ajandam) alınır: tek kaynak.
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../../docs/ajandam']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
