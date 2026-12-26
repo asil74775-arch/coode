@@ -254,10 +254,15 @@
     </section>
 
     <section class="ayar-bolum" id="masaustuBolum">
-      <h4>Bilgisayar uygulaması</h4>
-      <p class="small" style="color:var(--text-2);margin:0 0 12px">Windows 10/11 için uygulama. Kurulum dosyasını indirip çalıştır; Başlat menüsüne (istersen masaüstüne) eklenir.</p>
-      <a class="btn btn-glass press" href="https://github.com/asil74775-arch/coode/releases/download/indirim-masaustu/IndirimBotu-Kurulum.exe" style="text-decoration:none;color:var(--text)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Windows için kurulumu indir</a>
+      <h4>Uygulamalar</h4>
+      <p class="small" style="color:var(--text-2);margin:0 0 12px">İndirim Botu'nu bilgisayarına ya da telefonuna uygulama olarak kur.</p>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <a class="btn btn-glass press" id="indirWindows" href="https://github.com/asil74775-arch/coode/releases/download/indirim-masaustu/IndirimBotu-Kurulum.exe" style="text-decoration:none;color:var(--text)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Windows (kurulum)</a>
+        <a class="btn btn-glass press" id="indirAndroid" href="https://github.com/asil74775-arch/coode/releases/download/indirim-android/IndirimBotu.apk" style="text-decoration:none;color:var(--text)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Android (APK)</a>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">Android'de ilk kurulumda telefon "bilinmeyen kaynak" izni ister; bir kez izin vermen yeterli.</p>
     </section>
   </div>
 </dialog>
