@@ -1,224 +1,6 @@
 {
- "guncellendi": "2026-12-25T22:22:11+03:00",
+ "guncellendi": "2026-12-26T04:16:43+03:00",
  "urunler": {
-  "tmxqhuq38": {
-   "sorgu": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
-   "hedef": null,
-   "kayitlar": [
-    {
-     "tarih": "2026-12-16",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-17",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-18",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-19",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-20",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-21",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-22",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-23",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-24",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-25",
-     "fiyat": 999.0
-    }
-   ],
-   "hedef_bildirildi": null,
-   "ad": "Kiwi KAH 6643 Ultrasonik Hava Nemlendirici",
-   "akakce": "https://www.akakce.com/buhar-makinesi/en-ucuz-kiwi-kah-6643-ultrasonik-hava-nemlendirici-fiyati,1652315443.html",
-   "fiyat": 999.0,
-   "satici": "evidea.com",
-   "link": "https://www.evidea.com/elektrikli-ev-aletleri/kiwi-kah-6643-hava-nemlendirici-beyaz-2-lt-Pbmv063/",
-   "resim": "https://cdn.akakce.com/z/kiwi/kiwi-kah-6643-ultrasonik-hava-nemlendirici.jpg",
-   "teklif_sayisi": 19,
-   "min60": 899.0,
-   "gecmis": [
-    {
-     "tarih": "2026-12-18",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-12-14",
-     "fiyat": 996.55
-    },
-    {
-     "tarih": "2026-12-04",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-11-30",
-     "fiyat": 899.0
-    },
-    {
-     "tarih": "2026-11-24",
-     "fiyat": 979.9
-    },
-    {
-     "tarih": "2026-11-21",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-11-19",
-     "fiyat": 1044.05
-    },
-    {
-     "tarih": "2026-11-15",
-     "fiyat": 1099.0
-    },
-    {
-     "tarih": "2026-10-31",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-10-23",
-     "fiyat": 1099.0
-    },
-    {
-     "tarih": "2026-10-22",
-     "fiyat": 1289.9
-    },
-    {
-     "tarih": "2026-10-21",
-     "fiyat": 1299.0
-    },
-    {
-     "tarih": "2026-10-20",
-     "fiyat": 1290.0
-    },
-    {
-     "tarih": "2026-10-17",
-     "fiyat": 1186.0
-    },
-    {
-     "tarih": "2026-10-10",
-     "fiyat": 1019.61
-    },
-    {
-     "tarih": "2026-10-09",
-     "fiyat": 989.02
-    },
-    {
-     "tarih": "2026-10-08",
-     "fiyat": 900.0
-    },
-    {
-     "tarih": "2026-10-05",
-     "fiyat": 989.02
-    },
-    {
-     "tarih": "2026-10-04",
-     "fiyat": 914.07
-    },
-    {
-     "tarih": "2026-10-03",
-     "fiyat": 989.02
-    },
-    {
-     "tarih": "2026-10-02",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-09-30",
-     "fiyat": 974.61
-    },
-    {
-     "tarih": "2026-09-29",
-     "fiyat": 841.0
-    },
-    {
-     "tarih": "2026-09-28",
-     "fiyat": 905.39
-    },
-    {
-     "tarih": "2026-09-26",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-09-24",
-     "fiyat": 996.07
-    },
-    {
-     "tarih": "2026-09-23",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-09-18",
-     "fiyat": 996.07
-    },
-    {
-     "tarih": "2026-09-17",
-     "fiyat": 999.0
-    },
-    {
-     "tarih": "2026-09-16",
-     "fiyat": 1010.0
-    },
-    {
-     "tarih": "2026-09-14",
-     "fiyat": 1016.4
-    },
-    {
-     "tarih": "2026-09-10",
-     "fiyat": 1098.0
-    },
-    {
-     "tarih": "2026-09-05",
-     "fiyat": 1092.4
-    },
-    {
-     "tarih": "2026-09-04",
-     "fiyat": 1098.0
-    },
-    {
-     "tarih": "2026-09-03",
-     "fiyat": 1099.0
-    },
-    {
-     "tarih": "2026-09-02",
-     "fiyat": 1115.0
-    },
-    {
-     "tarih": "2026-09-01",
-     "fiyat": 1116.15
-    },
-    {
-     "tarih": "2026-08-31",
-     "fiyat": 1136.0
-    },
-    {
-     "tarih": "2026-08-29",
-     "fiyat": 1111.6
-    },
-    {
-     "tarih": "2026-08-28",
-     "fiyat": 1140.1
-    }
-   ],
-   "kontrol": "2026-12-25T22:21:56+03:00"
-  },
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
    "hedef": null,
@@ -262,6 +44,10 @@
     {
      "tarih": "2026-12-25",
      "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-26",
+     "fiyat": 8499.0
     }
    ],
    "hedef_bildirildi": null,
@@ -271,7 +57,7 @@
    "satici": "Amazon Türkiye/Hawk Gaming Chair",
    "link": "https://www.amazon.com.tr/dp/B0B9BWRQJV?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-v6.jpg",
-   "teklif_sayisi": 19,
+   "teklif_sayisi": 18,
    "min60": 7999.0,
    "gecmis": [
     {
@@ -415,11 +201,11 @@
      "fiyat": 8499.0
     },
     {
-     "tarih": "2026-06-29",
+     "tarih": "2026-06-30",
      "fiyat": 8999.0
     }
    ],
-   "kontrol": "2026-12-25T22:21:58+03:00"
+   "kontrol": "2026-12-26T04:16:36+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -464,6 +250,10 @@
     {
      "tarih": "2026-12-25",
      "fiyat": 20566.28
+    },
+    {
+     "tarih": "2026-12-26",
+     "fiyat": 20566.28
     }
    ],
    "hedef_bildirildi": null,
@@ -476,6 +266,14 @@
    "teklif_sayisi": 8,
    "min60": 17149.0,
    "gecmis": [
+    {
+     "tarih": "2026-12-26",
+     "fiyat": 20566.28
+    },
+    {
+     "tarih": "2026-12-25",
+     "fiyat": 20500.0
+    },
     {
      "tarih": "2026-12-22",
      "fiyat": 20566.28
@@ -627,17 +425,9 @@
     {
      "tarih": "2026-07-29",
      "fiyat": 18179.0
-    },
-    {
-     "tarih": "2026-07-28",
-     "fiyat": 18200.0
-    },
-    {
-     "tarih": "2026-07-27",
-     "fiyat": 18249.0
     }
    ],
-   "kontrol": "2026-12-25T22:22:00+03:00"
+   "kontrol": "2026-12-26T04:16:38+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -674,6 +464,10 @@
     {
      "tarih": "2026-12-25",
      "fiyat": 5439.57
+    },
+    {
+     "tarih": "2026-12-26",
+     "fiyat": 5439.57
     }
    ],
    "hedef_bildirildi": null,
@@ -683,12 +477,16 @@
    "satici": "Amazon Türkiye/LowellTeknoloji",
    "link": "https://www.amazon.com.tr/dp/B0FJ8VGNK8?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/western-digital/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2.jpg",
-   "teklif_sayisi": 135,
+   "teklif_sayisi": 136,
    "min60": 4496.13,
    "gecmis": [
     {
-     "tarih": "2026-12-25",
+     "tarih": "2026-12-26",
      "fiyat": 5439.57
+    },
+    {
+     "tarih": "2026-12-25",
+     "fiyat": 5427.08
     },
     {
      "tarih": "2026-12-19",
@@ -841,13 +639,9 @@
     {
      "tarih": "2026-10-08",
      "fiyat": 5099.0
-    },
-    {
-     "tarih": "2026-10-07",
-     "fiyat": 4780.0
     }
    ],
-   "kontrol": "2026-12-25T22:22:01+03:00"
+   "kontrol": "2026-12-26T04:16:39+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -872,6 +666,10 @@
     {
      "tarih": "2026-12-25",
      "fiyat": 5560.1
+    },
+    {
+     "tarih": "2026-12-26",
+     "fiyat": 5560.1
     }
    ],
    "hedef_bildirildi": null,
@@ -884,7 +682,7 @@
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-25T22:22:03+03:00"
+   "kontrol": "2026-12-26T04:16:41+03:00"
   },
   "tmy1xw8rl": {
    "sorgu": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp40-tmr-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati,1716208890.html?gad_source=1&gad_campaignid=21014980057&gbraid=0AAAAADsWTCxMbgjgsm7oGnELH",
@@ -896,6 +694,10 @@
     },
     {
      "tarih": "2026-12-25",
+     "fiyat": 2999.0
+    },
+    {
+     "tarih": "2026-12-26",
      "fiyat": 2999.0
     }
    ],
@@ -974,323 +776,7 @@
      "fiyat": 2899.0
     }
    ],
-   "kontrol": "2026-12-25T22:22:05+03:00"
-  },
-  "tmy3dm3zm": {
-   "sorgu": "adidas terrex 42 numara",
-   "hedef": null,
-   "kayitlar": [
-    {
-     "tarih": "2026-12-25",
-     "fiyat": 6554.31
-    }
-   ],
-   "hedef_bildirildi": null,
-   "ad": "Adidas Terrex Skychaser AX5 Mid Gore-Tex JR3980 Haki Erkek Outdoor Bot",
-   "akakce": "https://www.akakce.com/bot/en-ucuz-adidas-terrex-skychaser-ax5-mid-gore-tex-jr3980-haki-erkek-outdoor-fiyati,1621360888.html",
-   "fiyat": 6554.31,
-   "satici": "n11/northsport",
-   "link": "https://www.n11.com/urun/adidas-terrex-skychaser-ax5-gore-tex-erkek-yesil-outdoor-ayakkabi-jr3980-134744744?magaza=northsport&numara=44-5",
-   "resim": "https://cdn.akakce.com/z/adidas/adidas-terrex-skychaser-ax5-mid-gore-tex-jr3980-haki-erkek-outdoor.jpg",
-   "teklif_sayisi": 87,
-   "min60": 5949.15,
-   "gecmis": [
-    {
-     "tarih": "2026-12-22",
-     "fiyat": 6554.31
-    },
-    {
-     "tarih": "2026-12-20",
-     "fiyat": 6722.8
-    },
-    {
-     "tarih": "2026-12-19",
-     "fiyat": 7215.74
-    },
-    {
-     "tarih": "2026-12-18",
-     "fiyat": 7266.6
-    },
-    {
-     "tarih": "2026-12-17",
-     "fiyat": 7215.74
-    },
-    {
-     "tarih": "2026-12-09",
-     "fiyat": 6459.32
-    },
-    {
-     "tarih": "2026-12-07",
-     "fiyat": 6649.3
-    },
-    {
-     "tarih": "2026-12-03",
-     "fiyat": 6930.0
-    },
-    {
-     "tarih": "2026-12-01",
-     "fiyat": 6582.73
-    },
-    {
-     "tarih": "2026-11-29",
-     "fiyat": 6174.35
-    },
-    {
-     "tarih": "2026-11-20",
-     "fiyat": 5949.15
-    },
-    {
-     "tarih": "2026-11-19",
-     "fiyat": 6174.62
-    },
-    {
-     "tarih": "2026-11-17",
-     "fiyat": 6839.2
-    },
-    {
-     "tarih": "2026-11-13",
-     "fiyat": 6649.3
-    },
-    {
-     "tarih": "2026-11-11",
-     "fiyat": 6411.83
-    },
-    {
-     "tarih": "2026-11-09",
-     "fiyat": 7095.75
-    },
-    {
-     "tarih": "2026-11-06",
-     "fiyat": 7105.25
-    },
-    {
-     "tarih": "2026-10-31",
-     "fiyat": 7266.73
-    },
-    {
-     "tarih": "2026-10-28",
-     "fiyat": 7508.0
-    },
-    {
-     "tarih": "2026-10-24",
-     "fiyat": 7589.71
-    },
-    {
-     "tarih": "2026-10-20",
-     "fiyat": 7519.06
-    },
-    {
-     "tarih": "2026-10-15",
-     "fiyat": 7199.1
-    },
-    {
-     "tarih": "2026-10-08",
-     "fiyat": 7941.16
-    },
-    {
-     "tarih": "2026-10-07",
-     "fiyat": 8121.64
-    },
-    {
-     "tarih": "2026-09-17",
-     "fiyat": 8359.12
-    },
-    {
-     "tarih": "2026-09-15",
-     "fiyat": 8749.0
-    },
-    {
-     "tarih": "2026-09-09",
-     "fiyat": 7574.15
-    },
-    {
-     "tarih": "2026-09-07",
-     "fiyat": 8074.15
-    },
-    {
-     "tarih": "2026-08-27",
-     "fiyat": 9499.0
-    },
-    {
-     "tarih": "2026-08-24",
-     "fiyat": 8074.15
-    },
-    {
-     "tarih": "2026-08-20",
-     "fiyat": 9499.0
-    },
-    {
-     "tarih": "2026-08-18",
-     "fiyat": 8549.1
-    },
-    {
-     "tarih": "2026-07-05",
-     "fiyat": 9499.0
-    },
-    {
-     "tarih": "2026-06-29",
-     "fiyat": 8549.1
-    }
-   ],
-   "kontrol": "2026-12-25T22:22:08+03:00"
-  },
-  "tmy3dm4n7": {
-   "sorgu": "adidas terrex 42 numara",
-   "hedef": null,
-   "kayitlar": [
-    {
-     "tarih": "2026-12-25",
-     "fiyat": 6554.31
-    }
-   ],
-   "hedef_bildirildi": null,
-   "ad": "Adidas Terrex Skychaser AX5 Mid Gore-Tex JR3980 Haki Erkek Outdoor Bot",
-   "akakce": "https://www.akakce.com/bot/en-ucuz-adidas-terrex-skychaser-ax5-mid-gore-tex-jr3980-haki-erkek-outdoor-fiyati,1621360888.html",
-   "fiyat": 6554.31,
-   "satici": "n11/northsport",
-   "link": "https://www.n11.com/urun/adidas-terrex-skychaser-ax5-gore-tex-erkek-yesil-outdoor-ayakkabi-jr3980-134744744?magaza=northsport&numara=44-5",
-   "resim": "https://cdn.akakce.com/z/adidas/adidas-terrex-skychaser-ax5-mid-gore-tex-jr3980-haki-erkek-outdoor.jpg",
-   "teklif_sayisi": 87,
-   "min60": 5949.15,
-   "gecmis": [
-    {
-     "tarih": "2026-12-22",
-     "fiyat": 6554.31
-    },
-    {
-     "tarih": "2026-12-20",
-     "fiyat": 6722.8
-    },
-    {
-     "tarih": "2026-12-19",
-     "fiyat": 7215.74
-    },
-    {
-     "tarih": "2026-12-18",
-     "fiyat": 7266.6
-    },
-    {
-     "tarih": "2026-12-17",
-     "fiyat": 7215.74
-    },
-    {
-     "tarih": "2026-12-09",
-     "fiyat": 6459.32
-    },
-    {
-     "tarih": "2026-12-07",
-     "fiyat": 6649.3
-    },
-    {
-     "tarih": "2026-12-03",
-     "fiyat": 6930.0
-    },
-    {
-     "tarih": "2026-12-01",
-     "fiyat": 6582.73
-    },
-    {
-     "tarih": "2026-11-29",
-     "fiyat": 6174.35
-    },
-    {
-     "tarih": "2026-11-20",
-     "fiyat": 5949.15
-    },
-    {
-     "tarih": "2026-11-19",
-     "fiyat": 6174.62
-    },
-    {
-     "tarih": "2026-11-17",
-     "fiyat": 6839.2
-    },
-    {
-     "tarih": "2026-11-13",
-     "fiyat": 6649.3
-    },
-    {
-     "tarih": "2026-11-11",
-     "fiyat": 6411.83
-    },
-    {
-     "tarih": "2026-11-09",
-     "fiyat": 7095.75
-    },
-    {
-     "tarih": "2026-11-06",
-     "fiyat": 7105.25
-    },
-    {
-     "tarih": "2026-10-31",
-     "fiyat": 7266.73
-    },
-    {
-     "tarih": "2026-10-28",
-     "fiyat": 7508.0
-    },
-    {
-     "tarih": "2026-10-24",
-     "fiyat": 7589.71
-    },
-    {
-     "tarih": "2026-10-20",
-     "fiyat": 7519.06
-    },
-    {
-     "tarih": "2026-10-15",
-     "fiyat": 7199.1
-    },
-    {
-     "tarih": "2026-10-08",
-     "fiyat": 7941.16
-    },
-    {
-     "tarih": "2026-10-07",
-     "fiyat": 8121.64
-    },
-    {
-     "tarih": "2026-09-17",
-     "fiyat": 8359.12
-    },
-    {
-     "tarih": "2026-09-15",
-     "fiyat": 8749.0
-    },
-    {
-     "tarih": "2026-09-09",
-     "fiyat": 7574.15
-    },
-    {
-     "tarih": "2026-09-07",
-     "fiyat": 8074.15
-    },
-    {
-     "tarih": "2026-08-27",
-     "fiyat": 9499.0
-    },
-    {
-     "tarih": "2026-08-24",
-     "fiyat": 8074.15
-    },
-    {
-     "tarih": "2026-08-20",
-     "fiyat": 9499.0
-    },
-    {
-     "tarih": "2026-08-18",
-     "fiyat": 8549.1
-    },
-    {
-     "tarih": "2026-07-05",
-     "fiyat": 9499.0
-    },
-    {
-     "tarih": "2026-06-29",
-     "fiyat": 8549.1
-    }
-   ],
-   "kontrol": "2026-12-25T22:22:11+03:00"
+   "kontrol": "2026-12-26T04:16:43+03:00"
   }
  }
 }
