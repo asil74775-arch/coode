@@ -1,6 +1,18 @@
 {
- "guncellendi": "2026-12-26T13:32:08+03:00",
+ "guncellendi": "2026-12-27T13:42:27+03:00",
  "urunler": [
+  {
+   "ad": "Reflex Plus Kokusuz 7 lt Tofu Kedi Kumu",
+   "fiyat": 339.0,
+   "onceki": 974.9,
+   "dusus_yuzde": 65.2,
+   "min60_onceki": 339.0,
+   "satici": "A101 Pati",
+   "link": "https://www.a101.com.tr/pati/kedi/reflex-plus-kokusuz-tofu-kedi-kumu-2-8-kg-7-l_p-25009873",
+   "akakce": "https://www.akakce.com/kedi-kumu/en-ucuz-reflex-kokusuz-7-lt-tofu-fiyati,1351761747.html",
+   "resim": "https://cdn.akakce.com/z/reflex/reflex-kokusuz-7-lt-tofu.jpg",
+   "kategori": "kedi-kumu"
+  },
   {
    "ad": "SteelSeries Arctis Nova 1 Beyaz Kablolu Kulak Üstü Oyuncu Kulaklığı",
    "fiyat": 1499.0,
@@ -14,16 +26,16 @@
    "kategori": "kulaklik"
   },
   {
-   "ad": "Windows 11 Pro Dijital Lisans Anahtarı 32&64 Bit Tr Key Süresiz",
-   "fiyat": 7.5,
-   "onceki": 11.9,
-   "dusus_yuzde": 37.0,
-   "min60_onceki": 10.5,
-   "satici": "n11/e-firsat",
-   "link": "https://www.n11.com/urun/windows-11-pro-dijital-lisans-anahtari-3264-bit-tr-key-suresiz-112856093?magaza=e-firsat",
-   "akakce": "https://www.akakce.com/isletim-sistemi/en-ucuz-windows-11-pro-dijital-lisans-anahtari-32-64-bit-tr-key-suresiz-fiyati,603527806.html",
-   "resim": "https://n11scdn.akamaized.net/a1/1024/02/63/23/01/IMG-5604013284262279715.webp",
-   "kategori": "isletim-sistemi"
+   "ad": "Fnirsi SWM-10 Taşınabilir Akıllı Ekran Nokta Pil Punta Makinesi",
+   "fiyat": 2876.45,
+   "onceki": 3796.0,
+   "dusus_yuzde": 24.2,
+   "min60_onceki": 2955.9,
+   "satici": "Aletler.com.tr",
+   "link": "https://www.aletler.com.tr/urun/fnirsi-swm-10-akilli-renkli-ekranli-nokta-kaynak-cihazi",
+   "akakce": "https://www.akakce.com/punta-makinesi/en-ucuz-fnirsi-swm-10-tasinabilir-akilli-ekran-nokta-pil-fiyati,1057712564.html",
+   "resim": "https://cdn.akakce.com/z/fnirsi/fnirsi-swm-10-tasinabilir-akilli-ekran-nokta-pil.jpg",
+   "kategori": "punta-makinesi"
   },
   {
    "ad": "Sensodyne Onarım ve Koruma 75 ml Florürlü Diş Macunu",
@@ -38,52 +50,16 @@
    "kategori": "dis-macunu"
   },
   {
-   "ad": "Monster Abra A5 V22.4.7 Core 5 205H 8 GB 500 GB SSD RTX3050 15.6&quot; W11H Full HD Gaming Laptop",
-   "fiyat": 35499.0,
-   "onceki": 42999.0,
-   "dusus_yuzde": 17.4,
-   "min60_onceki": 38999.0,
-   "satici": "MediaMarkt",
-   "link": "https://www.mediamarkt.com.tr/tr/product/_monster-abra-a5-v2247intel-core-5-205h-islemci8-gb-ram500-gb-ssdrtx-3050-ekran-karti156w11-laptop-1257431.html",
-   "akakce": "https://www.akakce.com/oyun-bilgisayari/en-ucuz-monster-abra-a5-v22-4-7-core-5-205h-8-gb-500-gb-ssd-rtx3050-15-6-w11h-full-hd-gaming-laptop-fiyati,1712707913.html",
-   "resim": "https://cdn.akakce.com/z/monster/monster-abra-a5-v22-4-7-core-5-205h-8-gb-500-gb-ssd-rtx3050-15-6-w11h-full-hd-gaming-laptop.jpg",
-   "kategori": "oyun-bilgisayari"
-  },
-  {
-   "ad": "iPhone 14 128 GB Yıldız Işığı",
-   "fiyat": 49919.04,
-   "onceki": 59999.04,
-   "dusus_yuzde": 16.8,
-   "min60_onceki": 49919.04,
-   "satici": "idefix/Pandora Ticaret",
-   "link": "https://www.idefix.com/apple-iphone-14-128-gb-beyaz-apple-turkiye-garantili-p-562299?vendorId=5945",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-14-128-gb-yildiz-isigi-fiyati,2078289389.html",
-   "resim": "https://cdn.akakce.com/z/apple/iphone-14-128-gb-yildiz-isigi.jpg",
+   "ad": "iPhone 16 Pro Max 256 GB",
+   "fiyat": 97788.6,
+   "onceki": 113499.0,
+   "dusus_yuzde": 13.8,
+   "min60_onceki": 98232.75,
+   "satici": "Pttavm/BVBMARKET",
+   "link": "https://www.pttavm.com/apple-iphone-16-pro-max-256-gb-col-titanyum-ithalatci-garantili-p-PT0FG37LABHTQO?variantSku=PT0A9N5R31MBHS&merchantId=116477",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-16-pro-max-fiyati,491759906.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-16-pro-max.jpg",
    "kategori": "cep-telefonu"
-  },
-  {
-   "ad": "Vivo X300 Pro 512 GB",
-   "fiyat": 75999.0,
-   "onceki": 89999.0,
-   "dusus_yuzde": 15.6,
-   "min60_onceki": 76499.0,
-   "satici": "Hepsiburada/vivo Türkiye",
-   "link": "https://www.hepsiburada.com/vivo-x300-pro-16-gb-ram-512-gb-5g-cep-telefonu-siyah-renk-ile-hizli-baglanti-p-HBCV0000AT2MSF?magaza=vivo%20T%C3%BCrkiye",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-vivo-x300-pro-fiyati,1127915146.html",
-   "resim": "https://cdn.akakce.com/z/vivo/vivo-x300-pro.jpg",
-   "kategori": "cep-telefonu"
-  },
-  {
-   "ad": "Sony Playstation 5 Slim Digital 825 GB + Şarj Istasyonu + 2. Dualsense ( İthalatçı Garantili ) - 2. Kol Oyun Konsolu - Beyaz",
-   "fiyat": 31160.0,
-   "onceki": 36500.0,
-   "dusus_yuzde": 14.6,
-   "min60_onceki": 31500.0,
-   "satici": "Hepsiburada Premium/BNA-COMMERCE",
-   "link": "https://www.hepsiburada.com/sony-playstation-5-slim-digital-825-gb-sarj-istasyonu-2-dualsense-ithalatci-garantili-p-HBCV0000ALGXJB?magaza=BNA-COMMERCE&bskt=1",
-   "akakce": "https://www.akakce.com/ps5/en-ucuz-sony-playstation-5-slim-digital-825-gb-sarj-istasyonu-2-dualsense-ithalatci-garantili-2-kol-oyun-konsolu-beyaz-fiyati,1827267066.html",
-   "resim": "https://productimages.hepsiburada.net/s/777/600/110001261460261.jpg",
-   "kategori": "ps5"
   },
   {
    "ad": "Krups Coffee Crush Experience SA403BE0 Tam Otomatik Espresso Makinesi",
@@ -110,30 +86,6 @@
    "kategori": "dikey-supurge"
   },
   {
-   "ad": "Lumberjack Shell HI Su Geçirmez Erkek Outdoor Bot",
-   "fiyat": 2150.0,
-   "onceki": 2454.85,
-   "dusus_yuzde": 12.4,
-   "min60_onceki": 2150.0,
-   "satici": "Hepsiburada/ModaForum",
-   "link": "https://www.hepsiburada.com/lumberjack-shell-hi-krk-5pr-siyah-erkek-outdoor-bot-p-HBCV0000AER2MU?magaza=ModaForum",
-   "akakce": "https://www.akakce.com/bot/en-ucuz-lumberjack-shell-hi-erkek-fiyati,105082051.html",
-   "resim": "https://cdn.akakce.com/z/lumberjack/lumberjack-shell-hi-erkek.jpg",
-   "kategori": "bot"
-  },
-  {
-   "ad": "Themra Epimedyumlu Bitkisel Karışımlı Macun 43 gr",
-   "fiyat": 219.35,
-   "onceki": 246.74,
-   "dusus_yuzde": 11.1,
-   "min60_onceki": 220.96,
-   "satici": "Pttavm/MARKETELLA",
-   "link": "https://www.pttavm.com/balli-bitkisel-macunu-43-gr-p-PT0HT7M90PQIKX?variantSku=PT0HT7M90PQIKW&merchantId=50846",
-   "akakce": "https://www.akakce.com/bitkisel-macun/en-ucuz-themra-balli-bitkisel-karisim-macun-43-gr-fiyati,1748054984.html",
-   "resim": "https://cdn.akakce.com/z/themra/themra-balli-bitkisel-karisim-macun-43-gr.jpg",
-   "kategori": "bitkisel-macun"
-  },
-  {
    "ad": "Magly 3 Boyutlu Ball Run Parkur 101 Parça Manyetik Bloklar",
    "fiyat": 1699.0,
    "onceki": 1909.05,
@@ -144,18 +96,6 @@
    "akakce": "https://www.akakce.com/lego-parcali-bloklar/en-ucuz-magly-3-boyutlu-ball-run-parkur-101-parca-manyetik-yapi-seti-fiyati,1279773248.html",
    "resim": "https://cdn.akakce.com/z/magly/magly-3-boyutlu-ball-run-parkur-101-parca-manyetik-yapi-seti.jpg",
    "kategori": "lego-parcali-bloklar"
-  },
-  {
-   "ad": "LG UltraGear 27GX704A 26.5&quot; 0.03 ms 2K Pivot 240 hz Oyuncu Monitörü",
-   "fiyat": 20459.07,
-   "onceki": 22999.0,
-   "dusus_yuzde": 11.0,
-   "min60_onceki": 21699.0,
-   "satici": "n11/gameworktech",
-   "link": "https://www.n11.com/urun/lg-ultragear-gx7-27gx704a-b-27-003ms-gtg-240hz-hdmi-display-displayhdr-true-black-400-glare-paneli-qhd-2560-x-1440-2k-oled-pivot-oyuncu-monitoru-119929251?magaza=gameworktech",
-   "akakce": "https://www.akakce.com/monitor/en-ucuz-lg-ultragear-27gx704a-26-5-0-03-ms-2k-pivot-240-hz-oyuncu-u-fiyati,1206934770.html",
-   "resim": "https://cdn.akakce.com/z/lg/lg-ultragear-27gx704a-26-5-0-03-ms-2k-pivot-240-hz-oyuncu-u.jpg",
-   "kategori": "monitor"
   },
   {
    "ad": "Philips Lumea 9000 BRI958/00 IPL Lazer Epilasyon Aleti",
@@ -170,28 +110,16 @@
    "kategori": "epilasyon-aleti"
   },
   {
-   "ad": "Xiaomi Mijia Smart Evaporative Humidifier Pro Buhar Makinesi",
-   "fiyat": 6235.0,
-   "onceki": 6884.15,
-   "dusus_yuzde": 9.4,
-   "min60_onceki": 6374.15,
-   "satici": "Trendyol/NOVVO",
-   "link": "https://www.trendyol.com/xiaomi/mijia-smart-evaporative-humidifier-pro-p-1093510115?merchantId=610101",
-   "akakce": "https://www.akakce.com/buhar-makinesi/en-ucuz-xiaomi-mijia-smart-evaporative-humidifier-pro-fiyati,1345717078.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-mijia-smart-evaporative-humidifier-pro.jpg",
-   "kategori": "buhar-makinesi"
-  },
-  {
-   "ad": "Samsung Odyssey G3 LS27DG302EUXUF 27&quot; 1 ms Full HD Pivot 180 Hz Oyuncu Monitörü",
-   "fiyat": 5329.0,
-   "onceki": 5789.0,
-   "dusus_yuzde": 7.9,
-   "min60_onceki": 5499.0,
-   "satici": "Amazon Türkiye/Nexiva Technology",
-   "link": "https://www.amazon.com.tr/dp/B09LLV7C7J?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/monitor/en-ucuz-samsung-odyssey-g3-ls27dg302euxuf-27-1-ms-full-hd-pivot-180-hz-oyuncu-u-fiyati,753109690.html",
-   "resim": "https://cdn.akakce.com/z/samsung/samsung-odyssey-g3-ls27dg302euxuf-27-1-ms-full-hd-pivot-180-hz-oyuncu-u.jpg",
-   "kategori": "monitor"
+   "ad": "Windows 11 Pro Dijital Lisans Anahtarı 32&64 Bit Tr Key Süresiz",
+   "fiyat": 6.9,
+   "onceki": 7.5,
+   "dusus_yuzde": 8.0,
+   "min60_onceki": 7.5,
+   "satici": "n11/e-firsat",
+   "link": "https://www.n11.com/urun/windows-11-pro-dijital-lisans-anahtari-3264-bit-tr-key-suresiz-112856093?magaza=e-firsat",
+   "akakce": "https://www.akakce.com/isletim-sistemi/en-ucuz-windows-11-pro-dijital-lisans-anahtari-32-64-bit-tr-key-suresiz-fiyati,603527806.html",
+   "resim": "https://n11scdn.akamaized.net/a1/1024/02/63/23/01/IMG-5604013284262279715.webp",
+   "kategori": "isletim-sistemi"
   },
   {
    "ad": "Xiaomi A Pro 4K Ultra HD 55&quot; 140 Ekran Uydu Alıcılı Google Smart QLED TV",
@@ -230,6 +158,102 @@
    "kategori": "spor-ayakkabi"
   },
   {
+   "ad": "Samsung Odyssey G5 G50F LS32FG502EUXUF 32&quot; 1 ms 2K Pivot IPS 180 Hz Oyuncu Monitörü",
+   "fiyat": 10699.0,
+   "onceki": 11299.0,
+   "dusus_yuzde": 5.3,
+   "min60_onceki": 10999.0,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B0G1TCYMW2?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/monitor/en-ucuz-samsung-odyssey-g5-g50f-ls32fg502euxuf-32-1-ms-2k-pivot-ips-180-hz-oyuncu-u-fiyati,1323431919.html",
+   "resim": "https://cdn.akakce.com/z/samsung/samsung-odyssey-g5-g50f-ls32fg502euxuf-32-1-ms-2k-pivot-ips-180-hz-oyuncu-u.jpg",
+   "kategori": "monitor"
+  },
+  {
+   "ad": "Honor Pad X9B Max 6 GB 128 GB 13&quot; Tablet",
+   "fiyat": 15355.62,
+   "onceki": 16170.0,
+   "dusus_yuzde": 5.0,
+   "min60_onceki": 15600.0,
+   "satici": "n11/mediamarkt",
+   "link": "https://www.n11.com/urun/honor-x9b-max-5301aulk-6-gb-128-gb-13-tablet-136751265?magaza=mediamarkt&renk=koyu-gri",
+   "akakce": "https://www.akakce.com/tablet/en-ucuz-honor-x9b-max-6-gb-128-gb-13-fiyati,1673732510.html",
+   "resim": "https://cdn.akakce.com/z/honor/honor-x9b-max-6-gb-128-gb-13.jpg",
+   "kategori": "tablet"
+  },
+  {
+   "ad": "Dragon Heart BDL5041 Erkek Siyah Günlük Spor Ayakkabı",
+   "fiyat": 3411.45,
+   "onceki": 3591.0,
+   "dusus_yuzde": 5.0,
+   "min60_onceki": 3569.99,
+   "satici": "Pazarama Plus",
+   "link": "https://www.pazarama.com/dragon-heart-bdl5041-erkek-siyah-gunluk-spor-ayakkabi-p-ay08690001007584?magaza=ay-ayakkabim",
+   "akakce": "https://www.akakce.com/spor-ayakkabi/en-ucuz-dragon-heart-bdl5041-erkek-siyah-gunluk-fiyati,1767829820.html",
+   "resim": "https://img.pzrmcdn.com/asset/AY08690001007584/images/dragonheartbdl5041erkeksiyahgnlksporayakkab-10beab962-b8e9-48c3-a2ef-3760ae2a398b.png",
+   "kategori": "spor-ayakkabi"
+  },
+  {
+   "ad": "Head & Shoulders Clinical Strength 400 ml Kepek Şampuanı",
+   "fiyat": 268.4,
+   "onceki": 281.6,
+   "dusus_yuzde": 4.7,
+   "min60_onceki": 281.6,
+   "satici": "idefix/Dr Pazar",
+   "link": "https://www.idefix.com/head-shoulders-clinical-strength-sampuan-400-ml-p-11309011?vendorId=30317",
+   "akakce": "https://www.akakce.com/sampuan/en-ucuz-head-shoulders-clinical-strength-400-ml-fiyati,5752737.html",
+   "resim": "https://cdn.akakce.com/z/head-shoulders/head-shoulders-clinical-strength-400-ml.jpg",
+   "kategori": "sampuan"
+  },
+  {
+   "ad": "General Life Gaia HT250 Rf Kablosuz Dijital Oda Termostatı",
+   "fiyat": 1629.0,
+   "onceki": 1699.0,
+   "dusus_yuzde": 4.1,
+   "min60_onceki": 1699.0,
+   "satici": "Hepsiburada Premium/7A YAPI MARKET",
+   "link": "https://www.hepsiburada.com/general-ht250-kablolu-oda-termostati-p-HBCV00005HDH09?magaza=7A%20YAPI%20MARKET&bskt=1",
+   "akakce": "https://www.akakce.com/termostat/en-ucuz-general-life-gaia-ht250-rf-kablosuz-dijital-oda-i-fiyati,1289560007.html",
+   "resim": "https://cdn.akakce.com/z/general-life/general-life-gaia-ht250-rf-kablosuz-dijital-oda-i.jpg",
+   "kategori": "termostat"
+  },
+  {
+   "ad": "iPhone Duo 256 GB Gece Rengi",
+   "fiyat": 189999.0,
+   "onceki": 197999.0,
+   "dusus_yuzde": 4.0,
+   "min60_onceki": 197999.0,
+   "satici": "Pttavm/NewPhone",
+   "link": "https://www.pttavm.com/apple-iphone-duo-256-gb-gece-rengi-ithalatci-garantili-p-PT0HBXN6WOYQ01?variantSku=PT0HBXN6WOYQ00&merchantId=721548",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-duo-256-gb-gece-rengi-fiyati,1708006638.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-duo-256-gb-gece-rengi.jpg",
+   "kategori": "cep-telefonu"
+  },
+  {
+   "ad": "iPhone Duo 256 GB",
+   "fiyat": 189999.0,
+   "onceki": 196999.0,
+   "dusus_yuzde": 3.6,
+   "min60_onceki": 196999.0,
+   "satici": "Pttavm/NewPhone",
+   "link": "https://www.pttavm.com/apple-iphone-duo-256-gb-yildiz-rengi-ithalatci-garantili-p-PT0HBXO8QQM0N5?variantSku=PT0HBXO8QQM0N4&merchantId=721548",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-duo-fiyati,1704447546.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-duo.jpg",
+   "kategori": "cep-telefonu"
+  },
+  {
+   "ad": "iPhone Duo 256 GB Yıldız Rengi",
+   "fiyat": 189999.0,
+   "onceki": 196999.0,
+   "dusus_yuzde": 3.6,
+   "min60_onceki": 196999.0,
+   "satici": "Pttavm/NewPhone",
+   "link": "https://www.pttavm.com/apple-iphone-duo-256-gb-yildiz-rengi-ithalatci-garantili-p-PT0HBXO8QQM0N5?variantSku=PT0HBXO8QQM0N4&merchantId=721548",
+   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-duo-256-gb-yildiz-rengi-fiyati,1708006639.html",
+   "resim": "https://cdn.akakce.com/z/apple/iphone-duo-256-gb-yildiz-rengi.jpg",
+   "kategori": "cep-telefonu"
+  },
+  {
    "ad": "Volta VMP1 4000 W 4 Tekerlekli Elektrikli Kamyonet",
    "fiyat": 279990.0,
    "onceki": 289990.0,
@@ -240,6 +264,18 @@
    "akakce": "https://www.akakce.com/elektrikli-motosiklet/en-ucuz-volta-volta-vmp1-4000-w-4-tekerlekli-elektrikli-kamyonet-fiyati,1359426682.html",
    "resim": "https://cdn.akakce.com/z/volta/volta-volta-vmp1-4000-w-4-tekerlekli-elektrikli-kamyonet.jpg",
    "kategori": "elektrikli-motosiklet"
+  },
+  {
+   "ad": "Aydın Sport 38 kg Z Barlı ve Düz Barlı Dambıl Halter Seti",
+   "fiyat": 1209.43,
+   "onceki": 1249.3,
+   "dusus_yuzde": 3.2,
+   "min60_onceki": 1231.65,
+   "satici": "Pttavm/RBM",
+   "link": "https://www.pttavm.com/aydin-sport-38-kg-z-barli-ve-duz-barli-dambil-halter-seti-p-PT0F4T68ZF2ISZ?variantSku=PT0AD541OHCPSW&merchantId=31007",
+   "akakce": "https://www.akakce.com/dambil/en-ucuz-aydin-sport-38-kg-z-barli-ve-duz-barli-halter-seti-fiyati,1154455121.html",
+   "resim": "https://cdn-s3.pttavm.com/pimages/592/365/020/63ce34ad63a23.jpeg",
+   "kategori": "dambil"
   },
   {
    "ad": "MacBook Pro M6 16 GB 1 TB SSD 14.2&quot; MHWT4TU/A Uzay Siyahı",
@@ -290,40 +326,16 @@
    "kategori": "spor-ayakkabi"
   },
   {
-   "ad": "Head & Shoulders Clinical Strength 400 ml Kepek Şampuanı",
-   "fiyat": 294.8,
-   "onceki": 298.32,
-   "dusus_yuzde": 1.2,
-   "min60_onceki": 298.32,
-   "satici": "idefix/Liya Cosmetics",
-   "link": "https://www.idefix.com/head-shoulders-clinical-strength-sampuan-400-ml-p-11309011?vendorId=30327",
-   "akakce": "https://www.akakce.com/sampuan/en-ucuz-head-shoulders-clinical-strength-400-ml-fiyati,5752737.html",
-   "resim": "https://cdn.akakce.com/z/head-shoulders/head-shoulders-clinical-strength-400-ml.jpg",
-   "kategori": "sampuan"
-  },
-  {
-   "ad": "Philips Marathon Ultimate XB9550/10 899 W Toz Torbasız Elektrikli Süpürge",
-   "fiyat": 14549.0,
-   "onceki": 14640.0,
-   "dusus_yuzde": 0.6,
-   "min60_onceki": 14640.0,
-   "satici": "Trendyol/hesaplimagaza",
-   "link": "https://www.trendyol.com/philips/9000-serisi-marathon-ultra-torbasiz-elektrikli-supurge-899w-powercyclone-15-allergylock-sistemi-triactive-led-baslik-xb9550-10-p-1204809487?merchantId=105330",
-   "akakce": "https://www.akakce.com/elektrikli-supurge/en-ucuz-philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz-fiyati,1727228310.html",
-   "resim": "https://cdn.akakce.com/z/philips/philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz.jpg",
-   "kategori": "elektrikli-supurge"
-  },
-  {
-   "ad": "iPhone Duo 256 GB Gece Rengi",
-   "fiyat": 196999.0,
-   "onceki": 197999.0,
+   "ad": "TCL 75V6D 4K Ultra HD 75&quot; 190 Ekran Uydu Alıcılı Google Smart LED TV",
+   "fiyat": 38806.22,
+   "onceki": 38999.0,
    "dusus_yuzde": 0.5,
-   "min60_onceki": 197999.0,
-   "satici": "Pttavm/NewPhone",
-   "link": "https://www.pttavm.com/apple-iphone-duo-256-gb-gece-rengi-ithalatci-garantili-p-PT0HBXN6WOYQ01?variantSku=PT0HBXN6WOYQ00&merchantId=721548",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-duo-256-gb-gece-rengi-fiyati,1708006638.html",
-   "resim": "https://cdn.akakce.com/z/apple/iphone-duo-256-gb-gece-rengi.jpg",
-   "kategori": "cep-telefonu"
+   "min60_onceki": 38999.0,
+   "satici": "Trendyol/TRENDÇARŞI Türkiye",
+   "link": "https://www.trendyol.com/tcl/75v6d-4k-ultra-hd-75-190-ekran-uydu-alicili-google-smart-led-tv-p-1171246419?merchantId=105236",
+   "akakce": "https://www.akakce.com/televizyon/en-ucuz-tcl-75v6d-4k-ultra-hd-75-190-ekran-uydu-alicili-google-smart-led-tv-fiyati,1637042497.html",
+   "resim": "https://cdn.akakce.com/z/tcl/tcl-75v6d-4k-ultra-hd-75-190-ekran-uydu-alicili-google-smart-led-tv.jpg",
+   "kategori": "televizyon"
   },
   {
    "ad": "Arçelik A 100 B 3 Programlı Bulaşık Makinesi",
@@ -338,40 +350,16 @@
    "kategori": "bulasik-makinesi"
   },
   {
-   "ad": "Philips Marathon Ultimate XB9125/07 899 W Torbasız Süpürge",
-   "fiyat": 10749.0,
-   "onceki": 10773.0,
-   "dusus_yuzde": 0.2,
-   "min60_onceki": 10773.0,
-   "satici": "n11/purtasteknoloji",
-   "link": "https://www.n11.com/urun/philips-xb912507-marathon-ultimate-toz-torbasiz-elektrikli-supurge-1332052?magaza=purtasteknoloji&renk=siyah",
-   "akakce": "https://www.akakce.com/elektrikli-supurge/en-ucuz-philips-marathon-ultimate-xb9125-07-650-w-torbasiz-supurge-fiyati,553653728.html",
-   "resim": "https://cdn.akakce.com/philips/philips-marathon-ultimate-xb9125-07-650-w-torbasiz-supurge-z.jpg",
+   "ad": "Philips Marathon Ultimate XB9550/10 899 W Toz Torbasız Elektrikli Süpürge",
+   "fiyat": 14499.0,
+   "onceki": 14509.0,
+   "dusus_yuzde": 0.1,
+   "min60_onceki": 14509.0,
+   "satici": "Trendyol/ORDİST",
+   "link": "https://www.trendyol.com/philips/9000-serisi-marathon-ultra-torbasiz-elektrikli-supurge-899w-powercyclone-15-allergylock-sistemi-triactive-led-baslik-xb9550-10-p-1204809487?merchantId=1048810",
+   "akakce": "https://www.akakce.com/elektrikli-supurge/en-ucuz-philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz-fiyati,1727228310.html",
+   "resim": "https://cdn.akakce.com/z/philips/philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz.jpg",
    "kategori": "elektrikli-supurge"
-  },
-  {
-   "ad": "Arçelik 8121 MX 1200 Devir 8 kg Çamaşır Makinesi",
-   "fiyat": 21649.0,
-   "onceki": 21700.0,
-   "dusus_yuzde": 0.2,
-   "min60_onceki": 21700.0,
-   "satici": "Koçtaş/Koçaklar",
-   "link": "https://www.koctas.com.tr/arcelik-8121-mx-1200-devir-8-kg-camasir-makinesi/p/5004292405?shop=4552",
-   "akakce": "https://www.akakce.com/camasir-makinesi/en-ucuz-arcelik-8121-mx-1200-devir-8-kg-fiyati,1812742261.html",
-   "resim": "https://cdn.akakce.com/z/arcelik/arcelik-8121-mx-1200-devir-8-kg.jpg",
-   "kategori": "camasir-makinesi"
-  },
-  {
-   "ad": "Reflex Plus Kokusuz 7 lt Tofu Kedi Kumu",
-   "fiyat": 339.0,
-   "onceki": 339.0,
-   "dusus_yuzde": 0.0,
-   "min60_onceki": 339.0,
-   "satici": "A101 Pati",
-   "link": "https://www.a101.com.tr/pati/kedi/reflex-plus-kokusuz-tofu-kedi-kumu-2-8-kg-7-l_p-25009873",
-   "akakce": "https://www.akakce.com/kedi-kumu/en-ucuz-reflex-kokusuz-7-lt-tofu-fiyati,1351761747.html",
-   "resim": "https://cdn.akakce.com/z/reflex/reflex-kokusuz-7-lt-tofu.jpg",
-   "kategori": "kedi-kumu"
   }
  ]
 }
