@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-30T14:08:17+03:00",
+ "guncellendi": "2026-12-31T14:28:36+03:00",
  "urunler": [
   {
    "ad": "Afnan 9 PM EDP 100 ml Erkek Parfüm",
@@ -22,7 +22,7 @@
    "satici": "n11/nethouse",
    "link": "https://www.n11.com/urun/edifier-r1280dbs-42-w-bluetoothlu-raf-tipi-cift-hoparlor-2049026?magaza=nethouse",
    "akakce": "https://www.akakce.com/ev-sinema-hoparloru/en-ucuz-edifier-r1280dbs-subwoofer-cikisli-cift-hoparlor-fiyati,5934763.html",
-   "resim": "https://n11scdn.akamaized.net/a1/1024/16/25/72/91/IMG-7622852995549624349.jpg",
+   "resim": "https://n11scdn.akamaized.net/a1/1024/14/56/22/60/IMG-2595592839986117511.jpg",
    "kategori": "ev-sinema-hoparloru"
   },
   {
@@ -38,18 +38,6 @@
    "kategori": "ofis-programi"
   },
   {
-   "ad": "Vichy Dercos Anti-Dandruff Normal ve Yağlı Saçlar için 390 ml Kepek Şampuanı",
-   "fiyat": 389.0,
-   "onceki": 545.0,
-   "dusus_yuzde": 28.6,
-   "min60_onceki": 406.12,
-   "satici": "Hepsiburada/Evelune",
-   "link": "https://www.hepsiburada.com/vichy-dercos-anti-dandruff-normal-ve-yagli-saclar-icin-390-ml-kepek-sampuani-p-HBCV0000KW8GAI?magaza=Evelune",
-   "akakce": "https://www.akakce.com/sampuan/en-ucuz-vichy-dercos-normal-ve-yagli-saclar-kepek-karsiti-390-ml-fiyati,5315596.html",
-   "resim": "https://cdn.akakce.com/z/vichy/vichy-dercos-normal-ve-yagli-saclar-kepek-karsiti-390-ml.jpg",
-   "kategori": "sampuan"
-  },
-  {
    "ad": "Bioderma Atoderm AD Intensive Baume 400 ml Nemlendirici Vücut Balmı",
    "fiyat": 559.0,
    "onceki": 780.0,
@@ -62,16 +50,40 @@
    "kategori": "vucut-losyonu"
   },
   {
-   "ad": "Next Kanky HD Mini Uydu Alıcısı",
-   "fiyat": 1143.12,
-   "onceki": 1417.0,
-   "dusus_yuzde": 19.3,
-   "min60_onceki": 1213.65,
-   "satici": "n11/yenibiralisveris",
-   "link": "https://www.n11.com/urun/next-kanky-hd-mini-uydu-alicisi-3464561?magaza=yenibiralisveris",
-   "akakce": "https://www.akakce.com/uydu-alicisi/en-ucuz-next-kanky-hd-mini-fiyati,107655020.html",
-   "resim": "https://cdn.akakce.com/z/next/next-kanky-hd-mini.jpg",
-   "kategori": "uydu-alicisi"
+   "ad": "Sportive Toledo 24KE007 Erkek Pantolon",
+   "fiyat": 999.9,
+   "onceki": 1299.9,
+   "dusus_yuzde": 23.1,
+   "min60_onceki": 999.9,
+   "satici": "Sportive",
+   "link": "https://www.sportive.com.tr/sportive-toledo-erkek-siyah-gunluk-stil-pantolon-24ke007-syh-2/",
+   "akakce": "https://www.akakce.com/pantolon/en-ucuz-sportive-toledo-24ke007-erkek-fiyati,1015434562.html",
+   "resim": "https://cdn.akakce.com/z/sportive/sportive-toledo-24ke007-erkek.jpg",
+   "kategori": "pantolon"
+  },
+  {
+   "ad": "Altus AL 11 RD 2300 W 11 Dilim Yağlı Radyatör",
+   "fiyat": 2999.0,
+   "onceki": 3826.98,
+   "dusus_yuzde": 21.6,
+   "min60_onceki": 3203.11,
+   "satici": "Avansas",
+   "link": "https://www.avansas.com/altus-al-11-rd-dilim-yagli-radyator-2000-w-p-135121",
+   "akakce": "https://www.akakce.com/isitici/en-ucuz-altus-al-11-rd-2300-w-11-dilim-yagli-radyator-fiyati,61304381.html",
+   "resim": "https://cdn.akakce.com/z/altus/altus-al-11-rd-2300-w-11-dilim-yagli-radyator.jpg",
+   "kategori": "isitici"
+  },
+  {
+   "ad": "Philips 5500 Serisi LatteGo EP5543/90 Tam Otomatik Espresso Makinesi",
+   "fiyat": 19400.0,
+   "onceki": 23819.0,
+   "dusus_yuzde": 18.6,
+   "min60_onceki": 19999.0,
+   "satici": "Amazon Türkiye",
+   "link": "https://www.amazon.com.tr/dp/B0FHWX9V39?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/espresso-makinesi/en-ucuz-philips-5500-serisi-lattego-ep5543-90-tam-otomatik-fiyati,1629651593.html",
+   "resim": "https://cdn.akakce.com/z/philips/philips-5500-serisi-lattego-ep5543-90-tam-otomatik.jpg",
+   "kategori": "espresso-makinesi"
   },
   {
    "ad": "Oksit Tuc 1032 Içi Polar/kürk Astarlı Su Itici Termal Softshell Erkek Mont - Soğuk Geçirmez Spor Kaban - Haki",
@@ -86,16 +98,40 @@
    "kategori": "mont"
   },
   {
-   "ad": "Xiaomi 2 MJCQB06QW Şarjlı Araç Kompresörü",
-   "fiyat": 2565.87,
-   "onceki": 2999.0,
-   "dusus_yuzde": 14.4,
-   "min60_onceki": 2565.87,
-   "satici": "idefix/ProplusMarket",
-   "link": "https://www.idefix.com/xiaomi-mijia-hava-pompasi-2-mjcqb06qw-tasinabilir-evrensel-elektrikli-hava-kompresoru-2-lastik-senso-p-19767143?vendorId=7763",
-   "akakce": "https://www.akakce.com/arac-kompresoru/en-ucuz-xiaomi-mjcqb06qw-tasinabilir-elektrikli-hava-kompresoru-2-fiyati,934354071.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-mjcqb06qw-tasinabilir-elektrikli-hava-kompresoru-2.jpg",
-   "kategori": "arac-kompresoru"
+   "ad": "Canon Pixma G3416 Wi-Fi + Tarayıcı + Fotokopi Renkli Çok Fonksiyonlu Tanklı Mürekkep Püskürtmeli Yazıcı",
+   "fiyat": 5996.0,
+   "onceki": 7218.0,
+   "dusus_yuzde": 16.9,
+   "min60_onceki": 6188.0,
+   "satici": "Markalarofisi.com",
+   "link": "https://markalarofisi.com/urun/canon-g3416-yazici-tarayici-fotokopi-renkli-murekkep-tankli-yazici-wi-fi-canon-0032",
+   "akakce": "https://www.akakce.com/murekkep-puskurtmeli-yazici/en-ucuz-canon-g3416-wi-fi-tarayici-fotokopi-renkli-cok-fonksiyonlu-tankli-fiyati,228071329.html",
+   "resim": "https://cdn.akakce.com/z/canon/canon-g3416-wi-fi-tarayici-fotokopi-renkli-cok-fonksiyonlu-tankli.jpg",
+   "kategori": "murekkep-puskurtmeli-yazici"
+  },
+  {
+   "ad": "Columbia Oak Harbor II Insulated WM3085-010 Kapüşonlu Siyah Erkek Mont",
+   "fiyat": 17099.99,
+   "onceki": 20087.0,
+   "dusus_yuzde": 14.9,
+   "min60_onceki": 17211.86,
+   "satici": "Amazon Türkiye/Black Global Store",
+   "link": "https://www.amazon.com.tr/dp/B0CLQYBBFQ?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/mont/en-ucuz-columbia-oak-harbor-ii-insulated-wm3085-010-kapusonlu-siyah-fiyati,863794855.html",
+   "resim": "https://cdn.akakce.com/z/columbia/columbia-oak-harbor-ii-insulated-wm3085-010-kapusonlu-siyah.jpg",
+   "kategori": "mont"
+  },
+  {
+   "ad": "Epson EcoTank L3350 Wi-Fi + Tarayıcı + Fotokopi + Renkli Çok Fonksiyonlu Tanklı Mürekkep Püskürtmeli Yazıcı",
+   "fiyat": 7596.0,
+   "onceki": 8832.0,
+   "dusus_yuzde": 14.0,
+   "min60_onceki": 7898.99,
+   "satici": "Markalarofisi.com",
+   "link": "https://markalarofisi.com/urun/epson-eco-tank-l3350-wifi-tarayici-fotokopi-renkli-yazici",
+   "akakce": "https://www.akakce.com/murekkep-puskurtmeli-yazici/en-ucuz-epson-ecotank-l3350-wi-fi-tarayici-fotokopi-renkli-cok-fonksiyonlu-tankli-fiyati,1562152290.html",
+   "resim": "https://cdn.akakce.com/z/epson/epson-ecotank-l3350-wi-fi-tarayici-fotokopi-renkli-cok-fonksiyonlu-tankli.jpg",
+   "kategori": "murekkep-puskurtmeli-yazici"
   },
   {
    "ad": "Bepanthol Derma Cilt Bakım Kremi 100 gr",
@@ -110,16 +146,64 @@
    "kategori": "nemlendirici-krem"
   },
   {
-   "ad": "Xiaomi 18 Pro Max 512 GB 12 GB Kırmızı",
-   "fiyat": 119999.0,
-   "onceki": 137899.01,
+   "ad": "Nespresso F541 Gran Lattissima Beyaz Kapsül Kahve Makinesi",
+   "fiyat": 15959.24,
+   "onceki": 18412.14,
+   "dusus_yuzde": 13.3,
+   "min60_onceki": 16099.97,
+   "satici": "idefix/GALLERY CRYSTAL",
+   "link": "https://www.idefix.com/nespresso-f541-white-gran-lattissima-kahve-makinesi-beyaz-p-1640696?vendorId=2027",
+   "akakce": "https://www.akakce.com/kapsul-kahve-makinesi/en-ucuz-nespresso-f541-grand-lattissima-beyaz-kahve-makinesi-fiyati,478765761.html",
+   "resim": "https://cdn.akakce.com/z/nespresso/nespresso-f541-grand-lattissima-beyaz-kahve-makinesi.jpg",
+   "kategori": "kapsul-kahve-makinesi"
+  },
+  {
+   "ad": "Torima Gece Lambası 180 Derece Hareketli Rgb Işıklı Akıllı Sensörlü Priz Tipi Lamba Lw43 Siyah",
+   "fiyat": 387.58,
+   "onceki": 445.5,
    "dusus_yuzde": 13.0,
-   "min60_onceki": 137899.01,
-   "satici": "Trendruum.com",
-   "link": "https://www.trendruum.com/urunler/xiaomi-18-pro-max-5g-12gb-512gb-ram-kirmizi-ithalatci-garantili-8402436?utm_source=akakce&utm_medium=comparison",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-xiaomi-18-pro-max-512-gb-12-gb-kirmizi-fiyati,1839850263.html",
-   "resim": "https://cdn.akakce.com/z/xiaomi/xiaomi-18-pro-max-512-gb-12-gb-kirmizi.jpg",
-   "kategori": "cep-telefonu"
+   "min60_onceki": 400.4,
+   "satici": "Pttavm/Torima",
+   "link": "https://www.pttavm.com/torima-gece-lambasi-180-derece-hareketli-rgb-isikli-akilli-sensorlu-priz-tipi-lamba-lw43-siyah-p-PT0FQT610NJ9F5?variantSku=PT0FQT610NJ9F4&merchantId=4222",
+   "akakce": "https://www.akakce.com/gece-lambasi/en-ucuz-torima-180-derece-hareketli-rgb-isikli-akilli-sensorlu-priz-tipi-lamba-lw43-siyah-fiyati,1734685834.html",
+   "resim": "https://cdn-s3.pttavm.com/pimages/592/157/669/c0c07ada-1089-422e-b11d-e58cceb0448f.webp",
+   "kategori": "gece-lambasi"
+  },
+  {
+   "ad": "Asus TUF Gaming VG249QM5A 23.8&quot; 0.3 ms Full HD IPS 240 Hz Oyuncu Monitörü",
+   "fiyat": 5439.0,
+   "onceki": 6199.0,
+   "dusus_yuzde": 12.3,
+   "min60_onceki": 6199.0,
+   "satici": "Amazon Türkiye/incehesap",
+   "link": "https://www.amazon.com.tr/dp/B0FDL4CKPY?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
+   "akakce": "https://www.akakce.com/monitor/en-ucuz-asus-tuf-gaming-vg249qm5a-23-8-0-3-ms-full-hd-ips-240-hz-oyuncu-u-fiyati,1175311808.html",
+   "resim": "https://cdn.akakce.com/z/asus/asus-tuf-gaming-vg249qm5a-23-8-0-3-ms-full-hd-ips-240-hz-oyuncu-u.jpg",
+   "kategori": "monitor"
+  },
+  {
+   "ad": "Tefal Ingenio Excellence Fusion Core 9X 14 Parça Büyük Tava ve Tencere Seti",
+   "fiyat": 16999.0,
+   "onceki": 19298.4,
+   "dusus_yuzde": 11.9,
+   "min60_onceki": 17999.0,
+   "satici": "n11/aldimgitti",
+   "link": "https://www.n11.com/urun/tefal-ingenio-excellence-fusion-core-9x-buyuk-tencere-ve-tava-seti-14-parca-siyah-122575661?magaza=aldimgitti",
+   "akakce": "https://www.akakce.com/tencere/en-ucuz-tefal-ingenio-excellence-fusion-core-9x-14-parca-buyuk-tava-ve-seti-fiyati,1462170192.html",
+   "resim": "https://cdn.akakce.com/z/tefal/tefal-ingenio-excellence-fusion-core-9x-14-parca-buyuk-tava-ve-seti.jpg",
+   "kategori": "tencere"
+  },
+  {
+   "ad": "Oral-B Aquacare 4 Oxyjet Ağız Duşu",
+   "fiyat": 3149.1,
+   "onceki": 3499.0,
+   "dusus_yuzde": 10.0,
+   "min60_onceki": 3149.91,
+   "satici": "MediaMarkt",
+   "link": "https://www.mediamarkt.com.tr/tr/product/_oral-b-aquacare-oxyjet-sarj-edilebilir-agiz-dusu-1003736.html",
+   "akakce": "https://www.akakce.com/agiz-dusu/en-ucuz-oral-b-aquacare-4-oxyjet-agiz-dusu-fiyati,721123482.html",
+   "resim": "https://cdn.akakce.com/z/oral-b/oral-b-aquacare-4-oxyjet-agiz-dusu.jpg",
+   "kategori": "agiz-dusu"
   },
   {
    "ad": "Philips Lumea 9000 BRI958/00 IPL Lazer Epilasyon Aleti",
@@ -132,6 +216,18 @@
    "akakce": "https://www.akakce.com/epilasyon-aleti/en-ucuz-philips-lumea-ipl-9000-bri958-00-ipl-lazer-fiyati,556653641.html",
    "resim": "https://cdn.akakce.com/z/philips/philips-lumea-ipl-9000-bri958-00-ipl-lazer.jpg",
    "kategori": "epilasyon-aleti"
+  },
+  {
+   "ad": "Citizen Tsuyosa NJ0151-88X Mavi Erkek Kol Saati",
+   "fiyat": 15300.0,
+   "onceki": 16677.0,
+   "dusus_yuzde": 8.3,
+   "min60_onceki": 16150.0,
+   "satici": "Hepsiburada/Güven Saat",
+   "link": "https://www.hepsiburada.com/citizen-tsuyosa-nj0151-88x-erkek-kol-saati-celik-kasa-5-atm-suya-dayanikli-otomatik-mekanizma-p-HBCV00004JHB3O?magaza=G%C3%BCven%20Saat",
+   "akakce": "https://www.akakce.com/kol-saati/en-ucuz-citizen-tsuyosa-nj0151-88x-erkek-fiyati,131884524.html",
+   "resim": "https://cdn.akakce.com/z/citizen/citizen-tsuyosa-nj0151-88x-erkek.jpg",
+   "kategori": "kol-saati"
   },
   {
    "ad": "Windows 11 Pro Dijital Lisans Anahtarı 32&64 Bit Tr Key Süresiz",
@@ -194,18 +290,6 @@
    "kategori": "kol-saati"
   },
   {
-   "ad": "Peteko Tavuklu 15 kg Yetişkin Kedi Maması",
-   "fiyat": 840.25,
-   "onceki": 899.0,
-   "dusus_yuzde": 6.5,
-   "min60_onceki": 850.25,
-   "satici": "n11/lizbak",
-   "link": "https://www.n11.com/urun/peteko-tavuklu-yetiskin-kedi-mamasi-15-kg-49798863?magaza=lizbak",
-   "akakce": "https://www.akakce.com/kedi-mamasi/en-ucuz-peteko-tavuklu-15-kg-yetiskin-fiyati,364763914.html",
-   "resim": "https://cdn.akakce.com/z/peteko/peteko-tavuklu-15-kg-yetiskin.jpg",
-   "kategori": "kedi-mamasi"
-  },
-  {
    "ad": "Salomon Alphaglide Gore-Tex Erkek Koşu Ayakkabısı",
    "fiyat": 4069.11,
    "onceki": 4349.0,
@@ -254,88 +338,52 @@
    "kategori": "dis-fircasi"
   },
   {
-   "ad": "Dyson Hushjet Purifier Compact Beyaz Gümüş Hava Temizleyici",
-   "fiyat": 13872.0,
-   "onceki": 14429.0,
-   "dusus_yuzde": 3.9,
-   "min60_onceki": 13999.0,
-   "satici": "Amazon Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B0G2MJ9HWS?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/hava-temizleyici/en-ucuz-dyson-hushjet-purifier-compact-beyaz-gumus-fiyati,1338983268.html",
-   "resim": "https://cdn.akakce.com/z/dyson/dyson-hushjet-purifier-compact-beyaz-gumus.jpg",
-   "kategori": "hava-temizleyici"
-  },
-  {
-   "ad": "Volta VMP1 4000 W 4 Tekerlekli Elektrikli Kamyonet",
-   "fiyat": 279990.0,
-   "onceki": 289990.0,
-   "dusus_yuzde": 3.4,
-   "min60_onceki": 279990.0,
-   "satici": "A101",
-   "link": "https://www.a101.com.tr/oto-bahce-yapi/volta-vmp1-4-tekerlekli-elektrikli-kamyonet_p-26069342",
-   "akakce": "https://www.akakce.com/elektrikli-motosiklet/en-ucuz-volta-volta-vmp1-4000-w-4-tekerlekli-elektrikli-kamyonet-fiyati,1359426682.html",
-   "resim": "https://cdn.akakce.com/z/volta/volta-volta-vmp1-4000-w-4-tekerlekli-elektrikli-kamyonet.jpg",
-   "kategori": "elektrikli-motosiklet"
+   "ad": "Nehir Silver 6 Parça Çelik Mini Tencere Seti",
+   "fiyat": 1529.0,
+   "onceki": 1599.0,
+   "dusus_yuzde": 4.4,
+   "min60_onceki": 1529.0,
+   "satici": "Happy Center",
+   "link": "https://www.happy.com.tr/nehir-silver-6-parca-paslanmaz-celik-mini-tencere-seti-12-14-16-cm",
+   "akakce": "https://www.akakce.com/tencere/en-ucuz-nehir-silver-6-parca-celik-mini-seti-fiyati,864382119.html",
+   "resim": "https://cdn.akakce.com/z/nehir/nehir-silver-6-parca-celik-mini-seti.jpg",
+   "kategori": "tencere"
   },
   {
    "ad": "Head & Shoulders Clinical Strength 400 ml Kepek Şampuanı",
-   "fiyat": 228.8,
-   "onceki": 235.84,
-   "dusus_yuzde": 3.0,
-   "min60_onceki": 235.84,
-   "satici": "idefix/Liya's Cosmetics",
-   "link": "https://www.idefix.com/head-shoulders-clinical-strength-sampuan-400-ml-p-11309011?vendorId=31971",
+   "fiyat": 223.6,
+   "onceki": 228.8,
+   "dusus_yuzde": 2.3,
+   "min60_onceki": 228.8,
+   "satici": "idefix/Dr Pazar",
+   "link": "https://www.idefix.com/head-shoulders-clinical-strength-sampuan-400-ml-p-11309011?vendorId=30317",
    "akakce": "https://www.akakce.com/sampuan/en-ucuz-head-shoulders-clinical-strength-400-ml-fiyati,5752737.html",
    "resim": "https://cdn.akakce.com/z/head-shoulders/head-shoulders-clinical-strength-400-ml.jpg",
    "kategori": "sampuan"
   },
   {
-   "ad": "iPhone 18 Pro Max 1 TB Burgonya",
-   "fiyat": 178999.0,
-   "onceki": 183999.01,
-   "dusus_yuzde": 2.7,
-   "min60_onceki": 178999.0,
-   "satici": "Amazon Türkiye",
-   "link": "https://www.amazon.com.tr/dp/B0HJB83BZL?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
-   "akakce": "https://www.akakce.com/cep-telefonu/en-ucuz-iphone-18-pro-max-1-tb-burgonya-fiyati,1708111836.html",
-   "resim": "https://cdn.akakce.com/z/apple/iphone-18-pro-max-1-tb-burgonya.jpg",
-   "kategori": "cep-telefonu"
-  },
-  {
-   "ad": "Philips Marathon Ultimate XB9550/10 899 W Toz Torbasız Elektrikli Süpürge",
-   "fiyat": 13899.0,
-   "onceki": 14176.0,
-   "dusus_yuzde": 2.0,
-   "min60_onceki": 14176.0,
-   "satici": "Trendyol/COPUTTO",
-   "link": "https://www.trendyol.com/philips/9000-serisi-marathon-ultra-torbasiz-elektrikli-supurge-899w-powercyclone-15-allergylock-sistemi-triactive-led-baslik-xb9550-10-p-1204809487?merchantId=1137731",
-   "akakce": "https://www.akakce.com/elektrikli-supurge/en-ucuz-philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz-fiyati,1727228310.html",
-   "resim": "https://cdn.akakce.com/z/philips/philips-marathon-ultimate-xb9550-10-900-w-toz-torbasiz.jpg",
-   "kategori": "elektrikli-supurge"
-  },
-  {
-   "ad": "TCL NXTPAPER 14 256 GB 14.3&quot; Tablet",
-   "fiyat": 18999.0,
-   "onceki": 19299.0,
-   "dusus_yuzde": 1.6,
-   "min60_onceki": 18999.0,
-   "satici": "Trendyol/Aztech",
-   "link": "https://www.trendyol.com/tcl/nxtpaper-14-mtk-helio-g99-8-256gb-2-4k-14-3-tablet-kalem-p-970461379?merchantId=692423",
-   "akakce": "https://www.akakce.com/tablet/en-ucuz-tcl-nxtpaper-14-256-gb-14-3-fiyati,761179519.html",
-   "resim": "https://cdn.akakce.com/z/tcl/tcl-nxtpaper-14-256-gb-14-3.jpg",
-   "kategori": "tablet"
-  },
-  {
    "ad": "Arctic MX-7 AR-ACTCP00091A 8 gr Termal Macun",
-   "fiyat": 594.0,
-   "onceki": 597.0,
+   "fiyat": 591.0,
+   "onceki": 594.0,
    "dusus_yuzde": 0.5,
-   "min60_onceki": 597.0,
+   "min60_onceki": 594.0,
    "satici": "Amazon Türkiye/Teknobiyotik",
    "link": "https://www.amazon.com.tr/dp/B0FT2TC2NW?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "akakce": "https://www.akakce.com/termal-macun/en-ucuz-arctic-mx-7-ar-actcp00091a-8-gr-fiyati,1450419403.html",
    "resim": "https://cdn.akakce.com/z/arctic/arctic-mx-7-ar-actcp00091a-8-gr.jpg",
    "kategori": "termal-macun"
+  },
+  {
+   "ad": "Tefal Ingenio Excellence Titanyum 6X 12 Parça Büyük Tava Tencere Seti",
+   "fiyat": 13595.0,
+   "onceki": 13599.0,
+   "dusus_yuzde": 0.0,
+   "min60_onceki": 13599.0,
+   "satici": "n11/senimeks",
+   "link": "https://www.n11.com/urun/tefal-ingenio-excellence-titanyum-6x-buyuk-tencere-ve-tava-seti-12-parca-26914928?magaza=senimeks",
+   "akakce": "https://www.akakce.com/tencere/en-ucuz-tefal-ingenio-excellence-titanyum-6x-12-parca-buyuk-set-fiyati,1840840085.html",
+   "resim": "https://cdn.akakce.com/z/tefal/tefal-ingenio-excellence-titanyum-6x-12-parca-buyuk-set.jpg",
+   "kategori": "tencere"
   }
  ]
 }
