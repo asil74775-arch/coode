@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-30T20:06:28+03:00",
+ "guncellendi": "2026-12-31T04:45:24+03:00",
  "urunler": {
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -64,6 +64,10 @@
     {
      "tarih": "2026-12-30",
      "fiyat": 8499.0
+    },
+    {
+     "tarih": "2026-12-31",
+     "fiyat": 8499.0
     }
    ],
    "hedef_bildirildi": null,
@@ -73,7 +77,7 @@
    "satici": "Amazon Türkiye/Hawk Gaming Chair",
    "link": "https://www.amazon.com.tr/dp/B0B9BWRQJV?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/hawk-gaming-chair/hawk-gaming-chair-fab-v6.jpg",
-   "teklif_sayisi": 14,
+   "teklif_sayisi": 8,
    "min60": 7999.0,
    "gecmis": [
     {
@@ -207,13 +211,9 @@
     {
      "tarih": "2026-07-05",
      "fiyat": 9214.03
-    },
-    {
-     "tarih": "2026-07-04",
-     "fiyat": 9079.25
     }
    ],
-   "kontrol": "2026-12-30T20:06:21+03:00"
+   "kontrol": "2026-12-31T04:45:18+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -278,6 +278,10 @@
     {
      "tarih": "2026-12-30",
      "fiyat": 20500.0
+    },
+    {
+     "tarih": "2026-12-31",
+     "fiyat": 20500.0
     }
    ],
    "hedef_bildirildi": null,
@@ -287,7 +291,7 @@
    "satici": "3dultra.com.tr",
    "link": "https://3dultra.com.tr/anycubic-kobra-x-3d-yazici",
    "resim": "https://cdn.akakce.com/z/anycubic/anycubic-kobra-x.jpg",
-   "teklif_sayisi": 12,
+   "teklif_sayisi": 11,
    "min60": 17149.0,
    "gecmis": [
     {
@@ -451,7 +455,7 @@
      "fiyat": 18000.0
     }
    ],
-   "kontrol": "2026-12-30T20:06:23+03:00"
+   "kontrol": "2026-12-31T04:45:19+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -508,6 +512,10 @@
     {
      "tarih": "2026-12-30",
      "fiyat": 5857.14
+    },
+    {
+     "tarih": "2026-12-31",
+     "fiyat": 5857.14
     }
    ],
    "hedef_bildirildi": null,
@@ -517,7 +525,7 @@
    "satici": "n11/2tbilgisayar",
    "link": "https://www.n11.com/urun/wd-blue-sn5100-500gb-nvme-ssd-pcle-40-okuma-6600ms-yazma-5600ms-m2-ssd-500gb-112908930?magaza=2tbilgisayar",
    "resim": "https://cdn.akakce.com/z/western-digital/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2.jpg",
-   "teklif_sayisi": 115,
+   "teklif_sayisi": 106,
    "min60": 4496.13,
    "gecmis": [
     {
@@ -681,7 +689,7 @@
      "fiyat": 4700.0
     }
    ],
-   "kontrol": "2026-12-30T20:06:25+03:00"
+   "kontrol": "2026-12-31T04:45:21+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -726,6 +734,10 @@
     {
      "tarih": "2026-12-30",
      "fiyat": 5554.46
+    },
+    {
+     "tarih": "2026-12-31",
+     "fiyat": 5554.46
     }
    ],
    "hedef_bildirildi": null,
@@ -738,7 +750,7 @@
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-30T20:06:27+03:00"
+   "kontrol": "2026-12-31T04:45:23+03:00"
   },
   "tmy1xw8rl": {
    "sorgu": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp40-tmr-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati,1716208890.html?gad_source=1&gad_campaignid=21014980057&gbraid=0AAAAADsWTCxMbgjgsm7oGnELH",
@@ -770,6 +782,10 @@
     },
     {
      "tarih": "2026-12-30",
+     "fiyat": 2999.0
+    },
+    {
+     "tarih": "2026-12-31",
      "fiyat": 2999.0
     }
    ],
@@ -848,7 +864,7 @@
      "fiyat": 2899.0
     }
    ],
-   "kontrol": "2026-12-30T20:06:28+03:00"
+   "kontrol": "2026-12-31T04:45:24+03:00"
   }
  }
 }
