@@ -95,8 +95,8 @@ class KodAgentWorker(QThread):
             body["reasoning_format"] = "hidden"
         if self._local:
             import localfix
-            body.update(localfix.SAMPLING)
-            body["max_tokens"] = 2048
+            body.update(localfix.sampling())
+            body["max_tokens"] = localfix.max_tokens(2048)
             body["stop"] = localfix.STOP if tools else localfix.STOP_NO_TOOLS
         h = {"Content-Type": "application/json"}
         if self._key:

@@ -549,8 +549,8 @@ def _local_create(api: str, kwargs: dict):
     import localfix
     from types import SimpleNamespace as NS
     body = dict(kwargs)
-    body.update(localfix.SAMPLING)
-    body["max_tokens"] = min(int(body.get("max_tokens") or 1536), 1536)
+    body.update(localfix.sampling())
+    body["max_tokens"] = localfix.max_tokens(min(int(body.get("max_tokens") or 1536), 1536))
     body["stop"] = localfix.STOP if body.get("tools") else localfix.STOP_NO_TOOLS
     r = localfix.post(api, body)
     if r.status_code >= 400:

@@ -34,16 +34,56 @@ ATTRIBUTION = "Bilge ile geliştirilmiştir"
 LICENSE_URL = "https://bilge.gov.tr/license"
 _UA = {"User-Agent": "GokturkApp"}
 
+# Kurulabilir yerel modeller. "zeki" modeller araçları (ajan, bilgisayar kullanma) güvenilir kullanır.
+# moe: uzman katmanlar sistem belleğinde tutulur, 8 GB ekran kartında büyük model çalışır.
+MODELS = {
+    "qwen36_35b": {"ad": "Qwen3.6 35B-A3B", "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+                   "pick": ["ud-iq4_xs", "iq4_xs", "ud-q4_k_xl", "q4_k_m"], "moe": True, "zeki": True, "ctx": 32768,
+                   "not": "En zeki seçenek; ajan ve bilgisayar kullanma için önerilir. Yaklaşık 18 GB indirir, "
+                          "ekran kartı (8 GB) ile sistem belleğini birlikte kullanır. En az 32 GB RAM önerilir."},
+    "qwen35_9b":  {"ad": "Qwen3.5 9B", "repo": "unsloth/Qwen3.5-9B-GGUF",
+                   "pick": ["ud-q4_k_xl", "q4_k_m"], "moe": False, "zeki": True, "ctx": 32768,
+                   "not": "Hızlı; tamamen ekran kartında çalışır (yaklaşık 6 GB). 16 GB RAM yeterli."},
+    "gokturk":    {"ad": "Göktürk 9B", "repo": "", "pick": ["q4_k_m"], "moe": False, "zeki": False, "ctx": 16384,
+                   "not": "Bilge 9B tabanlı kendi modelin (yaklaşık 6 GB). Bilge ile geliştirilmiştir."},
+}
+
+
+def model_key() -> str:
+    k = mem.get_pref("engine_model", "gokturk") or "gokturk"
+    return k if k in MODELS else "gokturk"
+
+
+def model_label(key: str = "") -> str:
+    return MODELS[key or model_key()]["ad"]
+
+
+def smart() -> bool:
+    """Seçili yerel model araçları güvenilir kullanabilir mi?"""
+    return MODELS[model_key()]["zeki"]
+
+
+def set_model(key: str):
+    if key in MODELS and key != model_key():
+        mem.set_pref("engine_model", key)
+        stop()
+        _inst["t"] = 0.0
+
+
 _proc = None
 _lock = threading.Lock()
 _health = {"t": 0.0, "ok": False}
 
 
 # ── Dosyalar ─────────────────────────────────────────────────────────────────
-def gguf_path() -> str:
-    p = (mem.get_pref("gguf_path") or "").strip()
+def gguf_path(key: str = "") -> str:
+    key = key or model_key()
+    p = (mem.get_pref("gguf_path" if key == "gokturk" else f"gguf_path_{key}") or "").strip()
     if p and os.path.isfile(p):
         return p
+    if key != "gokturk":
+        files = sorted(glob.glob(os.path.join(MODELS_DIR, key, "*.gguf")))
+        return files[0] if files else ""
     files = sorted(glob.glob(os.path.join(MODELS_DIR, "*.gguf")), key=os.path.getsize, reverse=True)
     return files[0] if files else ""
 
@@ -80,47 +120,63 @@ def running(force: bool = False) -> bool:
 
 
 # ── Sunucu ───────────────────────────────────────────────────────────────────
-def start(timeout: float = 180) -> bool:
-    """Sunucu çalışmıyorsa başlatır ve model yüklenene kadar bekler."""
+def _attempts(key: str) -> list[list[str]]:
+    """Sunucuyu açma denemeleri, en hızlıdan en garantiye."""
+    m = MODELS[key]
+    ctx = int(mem.get_pref(f"engine_ctx_{key}", m["ctx"]) or m["ctx"])
+    if m["moe"]:
+        # 1) llama.cpp belleğe göre kendisi yerleştirsin  2) uzmanlar RAM'de, geri kalanı ekran kartında  3) yalnız işlemci
+        return [["-c", str(ctx)],
+                ["-c", str(ctx), "-ngl", "99", "--cpu-moe"],
+                ["-c", "16384", "-ngl", "99", "--cpu-moe"],
+                ["-c", "8192", "-ngl", "0"]]
+    gpu = str(mem.get_pref("engine_gpu_layers", 99))
+    out = [["-c", str(ctx), "-ngl", gpu]]
+    if ctx > 8192:
+        out.append(["-c", "8192", "-ngl", gpu])
+    out.append(["-c", "8192", "-ngl", "0"])
+    return out
+
+
+def start(timeout: float = 300) -> bool:
+    """Sunucu çalışmıyorsa başlatır ve model yüklenene kadar bekler. Açılamazsa daha hafif ayarlarla dener."""
     global _proc
     if running(force=True):
         return True
     with _lock:
         if running(force=True):
             return True
-        exe, model = server_exe(), gguf_path()
+        key = model_key()
+        exe, model = server_exe(), gguf_path(key)
         if not exe or not model:
             return False
-        if _proc is None or _proc.poll() is not None:
-            ctx = int(mem.get_pref("engine_ctx", 16384) or 16384)
-            args = [exe, "-m", model, "--host", "127.0.0.1", "--port", str(PORT),
-                    "-c", str(ctx), "-ngl", str(mem.get_pref("engine_gpu_layers", 99)), "--jinja",
-                    "--alias", MODEL_NAME]
-            tpl = os.path.join(MODELS_DIR, "chat_template.jinja")
-            if os.path.isfile(tpl):
-                args += ["--chat-template-file", tpl]
-            flags = 0x08000000 if os.name == "nt" else 0      # CREATE_NO_WINDOW
-            log = open(os.path.join(ENGINE_DIR, "server.log"), "w", encoding="utf-8", errors="replace")
-            import localfix
-            localfix._CTX["n"] = 0
-            _proc = subprocess.Popen(args, cwd=os.path.dirname(exe), stdout=log, stderr=subprocess.STDOUT,
-                                     stdin=subprocess.DEVNULL, creationflags=flags)
+        import localfix
+        localfix._CTX["n"] = 0
+        base = [exe, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "--jinja", "--alias", MODEL_NAME]
+        tpl = os.path.join(MODELS_DIR, "chat_template.jinja")
+        if key == "gokturk" and os.path.isfile(tpl):
+            base += ["--chat-template-file", tpl]
+        if key != "gokturk" and not mem.get_pref("engine_think", False):
+            base += ["--chat-template-kwargs", '{"enable_thinking": false}']   # düşünme kapalı: hızlı cevap
+        tries = _attempts(key)
+        first = min(int(mem.get_pref(f"engine_try_{key}", 0) or 0), len(tries) - 1)
         t0 = time.time()
-        while time.time() - t0 < timeout:
-            if _proc.poll() is not None:
-                # Bellek yetmediyse önce bağlamı küçült, sonra ekran kartı olmadan dene
-                if int(mem.get_pref("engine_ctx", 16384) or 16384) > 8192:
-                    mem.set_pref("engine_ctx", 8192)
-                    _proc = None
-                    return start(timeout - (time.time() - t0))
-                if str(mem.get_pref("engine_gpu_layers", 99)) != "0":
-                    mem.set_pref("engine_gpu_layers", 0)
-                    _proc = None
-                    return start(timeout - (time.time() - t0))
+        for i in range(first, len(tries)):
+            if _proc is None or _proc.poll() is not None:
+                flags = 0x08000000 if os.name == "nt" else 0      # CREATE_NO_WINDOW
+                log = open(os.path.join(ENGINE_DIR, "server.log"), "w", encoding="utf-8", errors="replace")
+                _proc = subprocess.Popen(base + tries[i], cwd=os.path.dirname(exe), stdout=log, stderr=subprocess.STDOUT,
+                                         stdin=subprocess.DEVNULL, creationflags=flags)
+            while time.time() - t0 < timeout:
+                if _proc.poll() is not None:
+                    break                       # açılamadı: sıradaki ayarla dene
+                if running(force=True):
+                    mem.set_pref(f"engine_try_{key}", i)
+                    return True
+                time.sleep(1.0)
+            else:
                 return False
-            if running(force=True):
-                return True
-            time.sleep(1.0)
+            _proc = None
         return False
 
 
@@ -272,35 +328,62 @@ def find_model_repo() -> str:
     return ""
 
 
-def install_model(progress=None, repo: str = "") -> str:
+def install_model(progress=None, repo: str = "", key: str = "") -> str:
+    key = key or model_key()
+    m = MODELS[key]
+    if key != "gokturk":
+        repo = m["repo"]
     repo = repo or find_model_repo()
     if not repo:
         raise RuntimeError("Göktürk modeli Hugging Face'te henüz yok. Colab eğitimi bitince burada görünür.")
     info = _json(f"https://huggingface.co/api/models/{repo}")
-    ggufs = [s["rfilename"] for s in info.get("siblings", []) if s["rfilename"].endswith(".gguf")]
+    ggufs = [s["rfilename"] for s in info.get("siblings", [])
+             if s["rfilename"].endswith(".gguf") and "mmproj" not in s["rfilename"].lower()]
     if not ggufs:
         raise RuntimeError(f"{repo} deposunda GGUF dosyası yok.")
-    name = next((g for g in ggufs if "q4_k_m" in g.lower()), ggufs[0])
-    os.makedirs(MODELS_DIR, exist_ok=True)
-    dest = os.path.join(MODELS_DIR, os.path.basename(name))
-    if not os.path.exists(dest):
-        _download(f"https://huggingface.co/{repo}/resolve/main/{name}", dest, progress, "Model indiriliyor")
-    # Sohbet şablonu (GGUF'a gömülmemişse de doğru biçim kullanılsın)
-    if any(s["rfilename"] == "chat_template.jinja" for s in info.get("siblings", [])):
-        try:
-            _download(f"https://huggingface.co/{repo}/resolve/main/chat_template.jinja",
-                      os.path.join(MODELS_DIR, "chat_template.jinja"), None, "")
-        except Exception:
-            pass
-    mem.set_pref("gguf_path", dest)
-    mem.set_pref("hf_model_repo", repo)
+    name = ""
+    for pat in m["pick"]:
+        hit = sorted(g for g in ggufs if pat in os.path.basename(g).lower())
+        if hit:
+            name = hit[0]
+            break
+    name = name or ggufs[0]
+    # Büyük modeller parçalı olabilir (…-00001-of-00003.gguf): hepsi indirilir
+    import re
+    sp = re.search(r"-(\d{5})-of-(\d{5})\.gguf$", name)
+    parts = sorted(g for g in ggufs if sp and g.startswith(name[:sp.start()]) and g.endswith(f"-of-{sp.group(2)}.gguf")) \
+        if sp else [name]
+    folder = MODELS_DIR if key == "gokturk" else os.path.join(MODELS_DIR, key)
+    os.makedirs(folder, exist_ok=True)
+    first = ""
+    for i, part in enumerate(parts, 1):
+        dest = os.path.join(folder, os.path.basename(part))
+        first = first or dest
+        if not os.path.exists(dest):
+            label = f"{m['ad']} indiriliyor" + (f" ({i}/{len(parts)})" if len(parts) > 1 else "")
+            _download(f"https://huggingface.co/{repo}/resolve/main/{part}", dest, progress, label)
+    if key == "gokturk":
+        # Sohbet şablonu (GGUF'a gömülmemişse de doğru biçim kullanılsın)
+        if any(s["rfilename"] == "chat_template.jinja" for s in info.get("siblings", [])):
+            try:
+                _download(f"https://huggingface.co/{repo}/resolve/main/chat_template.jinja",
+                          os.path.join(MODELS_DIR, "chat_template.jinja"), None, "")
+            except Exception:
+                pass
+        mem.set_pref("gguf_path", first)
+        mem.set_pref("hf_model_repo", repo)
+    else:
+        mem.set_pref(f"gguf_path_{key}", first)
+    mem.set_pref(f"engine_try_{key}", 0)
     _inst["t"] = 0.0
-    return dest
+    return first
 
 
-def install_all(progress=None) -> str:
+def install_all(progress=None, key: str = "") -> str:
     install_server(progress)
-    path = install_model(progress)
+    if key:
+        set_model(key)
+    path = install_model(progress, key=key)
     if progress:
         progress(100, "Kuruldu. Model ilk mesajda açılır.")
     return path
@@ -312,8 +395,8 @@ def stream_chat(messages: list[dict], temperature: float = 0.3, max_tokens: int 
     import localfix
     if not start():
         raise RuntimeError("Yerel model başlatılamadı. Ayarlar > Yerel model'den kurulumu kontrol et.")
-    body = {"model": MODEL_NAME, "messages": messages, "stream": True, **localfix.SAMPLING,
-            "temperature": temperature, "max_tokens": max_tokens, "stop": localfix.STOP_NO_TOOLS}
+    body = {"model": MODEL_NAME, "messages": messages, "stream": True, **localfix.sampling(),
+            "max_tokens": localfix.max_tokens(max_tokens), "stop": localfix.STOP_NO_TOOLS}
     with localfix.post(CHAT_URL, body, stream=True) as r:
         if r.status_code >= 400:
             raise RuntimeError(localfix.friendly(r.status_code, r.text))

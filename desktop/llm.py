@@ -85,9 +85,23 @@ def _engine_installed(force: bool = False) -> bool:
 
 def local_kind() -> str:
     """'ollama' | 'engine' | ''"""
+    try:
+        import engine
+        if engine.model_key() != "gokturk" and _engine_installed():
+            return "engine"             # seçili hazır model (Qwen) her zaman yerleşik motorda
+    except Exception:
+        pass
     if ollama_has_model():
         return "ollama"
     return "engine" if _engine_installed() else ""
+
+
+def _local_label() -> str:
+    try:
+        import engine
+        return engine.model_label()
+    except Exception:
+        return "Göktürk 9B"
 
 
 def local_agent_api() -> tuple[str, str]:
@@ -323,8 +337,8 @@ class GenerateWorker(QThread):
         self._finish()
 
     def _run_ollama(self):
-        if not ollama_has_model() and _engine_installed():
-            self._run_engine()          # Ollama yok: yerleşik motor
+        if local_kind() == "engine":
+            self._run_engine()          # yerleşik motor (Ollama gerekmez)
             return
         try:
             requests.get((mem.get_pref("ollama_host") or OLLAMA_HOST) + "/api/tags", timeout=3)
@@ -562,7 +576,7 @@ def model_options(mode: str = "sohbet") -> list[dict]:
     opts = []
     if local_model_name():
         opts.append({"key": "local", "kind": "local", "model": local_model_name(),
-                     "label": "Yerel · Göktürk 9B", "ok": local_available()})
+                     "label": "Yerel · " + _local_label(), "ok": local_available()})
     if groq_key():
         gm = mem.get_pref("groq_model") or _GM
         opts.append({"key": "chat", "kind": "groq", "model": gm, "label": f"Groq · {gm}", "ok": True})

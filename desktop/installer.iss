@@ -4,7 +4,7 @@
 
 #define AppName "Göktürk"
 #ifndef AppVersion
-  #define AppVersion "4.1.0"
+  #define AppVersion "4.2.0"
 #endif
 #define AppPublisher "Ahmet Selim Senturk"
 

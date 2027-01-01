@@ -974,7 +974,7 @@ class ChatPanel(QWidget):
         local_sel = opt is not None and opt["kind"] == "local" and local_available()
         use_agent = should_use_agent(text) and (bool(_gk()) or local_sel)
 
-        if use_agent and local_sel and not _local_action(text):
+        if use_agent and local_sel and not _local_action(text) and not _local_smart():
             # Yerel sohbet: büyük araç listesi küçük modeli şaşırtıyor; bilgi sorusuysa uygulama
             # önce internette arar, sonuçları modele verir
             from llm import LocalChatWorker
@@ -1889,6 +1889,16 @@ class ChatTabsContainer(QWidget):
 
 # ── Ana Pencere ───────────────────────────────────────────────────────────────
 _ACTION_RE = None
+
+
+def _local_smart() -> bool:
+    """Seçili yerel model (Qwen gibi) araçları güvenilir kullanıyorsa her mesaj ajandan geçer."""
+    try:
+        import engine
+        from llm import local_kind
+        return local_kind() == "engine" and engine.smart()
+    except Exception:
+        return False
 
 
 def _local_action(text: str) -> bool:

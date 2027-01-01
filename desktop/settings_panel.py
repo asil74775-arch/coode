@@ -117,20 +117,29 @@ class SettingsPanel(QWidget):
         model_card = self._card()
         mc_lay     = QVBoxLayout(model_card)
         local_info = QLabel(
-            "Göktürk 9B, TÜBİTAK BİLGEM'in Bilge 9B temel modelinden eğitildi ve bu bilgisayarda çalışır "
-            "(yaklaşık 6 GB). Ollama gerekmez: aşağıdaki düğme modeli ve çalıştırıcıyı kendisi indirir. "
-            "Ollama kuruluysa onu da kullanabilir. Kuruluysa Sohbet sekmesi önce yerel modeli kullanır, yoksa Groq'a geçer."
+            "Model bu bilgisayarda, internetsiz ve sınırsız çalışır. Ollama gerekmez: aşağıdaki düğme modeli ve "
+            "çalıştırıcıyı kendisi indirir. Kuruluysa Sohbet sekmesi önce yerel modeli kullanır, yoksa Groq'a geçer."
         )
         local_info.setWordWrap(True)
         local_info.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
         mc_lay.addWidget(local_info)
 
+        import engine as _eng
+        self._eng_combo = QComboBox()
+        for k, m in _eng.MODELS.items():
+            self._eng_combo.addItem(m["ad"], k)
+        self._eng_combo.setCurrentIndex(max(0, self._eng_combo.findData(_eng.model_key())))
+        mc_lay.addWidget(self._eng_combo)
+        self._eng_note = QLabel()
+        self._eng_note.setWordWrap(True)
+        self._eng_note.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
+        mc_lay.addWidget(self._eng_note)
         self._repo_in = QLineEdit(mem.get_pref("hf_model_repo") or "")
         self._repo_in.setPlaceholderText("Model deposu (boşsa otomatik bulunur): kullaniciadi/Gokturk-Bilge-9B-GGUF")
         self._repo_in.editingFinished.connect(lambda: mem.set_pref("hf_model_repo", self._repo_in.text().strip()))
         mc_lay.addWidget(self._repo_in)
         inst_row = QHBoxLayout()
-        self._inst_btn = QPushButton("Göktürk modelini indir ve kur")
+        self._inst_btn = QPushButton("Seçili modeli indir ve kur")
         self._inst_btn.setObjectName("primary")
         self._inst_btn.clicked.connect(self._install_engine)
         inst_row.addWidget(self._inst_btn)
@@ -140,6 +149,8 @@ class SettingsPanel(QWidget):
         self._inst_status.setWordWrap(True)
         self._inst_status.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
         mc_lay.addWidget(self._inst_status)
+        self._eng_combo.currentIndexChanged.connect(self._engine_model_changed)
+        self._engine_model_changed()
         attr = QLabel('Bilge ile geliştirilmiştir · <a href="https://bilge.gov.tr/license">bilge.gov.tr/license</a>')
         attr.setOpenExternalLinks(True)
         attr.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
@@ -341,15 +352,35 @@ class SettingsPanel(QWidget):
         self._check_local()
 
     # ── Yerleşik motor (Ollama'sız) ───────────────────────────────────────────
-    def _engine_text(self) -> str:
+    def _engine_text(self, key: str = "") -> str:
         try:
             import engine
-            if engine.installed(force=True):
-                import os
-                return "Kurulu: " + os.path.basename(engine.gguf_path()) + " (Ollama gerekmez)."
+            import os
+            p = engine.gguf_path(key)
+            if p and engine.server_exe():
+                return "Kurulu: " + os.path.basename(p) + (" · kullanılıyor" if (key or engine.model_key()) == engine.model_key() else "")
         except Exception:
             pass
         return "Henüz kurulmadı."
+
+    def _engine_model_changed(self, *_):
+        import engine
+        key = self._eng_combo.currentData()
+        m = engine.MODELS[key]
+        note = m["not"]
+        try:
+            import psutil
+            ram = psutil.virtual_memory().total / 1e9
+            note += f" Bu bilgisayarda {ram:.0f} GB RAM var."
+            if m["moe"] and ram < 30:
+                note += " RAM az olduğu için yavaş çalışabilir; Qwen3.5 9B daha uygun olabilir."
+        except Exception:
+            pass
+        self._eng_note.setText(note)
+        self._repo_in.setVisible(key == "gokturk")
+        if engine.gguf_path(key):
+            engine.set_model(key)           # kuruluysa hemen geç
+        self._inst_status.setText(self._engine_text(key))
 
     def _install_engine(self):
         if getattr(self, "_inst_w", None) is not None and self._inst_w.isRunning():
@@ -357,7 +388,7 @@ class SettingsPanel(QWidget):
         self._inst_btn.setEnabled(False)
         mem.set_pref("hf_model_repo", self._repo_in.text().strip())
         self._inst_status.setText("Hazırlanıyor...")
-        self._inst_w = EngineInstallWorker()
+        self._inst_w = EngineInstallWorker(self._eng_combo.currentData())
         self._inst_w.progress.connect(lambda pct, t: self._inst_status.setText(t))
         self._inst_w.done.connect(self._install_done)
         self._inst_w.start()
@@ -374,7 +405,7 @@ class SettingsPanel(QWidget):
         try:
             import engine
             if engine.installed(force=True):
-                self._status(self._local_status, True, "Göktürk modeli yerleşik motorla kurulu (Ollama gerekmez).")
+                self._status(self._local_status, True, f"{engine.model_label()} yerleşik motorla kurulu (Ollama gerekmez).")
                 return
         except Exception:
             pass
@@ -539,10 +570,14 @@ class EngineInstallWorker(QThread):
     progress = Signal(int, str)
     done     = Signal(bool, str)
 
+    def __init__(self, key: str = ""):
+        super().__init__()
+        self._key = key
+
     def run(self):
         try:
             import engine
-            engine.install_all(lambda p, t: self.progress.emit(p, t))
-            self.done.emit(True, "Kuruldu. Sohbet sekmesi artık yerel Göktürk modelini kullanır (Ollama gerekmez).")
+            engine.install_all(lambda p, t: self.progress.emit(p, t), key=self._key)
+            self.done.emit(True, f"Kuruldu. Sohbet sekmesi artık {engine.model_label()} modelini kullanır (Ollama gerekmez).")
         except Exception as e:
             self.done.emit(False, f"Kurulamadı: {str(e)[:200]}")

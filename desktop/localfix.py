@@ -10,6 +10,27 @@ JUNK = ("<tool_call>", "</tool_call>", "<|im_end|>", "<|im_start|>", "<|endoftex
 
 # Yerel model için daha tutarlı örnekleme (tekrar ve dağılmayı azaltır)
 SAMPLING = {"temperature": 0.3, "top_p": 0.9, "repeat_penalty": 1.15}
+QWEN_SAMPLING = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0.0, "presence_penalty": 0.5}
+
+
+def _smart() -> bool:
+    try:
+        import engine
+        return engine.smart()
+    except Exception:
+        return False
+
+
+def sampling() -> dict:
+    """Seçili yerel modele uygun örnekleme ayarları."""
+    return dict(QWEN_SAMPLING if _smart() else SAMPLING)
+
+
+def max_tokens(n: int) -> int:
+    """Güçlü modeller uzun cevap ve çok adımlı araç kullanımı için daha fazla token alır."""
+    return max(n, 4096) if _smart() else min(n, 2048)
+
+
 STOP = ["<|im_end|>", "<|im_start|>", "<|endoftext|>", "<tool_response>"]
 STOP_NO_TOOLS = STOP + ["<tool_call>", "</tool_call>"]
 
