@@ -15,8 +15,10 @@ import android.os.Environment;
 import android.os.PowerManager;
 import android.provider.MediaStore;
 import android.provider.Settings;
+import android.speech.RecognizerIntent;
 import android.view.View;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -32,6 +34,8 @@ import org.json.JSONObject;
 
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 /** Ajandam: arayüz (docs/ajandam) WebView içinde çalışır; bildirimler Alarms ile kurulur. */
 public class MainActivity extends Activity {
@@ -39,11 +43,14 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int REQ_FILE = 7;
     private static final int REQ_NOTIF = 8;
+    private static final int REQ_MIC = 9;
+    private static final int REQ_SPEECH = 10;
 
     private WebView web;
     private boolean loaded;
     private ValueCallback<Uri[]> fileCb;
     private volatile String pendingOpen;
+    private PermissionRequest pendingMic; // mikrofon izni beklenirken WebView'in ses kaydı isteği
 
     @Override
     protected void onCreate(Bundle state) {
@@ -101,6 +108,25 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
+
+            /** Sesli not: WebView mikrofon isteyince uygulamanın RECORD_AUDIO iznine bağla. */
+            @Override
+            public void onPermissionRequest(PermissionRequest req) {
+                boolean ours = HOST.equals(req.getOrigin().getHost());
+                if (!ours || !Arrays.asList(req.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+                    req.deny();
+                    return;
+                }
+                if (hasMic()) {
+                    req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                } else if (canAskMic()) {
+                    if (pendingMic != null) pendingMic.deny();
+                    pendingMic = req;
+                    askMic();
+                } else {
+                    req.deny();
+                }
+            }
         });
         web.addJavascriptInterface(new Bridge(), "AjandamAndroid");
 
@@ -117,6 +143,21 @@ public class MainActivity extends Activity {
 
     private boolean isDark() {
         return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private boolean hasMic() {
+        return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** İlk kez ya da "bir daha sorma" denmeden reddedildiyse tekrar sorulabilir. */
+    private boolean canAskMic() {
+        return !Alarms.prefs(this).getBoolean("mic_asked", false)
+                || shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO);
+    }
+
+    private void askMic() {
+        Alarms.prefs(this).edit().putBoolean("mic_asked", true).apply();
+        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_MIC);
     }
 
     private void js(String code) {
@@ -173,6 +214,11 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
+        if (req == REQ_MIC && pendingMic != null) {
+            if (hasMic()) pendingMic.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+            else pendingMic.deny();
+            pendingMic = null;
+        }
         js("window.ajandamResume&&window.ajandamResume()");
     }
 
@@ -183,6 +229,14 @@ public class MainActivity extends Activity {
             Uri u = (res == RESULT_OK && data != null) ? data.getData() : null;
             fileCb.onReceiveValue(u == null ? null : new Uri[]{u});
             fileCb = null;
+        }
+        if (req == REQ_SPEECH) {
+            ArrayList<String> r = (res == RESULT_OK && data != null)
+                    ? data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS) : null;
+            String text = (r != null && !r.isEmpty()) ? r.get(0) : null;
+            String err = res == RESULT_CANCELED ? "cancel" : text == null ? "nomatch" : "";
+            js("window.ajandamSpeech&&window.ajandamSpeech(" + (text == null ? "null" : JSONObject.quote(text))
+                    + "," + JSONObject.quote(err) + ")");
         }
     }
 
@@ -337,6 +391,39 @@ public class MainActivity extends Activity {
                 int light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
                 d.setSystemUiVisibility(dark ? (f & ~light) : (f | light));
             });
+        }
+
+        @JavascriptInterface
+        public boolean hasMic() {
+            return MainActivity.this.hasMic();
+        }
+
+        /** Mikrofon kalıcı olarak reddedildiyse uygulama ayarlarını aç (değilse bir sonraki kayıtta yeniden sorulur). */
+        @JavascriptInterface
+        public void requestMic() {
+            runOnUiThread(() -> {
+                if (!MainActivity.this.hasMic() && !canAskMic()) openSettings(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+            });
+        }
+
+        /** Konuşmayı yazıya çevir: telefonun ses tanıma ekranı (Türkçe). Sonuç ajandamSpeech(text, err) ile gelir. */
+        @JavascriptInterface
+        public boolean listen(String prompt) {
+            Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                    .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "tr-TR")
+                    .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "tr-TR")
+                    .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+                    .putExtra(RecognizerIntent.EXTRA_PROMPT, prompt == null ? "" : prompt);
+            if (i.resolveActivity(getPackageManager()) == null) return false;
+            runOnUiThread(() -> {
+                try {
+                    startActivityForResult(i, REQ_SPEECH);
+                } catch (Exception e) {
+                    js("window.ajandamSpeech&&window.ajandamSpeech(null,'error')");
+                }
+            });
+            return true;
         }
 
         @JavascriptInterface

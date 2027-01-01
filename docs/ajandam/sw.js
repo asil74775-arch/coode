@@ -1,6 +1,6 @@
 /* Ajandam çevrimdışı önbellek: önce önbellekten aç, arkada güncelle. */
-const CACHE = 'ajandam-v1';
-const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'ajandam-v2';
+const FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'ses.js', 'ogrenci.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

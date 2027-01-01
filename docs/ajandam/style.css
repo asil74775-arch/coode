@@ -193,3 +193,86 @@ h1.center { flex: 1; text-align: center; font-size: 20px; }
 @keyframes pop { from { transform: scale(.95); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (min-width: 600px) { .sheet { border-radius: 22px; margin-bottom: 24px; } .overlay { align-items: center; } }
+
+/* ── Özel ders: öğrenciler, ücretler, sesli notlar ── */
+.tabs { grid-template-columns: repeat(5, 1fr); }
+.tabs button { font-size: 11px; }
+.seg.two { grid-template-columns: 1fr 1fr; }
+.seg button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.sumrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 10px 4px 8px; font-size: 13px; color: var(--muted); min-height: 44px; }
+.sumrow .link b { color: var(--danger); }
+.stu { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card); border-radius: var(--r); padding: 12px 14px; box-shadow: var(--shadow); }
+.stu-main { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+.stu-main b { font-size: 15.5px; overflow-wrap: anywhere; }
+.stu-main small { color: var(--muted); font-size: 12.5px; }
+.stu-main .next { margin-top: 2px; }
+.list.passive .stu { opacity: .65; }
+.group-title.toggle { width: 100%; }
+.ava { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: hsl(var(--h) 52% 48%); }
+.ava.big { width: 60px; height: 60px; font-size: 21px; }
+.badge { flex: none; font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+.badge.due { background: var(--danger-soft); color: var(--danger); }
+.badge.pre { background: color-mix(in srgb, var(--ok) 14%, var(--card)); color: var(--ok); }
+.badge.zero { background: var(--card2); color: var(--muted); }
+.head.month h2 { flex: 1; text-align: center; margin: 0; font-size: 18px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat { background: var(--card); border-radius: var(--r); padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.stat small { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.stat.ok b { color: var(--ok); }
+.stat.due b { color: var(--danger); }
+.bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 130px; margin-top: 14px; background: var(--card); border-radius: var(--r); padding: 12px 10px 8px; box-shadow: var(--shadow); }
+.bcol { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.bcol small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.bcol.cur small { color: var(--accent); font-weight: 800; }
+.bpair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
+.bpair i, .legend i { display: block; width: 38%; max-width: 16px; border-radius: 4px 4px 0 0; min-height: 2px; }
+.be { background: var(--accent); }
+.bc { background: var(--ok); }
+.legend { display: flex; gap: 16px; justify-content: center; font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.legend span { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+.stu.debt .stu-main { background: none; }
+.row.led { cursor: pointer; }
+.amt { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.amt.ok { color: var(--ok); }
+
+/* Öğrenci paneli */
+.sheet.tall { min-height: 70vh; }
+.phead { display: flex; align-items: center; gap: 14px; margin: 4px 0 12px; }
+.phead h3 { margin: 0; font-size: 20px; }
+.phead p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.balbox { background: var(--card); border-radius: var(--r); padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; border-left: 4px solid var(--ok); }
+.balbox.due { border-left-color: var(--danger); }
+.balbox.due b { color: var(--danger); }
+.balbox.pre b { color: var(--ok); }
+.balbox small, .balbox span { color: var(--muted); font-size: 12.5px; }
+.balbox b { font-size: 22px; }
+.actions.three { grid-template-columns: 1fr 1fr 1fr; }
+.actions.three .btn { padding: 10px 6px; font-size: 13.5px; }
+.cbtns { display: flex; gap: 8px; }
+.cbtn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--card2); text-decoration: none; font-size: 20px; }
+.row.note { align-items: flex-start; }
+.row.note > span:first-child { flex: 1; min-width: 0; }
+.ntext { white-space: pre-wrap; overflow-wrap: anywhere; }
+.row > .lbl:first-child { flex-direction: row; justify-content: space-between; align-items: center; gap: 8px; }
+.mic { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; padding: 8px 12px; border-radius: 999px; min-height: 38px; white-space: nowrap; }
+.mic.on { background: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
+.btn.wide { width: 100%; margin-top: 8px; }
+
+/* Sesli notlar */
+.vlist { display: flex; flex-direction: column; gap: 6px; }
+.vrow { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 12px; padding: 6px 8px; box-shadow: var(--shadow); }
+.vplay { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 16px; }
+.vplay.on { background: var(--ok); }
+.vinfo { flex: 1; display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.vinfo small { color: var(--muted); font-size: 12px; }
+.vdel { width: 44px; height: 44px; border-radius: 12px; font-size: 17px; opacity: .7; flex: none; }
+.recbar { position: fixed; z-index: 70; left: 12px; right: 12px; max-width: 536px; margin: 0 auto; bottom: calc(16px + var(--safe-b)); display: flex; align-items: center; gap: 10px; background: #1E2036; color: #F1F2FA; border-radius: 16px; padding: 10px 12px 10px 16px; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); animation: up .2s ease-out; }
+.recbar .dot { width: 12px; height: 12px; border-radius: 50%; background: #FF5A5F; animation: pulse 1.2s infinite; }
+.recbar #rec-time { font-weight: 800; font-variant-numeric: tabular-nums; }
+.recbar .rec-lbl { flex: 1; font-size: 13px; opacity: .8; }
+.recbar button { padding: 10px 12px; border-radius: 10px; font-weight: 700; color: #C9CAE0; min-height: 44px; }
+.recbar button.strong { background: #FF5A5F; color: #fff; }
+@keyframes pulse { 50% { opacity: .45; } }
+@media (max-width: 360px) { .actions.three { grid-template-columns: 1fr 1fr; } .actions.three .btn:first-child { grid-column: 1 / -1; } }

@@ -21,13 +21,29 @@ function cleanSettings (s) {
   if (!isHm(s.allDayTime)) s.allDayTime = DEFAULT_SETTINGS.allDayTime;
   s.summary = !!s.summary; s.webBanner = s.webBanner !== false;
   s.defRem = Array.isArray(s.defRem) ? s.defRem.map(Number).filter(n => REMS.some(r => r[0] === n)) : [15];
+  s.defFee = money(s.defFee) || 0;
+  s.lessonMin = [30, 40, 45, 50, 60, 75, 90, 120].includes(+s.lessonMin) ? +s.lessonMin : 60;
+  s.payRemind = s.payRemind !== false;
+  s.payDay = Math.min(Math.max(parseInt(s.payDay, 10) || 1, 1), 28);
+  if (!isHm(s.payTime)) s.payTime = DEFAULT_SETTINGS.payTime;
   return s;
 }
 function load () {
   let d = null;
   try { d = JSON.parse(localStorage.getItem(STORE)); } catch (e) { /* bozuk kayıt: boş başla */ }
-  const tasks = d && Array.isArray(d.tasks) ? d.tasks.filter(validTask).map(normalize) : [];
-  return { tasks, settings: cleanSettings(d && d.settings) };
+  return fromData(d || {});
+}
+// Kayıt/yedek nesnesinden temiz veri (eski sürüm yedeklerinde yalnız tasks olabilir)
+function fromData (d) {
+  const arr = (k, ok, norm) => Array.isArray(d[k]) ? d[k].filter(ok).map(norm) : [];
+  return {
+    tasks: arr('tasks', validTask, normalize),
+    students: arr('students', validStudent, normStudent),
+    payments: arr('payments', validPayment, normPayment),
+    lessons: arr('lessons', validLesson, normLesson),
+    voice: Array.isArray(d.voice) ? d.voice.filter(v => v && v.id && v.owner).map(v => ({ id: String(v.id), owner: String(v.owner), at: Number(v.at) || Date.now(), dur: Number(v.dur) || 0, mime: String(v.mime || '') })) : [],
+    settings: cleanSettings(d.settings),
+  };
 }
 let db = load();
 function persist () {
@@ -35,11 +51,13 @@ function persist () {
   scheduleSync();
 }
 const findTask = id => db.tasks.find(t => t.id === id);
+const findStudent = id => id ? db.students.find(x => x.id === id) : null;
+const byName = (a, b) => a.name.localeCompare(b.name, 'tr');
 
 // ── Durum ────────────────────────────────────────────────────
 const st = {
   view: 'gun', sel: todayStr(), month: todayStr().slice(0, 7), today: todayStr(),
-  cat: 'all', q: '', edit: null, formCat: 'diger', formRems: [], catTouched: false,
+  cat: 'all', q: '', edit: null, formCat: 'ders', formRems: [], catTouched: false, formId: null, autoTitle: '', autoEnd: '',
 };
 
 // ── Tema ─────────────────────────────────────────────────────
@@ -58,7 +76,7 @@ if (!NATIVE) matchMedia('(prefers-color-scheme: dark)').addEventListener('change
 // ── Görünümler ───────────────────────────────────────────────
 function show (view) {
   st.view = view;
-  for (const v of ['gun', 'takvim', 'liste', 'ayar']) $('#v-' + v).hidden = v !== view;
+  for (const v of ['gun', 'takvim', 'ogrenci', 'liste', 'ayar']) $('#v-' + v).hidden = v !== view;
   $$('.tabs button').forEach(b => b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#fab').hidden = view === 'ayar';
   render();
@@ -68,6 +86,7 @@ function render () {
   if (st.view === 'gun') renderDay();
   else if (st.view === 'takvim') renderCal();
   else if (st.view === 'liste') renderList();
+  else if (st.view === 'ogrenci') renderStudents();
   else renderSettings();
 }
 function selectDay (s) { st.sel = s; st.month = s.slice(0, 7); render(); }
@@ -83,7 +102,11 @@ function cardHTML (t, s, opt = {}) {
   const time = showsAllDay(t, s) ? '<b>Tüm</b><span>gün</span>' : `<b>${t.time}</b>${t.endTime ? `<span>${t.endTime}</span>` : ''}`;
   const meta = [];
   if (opt.date) meta.push(`<span class="tag">${esc(relDay(s) || shortDate(s))}</span>`);
-  meta.push(`<span class="tag">${c.ad}</span>`);
+  const stu = t.cat === 'ders' && findStudent(t.student);
+  if (stu) meta.push(`<span class="tag">🎓 ${esc(stu.name)}</span>`); else meta.push(`<span class="tag">${c.ad}</span>`);
+  if (stu || t.fee != null) { const f = lessonFee(t, stu, db.settings); if (f) meta.push(`<span>💰 ${fmtTL(f)}</span>`); }
+  const vn = db.voice.filter(v => v.owner === 't:' + t.id).length;
+  if (vn) meta.push(`<span>🎙️ ${vn}</span>`);
   if (isMultiDay(t)) meta.push(`<span>🗓 ${daysBetween(t.date, s) + 1}/${daysBetween(t.date, t.endDate) + 1}. gün</span>`);
   if (t.place) meta.push(`<span>📍 ${esc(t.place)}</span>`);
   if (t.rep !== 'none') meta.push(`<span>🔁 ${esc(repLabel(t))}</span>`);
@@ -91,7 +114,7 @@ function cardHTML (t, s, opt = {}) {
   return `<article class="card${done ? ' done' : ''}${opt.past ? ' past' : ''}" style="--c:${c.renk}" data-id="${esc(t.id)}" data-date="${s}" tabindex="0">
 <div class="time">${time}</div>
 <div class="body"><div class="title"><span class="ic" aria-hidden="true">${c.ikon}</span>${esc(t.title)}</div><div class="meta">${meta.join('')}</div></div>
-<button class="check" data-act="done" aria-label="${esc(t.title)}: ${done ? 'tamamlanmadı olarak işaretle' : 'tamamlandı olarak işaretle'}" aria-pressed="${done}"></button>
+<button class="check" data-act="done" aria-label="${esc(t.title)}: ${done ? 'yapılmadı olarak işaretle' : (t.cat === 'ders' ? 'ders yapıldı olarak işaretle' : 'tamamlandı olarak işaretle')}" aria-pressed="${done}"></button>
 </article>`;
 }
 
@@ -117,8 +140,11 @@ function renderDay () {
 
   const items = itemsOn(db.tasks, s);
   const doneN = items.filter(x => isDone(x.t, s)).length;
+  const les = items.filter(x => x.t.cat === 'ders');
+  const income = les.reduce((a, x) => a + lessonFee(x.t, findStudent(x.t.student), db.settings), 0);
+  const lesTxt = les.length ? ` · 📚 ${les.length} ders${income ? ' · ' + fmtTL(income) : ''}` : '';
   $('#g-progress').innerHTML = items.length
-    ? `<span>${items.length} plan · ${doneN} tamamlandı</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${doneN}"><i style="width:${Math.round(doneN / items.length * 100)}%"></i></div>`
+    ? `<span>${items.length} plan · ${doneN} tamamlandı${lesTxt}</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${items.length}" aria-valuenow="${doneN}"><i style="width:${Math.round(doneN / items.length * 100)}%"></i></div>`
     : '';
 
   let notes = '';
@@ -202,10 +228,15 @@ function renderSettings () {
   $('#a-summary-row').hidden = !S.summary;
   $('#a-allday-time').value = S.allDayTime;
   $('#a-defrem').innerHTML = remChips(S.defRem);
+  $('#a-fee').value = S.defFee ? String(S.defFee).replace('.', ',') : '';
+  $('#a-lmin').value = String(S.lessonMin);
+  $('#a-pay').checked = S.payRemind;
+  $('#a-payday').value = String(S.payDay);
+  $('#a-pay-row').hidden = !S.payRemind;
   $$('#a-theme button').forEach(b => b.setAttribute('aria-checked', b.dataset.v === S.theme));
   renderNotif();
   const v = NATIVE ? native('version') : 'web';
-  $('#a-about').innerHTML = `Ajandam ${esc(v || '')} · ${db.tasks.length} plan<br>Planların yalnızca bu cihazda saklanır. Telefon değiştirmeden önce yedek almayı unutma.`;
+  $('#a-about').innerHTML = `Ajandam ${esc(v || '')} · ${db.tasks.length} plan · ${db.students.length} öğrenci<br>Planların yalnızca bu cihazda saklanır. Telefon değiştirmeden önce yedek almayı unutma.`;
 }
 
 function statusRow (title, desc, ok, okText, badText, btn) {
@@ -245,6 +276,37 @@ function syncFormVisibility () {
   $('#f-times').hidden = allDay;
   $('#f-until-row').hidden = rep === 'none';
   $('#f-enddate-row').hidden = rep !== 'none';
+  $('#f-lesson').hidden = st.formCat !== 'ders';
+}
+$('#a-lmin').innerHTML = [30, 40, 45, 50, 60, 75, 90, 120].map(n => `<option value="${n}">${n} dakika</option>`).join('');
+$('#a-payday').innerHTML = Array.from({ length: 28 }, (_, i) => `<option value="${i + 1}">Her ayın ${i + 1}. günü</option>`).join('');
+function fillStudentSelect (sel) {
+  const list = db.students.filter(x => x.active || x.id === sel).sort(byName);
+  $('#f-student').innerHTML = `<option value="">— Öğrenci seç —</option>` +
+    list.map(x => `<option value="${esc(x.id)}">${esc(x.name)}${x.subject ? ' · ' + esc(x.subject) : ''}</option>`).join('') +
+    `<option value="__new">➕ Yeni öğrenci ekle</option>`;
+  $('#f-student').value = sel || '';
+}
+const addMin = (hhmm, m) => { const [h, mi] = hhmm.split(':').map(Number); const x = (h * 60 + mi + m) % 1440; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; };
+// Ders seçiliyse bitiş saatini ders süresine göre doldur (kullanıcı değiştirmediyse)
+function autoEndTime () {
+  if (st.formCat !== 'ders' || !isHm($('#f-time').value)) return;
+  const e = $('#f-endtime');
+  if (!e.value || e.value === st.autoEnd) { st.autoEnd = addMin($('#f-time').value, db.settings.lessonMin); e.value = st.autoEnd; }
+}
+function onStudentPick () {
+  const v = $('#f-student').value;
+  if (v === '__new') {
+    $('#f-student').value = '';
+    openStudentForm(null, id => { fillStudentSelect(id); onStudentPick(); });
+    return;
+  }
+  const x = findStudent(v); if (!x) return;
+  const title = $('#f-title');
+  if (!title.value.trim() || title.value === st.autoTitle) { st.autoTitle = `${x.name} · ${x.subject || 'Ders'}`; title.value = st.autoTitle; }
+  if (!$('#f-fee').value && x.fee) $('#f-fee').value = String(x.fee).replace('.', ',');
+  $('#f-fee').placeholder = x.fee ? fmtTL(x.fee) : '0 ₺';
+  autoEndTime();
 }
 $('#f-rep').innerHTML = REPS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
 
@@ -252,10 +314,15 @@ function openForm (t, s, pre) {
   st.edit = t ? { id: t.id, date: s || t.date } : null;
   st.catTouched = !!t;
   const base = s || st.sel;
-  const f = t || Object.assign({ title: '', cat: 'diger', date: base, endDate: '', allDay: false, time: defaultTime(base), endTime: '', place: '', note: '', rem: [...db.settings.defRem], rep: 'none', until: '' }, pre || {});
+  const f = t || Object.assign({ title: '', cat: 'ders', student: '', fee: null, date: base, endDate: '', allDay: false, time: defaultTime(base), endTime: '', place: '', note: '', rem: [...db.settings.defRem], rep: 'none', until: '' }, pre || {});
   $('#f-head').textContent = t ? 'Planı düzenle' : 'Yeni plan';
   $('#f-title').value = f.title;
   st.formCat = f.cat; renderFormCats();
+  st.formId = t ? t.id : uid(); st.autoTitle = ''; st.autoEnd = '';
+  fillStudentSelect(f.student || '');
+  $('#f-fee').value = f.fee != null ? String(f.fee).replace('.', ',') : '';
+  const fs = findStudent(f.student); $('#f-fee').placeholder = fs && fs.fee ? fmtTL(fs.fee) : '0 ₺';
+  $('#f-voice').innerHTML = voiceListHTML('t:' + st.formId);
   $('#f-date').value = f.date;
   $('#f-allday').checked = f.allDay;
   $('#f-time').value = f.time || defaultTime(f.date);
@@ -270,7 +337,7 @@ function openForm (t, s, pre) {
   if (t) {
     const d = st.edit.date;
     $('#f-occ').textContent = t.rep !== 'none' ? `🔁 ${repLabel(t)} tekrarlanır; değişiklikler tüm tekrarlara uygulanır. Açılan gün: ${longDate(d)}.` : '';
-    $('#f-done').textContent = isDone(t, d) ? '↩️ Tamamlanmadı' : '✓ Tamamlandı';
+    $('#f-done').textContent = isDone(t, d) ? (t.cat === 'ders' ? '↩️ Yapılmadı' : '↩️ Tamamlanmadı') : (t.cat === 'ders' ? '✓ Ders yapıldı' : '✓ Tamamlandı');
     $('#f-actions').hidden = false;
   } else {
     $('#f-occ').textContent = '';
@@ -278,13 +345,18 @@ function openForm (t, s, pre) {
   }
   openOverlay('#sheet');
   $('#form').scrollTop = 0;
-  if (!t && !pre) setTimeout(() => $('#f-title').focus(), 260);
+  if (!t && pre && pre.student) { st.autoTitle = $('#f-title').value; }
+  if (!t) autoEndTime();
+  if (!t && !pre && !db.students.length) setTimeout(() => $('#f-title').focus(), 260);
 }
 
 function submitForm (e) {
   e.preventDefault();
   const edit = st.edit;
-  const title = $('#f-title').value.trim();
+  const studentId = st.formCat === 'ders' ? $('#f-student').value : '';
+  const stu = findStudent(studentId);
+  let title = $('#f-title').value.trim();
+  if (!title && stu) title = `${stu.name} · ${stu.subject || 'Ders'}`;
   const date = $('#f-date').value;
   const allDay = $('#f-allday').checked;
   const time = $('#f-time').value; const endTime = $('#f-endtime').value;
@@ -292,7 +364,9 @@ function submitForm (e) {
   const endDate = rep === 'none' ? $('#f-enddate').value : '';
   const until = rep !== 'none' ? $('#f-until').value : '';
   const err = m => { $('#f-err').textContent = m; $('#form').scrollTop = 0; };
-  if (!title) { $('#f-title').focus(); return err('Bir başlık yaz.'); }
+  if (!title) { $('#f-title').focus(); return err(st.formCat === 'ders' ? 'Bir öğrenci seç ya da başlık yaz.' : 'Bir başlık yaz.'); }
+  const feeRaw = $('#f-fee').value.trim();
+  if (studentId && feeRaw && money(feeRaw) === null) return err('Ders ücretini sayı olarak yaz (ör. 750).');
   if (!isYmd(date)) return err('Bir tarih seç.');
   if (!allDay && !isHm(time)) return err('Başlangıç saatini seç ya da "Tüm gün"ü aç.');
   if (endDate && endDate < date) return err('Bitiş tarihi başlangıçtan önce olamaz.');
@@ -300,29 +374,48 @@ function submitForm (e) {
   const data = {
     title, cat: st.formCat, date, endDate, allDay, time: allDay ? '' : time, endTime: allDay ? '' : endTime,
     place: $('#f-place').value, note: $('#f-note').value, rem: st.formRems, rep, until, updated: Date.now(),
+    student: studentId, fee: st.formCat === 'ders' && feeRaw ? money(feeRaw) : null,
   };
   if (edit) {
     const i = db.tasks.findIndex(t => t.id === edit.id);
     if (i < 0) return closeOverlay('#sheet');
     db.tasks[i] = normalize(Object.assign({}, db.tasks[i], data));
   } else {
-    db.tasks.push(normalize(Object.assign({ id: uid(), created: Date.now() }, data)));
+    db.tasks.push(normalize(Object.assign({ id: st.formId || uid(), created: Date.now() }, data)));
     st.sel = date; st.month = date.slice(0, 7);
   }
   persist();
   closeOverlay('#sheet');
-  render();
+  render(); refreshPanel();
   toast(edit ? 'Değişiklikler kaydedildi' : `Eklendi: ${relDay(date) || shortDate(date)}${allDay ? '' : ' ' + time}`);
   if (data.rem.length) askWebPermission();
 }
 
+function setDone (t, s, done) {
+  if (t.rep === 'none') t.done = done;
+  else t.doneOn = done ? [...new Set([...t.doneOn, s])].sort() : t.doneOn.filter(x => x !== s);
+  t.updated = Date.now();
+  return syncLesson(t, s);
+}
+// Öğrencili ders "yapıldı" olunca ücret kaydı (o anki ücretle) eklenir, geri alınınca silinir
+function syncLesson (t, s) {
+  const i = db.lessons.findIndex(l => l.task === t.id && l.date === s);
+  if (isDone(t, s) && t.cat === 'ders' && t.student && i < 0) {
+    const l = normLesson({ id: uid(), student: t.student, task: t.id, date: s, fee: lessonFee(t, findStudent(t.student), db.settings), title: t.title });
+    db.lessons.push(l);
+    return l;
+  }
+  if (!isDone(t, s) && i >= 0) db.lessons.splice(i, 1);
+  return null;
+}
 function toggleDone (id, s, quiet) {
   const t = findTask(id); if (!t) return;
-  if (t.rep === 'none') t.done = !t.done;
-  else t.doneOn = t.doneOn.includes(s) ? t.doneOn.filter(x => x !== s) : [...t.doneOn, s].sort();
-  t.updated = Date.now();
-  persist(); render();
-  if (!quiet && isDone(t, s)) toast('Tamamlandı 🎉', 'Geri al', () => toggleDone(id, s, true));
+  const l = setDone(t, s, !isDone(t, s));
+  persist(); render(); refreshPanel();
+  if (quiet || !isDone(t, s)) return;
+  const stu = l && findStudent(l.student);
+  toast(l ? `Ders yapıldı ✓${l.fee ? `\n${fmtTL(l.fee)} ${stu ? stu.name + ' bakiyesine' : 'bakiyeye'} eklendi` : ''}` : 'Tamamlandı 🎉',
+    'Geri al', () => toggleDone(id, s, true));
 }
 
 async function deleteCurrent () {
@@ -344,26 +437,39 @@ async function deleteCurrent () {
 
 // ── Pencereler, bildirim çubuğu ──────────────────────────────
 // Tarayıcıda geri tuşu formu kapatsın diye form açılınca geçmişe bir kayıt eklenir
+// Açık pencereler üst üste binebilir (öğrenci paneli → plan formu → yeni öğrenci); geri tuşu en üsttekini kapatır.
 let ignorePop = 0;
+const layers = [];
 function openOverlay (sel) {
   $(sel).hidden = false;
+  if (!layers.includes(sel)) layers.push(sel);
+  $(sel).style.zIndex = sel === '#dialog' ? 55 : 40 + layers.length; // en son açılan üstte
   $('#toast').hidden = true;
   document.body.style.overflow = 'hidden';
-  if (!NATIVE && sel === '#sheet') history.pushState({ overlay: sel }, '');
+  if (!NATIVE && sel !== '#dialog') history.pushState({ overlay: sel }, '');
 }
 function closeOverlay (sel, fromHistory) {
   const el = $(sel); if (el.hidden) return;
   el.hidden = true;
+  layers.splice(layers.indexOf(sel), 1);
   if (sel === '#sheet') st.edit = null;
-  if ($('#sheet').hidden && $('#dialog').hidden) document.body.style.overflow = '';
-  if (!NATIVE && sel === '#sheet' && !fromHistory && history.state && history.state.overlay === sel) { ignorePop++; history.back(); }
+  if (!layers.length) document.body.style.overflow = '';
+  if (!NATIVE && sel !== '#dialog' && !fromHistory && history.state && history.state.overlay === sel) { ignorePop++; history.back(); }
+}
+function closeTop () {
+  const top = layers[layers.length - 1];
+  if (!top) return false;
+  if (top === '#dialog') dialogDone(null); else closeOverlay(top);
+  return true;
 }
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop--; return; }
-  if (!$('#dialog').hidden) {
+  const top = layers[layers.length - 1];
+  if (top === '#dialog') {
     dialogDone(null);
-    if (!$('#sheet').hidden) history.pushState({ overlay: '#sheet' }, ''); // form açık kalsın
-  } else closeOverlay('#sheet', true);
+    const under = layers[layers.length - 1];
+    if (under) history.pushState({ overlay: under }, ''); // alttaki form açık kalsın
+  } else if (top) closeOverlay(top, true);
 });
 
 let dialogResolve = null;
@@ -394,8 +500,8 @@ function toast (msg, actLabel, act, ms = 4000) {
 
 // Android geri tuşu: önce açık pencere kapanır, sonra Gün sekmesine dönülür
 window.ajandamBack = () => {
-  if (!$('#dialog').hidden) { dialogDone(null); return true; }
-  if (!$('#sheet').hidden) { closeOverlay('#sheet'); return true; }
+  if (recording()) { stopRec(false); return true; }
+  if (closeTop()) return true;
   if (st.view !== 'gun') { show('gun'); return true; }
   return false;
 };
@@ -405,7 +511,9 @@ let alarms = []; let syncTimer = 0;
 function scheduleSync () { clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 300); }
 function syncNow () {
   clearTimeout(syncTimer);
-  alarms = buildAlarms(db.tasks, db.settings);
+  const debts = db.students.map(x => ({ name: x.name, amount: balanceOf(x.id, db.lessons, db.payments) }))
+    .filter(x => x.amount > 0).sort((a, b) => b.amount - a.amount);
+  alarms = buildAlarms(db.tasks, db.settings, Date.now(), { debts });
   if (NATIVE) native('sync', JSON.stringify(alarms));
 }
 
@@ -416,14 +524,15 @@ function takeNativeDone () {
   let changed = false;
   for (const x of list) {
     const t = x && findTask(x.task); if (!t || !isYmd(x.date)) continue;
-    if (t.rep === 'none') { if (!t.done) { t.done = true; changed = true; } } else if (!t.doneOn.includes(x.date)) { t.doneOn = [...t.doneOn, x.date].sort(); changed = true; }
+    if (!isDone(t, x.date)) { setDone(t, x.date, true); changed = true; }
   }
   if (changed) persist();
 }
 
 window.ajandamOpen = (task, date) => {
+  while (closeTop()) { /* açık pencereleri kapat */ }
+  if (task === '@ucret') { ost.seg = 'money'; return show('ogrenci'); }
   if (date && isYmd(date)) { st.sel = date; st.month = date.slice(0, 7); }
-  if (!$('#dialog').hidden) dialogDone(null);
   show('gun');
   const t = task && findTask(task);
   if (t) openForm(t, isYmd(date) ? date : t.date);
@@ -433,7 +542,7 @@ function onResume () {
   takeNativeDone();
   const t0 = todayStr();
   if (st.today !== t0) { if (st.sel === st.today) { st.sel = t0; st.month = t0.slice(0, 7); } st.today = t0; }
-  render();
+  render(); refreshPanel();
   syncNow();
 }
 window.ajandamResume = onResume;
@@ -473,8 +582,10 @@ function askWebPermission () {
 }
 
 // ── Yedekleme ────────────────────────────────────────────────
-function exportData () {
-  const text = JSON.stringify({ app: 'ajandam', version: 1, exported: new Date().toISOString(), tasks: db.tasks, settings: db.settings }, null, 1);
+async function exportData () {
+  toast('Yedek hazırlanıyor…');
+  const clips = await exportClips();
+  const text = JSON.stringify(Object.assign({ app: 'ajandam', version: 2, exported: new Date().toISOString() }, db, { clips }));
   const name = `ajandam-yedek-${todayStr()}.json`;
   if (NATIVE) {
     const r = native('saveFile', name, text);
@@ -490,22 +601,26 @@ function exportData () {
 async function importData (file) {
   let d;
   try { d = JSON.parse(await file.text()); } catch (e) { return toast('Dosya okunamadı. Ajandam yedeği olduğundan emin ol.'); }
-  const list = Array.isArray(d) ? d : d && Array.isArray(d.tasks) ? d.tasks : null;
-  const valid = list ? list.filter(validTask).map(normalize) : [];
-  if (!valid.length) return toast('Bu dosyada plan bulunamadı.');
-  const r = await ask('Yedekten geri yükle', `${valid.length} plan bulundu. Ne yapalım?`,
-    [['merge', 'Mevcut planlarıma ekle', 'primary'], ['replace', 'Mevcutları silip yedeği yükle', 'danger'], [null, 'Vazgeç', 'ghost']]);
+  if (Array.isArray(d)) d = { tasks: d };
+  if (!d || typeof d !== 'object') return toast('Bu dosyada plan bulunamadı.');
+  const inc = fromData(d);
+  if (!inc.tasks.length && !inc.students.length) return toast('Bu dosyada plan ya da öğrenci bulunamadı.');
+  const r = await ask('Yedekten geri yükle', `${inc.tasks.length} plan, ${inc.students.length} öğrenci, ${inc.lessons.length} ders kaydı, ${inc.payments.length} ödeme bulundu. Ne yapalım?`,
+    [['merge', 'Mevcut verilerime ekle', 'primary'], ['replace', 'Mevcutları silip yedeği yükle', 'danger'], [null, 'Vazgeç', 'ghost']]);
   if (!r) return;
   if (r === 'replace') {
-    db.tasks = valid;
-    if (d.settings) { db.settings = cleanSettings(d.settings); applyTheme(); }
+    const settings = d.settings ? inc.settings : db.settings;
+    db = Object.assign(inc, { settings }); applyTheme();
   } else {
-    const byId = new Map(db.tasks.map(t => [t.id, t]));
-    for (const t of valid) { const old = byId.get(t.id); if (!old || t.updated > old.updated) byId.set(t.id, t); }
-    db.tasks = [...byId.values()];
+    for (const k of ['tasks', 'students', 'payments', 'lessons', 'voice']) {
+      const byId = new Map(db[k].map(x => [x.id, x]));
+      for (const x of inc[k]) { const old = byId.get(x.id); if (!old || (x.updated || 0) > (old.updated || 0)) byId.set(x.id, x); }
+      db[k] = [...byId.values()];
+    }
   }
+  await importClips(d.clips);
   persist(); render();
-  toast(`${valid.length} plan yüklendi`);
+  toast(`${inc.tasks.length} plan ve ${inc.students.length} öğrenci yüklendi`);
 }
 
 // ── Olaylar ──────────────────────────────────────────────────
@@ -542,7 +657,10 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') window.ajandamBack();
 });
 
-$('#fab').addEventListener('click', () => openForm(null, st.view === 'liste' ? todayStr() : st.sel));
+$('#fab').addEventListener('click', () => {
+  if (st.view === 'ogrenci') return studentFab();
+  openForm(null, st.view === 'liste' ? todayStr() : st.sel);
+});
 $('#g-today').addEventListener('click', () => selectDay(todayStr()));
 $('#t-prev').addEventListener('click', () => { const [y, m] = st.month.split('-').map(Number); st.month = ymd(new Date(y, m - 2, 1)).slice(0, 7); renderCal(); });
 $('#t-next').addEventListener('click', () => { const [y, m] = st.month.split('-').map(Number); st.month = ymd(new Date(y, m, 1)).slice(0, 7); renderCal(); });
@@ -563,19 +681,20 @@ $('#t-next').addEventListener('click', () => { const [y, m] = st.month.split('-'
 $('#quick-in').addEventListener('input', () => {
   const v = $('#quick-in').value.trim();
   if (!v) { $('#quick-prev').textContent = ''; return; }
-  const r = parseQuick(v, st.sel);
+  const r = quickParse(v);
   const when = `${relDay(r.date) || shortDate(r.date)}${r.time ? ' ' + r.time + (r.endTime ? '–' + r.endTime : '') : ' · tüm gün'}`;
   const rep = r.rep !== 'none' ? ' · 🔁 ' + REPS.find(x => x[0] === r.rep)[1] : '';
-  $('#quick-prev').innerHTML = `${CAT[r.cat].ikon} <b>${esc(r.title)}</b> · ${esc(when)}${rep}`;
+  const who = r.student ? ` · 🎓 ${esc(findStudent(r.student).name)}` : '';
+  $('#quick-prev').innerHTML = `${CAT[r.cat].ikon} <b>${esc(r.title)}</b> · ${esc(when)}${rep}${who}`;
 });
 $('#quick').addEventListener('submit', e => {
   e.preventDefault();
   const v = $('#quick-in').value.trim();
   if (!v) return openForm(null, st.sel);
-  const r = parseQuick(v, st.sel);
+  const r = quickParse(v);
   const birthday = r.cat === 'dogum';
   const t = normalize({
-    id: uid(), title: r.title, cat: r.cat, date: r.date, allDay: r.allDay, time: r.time || '', endTime: r.endTime || '',
+    id: uid(), title: r.title, cat: r.cat, date: r.date, allDay: r.allDay, time: r.time || '', endTime: r.endTime || '', student: r.student || '',
     rem: birthday && r.allDay ? [0, 1440] : [...db.settings.defRem], rep: birthday && r.rep === 'none' ? 'yearly' : r.rep,
   });
   db.tasks.push(t); persist();
@@ -584,6 +703,21 @@ $('#quick').addEventListener('submit', e => {
   toast(`Eklendi: ${t.title}\n${relDay(t.date) || shortDate(t.date)}${t.allDay ? ', tüm gün' : ' ' + t.time}`, 'Düzenle', () => { const x = findTask(t.id); if (x) openForm(x, x.date); });
   if (t.rem.length) askWebPermission();
 });
+
+// Hızlı eklemede öğrenci adı geçiyorsa: ders + öğrenci + ders süresi
+function quickParse (v) {
+  const r = parseQuick(v, st.sel);
+  const x = matchStudent(v, db.students);
+  if (x) {
+    r.cat = 'ders'; r.student = x.id;
+    const t = r.title.toLocaleLowerCase('tr-TR');
+    const bare = t.replace(x.name.toLocaleLowerCase('tr-TR'), '').replace(x.name.split(/\s+/)[0].toLocaleLowerCase('tr-TR'), '')
+      .replace(/\b(ile|dersi|ders|özel|ile)\b|['’]?(ın|in|un|ün|nın|nin|yla|yle|la|le)\b/gu, '').trim();
+    if (!bare) r.title = `${x.name} · ${x.subject || 'Ders'}`;
+  }
+  if (r.cat === 'ders' && r.time && !r.endTime) r.endTime = addMin(r.time, db.settings.lessonMin);
+  return r;
+}
 
 // Liste: arama ve süzgeç
 $('#l-q').addEventListener('input', e => { st.q = e.target.value; renderList(); });
@@ -595,15 +729,17 @@ $('#f-cancel').addEventListener('click', () => closeOverlay('#sheet'));
 $('#sheet').addEventListener('click', e => { if (e.target === e.currentTarget) closeOverlay('#sheet'); });
 $('#dialog').addEventListener('click', e => { if (e.target === e.currentTarget) dialogDone(null); });
 $('#f-allday').addEventListener('change', syncFormVisibility);
+$('#f-student').addEventListener('change', onStudentPick);
+$('#f-time').addEventListener('change', autoEndTime);
 $('#f-rep').addEventListener('change', syncFormVisibility);
 $('#f-title').addEventListener('input', () => {
   if (st.catTouched) return;
   const c = guessCat($('#f-title').value);
-  if (c && c !== st.formCat) { st.formCat = c; renderFormCats(); }
+  if (c && c !== st.formCat) { st.formCat = c; renderFormCats(); syncFormVisibility(); }
 });
 $('#f-cats').addEventListener('click', e => {
   const b = e.target.closest('[data-fcat]'); if (!b) return;
-  st.formCat = b.dataset.fcat; st.catTouched = true; renderFormCats();
+  st.formCat = b.dataset.fcat; st.catTouched = true; renderFormCats(); syncFormVisibility(); autoEndTime();
   if (!st.edit && st.formCat === 'dogum' && $('#f-rep').value === 'none') {
     $('#f-rep').value = 'yearly'; $('#f-allday').checked = true; syncFormVisibility();
   }
@@ -636,6 +772,10 @@ $('#a-theme').addEventListener('click', e => {
   const b = e.target.closest('[data-v]'); if (!b) return;
   db.settings.theme = b.dataset.v; persist(); applyTheme(); renderSettings();
 });
+$('#a-fee').addEventListener('change', e => { db.settings.defFee = money(e.target.value) || 0; persist(); });
+$('#a-lmin').addEventListener('change', e => { db.settings.lessonMin = +e.target.value; persist(); });
+$('#a-pay').addEventListener('change', e => { db.settings.payRemind = e.target.checked; persist(); renderSettings(); });
+$('#a-payday').addEventListener('change', e => { db.settings.payDay = +e.target.value; persist(); });
 $('#a-export').addEventListener('click', exportData);
 $('#a-import').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importData(f); });
 $('#a-wipe').addEventListener('click', async () => {
@@ -647,7 +787,9 @@ $('#a-wipe').addEventListener('click', async () => {
   toast('Tüm planlar silindi', 'Geri al', () => { db.tasks = JSON.parse(before).map(normalize); persist(); render(); }, 8000);
 });
 
-// ── Başlangıç ────────────────────────────────────────────────
+// ── Başlangıç (ses.js ve ogrenci.js de yüklendikten sonra) ──
+document.addEventListener('DOMContentLoaded', boot);
+function boot () {
 applyTheme();
 takeNativeDone();
 show('gun');
@@ -669,3 +811,5 @@ setInterval(() => {
   if (st.view === 'gun' && $('#sheet').hidden) renderDay();
 }, 60e3);
 setInterval(syncNow, 30 * 60e3);
+cleanupVoice();
+}

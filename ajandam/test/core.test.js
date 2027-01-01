@@ -128,3 +128,79 @@ test('günlük özet', () => {
   assert.equal(a[0].at, new Date(2026, 11, 21, 8, 0).getTime());
   assert.equal(a[0].body, 'Tüm gün · Gezi\n14:30 · Test');
 });
+
+test('para: okuma ve yazma', () => {
+  assert.equal(C.parseMoney('1.250,50'), 1250.5);
+  assert.equal(C.parseMoney('1.250'), 1250);
+  assert.equal(C.parseMoney('750 TL'), 750);
+  assert.equal(C.parseMoney('₺ 1 000'), 1000);
+  assert.equal(C.parseMoney('12.5'), 12.5);
+  assert.equal(C.parseMoney(''), null);
+  assert.equal(C.parseMoney('abc'), null);
+  assert.equal(C.money('-5'), null);
+  assert.equal(C.fmtTL(1250), '1.250 ₺');
+  assert.equal(C.fmtTL(1250.5), '1.250,50 ₺');
+  assert.equal(C.fmtTL(1234567), '1.234.567 ₺');
+  assert.equal(C.fmtTL(-300), '-300 ₺');
+});
+
+test('öğrenci bakiyesi ve ay özeti', () => {
+  const L = [
+    C.normLesson({ id: 'l1', student: 'a', date: '2026-11-28', fee: 500 }),
+    C.normLesson({ id: 'l2', student: 'a', date: '2026-12-05', fee: 500 }),
+    C.normLesson({ id: 'l3', student: 'a', date: '2026-12-12', fee: 600 }),
+    C.normLesson({ id: 'l4', student: 'b', date: '2026-12-12', fee: 800 }),
+  ];
+  const P = [
+    C.normPayment({ id: 'p1', student: 'a', date: '2026-12-01', amount: 500 }),
+    C.normPayment({ id: 'p2', student: 'a', date: '2026-12-10', amount: 150, kind: 'charge', note: 'kitap' }),
+    C.normPayment({ id: 'p3', student: 'b', date: '2026-12-15', amount: 1000 }),
+  ];
+  assert.equal(C.balanceOf('a', L, P), 1250); // 1600 ders + 150 ek − 500
+  assert.equal(C.balanceOf('b', L, P), -200); // peşin
+  assert.equal(C.balanceOf('yok', L, P), 0);
+  assert.deepEqual(C.monthStats('2026-12', L, P), { count: 3, earned: 2050, collected: 1500 });
+  assert.deepEqual(C.monthStats('2026-12', L, P, 'a'), { count: 2, earned: 1250, collected: 500 });
+  const led = C.ledgerOf('a', L, P);
+  assert.deepEqual(led.map(x => x.date), ['2026-12-12', '2026-12-10', '2026-12-05', '2026-12-01', '2026-11-28']);
+  assert.equal(C.validPayment({ id: 'x', student: 'a', date: '2026-12-01', amount: 0 }), false);
+});
+
+test('ders ücreti önceliği ve görev alanları', () => {
+  const S = Object.assign({}, C.DEFAULT_SETTINGS, { defFee: 400 });
+  const stu = C.normStudent({ id: 's', name: 'Ayşe', fee: 700 });
+  assert.equal(C.lessonFee({ fee: 900 }, stu, S), 900);
+  assert.equal(C.lessonFee({ fee: null }, stu, S), 700);
+  assert.equal(C.lessonFee({ fee: null }, null, S), 400);
+  const t = C.normalize({ id: 'x', title: 'Ders', cat: 'ders', date: '2026-12-21', time: '10:00', student: 's', fee: '750' });
+  assert.equal(t.student, 's'); assert.equal(t.fee, 750);
+  const o = C.normalize({ id: 'y', title: 'Dişçi', cat: 'randevu', date: '2026-12-21', time: '10:00', student: 's' });
+  assert.equal(o.student, ''); assert.equal(o.fee, null);
+});
+
+test('yazıda öğrenci adı bulma, telefon', () => {
+  const list = [C.normStudent({ id: '1', name: 'Ayşe Yılmaz' }), C.normStudent({ id: '2', name: 'Ali Can' }), C.normStudent({ id: '3', name: 'Ali Demir' }), C.normStudent({ id: '4', name: 'Zeynep Kaya', active: false })];
+  assert.equal(C.matchStudent('yarın 15:00 Ayşe', list).id, '1');
+  assert.equal(C.matchStudent("Ayşe'nin dersi cuma", list).id, '1');
+  assert.equal(C.matchStudent('ali demir pazartesi 17:00', list).id, '3');
+  assert.equal(C.matchStudent('Ali yarın', list), null); // iki Ali var
+  assert.equal(C.matchStudent('Zeynep yarın', list), null); // pasif
+  assert.equal(C.matchStudent('Aliye yarın', list), null);
+  assert.equal(C.waPhone('0532 123 45 67'), '905321234567');
+  assert.equal(C.waPhone('+90 532 123 4567'), '905321234567');
+  assert.equal(C.waPhone('123'), '');
+  assert.equal(C.initials('ayşe nur yılmaz'), 'AY');
+});
+
+test('ödeme hatırlatması', () => {
+  const S = Object.assign({}, C.DEFAULT_SETTINGS, { summary: false, payRemind: true, payDay: 1, payTime: '10:00' });
+  const debts = [{ name: 'Ayşe', amount: 1250 }, { name: 'Ali', amount: 500 }];
+  const a = C.buildAlarms([], S, NOW.getTime(), { debts });
+  assert.equal(a.length, 1);
+  assert.equal(a[0].at, new Date(2027, 0, 1, 10, 0).getTime());
+  assert.equal(a[0].task, '@ucret');
+  assert.match(a[0].title, /2 öğrencinin ödemesi bekliyor \(1\.750 ₺\)/);
+  assert.equal(a[0].body, 'Ayşe · 1.250 ₺\nAli · 500 ₺');
+  assert.equal(C.buildAlarms([], S, NOW.getTime(), { debts: [] }).length, 0);
+  assert.equal(C.buildAlarms([], Object.assign({}, S, { payRemind: false }), NOW.getTime(), { debts }).length, 0);
+});

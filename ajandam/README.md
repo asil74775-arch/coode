@@ -1,11 +1,28 @@
-# Ajandam — Günlük Planlayıcı
+# Ajandam — Özel Ders Planlayıcı
 
-Randevu, toplantı, ders, gezi, görev ve doğum günlerini planlayıp **zamanı gelince bildirim** alan mobil uygulama.
+Özel ders veren öğretmenler için: dersleri planla, **öğrenci ücretlerini ve ödemeleri takip et**, öğrencilerle ilgili
+**sesli not** al ya da **konuşarak yazıya dök**; zamanı gelince bildirim al. Randevu, toplantı, gezi gibi diğer
+planlar için de kullanılır.
 
 - **Android uygulaması:** [Ajandam.apk](https://github.com/asil74775-arch/coode/releases/download/ajandam/Ajandam.apk) — telefonda indir, aç, Yükle.
 - **Web sürümü:** https://asil74775-arch.github.io/coode/ajandam/ (tarayıcıda hatırlatmalar yalnızca sayfa açıkken gelir)
 
-## Özellikler
+## Özel ders özellikleri
+- **Öğrenciler sekmesi:** ad, ders/branş, sınıf, ders ücreti, öğrenci ve veli telefonu; arama, pasife alma
+- Plan formunda **Ders** seçilince öğrenci ve ücret seçilir; bitiş saati ders süresine göre dolar (Ayarlar)
+- Hızlı eklemede öğrenci adı yeterli: `yarın 16:00 Ayşe`, `her salı 17:00 Ali Can`
+- Dersi **“yapıldı”** işaretleyince ücret (o günkü tutarla) öğrencinin bakiyesine eklenir, geri alınca düşer.
+  Plan dışı dersler için **Ders işle**
+- **Ödeme al** (nakit, havale, kart), **ek ücret/borç** (kitap vb.); bakiye: borç / peşin / ödendi
+- **Ücret takibi:** aylık yapılan ders, hak edilen, tahsil edilen, toplam alacak; son 6 ay grafiği;
+  ödemesi bekleyenler ve ayın hareketleri
+- Her ayın seçilen gününde **ödeme hatırlatması** bildirimi (borcu olan öğrenciler ve tutarları)
+- Öğrenci panelinde ara / **WhatsApp** (borç hatırlatma mesajı hazır gelir)
+- **Sesli notlar:** öğrenciye ya da plana ses kaydı ekle, dinle, sil (kayıtlar cihazda, yedeğe dahil)
+- **🎤 Sesle yaz:** öğrenci notu, işlenen konu/ödev ve plan notu konuşarak yazılır (Türkçe).
+  Android'de telefonun ses tanıma ekranı, tarayıcıda Chrome'un ses tanıması kullanılır (internet gerekir)
+
+## Genel özellikler
 - **Gün / Takvim / Liste** görünümleri; hafta şeridi, sağa-sola kaydırarak gün değiştirme
 - **Hızlı ekle:** `yarın 14:30 dişçi randevusu`, `her salı saat 10 matematik dersi`,
   `25 aralık kapadokya gezisi`, `cuma 14:00-15:30 proje toplantısı`, `hafta içi her gün 7:30 spor`
@@ -23,7 +40,9 @@ Randevu, toplantı, ders, gezi, görev ve doğum günlerini planlayıp **zamanı
 | Yer | İçerik |
 |---|---|
 | `docs/ajandam/` | Arayüz (HTML/CSS/JS). GitHub Pages'te yayınlanır **ve** APK'nın içine konur — tek kaynak. |
-| `docs/ajandam/core.js` | Tarih/tekrar hesapları, hatırlatma listesi, Türkçe hızlı ekleme ayrıştırıcısı |
+| `docs/ajandam/core.js` | Tarih/tekrar hesapları, hatırlatma listesi, Türkçe hızlı ekleme ayrıştırıcısı, bakiye/ücret hesapları |
+| `docs/ajandam/ogrenci.js` | Öğrenciler, ders kayıtları, ödemeler, ücret takibi ekranları |
+| `docs/ajandam/ses.js` | Sesli not kaydı (MediaRecorder + IndexedDB) ve sesle yazma |
 | `ajandam/android/` | Android kabuğu: WebView + AlarmManager bildirimleri (Java) |
 | `ajandam/test/` | Çekirdek testleri: `node --test ajandam/test/core.test.js` |
 | `.github/workflows/ajandam.yml` | Test + APK derleme; `main`'de sürüm sayfasına yükleme |
