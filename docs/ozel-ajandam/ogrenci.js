@@ -1,4 +1,4 @@
-/* Ajandam — öğrenciler, ders kayıtları ve ücret takibi.
+/* Özel Ajandam — öğrenciler, ders kayıtları ve ücret takibi.
    Bakiye = yapılan derslerin ücreti + eklenen borçlar − alınan ödemeler (core.js: balanceOf). */
 'use strict';
 

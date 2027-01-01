@@ -1,4 +1,4 @@
-/* Ajandam — sesli notlar ve sesle yazma.
+/* Özel Ajandam — sesli notlar ve sesle yazma.
    Ses kayıtları IndexedDB'de (bu cihazda) durur; liste bilgisi db.voice'ta.
    owner: 's:<öğrenci id>' ya da 't:<plan id>'.
    Sesle yazma: tarayıcıda Web Speech API (tr-TR), Android uygulamasında telefonun ses tanıma ekranı. */
@@ -10,7 +10,7 @@ function idb () {
   if (!idbP) {
     idbP = new Promise((res, rej) => {
       if (!window.indexedDB) return rej(new Error('IndexedDB yok'));
-      const r = indexedDB.open('ajandam-ses', 1);
+      const r = indexedDB.open('ozel-ajandam-ses', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('clips');
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);

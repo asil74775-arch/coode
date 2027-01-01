@@ -3,9 +3,9 @@
 'use strict';
 
 const CATS = [
-  { id: 'ders', ad: 'Ders', ikon: '📚', renk: '#F59E0B' },
   { id: 'randevu', ad: 'Randevu', ikon: '📌', renk: '#3B82F6' },
   { id: 'toplanti', ad: 'Toplantı', ikon: '👥', renk: '#8B5CF6' },
+  { id: 'ders', ad: 'Ders', ikon: '📚', renk: '#F59E0B' },
   { id: 'gezi', ad: 'Gezi', ikon: '✈️', renk: '#10B981' },
   { id: 'gorev', ad: 'Görev', ikon: '✅', renk: '#06B6D4' },
   { id: 'dogum', ad: 'Doğum günü', ikon: '🎂', renk: '#EC4899' },
@@ -32,9 +32,7 @@ const MAX_ALARMS = 300;    // Android uygulama başına 500 alarm sınırının 
 
 const DEFAULT_SETTINGS = {
   theme: 'auto', summary: true, summaryTime: '08:00', defRem: [15], allDayTime: '09:00', webBanner: true,
-  defFee: 0, lessonMin: 60, payRemind: true, payDay: 1, payTime: '10:00',
 };
-const PAY_METHODS = [['nakit', 'Nakit'], ['havale', 'Havale/EFT'], ['kart', 'Kart'], ['diger', 'Diğer']];
 
 // ── Tarih yardımcıları ───────────────────────────────────────
 const pad = n => String(n).padStart(2, '0');
@@ -91,8 +89,6 @@ function normalize (t) {
     endTime: isHm(t.endTime) ? t.endTime : '',
     place: str(t.place, 200),
     note: str(t.note, 2000),
-    student: t.cat === 'ders' ? str(t.student, 40) : '',
-    fee: money(t.fee),
     rem,
     rep,
     until: rep !== 'none' && isYmd(t.until) ? t.until : '',
@@ -102,23 +98,6 @@ function normalize (t) {
     created: Number(t.created) || Date.now(),
     updated: Number(t.updated) || Date.now(),
   };
-}
-// Para: sayı ya da null (boş). "1.250,50" gibi Türkçe yazımı da okur.
-function parseMoney (v) {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-  let x = String(v == null ? '' : v).replace(/[\s₺]|TL/gi, '');
-  if (!x) return null;
-  if (x.includes(',')) x = x.replace(/\./g, '').replace(',', '.');
-  else if (/^\d{1,3}(\.\d{3})+$/.test(x)) x = x.replace(/\./g, '');
-  const n = Number(x);
-  return Number.isFinite(n) ? n : null;
-}
-const round2 = n => Math.round(n * 100) / 100;
-function money (v) { const n = parseMoney(v); return n === null || n < 0 ? null : round2(n); }
-function fmtTL (n) {
-  n = round2(Number(n) || 0);
-  const neg = n < 0; const [i, d] = Math.abs(n).toFixed(2).split('.');
-  return (neg ? '-' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d !== '00' ? ',' + d : '') + ' ₺';
 }
 const validTask = t => t && t.id && typeof t.title === 'string' && t.title.trim() && isYmd(t.date);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -167,87 +146,6 @@ function remShort (rem) {
   return rem.length > 1 ? `${first} +${rem.length - 1}` : first;
 }
 
-// ── Öğrenciler ve ücretler ───────────────────────────────────
-function normStudent (s) {
-  return {
-    id: String(s.id), name: str(s.name, 80), subject: str(s.subject, 60), level: str(s.level, 40),
-    fee: money(s.fee) || 0, phone: str(s.phone, 30), parent: str(s.parent, 80), parentPhone: str(s.parentPhone, 30),
-    active: s.active !== false,
-    notes: Array.isArray(s.notes) ? s.notes.filter(n => n && n.text).map(n => ({ id: String(n.id || uid()), at: Number(n.at) || Date.now(), text: str(n.text, 4000) })) : [],
-    created: Number(s.created) || Date.now(), updated: Number(s.updated) || Date.now(),
-  };
-}
-const validStudent = s => s && s.id && typeof s.name === 'string' && s.name.trim();
-function normPayment (p) {
-  return {
-    id: String(p.id), student: String(p.student), date: p.date, amount: money(p.amount) || 0,
-    kind: p.kind === 'charge' ? 'charge' : 'pay',
-    method: PAY_METHODS.some(m => m[0] === p.method) ? p.method : 'nakit', note: str(p.note, 300),
-    created: Number(p.created) || Date.now(),
-  };
-}
-const validPayment = p => p && p.id && p.student && isYmd(p.date) && money(p.amount) > 0;
-// Yapılan ders: ücret o anki tutarla saklanır, sonradan ücret değişse de geçmiş bozulmaz
-function normLesson (l) {
-  return {
-    id: String(l.id), student: String(l.student), task: l.task ? String(l.task) : '', date: l.date,
-    fee: money(l.fee) || 0, title: str(l.title, 200), note: str(l.note, 4000), created: Number(l.created) || Date.now(),
-  };
-}
-const validLesson = l => l && l.id && l.student && isYmd(l.date);
-function lessonFee (t, student, settings) {
-  if (t && t.fee != null) return t.fee;
-  if (student && student.fee) return student.fee;
-  return (settings && settings.defFee) || 0;
-}
-/** Bakiye > 0: öğrenci borçlu; < 0: peşin ödemiş. */
-function balanceOf (sid, lessons, payments) {
-  let b = 0;
-  for (const l of lessons) if (l.student === sid) b += l.fee;
-  for (const p of payments) if (p.student === sid) b += p.kind === 'charge' ? p.amount : -p.amount;
-  return round2(b);
-}
-/** Ay özeti (month: 'YYYY-AA'; sid verilirse tek öğrenci). */
-function monthStats (month, lessons, payments, sid) {
-  const r = { count: 0, earned: 0, collected: 0 };
-  for (const l of lessons) if (l.date.startsWith(month) && (!sid || l.student === sid)) { r.count++; r.earned += l.fee; }
-  for (const p of payments) {
-    if (!p.date.startsWith(month) || (sid && p.student !== sid)) continue;
-    if (p.kind === 'charge') r.earned += p.amount; else r.collected += p.amount;
-  }
-  r.earned = round2(r.earned); r.collected = round2(r.collected);
-  return r;
-}
-/** Öğrencinin hareketleri (yeniden eskiye). */
-function ledgerOf (sid, lessons, payments) {
-  return lessons.filter(l => l.student === sid).map(l => ({ type: 'lesson', date: l.date, amount: l.fee, ref: l }))
-    .concat(payments.filter(p => p.student === sid).map(p => ({ type: p.kind, date: p.date, amount: p.amount, ref: p })))
-    .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : b.ref.created - a.ref.created);
-}
-/** Yazıda geçen öğrenci adı: önce ad soyad, sonra yalnız ad (en az 3 harf, tek eşleşme). */
-function matchStudent (text, students) {
-  const low = ' ' + String(text || '').toLocaleLowerCase('tr-TR') + ' ';
-  const has = w => new RegExp('(^|[^\\p{L}])' + reEsc(w) + '(?=[^\\p{L}]|$)', 'u').test(low);
-  const act = students.filter(s => s.active);
-  const full = act.filter(s => has(s.name.toLocaleLowerCase('tr-TR')));
-  if (full.length) return full.sort((a, b) => b.name.length - a.name.length)[0];
-  const first = act.filter(s => { const f = s.name.toLocaleLowerCase('tr-TR').split(/\s+/)[0]; return f.length >= 3 && has(f); });
-  return first.length === 1 ? first[0] : null;
-}
-/** WhatsApp için telefon: 0532… / 532… → 90532… */
-function waPhone (p) {
-  let d = String(p || '').replace(/\D/g, '');
-  if (d.startsWith('00')) d = d.slice(2);
-  if (d.length === 11 && d.startsWith('0')) d = '9' + d;
-  else if (d.length === 10 && d.startsWith('5')) d = '90' + d;
-  return d.length >= 10 ? d : '';
-}
-function initials (name) {
-  const p = String(name || '?').trim().split(/\s+/);
-  return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toLocaleUpperCase('tr-TR');
-}
-function hueOf (s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 360; return h; }
-
 // ── Hatırlatma listesi (Android'e ve web zamanlayıcısına gider) ─
 function startMs (t, s, settings) { return msAt(s, t.allDay ? settings.allDayTime : t.time); }
 
@@ -265,7 +163,7 @@ function remBody (t, s, off) {
   return b;
 }
 
-function buildAlarms (tasks, settings, nowMs = Date.now(), extras = {}) {
+function buildAlarms (tasks, settings, nowMs = Date.now()) {
   const out = [];
   const end = nowMs + HORIZON_DAYS * 864e5;
   const t0 = todayStr(new Date(nowMs));
@@ -301,23 +199,6 @@ function buildAlarms (tasks, settings, nowMs = Date.now(), extras = {}) {
         title: `☀️ Bugün ${items.length} planın var`, body: lines.join('\n') });
     }
   }
-  // Ayın belirli gününde borcu olan öğrencileri hatırlat
-  const debts = extras.debts || [];
-  if (settings.payRemind && debts.length && isHm(settings.payTime)) {
-    const day = Math.min(Math.max(Number(settings.payDay) || 1, 1), 28);
-    const d = new Date(nowMs);
-    for (let k = 0; k < 2; k++) {
-      const s = ymd(new Date(d.getFullYear(), d.getMonth() + k, day));
-      const at = msAt(s, settings.payTime);
-      if (at <= nowMs || at > end) continue;
-      const total = debts.reduce((a, x) => a + x.amount, 0);
-      const lines = debts.slice(0, 6).map(x => `${x.name} · ${fmtTL(x.amount)}`);
-      if (debts.length > 6) lines.push(`+${debts.length - 6} öğrenci daha`);
-      out.push({ id: 'odeme|' + s, at, task: '@ucret', date: s, kind: 'summary',
-        title: `💰 ${debts.length} öğrencinin ödemesi bekliyor (${fmtTL(total)})`, body: lines.join('\n') });
-      break;
-    }
-  }
   out.sort((a, b) => a.at - b.at);
   return out.slice(0, MAX_ALARMS);
 }
@@ -334,7 +215,7 @@ const CAT_STEMS = [
   ['dogum', ['doğum gün', 'doğumgün', 'yıldönüm', 'yıl dönüm']],
   ['randevu', ['randevu']],
   ['toplanti', ['toplantı']],
-  ['ders', ['ders', 'sınav', 'etüt', 'özel ders']],
+  ['ders', ['ders', 'sınav']],
   ['gezi', ['gezi', 'tatil', 'seyahat']],
   ['toplanti', ['görüşme', 'meeting', 'zoom ', 'teams ', 'sunum', 'mülakat']],
   ['randevu', ['doktor', 'dişçi', 'diş ', 'hastane', 'kuaför', 'berber', 'muayene', 'veteriner', 'avukat', 'tahlil', 'aşı ', 'aşısı', 'noter', 'klinik']],
@@ -553,7 +434,5 @@ if (typeof module === 'object' && module.exports) {
     ymd, parseYmd, addDays, todayStr, daysBetween, msAt, isYmd, isHm, longDate, shortDate, relDay, durLabel,
     normalize, validTask, uid, occursOn, isDone, isMultiDay, showsAllDay, itemsOn, overdue, repLabel, remShort,
     buildAlarms, remBody, parseQuick, guessCat,
-    PAY_METHODS, parseMoney, money, fmtTL, normStudent, validStudent, normPayment, validPayment, normLesson, validLesson,
-    lessonFee, balanceOf, monthStats, ledgerOf, matchStudent, waPhone, initials, hueOf,
   };
 }

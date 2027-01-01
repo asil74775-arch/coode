@@ -1,0 +1,64 @@
+name: Özel Ajandam - Android uygulaması
+# docs/ozel-ajandam (arayüz) ya da ozel-ajandam/ (Android, testler) değişince APK derlenir.
+# main dalında "ozel-ajandam" sürüm sayfasına OzelAjandam.apk olarak yüklenir (indirme linki hiç değişmez).
+on:
+  push:
+    paths:
+      - "docs/ozel-ajandam/**"
+      - "ozel-ajandam/**"
+      - ".github/workflows/ozel-ajandam.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ozel-ajandam-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Testler
+        run: node --test ozel-ajandam/test/core.test.js
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: APK derle
+        working-directory: ozel-ajandam/android
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - run: cp ozel-ajandam/android/app/build/outputs/apk/release/app-release.apk OzelAjandam.apk
+
+      - name: APK'yı sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: OzelAjandam-apk
+          path: OzelAjandam.apk
+
+      - name: Sürüm sayfasına yükle
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOT="OzelAjandam.apk dosyasını telefonda indirip açın ve Yükle'ye dokunun (izin isterse 'Bu kaynaktan yüklemeye izin ver'). Yeni sürüm eskisinin üzerine kurulur, planlar silinmez. Web sürümü: https://asil74775-arch.github.io/coode/ozel-ajandam/"
+          if ! gh release view ozel-ajandam > /dev/null 2>&1; then
+            gh release create ozel-ajandam --target main --title "Özel Ajandam - Android" --notes "$NOT"
+          fi
+          gh release edit ozel-ajandam --notes "$NOT (derleme ${{ github.run_number }})"
+          gh release upload ozel-ajandam OzelAjandam.apk --clobber
