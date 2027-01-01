@@ -1,5 +1,5 @@
 {
- "guncellendi": "2026-12-31T20:18:38+03:00",
+ "guncellendi": "2027-01-01T04:56:07+03:00",
  "urunler": {
   "tmxqhzc2s": {
    "sorgu": "https://www.akakce.com/oyuncu-koltugu/en-ucuz-hawk-gaming-chair-fab-v6-fiyati,78536558.html",
@@ -67,6 +67,10 @@
     },
     {
      "tarih": "2026-12-31",
+     "fiyat": 8499.0
+    },
+    {
+     "tarih": "2027-01-01",
      "fiyat": 8499.0
     }
    ],
@@ -209,11 +213,11 @@
      "fiyat": 9999.0
     },
     {
-     "tarih": "2026-07-05",
+     "tarih": "2026-07-06",
      "fiyat": 9214.03
     }
    ],
-   "kontrol": "2026-12-31T20:18:31+03:00"
+   "kontrol": "2027-01-01T04:56:00+03:00"
   },
   "tmxqi9cci": {
    "sorgu": "https://www.akakce.com/3d-yazici/en-ucuz-anycubic-kobra-x-fiyati,1451332143.html",
@@ -281,6 +285,10 @@
     },
     {
      "tarih": "2026-12-31",
+     "fiyat": 20500.0
+    },
+    {
+     "tarih": "2027-01-01",
      "fiyat": 20500.0
     }
    ],
@@ -455,7 +463,7 @@
      "fiyat": 18000.0
     }
    ],
-   "kontrol": "2026-12-31T20:18:33+03:00"
+   "kontrol": "2027-01-01T04:56:02+03:00"
   },
   "tmxthh23n": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2-fiyati,1168512614.html?gad_source=1&gad_campaignid=24273162377&gbraid=0AAAAADsWTCzIexhX3AnGLNw-xDs",
@@ -516,6 +524,10 @@
     {
      "tarih": "2026-12-31",
      "fiyat": 5799.0
+    },
+    {
+     "tarih": "2027-01-01",
+     "fiyat": 5799.0
     }
    ],
    "hedef_bildirildi": null,
@@ -525,12 +537,16 @@
    "satici": "Amazon Türkiye/LowellTeknoloji",
    "link": "https://www.amazon.com.tr/dp/B0FJ8VGNK8?tag=akakcetr-21&linkCode=ogi&th=1&psc=1&language=tr_TR",
    "resim": "https://cdn.akakce.com/z/western-digital/western-digital-blue-sn5100-wds500g5b0e-pci-express-4-0-500-gb-m-2.jpg",
-   "teklif_sayisi": 107,
+   "teklif_sayisi": 106,
    "min60": 4496.13,
    "gecmis": [
     {
-     "tarih": "2026-12-31",
+     "tarih": "2027-01-01",
      "fiyat": 5799.0
+    },
+    {
+     "tarih": "2026-12-31",
+     "fiyat": 5599.0
     },
     {
      "tarih": "2026-12-30",
@@ -683,13 +699,9 @@
     {
      "tarih": "2026-10-20",
      "fiyat": 5399.0
-    },
-    {
-     "tarih": "2026-10-18",
-     "fiyat": 5478.6
     }
    ],
-   "kontrol": "2026-12-31T20:18:35+03:00"
+   "kontrol": "2027-01-01T04:56:03+03:00"
   },
   "tmxxk61kp": {
    "sorgu": "https://www.akakce.com/ssd/en-ucuz-kingston-nv3-500gb-m-2-nvme-pcie-4-0-6000-mb-s-okuma-2200-mb-s-yazma-hizi-fiyati,1673751748.html",
@@ -738,6 +750,10 @@
     {
      "tarih": "2026-12-31",
      "fiyat": 5554.46
+    },
+    {
+     "tarih": "2027-01-01",
+     "fiyat": 5554.46
     }
    ],
    "hedef_bildirildi": null,
@@ -750,7 +766,7 @@
    "teklif_sayisi": 2,
    "min60": null,
    "gecmis": [],
-   "kontrol": "2026-12-31T20:18:36+03:00"
+   "kontrol": "2027-01-01T04:56:05+03:00"
   },
   "tmy1xw8rl": {
    "sorgu": "https://www.akakce.com/oyun-kolu/en-ucuz-beitong-kp40-tmr-kablosuz-beyaz-gamepad-2-4g-bluetooth-kablolu-fiyati,1716208890.html?gad_source=1&gad_campaignid=21014980057&gbraid=0AAAAADsWTCxMbgjgsm7oGnELH",
@@ -786,6 +802,10 @@
     },
     {
      "tarih": "2026-12-31",
+     "fiyat": 2999.0
+    },
+    {
+     "tarih": "2027-01-01",
      "fiyat": 2999.0
     }
    ],
@@ -864,7 +884,7 @@
      "fiyat": 2899.0
     }
    ],
-   "kontrol": "2026-12-31T20:18:38+03:00"
+   "kontrol": "2027-01-01T04:56:07+03:00"
   }
  }
 }
