@@ -134,10 +134,6 @@ class SettingsPanel(QWidget):
         self._eng_note.setWordWrap(True)
         self._eng_note.setStyleSheet(f"color:{th.get('text_muted')}; font-size:11px;")
         mc_lay.addWidget(self._eng_note)
-        self._repo_in = QLineEdit(mem.get_pref("hf_model_repo") or "")
-        self._repo_in.setPlaceholderText("Model deposu (boşsa otomatik bulunur): kullaniciadi/Gokturk-Bilge-9B-GGUF")
-        self._repo_in.editingFinished.connect(lambda: mem.set_pref("hf_model_repo", self._repo_in.text().strip()))
-        mc_lay.addWidget(self._repo_in)
         inst_row = QHBoxLayout()
         self._inst_btn = QPushButton("Seçili modeli indir ve kur")
         self._inst_btn.setObjectName("primary")
@@ -151,7 +147,7 @@ class SettingsPanel(QWidget):
         mc_lay.addWidget(self._inst_status)
         self._eng_combo.currentIndexChanged.connect(self._engine_model_changed)
         self._engine_model_changed()
-        attr = QLabel('Bilge ile geliştirilmiştir · <a href="https://bilge.gov.tr/license">bilge.gov.tr/license</a>')
+        attr = QLabel('Açık Qwen modelleri tabanlıdır · <a href="https://huggingface.co/Qwen">huggingface.co/Qwen</a>')
         attr.setOpenExternalLinks(True)
         attr.setStyleSheet(f"color:{th.get('text_dim')}; font-size:11px;")
         mc_lay.addWidget(attr)
@@ -300,7 +296,7 @@ class SettingsPanel(QWidget):
         from config import APP_VERSION, AUTHOR
         ab_lay.addWidget(QLabel(f"Göktürk v{APP_VERSION}"))
         ab_lay.addWidget(QLabel(f"Geliştirici: {AUTHOR}"))
-        attr2 = QLabel('Yerel model: Bilge ile geliştirilmiştir · <a href="https://bilge.gov.tr/license">bilge.gov.tr/license</a>')
+        attr2 = QLabel('Yerel model: açık Qwen modelleri tabanlıdır · <a href="https://huggingface.co/Qwen">huggingface.co/Qwen</a>')
         attr2.setOpenExternalLinks(True)
         ab_lay.addWidget(attr2)
         lbl = QLabel("Göktürk bir yapay zekadır. Hatalı olabilir. Kusuruna bakmayın.")
@@ -373,11 +369,10 @@ class SettingsPanel(QWidget):
             ram = psutil.virtual_memory().total / 1e9
             note += f" Bu bilgisayarda {ram:.0f} GB RAM var."
             if m["moe"] and ram < 30:
-                note += " RAM az olduğu için yavaş çalışabilir; Qwen3.5 9B daha uygun olabilir."
+                note += " 3 bit sürümü indirilecek; diğer programlar açıkken yavaşlayabilir."
         except Exception:
             pass
         self._eng_note.setText(note)
-        self._repo_in.setVisible(key == "gokturk")
         if engine.gguf_path(key):
             engine.set_model(key)           # kuruluysa hemen geç
         self._inst_status.setText(self._engine_text(key))
@@ -386,7 +381,6 @@ class SettingsPanel(QWidget):
         if getattr(self, "_inst_w", None) is not None and self._inst_w.isRunning():
             return
         self._inst_btn.setEnabled(False)
-        mem.set_pref("hf_model_repo", self._repo_in.text().strip())
         self._inst_status.setText("Hazırlanıyor...")
         self._inst_w = EngineInstallWorker(self._eng_combo.currentData())
         self._inst_w.progress.connect(lambda pct, t: self._inst_status.setText(t))

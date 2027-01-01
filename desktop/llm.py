@@ -2,7 +2,7 @@
 #
 # Sohbet sekmesi öncelik sırası:
 #   1. Yerel fine-tune model (config.FINETUNED_MODEL_PATH dolu ise, transformers)
-#   2. Yerel Göktürk 9B     (Bilge 9B tabanlı GGUF; Ollama'da "gokturk-9b" ya da yerleşik llama.cpp motoru)
+#   2. Yerel Göktürk 35B    (Qwen3.6 35B-A3B tabanlı GGUF, yerleşik llama.cpp motoru; Ollama isteğe bağlı)
 #   3. Groq API             (API key girildiyse)
 #   4. Hugging Face API     (config.HF_API_URL dolu ise)
 #   5. Ollama               (son çare; yoksa anlaşılır hata)
@@ -87,8 +87,8 @@ def local_kind() -> str:
     """'ollama' | 'engine' | ''"""
     try:
         import engine
-        if engine.model_key() != "gokturk" and _engine_installed():
-            return "engine"             # seçili hazır model (Qwen) her zaman yerleşik motorda
+        if _engine_installed():
+            return "engine"             # Göktürk 35B her zaman yerleşik motorda
     except Exception:
         pass
     if ollama_has_model():
@@ -101,7 +101,7 @@ def _local_label() -> str:
         import engine
         return engine.model_label()
     except Exception:
-        return "Göktürk 9B"
+        return "Göktürk 35B"
 
 
 def local_agent_api() -> tuple[str, str]:

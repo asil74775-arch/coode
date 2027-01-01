@@ -1,12 +1,10 @@
 # engine.py — Yerleşik yerel model motoru (Ollama gerekmez)
 #
-# Göktürk'ün yerel modeli (Bilge 9B tabanlı, GGUF) llama.cpp'nin llama-server programıyla
-# bu bilgisayarda çalışır. Uygulama gerekenleri kendisi indirir:
+# Göktürk'ün yerel modeli (Göktürk 35B: açık Qwen3.6 35B-A3B tabanlı, GGUF) llama.cpp'nin
+# llama-server programıyla bu bilgisayarda çalışır. Uygulama gerekenleri kendisi indirir:
 #   1. llama-server  → GitHub'daki llama.cpp sürümünden (Windows: Vulkan, olmazsa CPU)
-#   2. Model (GGUF)  → Hugging Face'teki "Gokturk-Bilge-9B-GGUF" deposundan
+#   2. Model (GGUF)  → Hugging Face'teki unsloth GGUF deposundan (RAM'e göre 3 ya da 4 bit)
 # Sunucu 127.0.0.1:8089'da OpenAI uyumlu /v1/chat/completions sunar.
-#
-# Bilge ile geliştirilmiştir: https://bilge.gov.tr/license
 
 import glob
 import json
@@ -29,29 +27,37 @@ BASE_URL   = f"http://127.0.0.1:{PORT}"
 CHAT_URL   = BASE_URL + "/v1/chat/completions"
 STOP = ["<|im_end|>", "<|im_start|>"]
 MODEL_NAME = "gokturk-9b"
-HF_REPO_NAME = "Gokturk-Bilge-9B-GGUF"
-ATTRIBUTION = "Bilge ile geliştirilmiştir"
-LICENSE_URL = "https://bilge.gov.tr/license"
+BASE_URL_HF = "https://huggingface.co/Qwen"
 _UA = {"User-Agent": "GokturkApp"}
 
 # Kurulabilir yerel modeller. "zeki" modeller araçları (ajan, bilgisayar kullanma) güvenilir kullanır.
 # moe: uzman katmanlar sistem belleğinde tutulur, 8 GB ekran kartında büyük model çalışır.
 MODELS = {
-    "qwen36_35b": {"ad": "Qwen3.6 35B-A3B", "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
-                   "pick": ["ud-iq4_xs", "iq4_xs", "ud-q4_k_xl", "q4_k_m"], "moe": True, "zeki": True, "ctx": 32768,
-                   "not": "En zeki seçenek; ajan ve bilgisayar kullanma için önerilir. Yaklaşık 18 GB indirir, "
-                          "ekran kartı (8 GB) ile sistem belleğini birlikte kullanır. En az 32 GB RAM önerilir."},
-    "qwen35_9b":  {"ad": "Qwen3.5 9B", "repo": "unsloth/Qwen3.5-9B-GGUF",
+    "qwen36_35b": {"ad": "Göktürk 35B", "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+                   "pick": ["ud-iq4_xs", "iq4_xs", "ud-q4_k_xl", "q4_k_m"],
+                   "pick_az": ["ud-iq3_xxs", "ud-iq3_s", "iq3_xxs", "ud-q3_k_xl", "q3_k_m"],
+                   "moe": True, "zeki": True, "ctx": 32768,
+                   "not": "En zeki seçenek; ajan ve bilgisayar kullanma için. Açık Qwen3.6 35B-A3B tabanlıdır. "
+                          "Ekran kartı ile sistem belleğini birlikte kullanır. 32 GB altı RAM'de 3 bit sürümü "
+                          "(yaklaşık 14 GB), daha fazlasında 4 bit sürümü (yaklaşık 18 GB) indirilir."},
+    "qwen35_9b":  {"ad": "Göktürk 9B Hızlı", "repo": "unsloth/Qwen3.5-9B-GGUF",
                    "pick": ["ud-q4_k_xl", "q4_k_m"], "moe": False, "zeki": True, "ctx": 32768,
-                   "not": "Hızlı; tamamen ekran kartında çalışır (yaklaşık 6 GB). 16 GB RAM yeterli."},
-    "gokturk":    {"ad": "Göktürk 9B", "repo": "", "pick": ["q4_k_m"], "moe": False, "zeki": False, "ctx": 16384,
-                   "not": "Bilge 9B tabanlı kendi modelin (yaklaşık 6 GB). Bilge ile geliştirilmiştir."},
+                   "not": "Daha hızlı ama daha az zeki. Açık Qwen3.5 9B tabanlıdır, tamamen ekran kartında "
+                          "çalışır (yaklaşık 6 GB)."},
 }
 
 
+def ram_gb() -> float:
+    try:
+        import psutil
+        return psutil.virtual_memory().total / 1e9
+    except Exception:
+        return 16.0
+
+
 def model_key() -> str:
-    k = mem.get_pref("engine_model", "gokturk") or "gokturk"
-    return k if k in MODELS else "gokturk"
+    k = mem.get_pref("engine_model", "qwen36_35b") or "qwen36_35b"
+    return k if k in MODELS else "qwen36_35b"
 
 
 def model_label(key: str = "") -> str:
@@ -78,13 +84,10 @@ _health = {"t": 0.0, "ok": False}
 # ── Dosyalar ─────────────────────────────────────────────────────────────────
 def gguf_path(key: str = "") -> str:
     key = key or model_key()
-    p = (mem.get_pref("gguf_path" if key == "gokturk" else f"gguf_path_{key}") or "").strip()
+    p = (mem.get_pref(f"gguf_path_{key}") or "").strip()
     if p and os.path.isfile(p):
         return p
-    if key != "gokturk":
-        files = sorted(glob.glob(os.path.join(MODELS_DIR, key, "*.gguf")))
-        return files[0] if files else ""
-    files = sorted(glob.glob(os.path.join(MODELS_DIR, "*.gguf")), key=os.path.getsize, reverse=True)
+    files = sorted(glob.glob(os.path.join(MODELS_DIR, key, "*.gguf")))
     return files[0] if files else ""
 
 
@@ -153,10 +156,7 @@ def start(timeout: float = 300) -> bool:
         import localfix
         localfix._CTX["n"] = 0
         base = [exe, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "--jinja", "--alias", MODEL_NAME]
-        tpl = os.path.join(MODELS_DIR, "chat_template.jinja")
-        if key == "gokturk" and os.path.isfile(tpl):
-            base += ["--chat-template-file", tpl]
-        if key != "gokturk" and not mem.get_pref("engine_think", False):
+        if not mem.get_pref("engine_think", False):
             base += ["--chat-template-kwargs", '{"enable_thinking": false}']   # düşünme kapalı: hızlı cevap
         tries = _attempts(key)
         first = min(int(mem.get_pref(f"engine_try_{key}", 0) or 0), len(tries) - 1)
@@ -312,37 +312,19 @@ def install_server(progress=None) -> str:
     return exe
 
 
-def find_model_repo() -> str:
-    """Eğitilen modelin Hugging Face deposu: Ayarlar'daki değer ya da ada göre arama."""
-    repo = (mem.get_pref("hf_model_repo") or "").strip()
-    if repo:
-        return repo
-    try:
-        hits = _json(f"https://huggingface.co/api/models?search={HF_REPO_NAME}&sort=lastModified&direction=-1&limit=20")
-        for h in hits:
-            mid = h.get("id") or h.get("modelId") or ""
-            if mid.split("/")[-1].lower() == HF_REPO_NAME.lower():
-                return mid
-    except Exception:
-        pass
-    return ""
-
-
-def install_model(progress=None, repo: str = "", key: str = "") -> str:
+def install_model(progress=None, key: str = "") -> str:
     key = key or model_key()
     m = MODELS[key]
-    if key != "gokturk":
-        repo = m["repo"]
-    repo = repo or find_model_repo()
-    if not repo:
-        raise RuntimeError("Göktürk modeli Hugging Face'te henüz yok. Colab eğitimi bitince burada görünür.")
+    repo = m["repo"]
     info = _json(f"https://huggingface.co/api/models/{repo}")
     ggufs = [s["rfilename"] for s in info.get("siblings", [])
              if s["rfilename"].endswith(".gguf") and "mmproj" not in s["rfilename"].lower()]
     if not ggufs:
         raise RuntimeError(f"{repo} deposunda GGUF dosyası yok.")
     name = ""
-    for pat in m["pick"]:
+    # 32 GB altı RAM'de (ör. 16 GB) 4 bit sürüm Windows ile birlikte sığmaz: 3 bit indir
+    order = (m.get("pick_az", []) + m["pick"]) if ram_gb() < 30 and m.get("pick_az") else m["pick"]
+    for pat in order:
         hit = sorted(g for g in ggufs if pat in os.path.basename(g).lower())
         if hit:
             name = hit[0]
@@ -353,7 +335,7 @@ def install_model(progress=None, repo: str = "", key: str = "") -> str:
     sp = re.search(r"-(\d{5})-of-(\d{5})\.gguf$", name)
     parts = sorted(g for g in ggufs if sp and g.startswith(name[:sp.start()]) and g.endswith(f"-of-{sp.group(2)}.gguf")) \
         if sp else [name]
-    folder = MODELS_DIR if key == "gokturk" else os.path.join(MODELS_DIR, key)
+    folder = os.path.join(MODELS_DIR, key)
     os.makedirs(folder, exist_ok=True)
     first = ""
     for i, part in enumerate(parts, 1):
@@ -362,18 +344,7 @@ def install_model(progress=None, repo: str = "", key: str = "") -> str:
         if not os.path.exists(dest):
             label = f"{m['ad']} indiriliyor" + (f" ({i}/{len(parts)})" if len(parts) > 1 else "")
             _download(f"https://huggingface.co/{repo}/resolve/main/{part}", dest, progress, label)
-    if key == "gokturk":
-        # Sohbet şablonu (GGUF'a gömülmemişse de doğru biçim kullanılsın)
-        if any(s["rfilename"] == "chat_template.jinja" for s in info.get("siblings", [])):
-            try:
-                _download(f"https://huggingface.co/{repo}/resolve/main/chat_template.jinja",
-                          os.path.join(MODELS_DIR, "chat_template.jinja"), None, "")
-            except Exception:
-                pass
-        mem.set_pref("gguf_path", first)
-        mem.set_pref("hf_model_repo", repo)
-    else:
-        mem.set_pref(f"gguf_path_{key}", first)
+    mem.set_pref(f"gguf_path_{key}", first)
     mem.set_pref(f"engine_try_{key}", 0)
     _inst["t"] = 0.0
     return first

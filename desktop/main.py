@@ -2049,38 +2049,24 @@ class MainWindow(QMainWindow):
         from updater import start_update_check
         self._update_worker = start_update_check(self)
         # Yerel Göktürk modeli yayınlandıysa ve kurulu değilse bir kez önerelim
-        QTimer.singleShot(12000, self._offer_local_model)
+        QTimer.singleShot(8000, self._offer_local_model)
 
     def _offer_local_model(self):
         from llm import local_available
-        if mem.get_pref("model_offer_off", False) or local_available():
+        if mem.get_pref("model_offer_35b_off", False) or local_available():
             return
 
-        class _Find(QThread):
-            found = Signal(str)
-            def run(self):
-                try:
-                    import engine
-                    self.found.emit(engine.find_model_repo())
-                except Exception:
-                    self.found.emit("")
-
-        def _ask(repo):
-            if not repo:
-                return
-            b = dialogs.choose(self, "Göktürk yerel modeli",
-                               "Göktürk'ün kendi modeli hazır (Bilge 9B tabanlı, yaklaşık 6 GB). İndirip bu bilgisayara "
-                               "kurayım mı? Ollama gerekmez; internetsiz ve sınırsız çalışır.\n\n"
-                               "Bilge ile geliştirilmiştir · bilge.gov.tr/license",
-                               [("Şimdi değil", "cancel"), ("İndir ve kur", "primary")])
-            mem.set_pref("model_offer_off", True)
-            if b == 1:
-                self._show_panel("settings")
-                self._settings._install_engine()
-
-        self._find_w = _Find(self)
-        self._find_w.found.connect(_ask)
-        self._find_w.start()
+        import engine
+        boyut = "yaklaşık 14 GB" if engine.ram_gb() < 30 else "yaklaşık 18 GB"
+        b = dialogs.choose(self, "Göktürk 35B",
+                           f"Göktürk'ün yerel modeli Göktürk 35B'yi ({boyut}) indirip bu bilgisayara kurayım mı? "
+                           "İnternetsiz ve sınırsız çalışır, araç kullanabilir. Açık Qwen3.6 35B-A3B tabanlıdır.",
+                           [("Şimdi değil", "cancel"), ("İndir ve kur", "primary")])
+        mem.set_pref("model_offer_35b_off", True)
+        if b == 1:
+            self._show_panel("settings")
+            self._settings._eng_combo.setCurrentIndex(max(0, self._settings._eng_combo.findData("qwen36_35b")))
+            self._settings._install_engine()
 
     # ── Sistem tepsisi ──────────────────────────────────────────────────────
     def _setup_tray(self):

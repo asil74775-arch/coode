@@ -19,5 +19,6 @@ Kullanıcı her güncelleme istediğinde değişiklik GitHub'da yayınlanır:
 - Uygulamanın adı 4.0.0'dan beri Göktürk. Değişmeyenler: paket com.coode.app, CoodeAndroid köprüsü, kurulum klasörü
   Programs\Coode, installer AppId, Coode_Kaynak.zip.
   Release dosyaları 4.0.7'den beri Gokturk_Setup.exe / Gokturk.apk; eski linkler için Coode_Setup.exe / Coode.apk kopyaları da yüklenir.
-- Yerel model Göktürk 9B (Bilge-9B-base tabanlı): "Bilge ile geliştirilmiştir" + bilge.gov.tr/license gösterilir,
-  TÜBİTAK onayı ima edilmez. Eğitim defteri: desktop/egitim/defter_olustur.py -> gokturk_bilge_9b_colab.ipynb.
+- Yerel model 4.3.0'dan beri Göktürk 35B (unsloth/Qwen3.6-35B-A3B-GGUF, eğitimsiz; kimlik sistem talimatıyla) ve
+  Göktürk 9B Hızlı (Qwen3.5 9B). 32 GB altı RAM'de 3 bit (UD-IQ3_XXS) indirilir. Bilge tabanlı eski model kaldırıldı
+  (kullanıcı isteği, 2027-01-01); ücretsiz Colab'da yalnız T4 var, 35B eğitilemiyor. Eski eğitim defteri desktop/egitim/.
